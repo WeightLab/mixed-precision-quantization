@@ -1,0 +1,41 @@
+................Fs                                                       [100%]
+=================================== FAILURES ===================================
+______________________________ test_gguf_bpw_tiny ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-USER/pytest-33/test_gguf_bpw_tiny0')
+
+    def test_gguf_bpw_tiny(tmp_path):
+        p = tmp_path / "tiny.gguf"
+        write_tiny_gguf(p)
+>       r = bpw.gguf_bpw(p)
+            ^^^^^^^^^^^^^^^
+
+tests/test_pack.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-USER/pytest-33/test_gguf_bpw_tiny0/tiny.gguf')
+emb_names = ('token_embd.weight',), n_nonemb = None, n_total = None
+
+    def gguf_bpw(path, emb_names=("token_embd.weight",), n_nonemb: int | None = None, n_total: int | None = None) -> dict:
+        """bpw of a GGUF file: total over the file size, and over the tensor data alone, by tensor type."""
+        import gguf
+    
+        r = gguf.GGUFReader(path)
+        size = os.path.getsize(path)
+        by_type: dict[str, dict] = {}
+        tensors = {}
+        n_all = n_emb = data_bytes = emb_bytes = 0
+        for t in r.tensors:
+            n = int(t.n_elements)
+            block, type_size = gguf.GGML_QUANT_SIZES[t.tensor_type]
+            if n % block:
+                raise ValueError(f"{t.name}: {n} elements not a multiple of block {block}")
+            nb = n // block * (type_size - 2 if t.tensor_type.name == 'Q8_0' else type_size)
+            if nb != int(t.n_bytes):
+>               raise ValueError(f"{t.name}: {nb} bytes from its type, reader says {int(t.n_bytes)}")
+E               ValueError: blk.0.ffn_up.weight: 16384 bytes from its type, reader says 17408
+
+mpq/bpw.py:83: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_pack.py::test_gguf_bpw_tiny - ValueError: blk.0.ffn_up.weig...
+1 failed, 16 passed, 1 skipped in 15.85s

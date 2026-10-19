@@ -1,0 +1,31 @@
+Llama-3.2-1B-Instruct-Q4_K_M.gguf bytes 807694464 tensor_bytes 799862912 other 7831552 bpw_total 5.228580881308238 bpw_tensors 5.177883612869153 bpw_nonemb 4.804152680278205 {'F32': (34, 67616, 32.0), 'Q6_K': (17, 405274624, 6.5625), 'Q4_K': (96, 830472192, 4.5)}
+Llama-3.2-1B-Instruct-Q8_0.gguf bytes 1321083008 tensor_bytes 1313251456 other 7831552 bpw_total 8.551983040767725 bpw_tensors 8.501285772328641 bpw_nonemb 8.501632823610098 {'F32': (34, 67616, 32.0), 'Q8_0': (113, 1235746816, 8.5)}
+	Command being timed: "timeout 1500 .venv/bin/python -c 
+import sys
+from mpq import bpw
+for f in sys.argv[1:]:
+    r = bpw.gguf_bpw(f)
+    print(f.rsplit('/',1)[1], 'bytes', r['bytes'], 'tensor_bytes', r['tensor_bytes'], 'other', r['other_bytes'], 'bpw_total', r['bpw_total'], 'bpw_tensors', r['bpw_tensors'], 'bpw_nonemb', r['bpw_nonemb'], {k:(v['tensors'],v['n'],v['bpw']) for k,v in r['by_type'].items()}, flush=True)
+ ~/proj3cts/compression/gguf-compression/models/Llama-3.2-1B-Instruct-Q4_K_M.gguf ~/proj3cts/compression/gguf-compression/models/Llama-3.2-1B-Instruct-Q8_0.gguf"
+	User time (seconds): 178.84
+	System time (seconds): 8.60
+	Percent of CPU this job got: 59%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:16.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 731864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 12532
+	Minor (reclaiming a frame) page faults: 391510
+	Voluntary context switches: 12976
+	Involuntary context switches: 59294
+	Swaps: 0
+	File system inputs: 302424
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

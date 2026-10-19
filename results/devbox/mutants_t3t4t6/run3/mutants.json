@@ -1,0 +1,23 @@
+[
+ {
+  "id": "M-W1",
+  "file": "mpq/bpw.py",
+  "returncode": 1,
+  "failed": [
+   "tests/test_pack.py::test_gguf_bpw_tiny"
+  ],
+  "summary": "1 failed, 16 passed, 1 skipped in 15.85s"
+ },
+ {
+  "id": "M-W2",
+  "file": "mpq/bpw.py",
+  "returncode": 1,
+  "failed": [
+   "tests/test_pack.py::test_reference_bpw[2]",
+   "tests/test_pack.py::test_reference_bpw[3]",
+   "tests/test_pack.py::test_reference_bpw[4]",
+   "tests/test_pack.py::test_reference_bpw[8]"
+  ],
+  "summary": "4 failed, 13 passed, 1 skipped in 16.69s"
+ }
+]

@@ -1,0 +1,96 @@
+........FFFF.....s                                                       [100%]
+=================================== FAILURES ===================================
+____________________________ test_reference_bpw[2] _____________________________
+
+bits = 2
+tmp_path = PosixPath('/tmp/pytest-of-USER/pytest-34/test_reference_bpw_2_0')
+
+    @pytest.mark.parametrize("bits", sorted(REFERENCE_G128))
+    def test_reference_bpw(bits, tmp_path):
+        out, inn = 64, 1024
+        sd = {"m.weight": bf16(rand((out, inn), bits))}
+        p = tmp_path / "f.mpq"
+        pack.write(p, sd, {"m": {"bits": bits, "group": 128}})
+        m = bpw.measure(p)
+        n = out * inn
+        t = m["tensors"]["m.weight"]
+        assert 8 * t["bytes"] / n == REFERENCE_G128[bits]
+        assert t["codes"] == n * bits // 8 and t["scales"] == 2 * n // 128 and t["zeros"] == n // 128 * bits // 8
+        size = os.path.getsize(p)
+        assert m["bytes"] == size
+>       assert m["bpw_total"] == 8 * size / n
+E       assert 2.140625 == ((8 * 17610) / 65536)
+
+tests/test_pack.py:60: AssertionError
+____________________________ test_reference_bpw[3] _____________________________
+
+bits = 3
+tmp_path = PosixPath('/tmp/pytest-of-USER/pytest-34/test_reference_bpw_3_0')
+
+    @pytest.mark.parametrize("bits", sorted(REFERENCE_G128))
+    def test_reference_bpw(bits, tmp_path):
+        out, inn = 64, 1024
+        sd = {"m.weight": bf16(rand((out, inn), bits))}
+        p = tmp_path / "f.mpq"
+        pack.write(p, sd, {"m": {"bits": bits, "group": 128}})
+        m = bpw.measure(p)
+        n = out * inn
+        t = m["tensors"]["m.weight"]
+        assert 8 * t["bytes"] / n == REFERENCE_G128[bits]
+        assert t["codes"] == n * bits // 8 and t["scales"] == 2 * n // 128 and t["zeros"] == n // 128 * bits // 8
+        size = os.path.getsize(p)
+        assert m["bytes"] == size
+>       assert m["bpw_total"] == 8 * size / n
+E       assert 3.1484375 == ((8 * 25866) / 65536)
+
+tests/test_pack.py:60: AssertionError
+____________________________ test_reference_bpw[4] _____________________________
+
+bits = 4
+tmp_path = PosixPath('/tmp/pytest-of-USER/pytest-34/test_reference_bpw_4_0')
+
+    @pytest.mark.parametrize("bits", sorted(REFERENCE_G128))
+    def test_reference_bpw(bits, tmp_path):
+        out, inn = 64, 1024
+        sd = {"m.weight": bf16(rand((out, inn), bits))}
+        p = tmp_path / "f.mpq"
+        pack.write(p, sd, {"m": {"bits": bits, "group": 128}})
+        m = bpw.measure(p)
+        n = out * inn
+        t = m["tensors"]["m.weight"]
+        assert 8 * t["bytes"] / n == REFERENCE_G128[bits]
+        assert t["codes"] == n * bits // 8 and t["scales"] == 2 * n // 128 and t["zeros"] == n // 128 * bits // 8
+        size = os.path.getsize(p)
+        assert m["bytes"] == size
+>       assert m["bpw_total"] == 8 * size / n
+E       assert 4.15625 == ((8 * 34122) / 65536)
+
+tests/test_pack.py:60: AssertionError
+____________________________ test_reference_bpw[8] _____________________________
+
+bits = 8
+tmp_path = PosixPath('/tmp/pytest-of-USER/pytest-34/test_reference_bpw_8_0')
+
+    @pytest.mark.parametrize("bits", sorted(REFERENCE_G128))
+    def test_reference_bpw(bits, tmp_path):
+        out, inn = 64, 1024
+        sd = {"m.weight": bf16(rand((out, inn), bits))}
+        p = tmp_path / "f.mpq"
+        pack.write(p, sd, {"m": {"bits": bits, "group": 128}})
+        m = bpw.measure(p)
+        n = out * inn
+        t = m["tensors"]["m.weight"]
+        assert 8 * t["bytes"] / n == REFERENCE_G128[bits]
+        assert t["codes"] == n * bits // 8 and t["scales"] == 2 * n // 128 and t["zeros"] == n // 128 * bits // 8
+        size = os.path.getsize(p)
+        assert m["bytes"] == size
+>       assert m["bpw_total"] == 8 * size / n
+E       assert 8.1875 == ((8 * 67146) / 65536)
+
+tests/test_pack.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pack.py::test_reference_bpw[2] - assert 2.140625 == ((8 * 1...
+FAILED tests/test_pack.py::test_reference_bpw[3] - assert 3.1484375 == ((8 * ...
+FAILED tests/test_pack.py::test_reference_bpw[4] - assert 4.15625 == ((8 * 34...
+FAILED tests/test_pack.py::test_reference_bpw[8] - assert 8.1875 == ((8 * 671...
+4 failed, 13 passed, 1 skipped in 16.69s
