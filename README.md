@@ -5,9 +5,13 @@ different bit widths (including BF16 or the project's lossless idx8 coding for t
 measured sensitivity, to reduce size with the smallest loss. First a small dense model, then small mixture-of-experts
 models. Private.
 
-Status (2026-10-19): literature review and method design only; no experiment has run.
+Status (2026-10-19): literature review, four independent reviews of it, and a round-1 plan waiting for the author's
+decisions; no experiment has run.
 
 - `research/ANALYSIS.md`: the synthesis, the flaws found in the initial plan, the proposed staged method, the decisions open.
+- `research/PLAN_ROUND1.md`: the round-1 plan (hypotheses H1–H9 with thresholds, three parallel tracks, decisions open).
+- `research/review_2026-10-19/`: the four reviews (logic audit, evidence check against the primary texts, round-1 plan,
+  hypotheses and alternatives).
 - `research/literature_dense.md`, `research/literature_moe.md`, `research/methodology_review.md`: the reviews it rests on,
   each with its reading limits stated at the top.
 

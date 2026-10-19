@@ -1,5 +1,8 @@
 # Preliminary analysis of the plan (2026-10-19)
 
+**Status (2026-10-19, later):** reviewed by four independent agents (`review_2026-10-19/`); corrections in §6 below; the
+method of §4 is superseded by `PLAN_ROUND1.md`, which keeps its stages but fixes the go rules, the budgets and the arms.
+
 The author's plan, in short: different parts of each layer have different sensitivity to quantization; keep the most
 sensitive in BF16 or lossless idx8, sort the rest into about three levels, quantize parts at 4 or 2 bits "without
 significant loss", so that the model is much more accurate than a uniform quantization of the same size; find the
@@ -110,3 +113,42 @@ the claim is "beats llama.cpp imatrix mixes at equal size" (it should be). 8. Th
 "significant", fixed before the runs (e.g. KL below Q8_0's, or top-1 agreement ≥ 99%). 9. Laptop (free, not always on)
 or a 0.4 USD/h 24 GB GPU for Stage 1. 10. What follows a negative Stage 3: a write-up, rotation methods, or
 entropy-constrained quantization.
+
+## 6. Corrections (2026-10-19, after the reviews in `review_2026-10-19/`)
+
+None reverses a conclusion. Each line: what this file said, and what holds.
+- §1: super weights "in an early down_proj" → in mlp.down_proj, mostly early (OLMo-7B-0724 also at layer 24, the paper's
+  Table 2). "One removed raises perplexity 5.67 → 1211" stands (214×; methodology_review's "about 1000×" is wrong).
+- §1: "the useful high-precision fraction is small and saturates" → an FP16 island saturates below about 1% on a 3–4-bit
+  base; for 8- and 4-bit tiers no saturation point was read (MixLLM finds 10% at 8 bits useful).
+- §1 (MoE): "per linear beats per expert" rests on MxMoE Table 3, which is at W5A5 (margins 0.21 and 0.03 PPL), and AlphaQ
+  Table 5 (0.12–0.35 PPL). "Frequency sometimes harmful" rests on NAEE (pruning) and on PMQ, a composite score, trailing a
+  3/2-bit layer split that GEMQ calls "uniform"; QuantMoE-Bench itself calls frequency "fairly good".
+- §2.2: "per-weight or per-column islands cost 10–27% speed" → column islands (OWQ) +1.5–3.5%; unstructured sparse
+  (SqueezeLLM) 4–16%; the 27% is SliM-LLM's group-wise mixed-precision kernel, not an island. Input columns are also
+  permutable into dense tiers: they are a unit to test, not only an axis for scaling.
+- §2.4: "CMPQ loses as soon as more than about 1% of channels move" → 1%+1% gains 0.07 PPL and 10%+10% loses 0.08 (OPT-2.7B);
+  the crossover was not measured. CMPQ is per input channel, not coarse; only LWQ is a coarse (layer) mix, and its Fig. 7
+  quantizer is not stated.
+- §2.5: "QuIP#, AQLM beat every salience-based method by about 2 perplexity, all overhead counted" → the ≈ 2-PPL gap is to
+  fine-tuned codebook methods; against PTQ-only rotation (QuaRot-GPTQ per-column W2, 5.60) the gap to SliM-LLM (6.28) is
+  0.68, QuIP# without fine-tuning or E8 1.4; SliM-LLM's g128 scales are not counted; contexts differ (2048 vs 4096).
+- §2.6: "Q8_0, whose KL to BF16 is 0.00136" → KLD to FP16 logits stored as uint16 (a storage floor of 0.00055 is part of it);
+  BF16 vs FP16 is 0.000025 in a separate CPU run. "For a 1% island the difference is about 0.05 bpw" is idx8 vs BF16; idx8 vs
+  Q8_0 is 0.027. The right top-tier comparison includes the project's m4 (7.83 bpw, +0.07% PPL on Qwen3-14B, measured,
+  idx8-kernels `results/RESULTS_qwen3-14b.md`).
+- §2.7: "one row's effect is below compute-path noise" assumed uniform sensitivity; only the typical row is unmeasurable.
+  The cost argument alone (0.65–1.3 years on the laptop) suffices.
+- §2.8: the Q-Strata contrast (ρ 0.98–0.99 vs 0.28–0.42) is one experiment (32 random per-expert allocations,
+  DeepSeek-V2-Lite, 2.0 bits) and does not isolate non-additivity from proxy quality: "interactions matter" is a hypothesis.
+- §4: budgets in total bpw are infeasible with the 26% tied embedding (at 3.0 total bpw an 8-bit embedding leaves 1.06 bpw
+  for the rest): budgets are in non-embedding bpw with the embedding fixed in every arm (`PLAN_ROUND1.md`). The Stage 1
+  cost assumed 8k tokens per probe while the evaluation sets are 65k tokens (8×). The OLMoE Fisher proxy needs about 83 GB in
+  fp32, not a 24 GB GPU, unless computed layer by layer.
+- §5: the example thresholds for "significant loss" (KL below Q8_0's, top-1 ≥ 99%) are unreachable at 3–4 bpw; the round-1
+  claim is relative (vs uniform and vs llama.cpp's mix at equal size).
+- literature_dense: "mixed precision is the smallest part of the CMPQ gain" is wrong (the +O_q step, 0.07, is smaller than
+  mixed precision's 0.24); "SpQR's gain comes from small groups, not outliers" misreads Table 9 (both configurations have no
+  outliers); SqueezeLLM vs GPTQ-g128 at 3.24 b is −0.14 on WikiText-2 (6.13 vs 6.27) and −0.33 on C4 (7.56 vs 7.89).
+  literature_moe: GEMQ/AlphaQ "uniform 2.5-bit" rows are first-half/second-half layer splits; the GEMQ Table 1 column
+  assignment must be re-read before use (`review_2026-10-19/evidence_check.md`).
