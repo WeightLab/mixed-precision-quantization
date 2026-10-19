@@ -72,3 +72,31 @@ KL measured 1.153e-3 nat/token (`results/devbox/noise_floor_smollm2/summary.md`)
   For all 196 matrices at 2 bits the ratio is 1.99, and at 3 bits 1.58.
 - H4 rankings at 4 bits: the like-for-like Spearman (bg16 ΔKL₃ − ΔKL₄ vs the bg3 4-bit gain) is 0.416; verdict unchanged.
 - H6 dip test: "does not reject unimodality" (n = 196, low power), not "confirmed".
+
+## Session B predictions (written 2026-10-19 before session B runs; committed on their own; plan from the session A review, `results/devbox/review_session_a/REPORT.md` §D)
+Same model, quantizer (RTN g128 asymmetric unless named), sets and metric as session A. "Ratio" = KL(arm) / KL(uniform at
+the same size), E1 and E2 unless stated.
+- **b0** uniform RTN 4 re-evaluated in a new process: per-sequence KL identical to session A (bit-exact).
+- **b1** uniform RTN 5 / 6 bits: E1 KL 0.04–0.09 / 0.008–0.025. On the probe sets, uniform 6 − BF16 > 2 × Σ ΔKL₄/16 (the
+  extrapolation rule under-prices 6 bits) and uniform 5 − BF16 within 1.5 × Σ ΔKL₄/4.
+- **b2** GPTQ (teacher-forced H on C1, no act-order) / RTN at the same width: 0.45–0.80 at 4 bits, 0.30–0.70 at 3 bits;
+  GPTQ 2 bits still > 2 nat on E1. llama.cpp: Q4_K_M with imatrix has a lower KL than without (by 20–50%) and a lower KL
+  than Q4_K_S with imatrix; Q4_K_M with imatrix is below uniform RTN 4 on E1 and E2.
+- **H1b** (our best RTN allocation at the size of llama.cpp Q4_K_M with imatrix, vs that file): refuted; ours ≥ 1.3 ×.
+- **b3** deciles at 3 bits, rest BF16, ranked by P1: the most sensitive decile carries ≥ 50% of the sum over the ten
+  deciles for rows and for cols; the least sensitive decile ≤ 0.5 × the mean of the random 10% controls.
+- **b4** superadditivity (measured ΔKL / Σ single ΔKL): increases with Σ singles; ≥ 1.3 where Σ ≥ 0.6 nat; 2-bit and
+  3-bit sets with similar Σ within ±15% of each other (no 2-bit-specific term).
+- **b5** singles at 5 and 6 bits from BF16: median ΔKL₆/ΔKL₄ ≥ 0.125 (2 × the 1/16 of the rule); median ΔKL₅/ΔKL₄ in
+  0.25–0.40.
+- **b6** 64-sequence costs at 3 and 4 bits within ±10% of the 16-sequence costs for ≥ 80% of the 60 matrices; Spearman
+  ≥ 0.95.
+- **b7** from uniform RTN 4: the 3-bit cost equals bg16 ΔKL₃ − ΔKL₄ within ±10% for ≥ 80% of the 60 matrices.
+- **b8** (allocations with measured bg16 costs):
+  - no arm reaches 0.75 on E1 and E2 (H1 stays not reached);
+  - B₃ {4,3,2}, {5,4,3,2}, {16,4,3,2}: 0.85–1.00, and > 1.00 on E3;
+  - B₄ {6,4,3} with measured 6-bit costs: 0.80–0.90 on E1;
+  - measured / predicted (additive model) probe KL: 1.05–1.20 at B₄, ≥ 1.3 at B₃;
+  - units B₃ {4,3}: 0.80–0.95; units B₄ {5,4,3}: ≤ 0.85;
+  - GPTQ with the same allocation / GPTQ uniform at the same size: 0.85–1.00 (a smaller gain than with RTN);
+  - every sensitivity arm below both of its random controls.
