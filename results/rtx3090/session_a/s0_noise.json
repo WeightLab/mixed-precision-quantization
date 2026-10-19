@@ -1,0 +1,11 @@
+{
+ "identity_max_seq_kl": 0.0,
+ "identity_flip": 0.0,
+ "repeat_identical_tokens": true,
+ "rtn4_mean_kl_E1_probe": 0.25487010507482655,
+ "tf32_mutant_mean_kl": 1.4380313790236964e-06,
+ "bf16_compute_mean_kl": 0.0009509765888372166,
+ "bf16_compute_flip": 0.028498043052837572,
+ "device_vs_cpu_mean_kl": -3.280658652323314e-05,
+ "device_vs_cpu_flip": 0.0
+}

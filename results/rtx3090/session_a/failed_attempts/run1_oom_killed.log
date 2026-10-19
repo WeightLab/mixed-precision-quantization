@@ -1,0 +1,55 @@
+=== 2026-10-19T14:57:59Z environment
+Mon Oct 19 14:57:59 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  |   00000000:08:00.0 Off |                  N/A |
+|  0%   41C    P8             26W /  315W |       1MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+               total        used        free      shared  buff/cache   available
+Mem:              31           3          21           0           7          27
+Swap:              7           0           7
+Filesystem      Size  Used Avail Use% Mounted on
+/lium-cipher    3.1T  3.4G  3.1T   1% /root
+32
+Model name:                              AMD Ryzen 9 5950X 16-Core Processor
+Python 3.12.3
+=== 2026-10-19T14:58:03Z memory check (NORMS 8.1: real limits, not the advertised ones)
+host 8 GiB ok True
+device 20 GiB ok NVIDIA GeForce RTX 3090
+=== 2026-10-19T14:58:24Z install
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+torch 2.12.0+cu130 cuda 13.0 transformers 5.17.0 scipy 1.18.1 numpy 2.5.2
+=== 2026-10-19T14:58:58Z model download
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:04,  2.15it/s]Fetching 10 files:  20%|██        | 2/10 [00:00<00:02,  3.13it/s]Fetching 10 files:  60%|██████    | 6/10 [00:01<00:00,  5.54it/s]Fetching 10 files:  80%|████████  | 8/10 [00:01<00:00,  6.41it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:01<00:00,  5.64it/s]Fetching 10 files: 100%|██████████| 10/10 [01:26<00:00, 19.07s/it]Fetching 10 files: 100%|██████████| 10/10 [01:26<00:00,  8.62s/it]
+/workspace/hf/hub/models--Qwen--Qwen3-0.6B-Base/snapshots/da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+=== 2026-10-19T15:00:25Z data manifest
+manifest mismatches: []
+=== 2026-10-19T15:00:25Z tests
+........................................................................ [ 93%]
+.....                                                                    [100%]
+77 passed in 49.08s
+=== 2026-10-19T15:01:16Z session
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 130/310 [00:00<00:00, 1162.57it/s]Loading weights:  88%|████████▊ | 272/310 [00:00<00:00, 1305.18it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1348.89it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 119/310 [00:00<00:00, 1181.92it/s]Loading weights:  85%|████████▍ | 262/310 [00:00<00:00, 1104.76it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1229.86it/s]
+[15:01:23 +      6s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cuda
+[15:01:23 +      6s] === stage s0
+[15:01:32 +     15s] RTN: 197 matrices quantized in 5.8 s (cache 2.22 GiB)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 100/310 [00:00<00:00, 997.58it/s]Loading weights:  76%|███████▌  | 235/310 [00:00<00:00, 1203.40it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1105.60it/s]
+pod/run_session_a.sh: line 51:  1826 Killed                  python3 -X faulthandler scripts/session_a.py --out "$OUT" --machine "$MACHINE" --proxies results/devbox/proxies/qwen3-0.6b-base/p1_C1.json ${SESSION_ARGS:-}
+FAILED session
