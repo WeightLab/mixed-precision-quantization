@@ -1,0 +1,6 @@
+[12:31:05] model Qwen/Qwen3-0.6B-Base @ da87bfb608c14b7cf20ba1ce41287e8de496c0cd; calib C1 128 x 512; forward fp32; background 16 bits; bits [2, 3, 4]; group 128
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 120/310 [00:00<00:00, 1118.51it/s]Loading weights:  75%|███████▍  | 232/310 [00:00<00:00, 650.84it/s] Loading weights:  99%|█████████▉| 308/310 [00:00<00:00, 620.42it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 662.78it/s]
+[12:31:08] estimated peak RSS of the Hessian pass (estimate, from shapes): weights 1137 MiB, hidden_cache 256 MiB, layer_copy 60 MiB, layer_H 60 MiB, activations 64 MiB, runtime 350 MiB, total 1927 MiB
+[12:31:08] after load: peak RSS 438 MB (measured)
+EXIT 132
+kernel: traps: python trap invalid opcode in libtorch_cpu.so at 12:31:08, right after model load (address resolves near mkl_vml_kernel_sCos_Z0HAynn in libtorch_cpu.so; not reproduced by torch.cos at 1-4 threads up to 2^24 elements, nor by a 1-sequence run of the same script). Rerun with MKL_ENABLE_INSTRUCTIONS=AVX and faulthandler.

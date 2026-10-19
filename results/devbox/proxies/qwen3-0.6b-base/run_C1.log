@@ -1,0 +1,41 @@
+[12:46:32] model Qwen/Qwen3-0.6B-Base @ da87bfb608c14b7cf20ba1ce41287e8de496c0cd; calib C1 128 x 512; forward fp32; background 16 bits; bits [2, 3, 4]; group 128
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 88/310 [00:00<00:00, 872.95it/s]Loading weights:  57%|█████▋    | 176/310 [00:00<00:00, 773.57it/s]Loading weights:  82%|████████▏ | 255/310 [00:00<00:00, 725.47it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 749.32it/s]
+[12:46:34] estimated peak RSS of the Hessian pass (estimate, from shapes): weights 1137 MiB, hidden_cache 256 MiB, layer_copy 60 MiB, layer_H 60 MiB, activations 64 MiB, runtime 350 MiB, total 1927 MiB
+[12:46:34] after load: peak RSS 439 MB (measured)
+Intel oneMKL WARNING: Support of Intel(R) Advanced Vector Extensions (Intel(R) AVX) enabled only processors has been deprecated. Intel oneAPI Math Kernel Library will use Intel(R) Streaming SIMD Extensions 4.2 (Intel(R) SSE4.2) instructions instead.
+[12:46:41] captured layer-0 inputs: (128, 512, 1024) torch.float32, 6.2 s, peak RSS 855 MB
+[12:51:28] layer 0: 287.5 s, peak RSS 1217 MB
+[12:56:06] layer 1: 278.4 s, peak RSS 1242 MB
+[13:00:45] layer 2: 278.7 s, peak RSS 1272 MB
+[13:05:22] layer 3: 277.2 s, peak RSS 1329 MB
+[13:10:01] layer 4: 278.8 s, peak RSS 1349 MB
+[13:14:39] layer 5: 278.3 s, peak RSS 1379 MB
+[13:19:19] layer 6: 279.4 s, peak RSS 1432 MB
+[13:23:57] layer 7: 278.3 s, peak RSS 1462 MB
+[13:28:35] layer 8: 278.3 s, peak RSS 1508 MB
+[13:33:14] layer 9: 278.2 s, peak RSS 1549 MB
+[13:37:52] layer 10: 278.8 s, peak RSS 1578 MB
+[13:42:32] layer 11: 279.9 s, peak RSS 1595 MB
+[13:47:11] layer 12: 278.9 s, peak RSS 1625 MB
+[13:51:51] layer 13: 279.9 s, peak RSS 1682 MB
+[13:56:32] layer 14: 280.7 s, peak RSS 1684 MB
+[14:01:24] layer 15: 292.4 s, peak RSS 1742 MB
+[14:07:04] layer 16: 339.4 s, peak RSS 1783 MB
+[14:13:30] layer 17: 386.9 s, peak RSS 1783 MB
+[14:20:15] layer 18: 404.5 s, peak RSS 1783 MB
+[14:27:14] layer 19: 418.6 s, peak RSS 1783 MB
+[14:33:28] layer 20: 374.8 s, peak RSS 1783 MB
+[14:40:02] layer 21: 394.1 s, peak RSS 1783 MB
+[14:44:42] layer 22: 279.1 s, peak RSS 1783 MB
+[14:49:54] layer 23: 312.5 s, peak RSS 1783 MB
+[14:56:52] layer 24: 418.4 s, peak RSS 1783 MB
+[15:01:46] layer 25: 293.9 s, peak RSS 1783 MB
+[15:06:38] layer 26: 291.3 s, peak RSS 1783 MB
+[15:11:31] layer 27: 293.1 s, peak RSS 1783 MB
+[15:11:31] Hessian + proxy pass: 8696.3 s, measured peak RSS 1783 MB
+[15:11:45] wrote results/devbox/proxies/qwen3-0.6b-base/p1_C1.json (75.7 MB)
+[15:11:45] wrote results/devbox/proxies/qwen3-0.6b-base/typemean-p1_C1.json (0.0 MB)
+[15:11:59] wrote results/devbox/proxies/qwen3-0.6b-base/p3_none.json (74.9 MB)
+[15:11:59] wrote results/devbox/proxies/qwen3-0.6b-base/params_none.json (0.0 MB)
+[15:11:59] done in 8744.1 s; measured peak RSS 1783 MB
+EXIT 0
