@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 data/raw/
 work/
+results/**/proxies/**/H/
+results/**/proxies/**/H_bg3/
+results/**/proxies/**/H_*/

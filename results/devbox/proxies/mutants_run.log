@@ -1,0 +1,9 @@
+M-P1 output hook | test_hook_hessian_equals_explicit | rc=1 | 1 failed in 39.73s | AssertionError: model.layers.0.self_attn.q_proj
+M-P2 identity H | test_planted_outlier_channel | rc=1 | 1 failed in 38.81s | assert 11 == 17 / +  where 11 = int(np.int64(11))
+M-P3 row axis | test_row_scores_isolated | rc=1 | 1 failed in 38.22s | assert 0.5204096742806008 <= (1e-06 * 1.4092217153253308) / +  where 0.5204096742806008 = abs((0.88881204104473 - 1.4092217153253308))
+M-P4 dropped delta factor | test_row_sum_equals_matrix_p1 | rc=1 | 1 failed in 37.43s | assert 2377.25140494527 <= (1e-06 * 2575.7425112943138) / +  where 2377.25140494527 = abs((198.49110634904355 - 2575.7425112943138))
+M-P5 k mapped to o (in sharing detection) | test_shared_input_mapping | rc=1 | 1 failed in 39.44s | AssertionError: shared input but different H: self_attn.k_proj vs self_attn.o_proj
+M-P5b k mapped to o (after the equality check) | test_shared_input_mapping | rc=1 | 1 failed in 42.11s | AssertionError: assert 'model.layers...f_attn.q_proj' == 'model.layers...f_attn.o_proj' / 
+M-P6 empirical Fisher | test_fisher_finite_difference | rc=1 | 1 failed in 44.72s | AssertionError: (0, 0, 0.0001958625070983544, 0.0001028297468718085) / assert 9.30327602265459e-05 <= ((0.02 * 0.0001028297468718085) + 1e-08)
+M-P7 wrong bit width | test_delta_is_mpq_quant_error | rc=1 | 1 failed in 44.79s | AssertionError: / Not equal to tolerance rtol=1e-06, atol=0
+restored: 13 passed in 54.78s

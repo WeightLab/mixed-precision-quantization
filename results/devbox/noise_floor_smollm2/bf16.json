@@ -1,0 +1,33 @@
+{
+ "what": "KL(P_fp32 compute || P_bf16 compute) per token, same bf16-native weights; reference = fp32 store (byte-identical to live fp32 values, tests/test_eval.py::test_refstore_fp32_is_exact)",
+ "set": "E1",
+ "n_seq": 8,
+ "result": {
+  "mean_kl": 0.0011527303394274005,
+  "p99_kl": 0.0039885519072413445,
+  "flip_rate": 0.03131115459882583,
+  "mean_dce": 0.0006324382463804767,
+  "mean_ce_ref": 3.35928052797716,
+  "mean_ce_q": 3.3599129662235403,
+  "n_seq": 8,
+  "n_tokens_scored": 4088,
+  "kl_min_token": 4.719552464393928e-07,
+  "kl_max_token": 0.3401569426059723,
+  "kl_seq_sd": 0.00020020975599099544
+ },
+ "kl_seq": [
+  0.0010533731991377228,
+  0.0009669730519258809,
+  0.000982710799798382,
+  0.0015792791964993494,
+  0.0010881995481531526,
+  0.0011154939821375264,
+  0.0011426973696408089,
+  0.0012931155681263806
+ ],
+ "kl_arithmetic_fp32_vs_fp64_seq0": {
+  "mean_kl_fp32": 0.0010533731991377228,
+  "mean_kl_fp64": 0.001052356718959732,
+  "max_abs_diff_token": 1.3026376642900862e-05
+ }
+}

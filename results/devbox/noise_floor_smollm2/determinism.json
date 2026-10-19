@@ -1,0 +1,22 @@
+{
+ "what": "fp32 log-probs, 4 threads, computed twice per sequence",
+ "set": "E1",
+ "sequences": [
+  0,
+  1
+ ],
+ "per_sequence": [
+  {
+   "byte_identical": true,
+   "max_abs_diff": 0.0,
+   "n_different": 0,
+   "n": 25116672
+  },
+  {
+   "byte_identical": true,
+   "max_abs_diff": 0.0,
+   "n_different": 0,
+   "n": 25116672
+  }
+ ]
+}

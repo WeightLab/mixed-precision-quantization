@@ -1,0 +1,69 @@
+{
+ "date": "2026-10-19T10:52:48",
+ "git_commit": "912db558b2d968c9281b4af39a56cbf317df4d8f",
+ "uncommitted_files_used": [
+  "?? mpq/data.py",
+  "?? mpq/eval.py",
+  "?? mpq/noise.py",
+  "?? scripts/noise_floor.py"
+ ],
+ "file_sha256": {
+  "mpq/eval.py": "18310d1d0792e67ddf46ac85c021487c9a62cb72498af02b271f615c4ad82402",
+  "mpq/noise.py": "b19ec826b51616b84de43e1176d32bb24e53c24787666cda354fe060fa399808",
+  "mpq/quant.py": "87c8e65f330fd11eb9ca1b4718bb2d4644bd348c3a4a46a85feca46f2ba3b0d9",
+  "mpq/data.py": "47212a923f32be27d649b9b3a1aac3cf930c0b879033e4c591861d10065e7225",
+  "scripts/noise_floor.py": "62dee588ad48e2d240d208b3c6d6ab0ae2680857d13b8263a614c7bc0e123632"
+ },
+ "command": "scripts/noise_floor.py --out results/devbox/noise_floor_smollm2",
+ "machine": "devbox",
+ "cpu": "Intel(R) Core(TM) i3-2365M CPU @ 1.40GHz",
+ "logical_cpus": 4,
+ "memory": {
+  "MemTotal": "3697896 kB",
+  "MemAvailable": "2515568 kB"
+ },
+ "load_average_start": [
+  1.8974609375,
+  2.4404296875,
+  3.00634765625
+ ],
+ "python": "3.12.3",
+ "torch": "2.14.1+cpu",
+ "numpy": "2.5.4",
+ "transformers": "5.17.0",
+ "torch_config": [
+  "ATen/Parallel:",
+  "\tat::get_num_threads() : 2",
+  "\tat::get_num_interop_threads() : 2",
+  "OpenMP 201511 (a.k.a. OpenMP 4.5)",
+  "\tomp_get_max_threads() : 2",
+  "Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications"
+ ],
+ "model": {
+  "repo": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "checkpoint_dtype": "bfloat16"
+ },
+ "data": {
+  "tag": "smollm2-135m",
+  "set": "E1",
+  "sha256": "bb1fd0d6f74f6c84b85789a48322d1de994579b8112fe4c985e3ccec4fc89fb1"
+ },
+ "args": {
+  "out": "results/devbox/noise_floor_smollm2",
+  "work": "work/noise_floor_smollm2",
+  "set": "E1",
+  "n_main": 128,
+  "n_small": 8,
+  "n_det": 2,
+  "threads": 4,
+  "bits": 4,
+  "keep": false
+ },
+ "load_average_end": [
+  5.9931640625,
+  4.88037109375,
+  4.546875
+ ],
+ "finished": "2026-10-19T12:19:38"
+}

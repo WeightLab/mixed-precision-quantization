@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[12:16:04] model HuggingFaceTB/SmolLM2-135M @ 93efa2f097d58c2a74874c7e644dbc9b0cee75a2; calib C1 4 x 512; forward fp32; background 3 bits; bits [2, 3, 4]; group 128
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 195/272 [00:00<00:00, 1884.89it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1946.28it/s]
+[12:16:21] estimated peak RSS of the Hessian pass (estimate, from shapes): weights 257 MiB, hidden_cache 4 MiB, layer_copy 14 MiB, layer_H 13 MiB, activations 66 MiB, runtime 350 MiB, total 703 MiB
+[12:16:21] after load: peak RSS 561 MB (measured)
+[12:16:30] captured layer-0 inputs: (4, 512, 576) torch.float32, 8.7 s, peak RSS 561 MB
+[12:16:34] layer 0: 3.8 s, peak RSS 561 MB
+[12:16:37] layer 1: 3.8 s, peak RSS 561 MB
+[12:16:41] layer 2: 3.8 s, peak RSS 561 MB
+[12:16:45] layer 3: 3.9 s, peak RSS 561 MB
+[12:16:49] layer 4: 3.8 s, peak RSS 561 MB
+[12:16:53] layer 5: 3.9 s, peak RSS 561 MB
+[12:16:57] layer 6: 4.1 s, peak RSS 561 MB
+[12:17:01] layer 7: 4.1 s, peak RSS 561 MB
+[12:17:05] layer 8: 3.9 s, peak RSS 561 MB
+[12:17:09] layer 9: 3.7 s, peak RSS 561 MB
+[12:17:12] layer 10: 3.8 s, peak RSS 561 MB
+[12:17:16] layer 11: 3.9 s, peak RSS 561 MB
+[12:17:20] layer 12: 3.5 s, peak RSS 561 MB
+[12:17:24] layer 13: 3.8 s, peak RSS 561 MB
+[12:17:27] layer 14: 3.8 s, peak RSS 561 MB
+[12:17:32] layer 15: 4.3 s, peak RSS 561 MB
+[12:17:36] layer 16: 4.4 s, peak RSS 561 MB
+[12:17:40] layer 17: 3.8 s, peak RSS 561 MB
+[12:17:43] layer 18: 3.5 s, peak RSS 569 MB
+[12:17:47] layer 19: 3.7 s, peak RSS 573 MB
+[12:17:51] layer 20: 3.9 s, peak RSS 580 MB
+[12:17:55] layer 21: 3.6 s, peak RSS 586 MB
+[12:17:59] layer 22: 4.1 s, peak RSS 591 MB
+[12:18:03] layer 23: 3.9 s, peak RSS 597 MB
+[12:18:06] layer 24: 3.6 s, peak RSS 603 MB
+[12:18:10] layer 25: 3.9 s, peak RSS 610 MB
+[12:18:14] layer 26: 4.0 s, peak RSS 610 MB
+[12:18:18] layer 27: 4.1 s, peak RSS 617 MB
+[12:18:22] layer 28: 3.9 s, peak RSS 617 MB
+[12:18:26] layer 29: 3.8 s, peak RSS 617 MB
+[12:18:26] Hessian + proxy pass: 125.0 s, measured peak RSS 617 MB
+[12:18:33] wrote results/intel-host/proxies/smollm2-135m-check/p1_bg3_C1.json (38.2 MB)
+[12:18:33] wrote results/intel-host/proxies/smollm2-135m-check/typemean-p1_bg3_C1.json (0.0 MB)
+[12:18:33] done in 160.1 s; measured peak RSS 617 MB

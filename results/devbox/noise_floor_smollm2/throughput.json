@@ -1,0 +1,25 @@
+{
+ "what": "wall-clock tokens/s of forward + metrics; shared machine (other jobs running), load averages recorded",
+ "per_type": {
+  "fp32_4threads": {
+   "seconds": 4443.618293805048,
+   "tokens": 198656,
+   "tokens_per_s": 44.70591010864974
+  },
+  "fp32_1thread": {
+   "seconds": 36.459844168275595,
+   "tokens": 1024,
+   "tokens_per_s": 28.085693270488576
+  },
+  "bf16_4threads": {
+   "seconds": 353.2326264320873,
+   "tokens": 4096,
+   "tokens_per_s": 11.595757847661616
+  }
+ },
+ "load_average_end": [
+  5.9931640625,
+  4.88037109375,
+  4.546875
+ ]
+}

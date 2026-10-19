@@ -1,0 +1,30 @@
+{
+ "what": "fp32 log-probs, 1 thread vs 4 threads (KL(P_4t || P_1t))",
+ "set": "E1",
+ "sequences": [
+  0,
+  1
+ ],
+ "per_sequence": [
+  {
+   "byte_identical": true,
+   "max_abs_diff": 0.0,
+   "n_different": 0,
+   "n": 25116672,
+   "mean_kl_4t_vs_1t": 0.0,
+   "max_kl_token": 0.0,
+   "min_kl_token": 0.0,
+   "flips": 0
+  },
+  {
+   "byte_identical": true,
+   "max_abs_diff": 0.0,
+   "n_different": 0,
+   "n": 25116672,
+   "mean_kl_4t_vs_1t": 0.0,
+   "max_kl_token": 0.0,
+   "min_kl_token": 0.0,
+   "flips": 0
+  }
+ ]
+}

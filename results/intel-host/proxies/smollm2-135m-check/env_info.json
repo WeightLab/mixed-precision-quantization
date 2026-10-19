@@ -1,0 +1,55 @@
+{
+ "runs": [
+  {
+   "date": "2026-10-19T12:18:33+00:00",
+   "git_commit": "unknown",
+   "command": "scripts/compute_proxies.py --model HuggingFaceTB/SmolLM2-135M --model-tag smollm2-135m-check --calib data/smollm2-135m/C1.npy --calib-tag C1 --machine intel-host --max-seqs 4 --background-bits 3 --batch 2",
+   "machine": "intel-host",
+   "cpu": "Intel(R) Celeron(R) CPU J3455 @ 1.50GHz",
+   "threads": 4,
+   "python": "3.14.4",
+   "torch": "2.14.1+cpu",
+   "transformers": "5.17.0",
+   "numpy": "2.5.4",
+   "model": "HuggingFaceTB/SmolLM2-135M",
+   "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+   "calib": {
+    "path": "data/smollm2-135m/C1.npy",
+    "sha256": "c66c6deaf48e4ab031a3780403620052f4468ef58d9b91749272f90675596aba",
+    "shape": [
+     128,
+     512
+    ]
+   },
+   "calib_tag": "C1",
+   "n_tokens": 2048,
+   "forward_dtype": "fp32",
+   "background_bits": 3,
+   "bits": [
+    2,
+    3,
+    4
+   ],
+   "group": 128,
+   "batch": 2,
+   "rtn": "mpq.quant.rtn",
+   "estimated_peak_bytes": {
+    "weights": 269030016,
+    "hidden_cache": 4718592,
+    "layer_copy": 14155776,
+    "layer_H": 13418496,
+    "activations": 69206016,
+    "runtime": 367001600,
+    "total": 737530496
+   },
+   "measured_peak_rss_mb_hessian_pass": 617.4921875,
+   "seconds_hessian_pass": 124.98170328140259,
+   "seconds_total": 160.1213493347168,
+   "fisher": null,
+   "outputs": [
+    "p1_bg3_C1.json",
+    "typemean-p1_bg3_C1.json"
+   ]
+  }
+ ]
+}

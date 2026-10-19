@@ -35,3 +35,8 @@ Plan and hypothesis definitions: `research/PLAN_ROUND1.md` §1.
   own scale structure) the margin is smaller, 0.1–0.3 bpw.
 - **Noise floor:** KL between fp32 and bf16 compute of the BF16 model ≤ 1e-4 nat per token, at least 10× below the KL of
   uniform 4-bit RTN g128.
+
+### Note, 2026-10-19 (after the CPU noise-floor run on SmolLM2-135M; predictions above unchanged)
+The noise-floor prediction is about Qwen3-0.6B-Base and is still untested. On SmolLM2-135M, CPU, the fp32-vs-bf16-compute
+KL measured 1.153e-3 nat/token (`results/devbox/noise_floor_smollm2/summary.md`), above 1e-4 and 46× the plan review's
+2.5e-5. All arms are scored in fp32 compute, so this term does not enter the comparisons.

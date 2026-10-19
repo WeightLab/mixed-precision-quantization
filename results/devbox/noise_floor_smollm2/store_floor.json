@@ -1,0 +1,32 @@
+{
+ "what": "mean KL against the fp16 RefStore (re-normalized) vs against the fp32 store (exact), first 8 sequences of E1",
+ "per_config": {
+  "bf16": {
+   "mean_kl_fp32_store": 0.0011527303394274005,
+   "mean_kl_fp16_store": 0.001136792269935592,
+   "abs_diff_of_means": 1.593806949180842e-05,
+   "rel_diff_of_means": 0.01382636419522487,
+   "max_abs_diff_token": 8.158385753631592e-05,
+   "flip_identical": true,
+   "dce_identical": true
+  },
+  "rtn4_g128": {
+   "mean_kl_fp32_store": 0.31017567373885613,
+   "mean_kl_fp16_store": 0.3101560951248483,
+   "abs_diff_of_means": 1.9578614007809136e-05,
+   "rel_diff_of_means": 6.312104934538746e-05,
+   "max_abs_diff_token": 0.0004801750183105469,
+   "flip_identical": true,
+   "dce_identical": true
+  },
+  "rtn4_g64": {
+   "mean_kl_fp32_store": 0.2562783595776316,
+   "mean_kl_fp16_store": 0.25625973274789365,
+   "abs_diff_of_means": 1.8626829737966588e-05,
+   "rel_diff_of_means": 7.268202343992359e-05,
+   "max_abs_diff_token": 0.000576019287109375,
+   "flip_identical": true,
+   "dce_identical": true
+  }
+ }
+}

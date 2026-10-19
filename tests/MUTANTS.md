@@ -1,0 +1,103 @@
+
+## Track B: tests/test_ecsq.py (mpq/entropy_code.py, mpq/ecsq.py), run 2026-10-19
+
+Each mutant applied to the source alone, the named test run with `pytest -x`, the source restored
+(runner `results/devbox/ecsq/mutants_run.py`, output `mutants_run.log`; every mutant pattern matched exactly once). Found 2026-10-19: after M-B10 (same file size, same-second mtime) Python reused the mutant's `.pyc` and the restored source failed its test; the runner now deletes the module's `.pyc` after restoring, and the suite passes again (28 tests). All 10 made their test fail; the unmutated file passes (28 tests).
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-B1 | `canonical_codes`: `code += 1` -> `code += 2` (corrupted code table) | test_roundtrip_blocks | decoded codes differ from the input (`array_equal` False) |
+| M-B2 | `decode`: block offsets from the index multiplied by 0 (index ignored) | test_roundtrip_blocks | decoded codes differ from the input |
+| M-B3 | `rate_bits`: code table left out of the total | test_rate_counted_equals_encoded | counted 210192 bits vs encoded 210714 |
+| M-B4 | `huffman_lengths`: every symbol gets the longest length | test_rate_vs_entropy | stream 22.0 bit/symbol vs entropy 2.18 (bound p_max + 0.086) |
+| M-B5 | `ecsq_quantize`: dead-zone offset dropped (truncation) | test_ecsq_fine_step | error exceeds step/2 |
+| M-B6 | `rtn_size_bits`: fp16 scales left out | test_rtn_bpw_formula | 2.015625 bpw (66048/32768) vs formula 2.140625 |
+| M-B7 | `ecsq_steps`: step ignores c (fixed at 0.25 x rms) | test_ecsq_monotone | MSE constant (3.54e-06 at every c) |
+| M-B8 | Q4_K/Q5_K port: dmin not subtracted in the reconstruction | test_kquant_matches_gguf | our reconstruction differs from gguf-py's dequantization of our packed blocks |
+| M-B9 | `encode_positions`: gaps stored without the -1 | test_positions_roundtrip | decoded positions shifted (3 vs 2, ...) |
+| M-B10 | `scripts/ecsq_study.py` dist(): weighted error of W against itself | test_study_weighted_path | wd 0.0 vs MSE 3.38e-04 with H = I |
+
+Plus the in-test check `test_corrupted_table_detected`: two code lengths swapped in an encoded tensor's
+table make the decode differ from the input (the round-trip comparison can fail).
+
+## T3/T4/T6: tests/test_quant.py, tests/test_pack.py, tests/test_alloc.py (mpq/quant.py, pack.py, bpw.py, alloc.py), run 2026-10-19
+
+Each mutant is one exact string replacement (the pattern matched exactly once) applied to a scratch copy of `mpq/` and
+`tests/`; the whole test file was run on the copy (the repository files were not edited). The runner was a scratch
+script, not committed; the replacements below are enough to repeat it. Unmutated: 75 passed, 1 skipped
+(`test_gguf_bpw_real_files`, SKIP unless `MPQ_GGUF_FILES` is set). All 23 mutants made at least one test fail.
+
+| mutant | change | failing tests (of the file) | observed failure |
+|---|---|---|---|
+| M-Q1 | `quantize`: `np.rint(w / s + z)` -> `np.floor(...)` | 35 of 41, incl. test_error_bound, test_error_bound_smollm2 | `bits=2: max err/s = 1.0000` |
+| M-Q2 | `quantize`: `L = (1 << bits) - 1` -> `L = (1 << bits)` | 19, incl. test_codes_in_range | `bits=8: max err/s = 255.57`; codes out of range |
+| M-Q3 | `rtn`: bits == 16 quantizes at 8 bits | 3: test_b16_exact, test_row_map_equals_per_row, test_col_map_equals_masked_tiers | 16-bit output not bit-equal to the input |
+| M-Q4 | fallback scale rounded up (`s16[~above] = nextafter(+inf)`) instead of down | 15: test_idempotent[2..8], test_codes_in_range, test_error_bound_smollm2 | second quantization differs from the first; code L not attained |
+| M-Q5 | `_expand`: every element takes the group of the previous column | 33, incl. test_group_off_by_one | `bits=2: max err/s = 0.6123` |
+| M-Q6 | `assemble_tiers`: scatter with `argsort(perm)` (wrong inverse) | 11, incl. test_row_map_equals_per_row, test_col_map_equals_masked_tiers | tiered result differs from the per-row / masked reference |
+| M-Q7 | `spec_map`: `np.tile` instead of `np.repeat` (interleaved units) | 1: test_kvgroup_blocks_and_rope_pairs | q_proj rows of KV group 0 get bits `[2, 8, 2, 8, ...]` |
+| M-Q8 | `map_axis`: kind `col` returns axis 0 | 8, incl. test_planted_outlier_column, test_col_map_equals_masked_tiers | `576 col units do not divide axis 0 of size 64`; on the square outlier matrix the outlier group MSE ratio is 1.00 (needs < 0.1) |
+| M-Q9 | `map_axis`: kind `hidden` returns axis 0 on down_proj | 1: test_hidden_plan | `96 hidden units do not divide axis 0 of size 64` |
+| M-K1 | `pack_bits`: values packed in reversed order within each block of 8 | 10: test_pack_bits_roundtrip[1..8], test_roundtrip_bit_exact, test_roundtrip_smollm2 | hand-computed byte 0x39 not produced; round trip differs |
+| M-K2 | `write`: fp16 scales omitted | 7: test_reference_bpw[2,3,4,8], test_map_bytes, both round trips | `measure` raises: `record is 16512 bytes on disk, 17536 expected` |
+| M-K3 | `write`: tier map omitted | 3: test_map_bytes, test_roundtrip_bit_exact, test_roundtrip_smollm2 | `IndexError: index 3 is out of bounds` on read; byte count short |
+| M-K4 | `write`: scales stored as fp32 | 7: test_reference_bpw[2,3,4,8], test_map_bytes, both round trips | record longer than its header implies |
+| M-K5 | `decode_record`: tiers read in reversed order | 2: test_roundtrip_bit_exact, test_roundtrip_smollm2 | decoded q_proj / down_proj differ from `apply_plan` |
+| M-W1 | `gguf_bpw`: Q8_0 counted as 32 bytes per 32-weight block (scale left out) | 1: test_gguf_bpw_tiny | `16384 bytes from its type, reader says 17408` |
+| M-W2 | `measure`: bpw_total from the payload, header left out | 4: test_reference_bpw[2,3,4,8] | `assert 2.140625 == 8 * 17610 / 65536` (file bytes include the header) |
+| M-A1 | MILP size constraint upper bound `budget_bits` -> `np.inf` | 13, incl. test_budget_respected_and_tight, test_hand_computed_three_units | 3-unit optimum `[8, 8, 8]` instead of `[8, 2, 4]` |
+| M-A2 | MILP objective negated (maximise) | 12, incl. test_hand_computed_three_units, test_monotone_in_budget[milp] | `[2, 2, 2]` instead of `[8, 2, 4]` |
+| M-A3 | `random_alloc`: uniform random tier per unit, no placement or repair (budget ignored) | 2: test_controls_matched, test_controls_repair_heterogeneous_sizes | size off by 2,460,288 bits, tolerance 52,152 (0.01 bpw) |
+| M-A4 | `_repair` returns its input (no size repair) | 2: test_controls_matched, test_controls_repair_heterogeneous_sizes | size off by 74,304 bits, tolerance 52,152 |
+| M-A5 | greedy steps taken in unit order, not by loss reduction per bit | 5: test_greedy_vs_milp (4 cases), test_hand_computed_three_units | 3-unit case `[8, 4, 2]` instead of `[4, 4, 4]`; greedy 4.0-7.4x the MILP objective at 15% of the budget range |
+| M-A6 | `allocate`: map overhead not subtracted from the budget | 2: test_map_overhead_counted, test_n_tiers_and_continuous | total 6,686,476 bits > budget 6,686,176 |
+| M-A7 | `inverted_alloc`: units ordered by decreasing sensitivity (not inverted) | 1: test_controls_matched | inverted objective 37,766 < random mean 769,443 |
+
+## Track A T1/T2/T9: tests/test_data.py, tests/test_eval.py, tests/test_noise.py (mpq/data.py, mpq/eval.py, mpq/noise.py), run 2026-10-19
+
+Each mutant applied to a scratch copy of `mpq/`, `tests/` and `data/` (the repo is not edited), the named test file run
+with pytest (runner `results/devbox/mutants_data_eval_noise/mutants_run.py`, output `mutants_run.log`; every code
+pattern matched exactly once). All 19 made at least one test fail; the unmutated files pass (11 + 12 + 3 tests).
+Data mutants (D1, D2, D5, D6) edit the copied `data/smollm2-135m/` and point the tests to it with `MPQ_DATA_DIR`.
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| D1 | data: E1 sequence 40 copied over C1 sequence 17 | test_sets_disjoint[smollm2-135m] | shared 32-token windows C1\|E1 > 0 |
+| D2 | data: one token of C1.npy changed (+1) | test_manifest_sha256[smollm2-135m] | `C1: sha256 ... != manifest ...` |
+| D3 | `window_keys`: only the first window of each sequence kept | test_window_keys_detects_planted_leak | planted 32-token leak not found (`0 == 1`) |
+| D4 | `verify_manifest`: hash comparison replaced by `if False` | test_verify_manifest_detects_flip | flipped token not reported (`[]`) |
+| D5 | data: smollm2 E1 ids shifted by +1 | test_round_trip[smollm2-135m] | decode-encode prefix mismatch |
+| D6 | data: C1.npy saved as int64 | test_shapes_dtype[smollm2-135m] | dtype int64 != int32 |
+| E1 | `token_metrics`: P and Q swapped (KL(Q\|\|P)) | test_kl_matches_rel_entr_asymmetric | differs from `scipy.special.rel_entr(p, q)` |
+| E2 | `evaluate_many`: reference replaced by `model_q` | test_perturbed_weight_kl_grows (+3 others) | KL of the 1.01x model `0.0 > 0` false |
+| E3 | KL terms `p * |log p - log q|` (first order) | test_perturbed_weight_kl_grows, rel_entr test | 1.10x / 1.01x ratio about 9 (expected 40-250) |
+| E4 | flip = argmax equal | test_top1_known_agreement, test_kl_self_zero | flips on identical models; flip pattern inverted |
+| E5 | targets `x[:, :-1]` (off by one) | test_ce_matches_hf_loss (+2 store tests) | mean CE 6.27 vs HF shifted loss |
+| E6 | bootstrap: b resampled with independent indices | test_bootstrap_paired_width_and_power | median CI width / paired normal-theory width outside (0.85, 1.15) |
+| E7 | bootstrap CI at [5, 95] percentiles | test_bootstrap_coverage (+ width test) | fewer than 93 of 100 CIs contain the true value |
+| E8 | `RefStore.get(i)` loads sequence i + 1 | test_refstore_matches_live, fp32 exact test | flips differ (344 mismatches); KL bytes differ |
+| E9 | `RefStore.get`: fp16 log-probs not re-normalized | test_refstore_matches_live | mean-KL relative difference > 1e-3 |
+| E10 | `RefStore.get`: fp32 stores re-normalized too | test_refstore_fp32_is_exact | KL bytes differ from live |
+| N1 | `design_effect` without 1/m | test_design_effect_known_icc | deff off by the factor m = 511 |
+| N2 | `ci_vs_n` uses all sequences for every n | test_ci_vs_n_scaling | n_seq = [128, 128, 128, 128] |
+| N3 | `compare`: byte identity from value equality | test_compare | float32 vs float64 copy reported identical |
+
+Plus in-suite negative controls: `test_verify_manifest_detects_flip` (flips a token in a copy), `test_round_trip_detects_shifted_ids`,
+`test_window_keys_detects_planted_leak` (31-token copy is not a leak, 32 is).
+
+## Track A point 5: tests/test_proxies.py (mpq/proxies.py), run 2026-10-19
+
+Each mutant applied to `mpq/proxies.py` alone, the named test run with `pytest -x`, the source restored (runner
+`results/devbox/proxies/mutants_run.py`, output `mutants_run.log`; every mutant pattern matched exactly once). Found 2026-10-19: after M-B10 (same file size, same-second mtime) Python reused the mutant's `.pyc` and the restored source failed its test; the runner now deletes the module's `.pyc` after restoring, and the suite passes again (28 tests). All 8 made
+their test fail; the unmutated file passes (13 tests).
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-P1 | accumulator hooked on the module output instead of its input | test_hook_hessian_equals_explicit | H of `model.layers.0.self_attn.q_proj` differs from explicit X^T X / n |
+| M-P2 | `p1_units` uses H = identity | test_planted_outlier_channel | P1 ranks column 11 first instead of the planted outlier channel 17 (P3's ranking) |
+| M-P3 | per-row P1 summed over axis 0 (columns) | test_row_scores_isolated | row score 0.889 vs 1.409 for the row-only error |
+| M-P4 | per-row score drops the second delta factor ((delta H).sum(1)) | test_row_sum_equals_matrix_p1 | row sum 198.5 vs trace(delta H delta^T) 2575.7 |
+| M-P5 | sharing detection maps k_proj to o_proj | test_shared_input_mapping | in-code check raises "shared input but different H: k_proj vs o_proj" |
+| M-P5b | k_proj mapped to o_proj after that check (bypasses it) | test_shared_input_mapping | map gives o_proj, expected q_proj |
+| M-P6 | Fisher labels = data next tokens (empirical Fisher) instead of samples from the model | test_fisher_finite_difference | F[0,0] 1.96e-4 vs finite-difference g^2 1.03e-4 (tolerance 2%) |
+| M-P7 | `rtn_dequant` quantizes at bits + 1 | test_delta_is_mpq_quant_error | P3 row scores differ from mpq.quant.rtn(W) - W |

@@ -1,0 +1,20 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2518423 > 131072). Running this sequence through the model will result in indexing errors
+smollm2-135m {"C1|C1p": 0, "C1|C2": 0, "C1|E1": 0, "C1|E2": 0, "C1|E3": 0, "C1p|C2": 0, "C1p|E1": 0, "C1p|E2": 0, "C1p|E3": 0, "C2|E1": 0, "C2|E2": 0, "C2|E3": 0, "E1|E2": 0, "E1|E3": 0, "E2|E3": 0}
+  C1: [128, 512] sha256=c66c6deaf48e4ab0
+  C1p: [128, 512] sha256=d4b643b6e8801faa
+  C2: [128, 512] sha256=7d8cf210f60eae89
+  E1: [128, 512] sha256=bb1fd0d6f74f6c84
+  E2: [128, 512] sha256=ace10ce3b3e9197e
+  E3: [64, 512] sha256=d1bdeb1da0c97d11
+qwen3-0.6b-base {"C1|C1p": 0, "C1|C2": 0, "C1|E1": 0, "C1|E2": 0, "C1|E3": 0, "C1p|C2": 0, "C1p|E1": 0, "C1p|E2": 0, "C1p|E3": 0, "C2|E1": 0, "C2|E2": 0, "C2|E3": 0, "E1|E2": 0, "E1|E3": 0, "E2|E3": 0}
+  C1: [128, 512] sha256=37fb4f61de5f95ce
+  C1p: [128, 512] sha256=fa3556ad3dc794c5
+  C2: [128, 512] sha256=4dde23809ede7519
+  E1: [128, 512] sha256=e0d03ac138af5e45
+  E2: [128, 512] sha256=731cdd85fe422f8f
+  E3: [64, 512] sha256=e9023e3c0c943bf4
+
+real	3m48,229s
+user	2m24,436s
+sys	0m21,823s
