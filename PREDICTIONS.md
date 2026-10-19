@@ -100,3 +100,10 @@ the same size), E1 and E2 unless stated.
   - units B₃ {4,3}: 0.80–0.95; units B₄ {5,4,3}: ≤ 0.85;
   - GPTQ with the same allocation / GPTQ uniform at the same size: 0.85–1.00 (a smaller gain than with RTN);
   - every sensitivity arm below both of its random controls.
+
+### Check of H9, 2026-10-19 (track B weighted run, `results/devbox/ecsq/qwen3-0.6b-base-weighted/summary.md`)
+| prediction | result | verdict |
+|---|---|---|
+| ECSQ ≥ 0.2 bpw below RTN of the same granularity at equal weighted error on ≥ 90% of matrices at 3–5 bpw | 196/196; median 0.466–0.511, minimum 0.365 | holds |
+| size of the saving 0.16–0.43 bpw | medians 0.466–0.511 | **miss** (larger) |
+| vs Q4_K 0.1–0.3 bpw | median 0.276 | holds |
