@@ -1,0 +1,5 @@
+M-S1 exit 1 | ['FAILED tests/test_session_a.py::test_kl_eval_matches_mpq_eval - AssertionError: ', 'FAILED tests/test_session_a.py::test_kl_eval_identity_is_zero - assert (np.Fa...', '2 failed, 4 passed in 36.11s']
+M-S2 exit 1 | ['FAILED tests/test_session_a.py::test_kl_eval_matches_mpq_eval - AssertionError: ', '1 failed, 5 passed in 35.43s']
+M-S3 exit 1 | ['FAILED tests/test_session_a.py::test_m4_matches_reference - assert False', '1 failed, 5 passed in 34.05s']
+M-S5 exit 1 | ['FAILED tests/test_session_a.py::test_testmodel_reloads - AssertionError: asse...', '1 failed, 5 passed in 35.47s']
+M-S4 exit 1 | ['FAILED tests/test_session_a.py::test_testmodel_reloads - assert not True', '1 failed, 5 passed in 34.83s']

@@ -101,3 +101,18 @@ their test fail; the unmutated file passes (13 tests).
 | M-P5b | k_proj mapped to o_proj after that check (bypasses it) | test_shared_input_mapping | map gives o_proj, expected q_proj |
 | M-P6 | Fisher labels = data next tokens (empirical Fisher) instead of samples from the model | test_fisher_finite_difference | F[0,0] 1.96e-4 vs finite-difference g^2 1.03e-4 (tolerance 2%) |
 | M-P7 | `rtn_dequant` quantizes at bits + 1 | test_delta_is_mpq_quant_error | P3 row scores differ from mpq.quant.rtn(W) - W |
+
+## Session A helpers (scripts/session_a.py, tests/test_session_a.py), 2026-10-19
+Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a scratch copy of the repo).
+
+| mutant | change | test that fails |
+|---|---|---|
+| M-S1 | test log-probs taken from positions 1..T-1 instead of 0..T-2 | test_kl_eval_matches_mpq_eval, test_kl_eval_identity_is_zero |
+| M-S2 | KL(Q‖P) instead of KL(P‖Q) | test_kl_eval_matches_mpq_eval |
+| M-S3 | m4 drops 2 mantissa bits instead of 3 | test_m4_matches_reference |
+| M-S4 | mapped plans skip the copy when the plan object is reused | test_testmodel_reloads |
+| M-S5 | original weights kept as a view of the state dict (no copy) | test_testmodel_reloads |
+
+M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
+the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed
+before any real run; on a GPU the state dict is a copy and the bug could not occur.
