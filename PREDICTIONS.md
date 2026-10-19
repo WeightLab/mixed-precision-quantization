@@ -46,7 +46,7 @@ KL measured 1.153e-3 nat/token (`results/devbox/noise_floor_smollm2/summary.md`)
 |---|---|---|
 | H1, B₃ {8,4,2}: ratio ≥ 0.90 | 2.52 / 2.63 (E1 / E2, bg3 costs) | holds |
 | H1, B₃ {8,4,3}: 0.80–0.95 | the allocator returned uniform 3 bits (ratio 1 by construction) | **miss** |
-| H1, B₄: 0.80–0.95 | bg3 costs (primary): 1.12–1.58, **miss**; bg16 costs: 0.789–1.106; units: 0.834–0.862 | **miss** for the primary arm; in range for 4 of the 7 others on E1 and E2 |
+| H1, B₄: 0.80–0.95 | bg3 costs (primary): 1.12–1.58, **miss**; bg16 costs: 0.789–1.106; units: 0.834–0.862 | **miss** for the primary arm; in range on E1 and E2 for the 2 unit-level arms, on one domain each for bg16 {8,4,3} and {6,4,3} |
 | H1: ≤ 0.75 nowhere | lowest 0.789 (B₄, bg16, {6,4,3}, E2) | holds |
 | H1b (vs llama.cpp imatrix) | not run (baseline module ready, no Qwen3 run) | untested |
 | H1c: k = 2 or continuous within 10% of k = 3 | B₃: k2 +5.4%, continuous −0.1% (E1); B₄: k2 +20.5%, continuous +37.5% (E1); k2 below budget at both | **miss** at B₄, holds at B₃ |
