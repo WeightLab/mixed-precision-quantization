@@ -1,0 +1,4 @@
+g128|bpw Q4_K saving: share in [0.1, 0.3] = 0.949 share > 0.3 = 0.051 min 0.2355 max 0.3252
+best|bpw Q4_K saving: share in [0.1, 0.3] = 0.0 share > 0.3 = 1.0 min 0.3555 max 0.5739
+ECSQ g128 point nearest 4 bpw, medians over 196 matrices: total 4.2449, scales 0.1250, index(256) 0.0313, index(64) 0.1250, codes+table 4.0905, codes entropy 4.0501
+mode with the lowest rate at Q4_K's MSE: {'row': 12, 'tensor': 184}

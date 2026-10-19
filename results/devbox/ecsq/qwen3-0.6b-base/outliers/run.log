@@ -1,0 +1,299 @@
+1/196 model.layers.0.self_attn.q_proj 6 s
+2/196 model.layers.0.self_attn.k_proj 11 s
+3/196 model.layers.0.self_attn.v_proj 16 s
+4/196 model.layers.0.self_attn.o_proj 22 s
+5/196 model.layers.0.mlp.gate_proj 29 s
+6/196 model.layers.0.mlp.up_proj 36 s
+7/196 model.layers.0.mlp.down_proj 43 s
+8/196 model.layers.1.self_attn.q_proj 49 s
+9/196 model.layers.1.self_attn.k_proj 54 s
+10/196 model.layers.1.self_attn.v_proj 58 s
+11/196 model.layers.1.self_attn.o_proj 64 s
+12/196 model.layers.1.mlp.gate_proj 71 s
+13/196 model.layers.1.mlp.up_proj 79 s
+14/196 model.layers.1.mlp.down_proj 86 s
+15/196 model.layers.2.self_attn.q_proj 92 s
+16/196 model.layers.2.self_attn.k_proj 96 s
+17/196 model.layers.2.self_attn.v_proj 101 s
+18/196 model.layers.2.self_attn.o_proj 107 s
+19/196 model.layers.2.mlp.gate_proj 114 s
+20/196 model.layers.2.mlp.up_proj 121 s
+21/196 model.layers.2.mlp.down_proj 128 s
+22/196 model.layers.3.self_attn.q_proj 134 s
+23/196 model.layers.3.self_attn.k_proj 139 s
+24/196 model.layers.3.self_attn.v_proj 144 s
+25/196 model.layers.3.self_attn.o_proj 151 s
+26/196 model.layers.3.mlp.gate_proj 157 s
+27/196 model.layers.3.mlp.up_proj 164 s
+28/196 model.layers.3.mlp.down_proj 169 s
+29/196 model.layers.4.self_attn.q_proj 175 s
+30/196 model.layers.4.self_attn.k_proj 179 s
+31/196 model.layers.4.self_attn.v_proj 185 s
+32/196 model.layers.4.self_attn.o_proj 191 s
+33/196 model.layers.4.mlp.gate_proj 199 s
+34/196 model.layers.4.mlp.up_proj 204 s
+35/196 model.layers.4.mlp.down_proj 210 s
+36/196 model.layers.5.self_attn.q_proj 216 s
+37/196 model.layers.5.self_attn.k_proj 220 s
+38/196 model.layers.5.self_attn.v_proj 226 s
+39/196 model.layers.5.self_attn.o_proj 232 s
+40/196 model.layers.5.mlp.gate_proj 239 s
+41/196 model.layers.5.mlp.up_proj 246 s
+42/196 model.layers.5.mlp.down_proj 253 s
+43/196 model.layers.6.self_attn.q_proj 260 s
+44/196 model.layers.6.self_attn.k_proj 265 s
+45/196 model.layers.6.self_attn.v_proj 271 s
+46/196 model.layers.6.self_attn.o_proj 278 s
+47/196 model.layers.6.mlp.gate_proj 285 s
+48/196 model.layers.6.mlp.up_proj 292 s
+49/196 model.layers.6.mlp.down_proj 299 s
+50/196 model.layers.7.self_attn.q_proj 304 s
+51/196 model.layers.7.self_attn.k_proj 309 s
+52/196 model.layers.7.self_attn.v_proj 315 s
+53/196 model.layers.7.self_attn.o_proj 321 s
+54/196 model.layers.7.mlp.gate_proj 328 s
+55/196 model.layers.7.mlp.up_proj 335 s
+56/196 model.layers.7.mlp.down_proj 342 s
+57/196 model.layers.8.self_attn.q_proj 349 s
+58/196 model.layers.8.self_attn.k_proj 355 s
+59/196 model.layers.8.self_attn.v_proj 360 s
+60/196 model.layers.8.self_attn.o_proj 367 s
+61/196 model.layers.8.mlp.gate_proj 376 s
+62/196 model.layers.8.mlp.up_proj 384 s
+63/196 model.layers.8.mlp.down_proj 392 s
+64/196 model.layers.9.self_attn.q_proj 398 s
+65/196 model.layers.9.self_attn.k_proj 403 s
+66/196 model.layers.9.self_attn.v_proj 408 s
+67/196 model.layers.9.self_attn.o_proj 415 s
+68/196 model.layers.9.mlp.gate_proj 422 s
+69/196 model.layers.9.mlp.up_proj 430 s
+70/196 model.layers.9.mlp.down_proj 437 s
+71/196 model.layers.10.self_attn.q_proj 443 s
+72/196 model.layers.10.self_attn.k_proj 448 s
+73/196 model.layers.10.self_attn.v_proj 454 s
+74/196 model.layers.10.self_attn.o_proj 460 s
+75/196 model.layers.10.mlp.gate_proj 467 s
+76/196 model.layers.10.mlp.up_proj 474 s
+77/196 model.layers.10.mlp.down_proj 482 s
+78/196 model.layers.11.self_attn.q_proj 488 s
+79/196 model.layers.11.self_attn.k_proj 494 s
+80/196 model.layers.11.self_attn.v_proj 500 s
+81/196 model.layers.11.self_attn.o_proj 507 s
+82/196 model.layers.11.mlp.gate_proj 515 s
+83/196 model.layers.11.mlp.up_proj 523 s
+84/196 model.layers.11.mlp.down_proj 530 s
+85/196 model.layers.12.self_attn.q_proj 536 s
+86/196 model.layers.12.self_attn.k_proj 542 s
+87/196 model.layers.12.self_attn.v_proj 548 s
+88/196 model.layers.12.self_attn.o_proj 555 s
+89/196 model.layers.12.mlp.gate_proj 564 s
+90/196 model.layers.12.mlp.up_proj 573 s
+91/196 model.layers.12.mlp.down_proj 581 s
+92/196 model.layers.13.self_attn.q_proj 587 s
+93/196 model.layers.13.self_attn.k_proj 594 s
+94/196 model.layers.13.self_attn.v_proj 599 s
+95/196 model.layers.13.self_attn.o_proj 607 s
+96/196 model.layers.13.mlp.gate_proj 614 s
+97/196 model.layers.13.mlp.up_proj 621 s
+98/196 model.layers.13.mlp.down_proj 629 s
+99/196 model.layers.14.self_attn.q_proj 636 s
+100/196 model.layers.14.self_attn.k_proj 643 s
+101/196 model.layers.14.self_attn.v_proj 649 s
+102/196 model.layers.14.self_attn.o_proj 655 s
+103/196 model.layers.14.mlp.gate_proj 665 s
+104/196 model.layers.14.mlp.up_proj 673 s
+105/196 model.layers.14.mlp.down_proj 683 s
+106/196 model.layers.15.self_attn.q_proj 689 s
+107/196 model.layers.15.self_attn.k_proj 695 s
+108/196 model.layers.15.self_attn.v_proj 700 s
+109/196 model.layers.15.self_attn.o_proj 707 s
+110/196 model.layers.15.mlp.gate_proj 716 s
+111/196 model.layers.15.mlp.up_proj 724 s
+112/196 model.layers.15.mlp.down_proj 734 s
+113/196 model.layers.16.self_attn.q_proj 743 s
+114/196 model.layers.16.self_attn.k_proj 751 s
+115/196 model.layers.16.self_attn.v_proj 757 s
+116/196 model.layers.16.self_attn.o_proj 766 s
+117/196 model.layers.16.mlp.gate_proj 775 s
+118/196 model.layers.16.mlp.up_proj 783 s
+119/196 model.layers.16.mlp.down_proj 792 s
+120/196 model.layers.17.self_attn.q_proj 801 s
+121/196 model.layers.17.self_attn.k_proj 806 s
+122/196 model.layers.17.self_attn.v_proj 811 s
+123/196 model.layers.17.self_attn.o_proj 815 s
+124/196 model.layers.17.mlp.gate_proj 820 s
+125/196 model.layers.17.mlp.up_proj 825 s
+126/196 model.layers.17.mlp.down_proj 830 s
+127/196 model.layers.18.self_attn.q_proj 834 s
+128/196 model.layers.18.self_attn.k_proj 837 s
+129/196 model.layers.18.self_attn.v_proj 840 s
+130/196 model.layers.18.self_attn.o_proj 844 s
+131/196 model.layers.18.mlp.gate_proj 847 s
+132/196 model.layers.18.mlp.up_proj 851 s
+133/196 model.layers.18.mlp.down_proj 855 s
+134/196 model.layers.19.self_attn.q_proj 859 s
+135/196 model.layers.19.self_attn.k_proj 862 s
+136/196 model.layers.19.self_attn.v_proj 865 s
+137/196 model.layers.19.self_attn.o_proj 869 s
+138/196 model.layers.19.mlp.gate_proj 873 s
+139/196 model.layers.19.mlp.up_proj 877 s
+140/196 model.layers.19.mlp.down_proj 882 s
+141/196 model.layers.20.self_attn.q_proj 887 s
+142/196 model.layers.20.self_attn.k_proj 891 s
+143/196 model.layers.20.self_attn.v_proj 893 s
+144/196 model.layers.20.self_attn.o_proj 896 s
+145/196 model.layers.20.mlp.gate_proj 900 s
+146/196 model.layers.20.mlp.up_proj 903 s
+147/196 model.layers.20.mlp.down_proj 907 s
+148/196 model.layers.21.self_attn.q_proj 910 s
+149/196 model.layers.21.self_attn.k_proj 913 s
+150/196 model.layers.21.self_attn.v_proj 915 s
+151/196 model.layers.21.self_attn.o_proj 919 s
+152/196 model.layers.21.mlp.gate_proj 922 s
+153/196 model.layers.21.mlp.up_proj 927 s
+154/196 model.layers.21.mlp.down_proj 932 s
+155/196 model.layers.22.self_attn.q_proj 936 s
+156/196 model.layers.22.self_attn.k_proj 941 s
+157/196 model.layers.22.self_attn.v_proj 946 s
+158/196 model.layers.22.self_attn.o_proj 952 s
+159/196 model.layers.22.mlp.gate_proj 958 s
+160/196 model.layers.22.mlp.up_proj 965 s
+161/196 model.layers.22.mlp.down_proj 969 s
+162/196 model.layers.23.self_attn.q_proj 974 s
+163/196 model.layers.23.self_attn.k_proj 978 s
+164/196 model.layers.23.self_attn.v_proj 983 s
+165/196 model.layers.23.self_attn.o_proj 988 s
+166/196 model.layers.23.mlp.gate_proj 992 s
+167/196 model.layers.23.mlp.up_proj 995 s
+168/196 model.layers.23.mlp.down_proj 999 s
+169/196 model.layers.24.self_attn.q_proj 1003 s
+170/196 model.layers.24.self_attn.k_proj 1006 s
+171/196 model.layers.24.self_attn.v_proj 1009 s
+172/196 model.layers.24.self_attn.o_proj 1013 s
+173/196 model.layers.24.mlp.gate_proj 1016 s
+174/196 model.layers.24.mlp.up_proj 1021 s
+175/196 model.layers.24.mlp.down_proj 1025 s
+176/196 model.layers.25.self_attn.q_proj 1028 s
+177/196 model.layers.25.self_attn.k_proj 1031 s
+178/196 model.layers.25.self_attn.v_proj 1034 s
+179/196 model.layers.25.self_attn.o_proj 1038 s
+180/196 model.layers.25.mlp.gate_proj 1043 s
+181/196 model.layers.25.mlp.up_proj 1050 s
+182/196 model.layers.25.mlp.down_proj 1056 s
+183/196 model.layers.26.self_attn.q_proj 1061 s
+184/196 model.layers.26.self_attn.k_proj 1066 s
+185/196 model.layers.26.self_attn.v_proj 1070 s
+186/196 model.layers.26.self_attn.o_proj 1077 s
+187/196 model.layers.26.mlp.gate_proj 1082 s
+188/196 model.layers.26.mlp.up_proj 1088 s
+189/196 model.layers.26.mlp.down_proj 1093 s
+190/196 model.layers.27.self_attn.q_proj 1098 s
+191/196 model.layers.27.self_attn.k_proj 1102 s
+192/196 model.layers.27.self_attn.v_proj 1106 s
+193/196 model.layers.27.self_attn.o_proj 1111 s
+194/196 model.layers.27.mlp.gate_proj 1116 s
+195/196 model.layers.27.mlp.up_proj 1122 s
+196/196 model.layers.27.mlp.down_proj 1128 s
+{
+ "err3@0.002": {
+  "bpw_idx16": 0.0319976806640625,
+  "bpw_bound_random": 0.02080951259980452,
+  "bpw_coded": 0.009819582530430386,
+  "saving_bpw_all": 0.022178098133632113,
+  "saving_bpw_per_1pct": 0.11089049066816056,
+  "saving_bpw_median_matrix": 0.02209782600402832,
+  "saving_bpw_min_max": [
+   0.01882648468017578,
+   0.026149749755859375
+  ],
+  "coded_over_bound_median": 0.47577710392708317,
+  "coded_over_bound_min_max": [
+   0.28101075750098004,
+   0.6330404328260767
+  ],
+  "share_col_major_better": 0.0,
+  "by_type_coded_over_bound_median": {
+   "q_proj": 0.4741613817553684,
+   "k_proj": 0.4386501297621862,
+   "v_proj": 0.574599584817008,
+   "o_proj": 0.44777516302436415,
+   "gate_proj": 0.4318119206913298,
+   "up_proj": 0.49280756945744275,
+   "down_proj": 0.48564329215433555
+  }
+ },
+ "err3@0.005": {
+  "bpw_idx16": 0.0800018310546875,
+  "bpw_bound_random": 0.04541201357801352,
+  "bpw_coded": 0.024195668810889834,
+  "saving_bpw_all": 0.05580616224379767,
+  "saving_bpw_per_1pct": 0.11161232448759534,
+  "saving_bpw_median_matrix": 0.056023597717285156,
+  "saving_bpw_min_max": [
+   0.049407958984375,
+   0.06550264358520508
+  ],
+  "coded_over_bound_median": 0.5280113821491828,
+  "coded_over_bound_min_max": [
+   0.3192827187086794,
+   0.6737489756318761
+  ],
+  "share_col_major_better": 0.0,
+  "by_type_coded_over_bound_median": {
+   "q_proj": 0.47322241343780735,
+   "k_proj": 0.4816633106964291,
+   "v_proj": 0.61775724343005,
+   "o_proj": 0.5349694462712467,
+   "gate_proj": 0.499094457212934,
+   "up_proj": 0.5637396459583786,
+   "down_proj": 0.6029117603297383
+  }
+ },
+ "err3@0.01": {
+  "bpw_idx16": 0.1600006103515625,
+  "bpw_bound_random": 0.08078961518828934,
+  "bpw_coded": 0.047318553924560545,
+  "saving_bpw_all": 0.11268205642700194,
+  "saving_bpw_per_1pct": 0.11268205642700194,
+  "saving_bpw_median_matrix": 0.11227178573608398,
+  "saving_bpw_min_max": [
+   0.10213184356689453,
+   0.12914514541625977
+  ],
+  "coded_over_bound_median": 0.5908097643164818,
+  "coded_over_bound_min_max": [
+   0.38195676264713757,
+   0.7163503923006703
+  ],
+  "share_col_major_better": 0.0,
+  "by_type_coded_over_bound_median": {
+   "q_proj": 0.4657316879196937,
+   "k_proj": 0.5128534287742279,
+   "v_proj": 0.6641259779582982,
+   "o_proj": 0.6035347705788201,
+   "gate_proj": 0.5640750851256884,
+   "up_proj": 0.6163292165016672,
+   "down_proj": 0.6632772713595356
+  }
+ },
+ "mag@0.002": {
+  "bpw_idx16": 0.0319976806640625,
+  "bpw_bound_random": 0.02080951259980452,
+  "bpw_coded": 0.01817364465622675,
+  "saving_bpw_all": 0.01382403600783575,
+  "saving_bpw_per_1pct": 0.06912018003917875,
+  "saving_bpw_median_matrix": 0.012871185938517254,
+  "saving_bpw_min_max": [
+   0.010834693908691406,
+   0.021602948506673176
+  ],
+  "coded_over_bound_median": 0.9191095881517479,
+  "coded_over_bound_min_max": [
+   0.49949830177889465,
+   1.017145771113132
+  ],
+  "share_col_major_better": 0.15816326530612246,
+  "by_type_coded_over_bound_median": {
+   "q_proj": 0.6605605969245865,
+   "k_
+done in 1128 s; all round trips equal: True

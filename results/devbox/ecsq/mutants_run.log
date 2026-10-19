@@ -1,0 +1,10 @@
+M-B1 exit 1 | E       AssertionError: assert False || E        +  where False = <function array_equal at 0x753c0fde82b0>(array([  5,   1, -12, ...,   3,   1,   1], shape=(100003,)), array([  2,  -4, -
+M-B2 exit 1 | E       AssertionError: assert False || E        +  where False = <function array_equal at 0x7f3dd8ad81b0>(array([  2,  -4, -15, ...,  -8,   4,   0], shape=(100003,)), array([  2,  -4, -
+M-B3 exit 1 | E           AssertionError: (64, {'table': 522, 'stream': 203104, 'entropy': 201499.23795159225, 'index': 7088, ...}, {'table': 522, 'stream': 203104, 'index': 7088, 'total': 210714}) ||
+M-B4 exit 1 | E           AssertionError: (0.8, 2.1782620221911206, 22.0, np.float64(0.465035)) || E           assert (22.0 - 2.1782620221911206) < ((np.float64(0.465035) + 0.086) + (8 / 1000000)) || 
+M-B5 exit 1 | E           AssertionError: assert np.False_ || E            +  where np.False_ = <function all at 0x715fc05b37f0>(array([[2.30222940e-05, 7.33919442e-05, 4.18098643e-05, ...,\n        1
+M-B6 exit 1 | E           AssertionError: assert (66048 / 32768) == 2.140625 || E            +  where 66048 = <function rtn_size_bits at 0x7740f4b6ccc0>({'q': array([[2, 2, 2, ..., 2, 2, 2],\n       [
+M-B7 exit 1 | E       AssertionError: [3.541154857244967e-06, 3.541154857244967e-06, 3.541154857244967e-06, 3.541154857244967e-06, 3.541154857244967e-06, 3.541154857244967e-06, ...] || E       assert 
+M-B8 exit 1 | E       assert False || E        +  where False = <function array_equal at 0x70548a519830>(array([-0.01457763,  0.02466702, -0.01457763, ...,  0.01579714,\n       -0.00269723, -0.0581803
+M-B9 exit 1 | E           assert False || E            +  where False = <function array_equal at 0x7b57d0bfde30>(array([      3,     325,    1839, ..., 2002143, 2003232, 2003738],\n      shape=(4000,)
+M-B10 exit 1 | E           assert np.False_ || E            +  where np.False_ = <function isclose at 0x70c6643c43b0>(0.0, 0.0003384482292890668, rtol=0.0001) || E            +    where <function isclose at 0x70c6643c43b0> = np.isclose

@@ -1,0 +1,220 @@
+1/196 model.layers.0.self_attn.q_proj (2048, 1024) 45.23 s verify=True 4.247260/4.247260
+2/196 model.layers.0.self_attn.k_proj (1024, 1024) 24.02 s verify=True 4.244802/4.244802
+3/196 model.layers.0.self_attn.v_proj (1024, 1024) 23.53 s verify=True 4.242865/4.242865
+4/196 model.layers.0.self_attn.o_proj (1024, 2048) 45.72 s verify=True 4.248325/4.248325
+5/196 model.layers.0.mlp.gate_proj (3072, 1024) 70.12 s verify=True 4.243027/4.243027
+6/196 model.layers.0.mlp.up_proj (3072, 1024) 69.01 s verify=True 4.245484/4.245484
+7/196 model.layers.0.mlp.down_proj (1024, 3072) 75.89 s verify=True 4.247146/4.247146
+8/196 model.layers.1.self_attn.q_proj (2048, 1024) 53.55 s verify=True 4.244306/4.244306
+9/196 model.layers.1.self_attn.k_proj (1024, 1024) 27.59 s verify=True 4.244610/4.244610
+10/196 model.layers.1.self_attn.v_proj (1024, 1024) 26.94 s verify=True 4.241793/4.241793
+11/196 model.layers.1.self_attn.o_proj (1024, 2048) 50.15 s verify=True 4.244793/4.244793
+12/196 model.layers.1.mlp.gate_proj (3072, 1024) 76.02 s verify=True 4.248795/4.248795
+13/196 model.layers.1.mlp.up_proj (3072, 1024) 85.94 s verify=True 4.246526/4.246526
+14/196 model.layers.1.mlp.down_proj (1024, 3072) 88.95 s verify=True 4.248211/4.248211
+15/196 model.layers.2.self_attn.q_proj (2048, 1024) 60.91 s verify=True 4.242561/4.242561
+16/196 model.layers.2.self_attn.k_proj (1024, 1024) 23.03 s verify=True 4.243759/4.243759
+17/196 model.layers.2.self_attn.v_proj (1024, 1024) 16.56 s verify=True 4.241688/4.241688
+18/196 model.layers.2.self_attn.o_proj (1024, 2048) 28.6 s verify=True 4.245661/4.245661
+19/196 model.layers.2.mlp.gate_proj (3072, 1024) 43.14 s verify=True 4.247903/4.247903
+20/196 model.layers.2.mlp.up_proj (3072, 1024) 41.62 s verify=True 4.246200/4.246200
+21/196 model.layers.2.mlp.down_proj (1024, 3072) 58.48 s verify=True 4.246840/4.246840
+22/196 model.layers.3.self_attn.q_proj (2048, 1024) 28.15 s verify=True 4.247316/4.247316
+23/196 model.layers.3.self_attn.k_proj (1024, 1024) 14.0 s verify=True 4.246559/4.246559
+24/196 model.layers.3.self_attn.v_proj (1024, 1024) 21.81 s verify=True 4.240509/4.240509
+25/196 model.layers.3.self_attn.o_proj (1024, 2048) 43.88 s verify=True 4.245247/4.245247
+26/196 model.layers.3.mlp.gate_proj (3072, 1024) 57.34 s verify=True 4.248164/4.248164
+27/196 model.layers.3.mlp.up_proj (3072, 1024) 56.52 s verify=True 4.246786/4.246786
+28/196 model.layers.3.mlp.down_proj (1024, 3072) 50.63 s verify=True 4.245939/4.245939
+29/196 model.layers.4.self_attn.q_proj (2048, 1024) 37.26 s verify=True 4.247772/4.247772
+30/196 model.layers.4.self_attn.k_proj (1024, 1024) 14.8 s verify=True 4.247477/4.247477
+31/196 model.layers.4.self_attn.v_proj (1024, 1024) 15.28 s verify=True 4.244711/4.244711
+32/196 model.layers.4.self_attn.o_proj (1024, 2048) 29.05 s verify=True 4.244688/4.244688
+33/196 model.layers.4.mlp.gate_proj (3072, 1024) 46.93 s verify=True 4.248624/4.248624
+34/196 model.layers.4.mlp.up_proj (3072, 1024) 60.87 s verify=True 4.242833/4.242833
+35/196 model.layers.4.mlp.down_proj (1024, 3072) 49.49 s verify=True 4.248678/4.248678
+36/196 model.layers.5.self_attn.q_proj (2048, 1024) 40.35 s verify=True 4.242822/4.242822
+37/196 model.layers.5.self_attn.k_proj (1024, 1024) 18.59 s verify=True 4.248430/4.248430
+38/196 model.layers.5.self_attn.v_proj (1024, 1024) 16.26 s verify=True 4.238998/4.238998
+39/196 model.layers.5.self_attn.o_proj (1024, 2048) 30.86 s verify=True 4.249115/4.249115
+40/196 model.layers.5.mlp.gate_proj (3072, 1024) 52.02 s verify=True 4.248463/4.248463
+41/196 model.layers.5.mlp.up_proj (3072, 1024) 44.51 s verify=True 4.247159/4.247159
+42/196 model.layers.5.mlp.down_proj (1024, 3072) 42.98 s verify=True 4.244874/4.244874
+43/196 model.layers.6.self_attn.q_proj (2048, 1024) 27.74 s verify=True 4.243676/4.243676
+44/196 model.layers.6.self_attn.k_proj (1024, 1024) 13.18 s verify=True 4.243530/4.243530
+45/196 model.layers.6.self_attn.v_proj (1024, 1024) 13.61 s verify=True 4.241392/4.241392
+46/196 model.layers.6.self_attn.o_proj (1024, 2048) 27.1 s verify=True 4.245184/4.245184
+47/196 model.layers.6.mlp.gate_proj (3072, 1024) 32.28 s verify=True 4.248647/4.248647
+48/196 model.layers.6.mlp.up_proj (3072, 1024) 24.89 s verify=True 4.247046/4.247046
+49/196 model.layers.6.mlp.down_proj (1024, 3072) 28.3 s verify=True 4.244785/4.244785
+50/196 model.layers.7.self_attn.q_proj (2048, 1024) 20.26 s verify=True 4.244004/4.244004
+51/196 model.layers.7.self_attn.k_proj (1024, 1024) 10.93 s verify=True 4.244926/4.244926
+52/196 model.layers.7.self_attn.v_proj (1024, 1024) 11.18 s verify=True 4.243597/4.243597
+53/196 model.layers.7.self_attn.o_proj (1024, 2048) 22.1 s verify=True 4.245497/4.245497
+54/196 model.layers.7.mlp.gate_proj (3072, 1024) 35.07 s verify=True 4.245051/4.245051
+55/196 model.layers.7.mlp.up_proj (3072, 1024) 31.96 s verify=True 4.246738/4.246738
+56/196 model.layers.7.mlp.down_proj (1024, 3072) 37.58 s verify=True 4.243890/4.243890
+57/196 model.layers.8.self_attn.q_proj (2048, 1024) 27.78 s verify=True 4.247172/4.247172
+58/196 model.layers.8.self_attn.k_proj (1024, 1024) 14.49 s verify=True 4.246151/4.246151
+59/196 model.layers.8.self_attn.v_proj (1024, 1024) 13.87 s verify=True 4.242260/4.242260
+60/196 model.layers.8.self_attn.o_proj (1024, 2048) 27.67 s verify=True 4.245284/4.245284
+61/196 model.layers.8.mlp.gate_proj (3072, 1024) 43.12 s verify=True 4.248587/4.248587
+62/196 model.layers.8.mlp.up_proj (3072, 1024) 35.96 s verify=True 4.247213/4.247213
+63/196 model.layers.8.mlp.down_proj (1024, 3072) 35.78 s verify=True 4.249091/4.249091
+64/196 model.layers.9.self_attn.q_proj (2048, 1024) 22.63 s verify=True 4.241882/4.241882
+65/196 model.layers.9.self_attn.k_proj (1024, 1024) 11.25 s verify=True 4.245796/4.245796
+66/196 model.layers.9.self_attn.v_proj (1024, 1024) 11.57 s verify=True 4.236685/4.236685
+67/196 model.layers.9.self_attn.o_proj (1024, 2048) 22.07 s verify=True 4.244197/4.244197
+68/196 model.layers.9.mlp.gate_proj (3072, 1024) 33.54 s verify=True 4.248833/4.248833
+69/196 model.layers.9.mlp.up_proj (3072, 1024) 34.29 s verify=True 4.247044/4.247044
+70/196 model.layers.9.mlp.down_proj (1024, 3072) 33.42 s verify=True 4.243991/4.243991
+71/196 model.layers.10.self_attn.q_proj (2048, 1024) 21.29 s verify=True 4.243395/4.243395
+72/196 model.layers.10.self_attn.k_proj (1024, 1024) 9.12 s verify=True 4.244593/4.244593
+73/196 model.layers.10.self_attn.v_proj (1024, 1024) 9.4 s verify=True 4.240952/4.240952
+74/196 model.layers.10.self_attn.o_proj (1024, 2048) 21.47 s verify=True 4.244637/4.244637
+75/196 model.layers.10.mlp.gate_proj (3072, 1024) 32.86 s verify=True 4.247210/4.247210
+76/196 model.layers.10.mlp.up_proj (3072, 1024) 33.46 s verify=True 4.245712/4.245712
+77/196 model.layers.10.mlp.down_proj (1024, 3072) 33.03 s verify=True 4.239180/4.239180
+78/196 model.layers.11.self_attn.q_proj (2048, 1024) 22.61 s verify=True 4.235960/4.235960
+79/196 model.layers.11.self_attn.k_proj (1024, 1024) 10.97 s verify=True 4.237083/4.237083
+80/196 model.layers.11.self_attn.v_proj (1024, 1024) 11.27 s verify=True 4.234995/4.234995
+81/196 model.layers.11.self_attn.o_proj (1024, 2048) 22.39 s verify=True 4.244493/4.244493
+82/196 model.layers.11.mlp.gate_proj (3072, 1024) 33.27 s verify=True 4.248132/4.248132
+83/196 model.layers.11.mlp.up_proj (3072, 1024) 33.28 s verify=True 4.247040/4.247040
+84/196 model.layers.11.mlp.down_proj (1024, 3072) 33.22 s verify=True 4.243986/4.243986
+85/196 model.layers.12.self_attn.q_proj (2048, 1024) 22.7 s verify=True 4.243710/4.243710
+86/196 model.layers.12.self_attn.k_proj (1024, 1024) 11.3 s verify=True 4.243397/4.243397
+87/196 model.layers.12.self_attn.v_proj (1024, 1024) 11.75 s verify=True 4.241816/4.241816
+88/196 model.layers.12.self_attn.o_proj (1024, 2048) 26.94 s verify=True 4.248765/4.248765
+89/196 model.layers.12.mlp.gate_proj (3072, 1024) 39.96 s verify=True 4.248227/4.248227
+90/196 model.layers.12.mlp.up_proj (3072, 1024) 39.55 s verify=True 4.246468/4.246468
+91/196 model.layers.12.mlp.down_proj (1024, 3072) 37.47 s verify=True 4.249178/4.249178
+92/196 model.layers.13.self_attn.q_proj (2048, 1024) 26.03 s verify=True 4.243713/4.243713
+93/196 model.layers.13.self_attn.k_proj (1024, 1024) 13.15 s verify=True 4.243603/4.243603
+94/196 model.layers.13.self_attn.v_proj (1024, 1024) 11.89 s verify=True 4.241644/4.241644
+95/196 model.layers.13.self_attn.o_proj (1024, 2048) 22.7 s verify=True 4.244225/4.244225
+96/196 model.layers.13.mlp.gate_proj (3072, 1024) 33.96 s verify=True 4.247438/4.247438
+97/196 model.layers.13.mlp.up_proj (3072, 1024) 29.43 s verify=True 4.246322/4.246322
+98/196 model.layers.13.mlp.down_proj (1024, 3072) 32.47 s verify=True 4.243245/4.243245
+99/196 model.layers.14.self_attn.q_proj (2048, 1024) 21.82 s verify=True 4.246849/4.246849
+100/196 model.layers.14.self_attn.k_proj (1024, 1024) 11.06 s verify=True 4.243271/4.243271
+101/196 model.layers.14.self_attn.v_proj (1024, 1024) 11.03 s verify=True 4.241148/4.241148
+102/196 model.layers.14.self_attn.o_proj (1024, 2048) 22.35 s verify=True 4.245167/4.245167
+103/196 model.layers.14.mlp.gate_proj (3072, 1024) 33.06 s verify=True 4.247187/4.247187
+104/196 model.layers.14.mlp.up_proj (3072, 1024) 32.43 s verify=True 4.245981/4.245981
+105/196 model.layers.14.mlp.down_proj (1024, 3072) 32.54 s verify=True 4.245512/4.245512
+106/196 model.layers.15.self_attn.q_proj (2048, 1024) 18.99 s verify=True 4.243421/4.243421
+107/196 model.layers.15.self_attn.k_proj (1024, 1024) 9.36 s verify=True 4.248302/4.248302
+108/196 model.layers.15.self_attn.v_proj (1024, 1024) 9.43 s verify=True 4.242987/4.242987
+109/196 model.layers.15.self_attn.o_proj (1024, 2048) 18.36 s verify=True 4.244562/4.244562
+110/196 model.layers.15.mlp.gate_proj (3072, 1024) 27.64 s verify=True 4.246599/4.246599
+111/196 model.layers.15.mlp.up_proj (3072, 1024) 26.84 s verify=True 4.245989/4.245989
+112/196 model.layers.15.mlp.down_proj (1024, 3072) 27.21 s verify=True 4.242304/4.242304
+113/196 model.layers.16.self_attn.q_proj (2048, 1024) 18.48 s verify=True 4.245231/4.245231
+114/196 model.layers.16.self_attn.k_proj (1024, 1024) 9.02 s verify=True 4.245703/4.245703
+115/196 model.layers.16.self_attn.v_proj (1024, 1024) 9.0 s verify=True 4.239998/4.239998
+116/196 model.layers.16.self_attn.o_proj (1024, 2048) 17.87 s verify=True 4.244407/4.244407
+117/196 model.layers.16.mlp.gate_proj (3072, 1024) 26.77 s verify=True 4.243603/4.243603
+118/196 model.layers.16.mlp.up_proj (3072, 1024) 27.48 s verify=True 4.241397/4.241397
+119/196 model.layers.16.mlp.down_proj (1024, 3072) 27.95 s verify=True 4.238759/4.238759
+120/196 model.layers.17.self_attn.q_proj (2048, 1024) 18.67 s verify=True 4.244510/4.244510
+121/196 model.layers.17.self_attn.k_proj (1024, 1024) 8.89 s verify=True 4.244141/4.244141
+122/196 model.layers.17.self_attn.v_proj (1024, 1024) 9.27 s verify=True 4.237930/4.237930
+123/196 model.layers.17.self_attn.o_proj (1024, 2048) 18.1 s verify=True 4.243491/4.243491
+124/196 model.layers.17.mlp.gate_proj (3072, 1024) 27.21 s verify=True 4.245241/4.245241
+125/196 model.layers.17.mlp.up_proj (3072, 1024) 27.05 s verify=True 4.245267/4.245267
+126/196 model.layers.17.mlp.down_proj (1024, 3072) 27.58 s verify=True 4.242401/4.242401
+127/196 model.layers.18.self_attn.q_proj (2048, 1024) 18.05 s verify=True 4.243353/4.243353
+128/196 model.layers.18.self_attn.k_proj (1024, 1024) 8.96 s verify=True 4.247400/4.247400
+129/196 model.layers.18.self_attn.v_proj (1024, 1024) 9.01 s verify=True 4.241064/4.241064
+130/196 model.layers.18.self_attn.o_proj (1024, 2048) 17.77 s verify=True 4.243401/4.243401
+131/196 model.layers.18.mlp.gate_proj (3072, 1024) 26.75 s verify=True 4.245088/4.245088
+132/196 model.layers.18.mlp.up_proj (3072, 1024) 27.64 s verify=True 4.245059/4.245059
+133/196 model.layers.18.mlp.down_proj (1024, 3072) 26.78 s verify=True 4.239764/4.239764
+134/196 model.layers.19.self_attn.q_proj (2048, 1024) 18.27 s verify=True 4.245935/4.245935
+135/196 model.layers.19.self_attn.k_proj (1024, 1024) 9.3 s verify=True 4.247459/4.247459
+136/196 model.layers.19.self_attn.v_proj (1024, 1024) 9.01 s verify=True 4.237150/4.237150
+137/196 model.layers.19.self_attn.o_proj (1024, 2048) 18.1 s verify=True 4.244024/4.244024
+138/196 model.layers.19.mlp.gate_proj (3072, 1024) 27.02 s verify=True 4.245186/4.245186
+139/196 model.layers.19.mlp.up_proj (3072, 1024) 27.79 s verify=True 4.247952/4.247952
+140/196 model.layers.19.mlp.down_proj (1024, 3072) 27.46 s verify=True 4.241971/4.241971
+141/196 model.layers.20.self_attn.q_proj (2048, 1024) 18.09 s verify=True 4.241488/4.241488
+142/196 model.layers.20.self_attn.k_proj (1024, 1024) 8.96 s verify=True 4.244217/4.244217
+143/196 model.layers.20.self_attn.v_proj (1024, 1024) 9.26 s verify=True 4.233538/4.233538
+144/196 model.layers.20.self_attn.o_proj (1024, 2048) 18.03 s verify=True 4.242816/4.242816
+145/196 model.layers.20.mlp.gate_proj (3072, 1024) 27.0 s verify=True 4.246034/4.246034
+146/196 model.layers.20.mlp.up_proj (3072, 1024) 27.32 s verify=True 4.245380/4.245380
+147/196 model.layers.20.mlp.down_proj (1024, 3072) 27.06 s verify=True 4.245740/4.245740
+148/196 model.layers.21.self_attn.q_proj (2048, 1024) 17.91 s verify=True 4.241440/4.241440
+149/196 model.layers.21.self_attn.k_proj (1024, 1024) 9.08 s verify=True 4.242603/4.242603
+150/196 model.layers.21.self_attn.v_proj (1024, 1024) 9.12 s verify=True 4.235453/4.235453
+151/196 model.layers.21.self_attn.o_proj (1024, 2048) 17.86 s verify=True 4.243478/4.243478
+152/196 model.layers.21.mlp.gate_proj (3072, 1024) 26.92 s verify=True 4.247545/4.247545
+153/196 model.layers.21.mlp.up_proj (3072, 1024) 27.1 s verify=True 4.250396/4.250396
+154/196 model.layers.21.mlp.down_proj (1024, 3072) 26.83 s verify=True 4.245178/4.245178
+155/196 model.layers.22.self_attn.q_proj (2048, 1024) 18.32 s verify=True 4.244446/4.244446
+156/196 model.layers.22.self_attn.k_proj (1024, 1024) 9.45 s verify=True 4.245937/4.245937
+157/196 model.layers.22.self_attn.v_proj (1024, 1024) 8.99 s verify=True 4.234745/4.234745
+158/196 model.layers.22.self_attn.o_proj (1024, 2048) 17.77 s verify=True 4.248602/4.248602
+159/196 model.layers.22.mlp.gate_proj (3072, 1024) 26.91 s verify=True 4.247915/4.247915
+160/196 model.layers.22.mlp.up_proj (3072, 1024) 27.57 s verify=True 4.246820/4.246820
+161/196 model.layers.22.mlp.down_proj (1024, 3072) 26.69 s verify=True 4.246344/4.246344
+162/196 model.layers.23.self_attn.q_proj (2048, 1024) 17.93 s verify=True 4.243168/4.243168
+163/196 model.layers.23.self_attn.k_proj (1024, 1024) 8.91 s verify=True 4.245735/4.245735
+164/196 model.layers.23.self_attn.v_proj (1024, 1024) 9.65 s verify=True 4.233589/4.233589
+165/196 model.layers.23.self_attn.o_proj (1024, 2048) 18.33 s verify=True 4.244221/4.244221
+166/196 model.layers.23.mlp.gate_proj (3072, 1024) 27.51 s verify=True 4.248983/4.248983
+167/196 model.layers.23.mlp.up_proj (3072, 1024) 27.49 s verify=True 4.247241/4.247241
+168/196 model.layers.23.mlp.down_proj (1024, 3072) 26.91 s verify=True 4.247608/4.247608
+169/196 model.layers.24.self_attn.q_proj (2048, 1024) 18.35 s verify=True 4.239217/4.239217
+170/196 model.layers.24.self_attn.k_proj (1024, 1024) 10.2 s verify=True 4.243828/4.243828
+171/196 model.layers.24.self_attn.v_proj (1024, 1024) 9.19 s verify=True 4.233030/4.233030
+172/196 model.layers.24.self_attn.o_proj (1024, 2048) 18.5 s verify=True 4.244397/4.244397
+173/196 model.layers.24.mlp.gate_proj (3072, 1024) 27.27 s verify=True 4.248272/4.248272
+174/196 model.layers.24.mlp.up_proj (3072, 1024) 27.59 s verify=True 4.246989/4.246989
+175/196 model.layers.24.mlp.down_proj (1024, 3072) 27.37 s verify=True 4.248023/4.248023
+176/196 model.layers.25.self_attn.q_proj (2048, 1024) 18.1 s verify=True 4.236403/4.236403
+177/196 model.layers.25.self_attn.k_proj (1024, 1024) 9.23 s verify=True 4.243397/4.243397
+178/196 model.layers.25.self_attn.v_proj (1024, 1024) 9.17 s verify=True 4.230387/4.230387
+179/196 model.layers.25.self_attn.o_proj (1024, 2048) 18.33 s verify=True 4.244336/4.244336
+180/196 model.layers.25.mlp.gate_proj (3072, 1024) 27.58 s verify=True 4.248220/4.248220
+181/196 model.layers.25.mlp.up_proj (3072, 1024) 27.52 s verify=True 4.246791/4.246791
+182/196 model.layers.25.mlp.down_proj (1024, 3072) 27.48 s verify=True 4.248610/4.248610
+183/196 model.layers.26.self_attn.q_proj (2048, 1024) 18.54 s verify=True 4.234214/4.234214
+184/196 model.layers.26.self_attn.k_proj (1024, 1024) 9.41 s verify=True 4.240471/4.240471
+185/196 model.layers.26.self_attn.v_proj (1024, 1024) 9.26 s verify=True 4.234652/4.234652
+186/196 model.layers.26.self_attn.o_proj (1024, 2048) 18.35 s verify=True 4.244993/4.244993
+187/196 model.layers.26.mlp.gate_proj (3072, 1024) 27.12 s verify=True 4.244548/4.244548
+188/196 model.layers.26.mlp.up_proj (3072, 1024) 27.1 s verify=True 4.246504/4.246504
+189/196 model.layers.26.mlp.down_proj (1024, 3072) 27.21 s verify=True 4.251432/4.251432
+190/196 model.layers.27.self_attn.q_proj (2048, 1024) 17.9 s verify=True 4.248294/4.248294
+191/196 model.layers.27.self_attn.k_proj (1024, 1024) 9.03 s verify=True 4.248148/4.248148
+192/196 model.layers.27.self_attn.v_proj (1024, 1024) 9.5 s verify=True 4.239944/4.239944
+193/196 model.layers.27.self_attn.o_proj (1024, 2048) 18.4 s verify=True 4.245996/4.245996
+194/196 model.layers.27.mlp.gate_proj (3072, 1024) 27.12 s verify=True 4.244345/4.244345
+195/196 model.layers.27.mlp.up_proj (3072, 1024) 27.85 s verify=True 4.242551/4.242551
+196/196 model.layers.27.mlp.down_proj (1024, 3072) 27.3 s verify=True 4.246613/4.246613
+done 196 matrices in 5139 s, peak RSS 388 MiB
+	Command being timed: ".venv/bin/python scripts/ecsq_study.py run --out results/devbox/ecsq/qwen3-0.6b-base --sha256 cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+	User time (seconds): 4027.22
+	System time (seconds): 83.89
+	Percent of CPU this job got: 79%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:25:41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 396844
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7730
+	Minor (reclaiming a frame) page faults: 4614956
+	Voluntary context switches: 12151
+	Involuntary context switches: 527067
+	Swaps: 0
+	File system inputs: 1731280
+	File system outputs: 7456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

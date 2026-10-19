@@ -1,0 +1,74 @@
+{
+ "model.layers.0.self_attn.q_proj|Q3_K": {
+  "blocks_identical": 0.9998779296875,
+  "mse_ours": 2.3838327454592743e-05,
+  "mse_llamacpp": 2.3838324086370158e-05,
+  "mse_rel_diff": 1.4129443726140778e-07
+ },
+ "model.layers.0.self_attn.q_proj|Q4_K": {
+  "blocks_identical": 0.9825439453125,
+  "mse_ours": 5.344206448613721e-06,
+  "mse_llamacpp": 5.34439571024599e-06,
+  "mse_rel_diff": -3.5413102346781855e-05
+ },
+ "model.layers.0.self_attn.q_proj|Q5_K": {
+  "blocks_identical": 0.99462890625,
+  "mse_ours": 1.3662177593609592e-06,
+  "mse_llamacpp": 1.3662001204827827e-06,
+  "mse_rel_diff": 1.2910903689711262e-05
+ },
+ "model.layers.0.self_attn.q_proj|Q6_K": {
+  "blocks_identical": 0.970458984375,
+  "mse_ours": 3.3237675391839943e-07,
+  "mse_llamacpp": 3.323814663981362e-07,
+  "mse_rel_diff": -1.4177925706349015e-05
+ },
+ "model.layers.13.mlp.down_proj|Q3_K": {
+  "blocks_identical": 1.0,
+  "mse_ours": 1.4517413714711329e-05,
+  "mse_llamacpp": 1.4517413714711329e-05,
+  "mse_rel_diff": 0.0
+ },
+ "model.layers.13.mlp.down_proj|Q4_K": {
+  "blocks_identical": 0.9822591145833334,
+  "mse_ours": 3.2534603131270242e-06,
+  "mse_llamacpp": 3.2534694946420505e-06,
+  "mse_rel_diff": -2.8220688841340547e-06
+ },
+ "model.layers.13.mlp.down_proj|Q5_K": {
+  "blocks_identical": 0.996826171875,
+  "mse_ours": 8.330004317803232e-07,
+  "mse_llamacpp": 8.330102105152993e-07,
+  "mse_rel_diff": -1.1739033750957084e-05
+ },
+ "model.layers.13.mlp.down_proj|Q6_K": {
+  "blocks_identical": 0.972412109375,
+  "mse_ours": 2.0424931922292953e-07,
+  "mse_llamacpp": 2.0424121719754145e-07,
+  "mse_rel_diff": 3.966890473550144e-05
+ },
+ "model.layers.27.self_attn.v_proj|Q3_K": {
+  "blocks_identical": 0.999755859375,
+  "mse_ours": 2.4754752529829487e-05,
+  "mse_llamacpp": 2.4754761289156085e-05,
+  "mse_rel_diff": -3.538441148975835e-07
+ },
+ "model.layers.27.self_attn.v_proj|Q4_K": {
+  "blocks_identical": 0.989501953125,
+  "mse_ours": 5.5599115488179855e-06,
+  "mse_llamacpp": 5.5600400864226585e-06,
+  "mse_rel_diff": -2.3118107545072597e-05
+ },
+ "model.layers.27.self_attn.v_proj|Q5_K": {
+  "blocks_identical": 0.99755859375,
+  "mse_ours": 1.4237339220367998e-06,
+  "mse_llamacpp": 1.4237304169335047e-06,
+  "mse_rel_diff": 2.4619150180704708e-06
+ },
+ "model.layers.27.self_attn.v_proj|Q6_K": {
+  "blocks_identical": 0.96923828125,
+  "mse_ours": 3.445025015508166e-07,
+  "mse_llamacpp": 3.444927827190388e-07,
+  "mse_rel_diff": 2.8212004039795957e-05
+ }
+}

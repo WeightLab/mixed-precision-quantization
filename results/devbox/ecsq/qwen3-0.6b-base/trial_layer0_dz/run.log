@@ -1,0 +1,20 @@
+1/7 model.layers.0.self_attn.q_proj (2048, 1024) 45.66 s verify=True 4.247260/4.247260
+2/7 model.layers.0.self_attn.k_proj (1024, 1024) 18.48 s verify=True 4.244802/4.244802
+3/7 model.layers.0.self_attn.v_proj (1024, 1024) 20.24 s verify=True 4.242865/4.242865
+4/7 model.layers.0.self_attn.o_proj (1024, 2048) 47.8 s verify=True 4.248325/4.248325
+5/7 model.layers.0.mlp.gate_proj (3072, 1024) 91.05 s verify=True 4.243027/4.243027
+6/7 model.layers.0.mlp.up_proj (3072, 1024) 100.13 s verify=True 4.245484/4.245484
+7/7 model.layers.0.mlp.down_proj (1024, 3072) 76.53 s verify=True 4.247146/4.247146
+done 7 matrices in 400 s, peak RSS 403 MiB
+412656 KB 402.87 s
+wrote <scratch>/t1/summary.json: 7 matrices
+g128|bpw {'rtn3': 0.451, 'rtn4': 0.435, 'rtn5': 0.39, 'at3': 0.448, 'at4': 0.345, 'at5': 0.303, 'Q3_K': 0.221, 'Q4_K': 0.255, 'Q5_K': 0.261, 'Q6_K': 0.319}
+row|bpw {'rtn3': 0.556, 'rtn4': 0.537, 'rtn5': 0.492, 'at3': 0.557, 'at4': 0.445, 'at5': 0.407, 'Q3_K': 0.324, 'Q4_K': 0.362, 'Q5_K': 0.368, 'Q6_K': 0.427}
+tensor|bpw {'rtn3': 0.58, 'rtn4': 0.554, 'rtn5': 0.506, 'at3': 0.586, 'at4': 0.485, 'at5': 0.425, 'Q3_K': 0.343, 'Q4_K': 0.378, 'Q5_K': 0.392, 'Q6_K': 0.443}
+best|bpw {'rtn3': 0.571, 'rtn4': 0.553, 'rtn5': 0.485, 'at3': 0.582, 'at4': 0.484, 'at5': 0.421, 'Q3_K': 0.342, 'Q4_K': 0.375, 'Q5_K': 0.39, 'Q6_K': 0.439}
+g128|bpw_noidx {'rtn3': 0.479, 'rtn4': 0.461, 'rtn5': 0.418, 'at3': 0.479, 'at4': 0.369, 'at5': 0.329, 'Q3_K': 0.249, 'Q4_K': 0.286, 'Q5_K': 0.291, 'Q6_K': 0.35}
+g128|bpw_entropy {'rtn3': 0.541, 'rtn4': 0.482, 'rtn5': 0.44, 'at3': 0.563, 'at4': 0.411, 'at5': 0.355, 'Q3_K': 0.3, 'Q4_K': 0.325, 'Q5_K': 0.331, 'Q6_K': 0.388}
+g128|bpw_idx64 {'rtn3': 0.364, 'rtn4': 0.349, 'rtn5': 0.295, 'at3': 0.354, 'at4': 0.249, 'at5': 0.209, 'Q3_K': 0.128, 'Q4_K': 0.162, 'Q5_K': 0.167, 'Q6_K': 0.225}
+{'n': 7, 'all_equal': True, 'max_abs_diff_encoded_vs_counted_bpw': 0.0}
+
+[exited with code 0]
