@@ -54,18 +54,31 @@ M4_BPW_ASSUMED = 7.83  # measured on Qwen3-14B (mantissa_compression); an assump
 T0 = time.time()
 
 
+def _trim_host_memory():
+    """Return freed heap pages to the OS (glibc), so a capped container sees the real footprint."""
+    import ctypes
+    import gc
+
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except OSError:
+        pass
+
+
 def log(*a):
     print(f"[{time.strftime('%H:%M:%S')} +{time.time() - T0:7.0f}s]", *a, flush=True)
 
 
 # ------------------------------------------------------------------------------------------------ weights and plans
 
-_W: dict[str, np.ndarray] = {}  # original weights (fp32 numpy), shared with forked workers
+_W: dict[str, np.ndarray] = {}  # original weights (fp32 numpy)
+POOL = None  # worker pool, forked in main() before any model is loaded so the workers stay small
 
 
 def _q_worker(args):
-    name, spec = args
-    return name, quant.quantize_matrix(name, _W[name], spec)
+    name, w, spec = args
+    return name, quant.quantize_matrix(name, w, spec)
 
 
 class Weights:
@@ -81,12 +94,13 @@ class Weights:
         self.cache: OrderedDict[tuple[str, int], torch.Tensor] = OrderedDict()
         self.cache_bytes = 0
         self.cache_max = int(cache_gb * 2**30)
-        self.pool = get_context("fork").Pool(workers) if workers > 1 else None
+        self.pool = POOL if workers > 1 else None
 
     def quantize_many(self, items: list[tuple[str, dict]]) -> dict[str, np.ndarray]:
-        if self.pool is None or len(items) == 1:
-            return dict(map(_q_worker, items))
-        return dict(self.pool.imap_unordered(_q_worker, items, chunksize=1))
+        jobs = [(n, _W[n], spec) for n, spec in items]
+        if self.pool is None or len(jobs) == 1:
+            return dict(map(_q_worker, jobs))
+        return dict(self.pool.imap_unordered(_q_worker, jobs, chunksize=1))
 
     def _put(self, key, t: torch.Tensor):
         self.cache[key] = t
@@ -287,17 +301,19 @@ class Session:
         from transformers import AutoModelForCausalLM
 
         rev = args.revision or KNOWN_REVISIONS.get(args.model)
-        kw = {"revision": rev, "torch_dtype": torch.float32}
-        self.ref = AutoModelForCausalLM.from_pretrained(args.model, **kw).to(self.dev).eval()
-        qm = AutoModelForCausalLM.from_pretrained(args.model, **kw).eval()
-        sd = {k: v.detach().cpu() for k, v in qm.state_dict().items()}
-        self.qm = qm.to(self.dev)
+        # loaded straight onto the device: a CPU staging copy of each model costs host RAM a rented container may not have
+        kw = {"revision": rev, "dtype": torch.float32, "device_map": str(self.dev)}
+        self.ref = AutoModelForCausalLM.from_pretrained(args.model, **kw).eval()
+        self.qm = AutoModelForCausalLM.from_pretrained(args.model, **kw).eval()
+        sd = {k: v.detach().to("cpu", copy=True) for k, v in self.ref.state_dict().items()}
         linears = [
             n.removesuffix(".weight") for n in sd if n.endswith(".weight") and n.split(".")[-2] in LINEAR_SUFFIXES
         ]
         if args.limit_matrices:
             linears = linears[: args.limit_matrices]
         self.W = Weights(sd, linears, args.workers, args.cache_gb)
+        del sd
+        _trim_host_memory()
         self.q = TestModel(self.qm, self.W, self.dev)
         self.cfg = self.ref.config
         self.sets = self._load_sets()
@@ -376,20 +392,17 @@ def stage_s0(S: Session):
     # device vs CPU (fp32 both), 2 sequences
     if S.dev.type != "cpu":
         try:
-            cpu_model = (
-                type(S.ref)
-                .from_pretrained(
-                    S.a.model, revision=S.a.revision or KNOWN_REVISIONS.get(S.a.model), torch_dtype=torch.float32
-                )
-                .eval()
-            )
             x = torch.as_tensor(e1["E1"][:2], dtype=torch.long)
             with torch.no_grad():
-                lc = torch.log_softmax(cpu_model(input_ids=x).logits[:, :-1].float(), -1)
                 lg = torch.log_softmax(S.ref(input_ids=x.to(S.dev)).logits[:, :-1].float(), -1).cpu()
+                S.ref.to("cpu")  # moved, not copied: host RAM is capped
+                try:
+                    lc = torch.log_softmax(S.ref(input_ids=x).logits[:, :-1].float(), -1)
+                finally:
+                    S.ref.to(S.dev)
             res["device_vs_cpu_mean_kl"] = float((lg.exp() * (lg - lc)).sum(-1).double().mean())
             res["device_vs_cpu_flip"] = float((lg.argmax(-1) != lc.argmax(-1)).double().mean())
-            del cpu_model
+            del lg, lc
         except Exception as e:  # noqa: BLE001
             res["device_vs_cpu"] = f"ERROR: {e!r}"
     (S.out / "s0_noise.json").write_text(json.dumps(res, indent=1) + "\n")
@@ -801,7 +814,7 @@ def main():
     ap.add_argument("--stages", default="s0,s1,s2,s5,s4,s3,bpw")
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 1))
-    ap.add_argument("--cache-gb", type=float, default=4.0, help="host RAM for cached RTN versions")
+    ap.add_argument("--cache-gb", type=float, default=2.0, help="host RAM for cached RTN versions")
     ap.add_argument("--probe-seqs", type=int, default=16)
     ap.add_argument("--eval-seqs", type=int, default=128)
     ap.add_argument("--e3-seqs", type=int, default=64)
@@ -820,6 +833,9 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"env_info_{time.strftime('%Y%m%dT%H%M%S')}.json").write_text(json.dumps(env_info(args), indent=1) + "\n")
+    global POOL
+    if args.workers > 1:
+        POOL = get_context("fork").Pool(args.workers)
     S = Session(args)
     fns = {
         "s0": stage_s0,

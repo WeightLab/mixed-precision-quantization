@@ -27,7 +27,7 @@ x.fill_(1.0); torch.cuda.synchronize(); print("device 20 GiB ok", torch.cuda.get
 PY
 
 step install
-pip install -q "transformers==5.17.0" "scipy==1.18.1" safetensors huggingface_hub pytest 2>&1 | tail -3
+pip install -q "transformers==5.17.0" "scipy==1.18.1" "accelerate==1.15.0" safetensors huggingface_hub pytest 2>&1 | tail -3
 python3 -c "import torch, transformers, scipy, numpy; print('torch', torch.__version__, 'cuda', torch.version.cuda, 'transformers', transformers.__version__, 'scipy', scipy.__version__, 'numpy', numpy.__version__)"
 pip list 2>/dev/null > "$OUT/pip_after.txt"
 
