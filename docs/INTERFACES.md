@@ -46,3 +46,13 @@ so the parts fit. Change it only together with every user of the changed part.
 - Proxies: `mpq.proxies` writes `results/<machine>/proxies/<model-tag>/<proxy>_<calib>.json`: `{matrix: {"b2": s, "b3": s,
   "b4": s, "params": n, "units": {kind: [s per unit at b3]}}}` plus the Hessian files it used (`H/<matrix>.npy`, fp32, input
   side, `X^T X / n_tokens`), which track B reads.
+
+## As built (2026-10-19, T3/T4/T6)
+- Bit widths {2,3,4,5,6,8} and 16; 16 is stored as bf16 (`pack.write` raises if a value is not exactly bf16).
+- Tier map: ceil(log2(number of tiers)) bits per unit, charged identically by the allocator.
+- RTN scale: fp16, range always includes 0, chosen so requantizing is idempotent; where no fp16 scale allows both ends
+  within s/2, the group maximum may err by more (measured up to 0.636 s at 8 bits; `mpq/quant.py` docstring).
+- Column tiers end with a partial group per row, so their bpw is slightly above b + (16+b)/128; the reported bpw is
+  always the container's measured size.
+- `bpw.measure(path, n_nonemb=None, n_total=None, emb_names=...)`; header counted as non-embedding. `gguf_bpw` counts
+  tensor bytes only (the GGUF header carries the tokenizer) and needs the shared lock (~730 MB).
