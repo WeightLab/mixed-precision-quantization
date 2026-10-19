@@ -745,8 +745,8 @@ def _bpw_worker(args):
     return r
 
 
-def stage_bpw(S: Session):
-    """Container sizes of the uniform arms and of the stage-4 sensitivity allocations."""
+def stage_bpw(S: Session, record_file: str = "s4_allocations.json", prefix: str = "s4/", out_name: str = "bpw.json"):
+    """Container sizes of the uniform arms and of the allocations in ``record_file`` (keys starting with ``prefix``)."""
     from huggingface_hub import hf_hub_download
 
     if Path(S.a.model).is_dir():
@@ -755,9 +755,9 @@ def stage_bpw(S: Session):
         f = hf_hub_download(S.a.model, "model.safetensors", revision=S.a.revision or KNOWN_REVISIONS.get(S.a.model))
     os.environ["MPQ_MODEL_FILE"] = f
     jobs = {f"uniform{b}": uniform_plan(S.W.linears, b) for b in (2, 3, 4, 8)}
-    rec = json.loads((S.out / "s4_allocations.json").read_text()) if (S.out / "s4_allocations.json").exists() else {}
+    rec = json.loads((S.out / record_file).read_text()) if (S.out / record_file).exists() else {}
     for k, v in rec.items():
-        if isinstance(v, dict) and "bits" in v and k.startswith("s4/") and "/units/" not in k:
+        if isinstance(v, dict) and "bits" in v and k.startswith(prefix) and "/units/" not in k:
             jobs[k] = {m: {"bits": int(b), "group": 128} for m, b in zip(S.W.linears, v["bits"], strict=True)}
             jobs[k][EMB] = {"bits": 8, "group": 128}
     tmp = S.out / "tmp_bpw"
@@ -768,7 +768,7 @@ def stage_bpw(S: Session):
     with get_context("spawn").Pool(max(1, min(S.a.bpw_workers, len(args)))) as pool:
         res = pool.map(_bpw_worker, args)
     out = {k: r for k, r in zip(jobs, res, strict=True)}
-    (S.out / "bpw.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
+    (S.out / out_name).write_text(json.dumps(out, indent=1, default=str) + "\n")
     log("bpw", {k: (v.get("bpw_nonemb"), v.get("bpw_total")) for k, v in out.items()})
 
 

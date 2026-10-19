@@ -1,0 +1,72 @@
+== order check: recompute objective of recorded allocations in state-dict order
+s4/B3/bg16/t8-4-2: recomputed 1.6930 recorded 1.6930
+s4/B4/bg16/t6-4-3: recomputed 0.2133 recorded 0.2133
+s4/B4/bg3/t6-4-3: recomputed -2.3993 recorded -2.3993
+
+== by-type / by-layer composition of key allocations (state-dict order)
+s4/B3/bg3/t8-4-2       lowest 2: {'q_proj': 15, 'gate_proj': 12, 'k_proj': 18, 'o_proj': 17, 'v_proj': 11, 'down_proj': 18, 'up_proj': 11} | highest 8: {'up_proj': 1} layers [1]
+s4/B3/bg16/t8-4-2      lowest 2: {'q_proj': 14, 'k_proj': 12, 'o_proj': 27, 'up_proj': 10, 'down_proj': 14, 'gate_proj': 11, 'v_proj': 11} | highest 4: {'k_proj': 16, 'v_proj': 17, 'o_proj': 1, 'gate_proj': 17, 'up_proj': 18, 'down_proj': 14, 'q_proj': 14} layers [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 6, 9, 9, 10, 10, 10, 10, 11, 11, 11, 13, 13, 14, 14, 14, 15, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 22, 22, 22, 22, 23, 23, 23, 23, 23, 24, 24, 24, 24, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27]
+s4/B3/continuous       lowest 2: {'o_proj': 5, 'k_proj': 9, 'gate_proj': 3, 'down_proj': 5, 'v_proj': 4, 'up_proj': 1, 'q_proj': 2} | highest 5: {'v_proj': 1, 'down_proj': 1} layers [6, 27]
+s4/B4/bg16/t6-4-3      lowest 3: {'q_proj': 4, 'o_proj': 7, 'gate_proj': 5, 'down_proj': 5} | highest 6: {'v_proj': 6, 'o_proj': 1, 'down_proj': 3, 'up_proj': 2, 'gate_proj': 1} layers [0, 0, 2, 9, 11, 15, 18, 26, 26, 26, 27, 27, 27]
+s4/B4/bg16/t8-4-3      lowest 3: {'q_proj': 4, 'o_proj': 7, 'gate_proj': 5, 'down_proj': 5} | highest 8: {'v_proj': 1, 'down_proj': 2, 'gate_proj': 1, 'up_proj': 1} layers [0, 2, 27, 27, 27]
+s4/B4/bg3/t6-4-3       lowest 3: {'k_proj': 11, 'up_proj': 3, 'q_proj': 10, 'gate_proj': 6, 'o_proj': 8, 'v_proj': 2, 'down_proj': 6} | highest 6: {'v_proj': 16, 'o_proj': 1, 'down_proj': 2, 'gate_proj': 1, 'up_proj': 4, 'k_proj': 6, 'q_proj': 1} layers [0, 0, 0, 1, 2, 3, 3, 4, 6, 7, 8, 8, 9, 11, 12, 15, 16, 16, 17, 18, 19, 19, 20, 20, 21, 22, 23, 25, 26, 27, 27]
+s4/B4/continuous       lowest 2: {'gate_proj': 1, 'k_proj': 3, 'up_proj': 1, 'q_proj': 1} | highest 6: {'v_proj': 7, 'k_proj': 3, 'q_proj': 1, 'down_proj': 1} layers [0, 3, 6, 7, 8, 9, 11, 15, 16, 18, 19, 27]
+
+== bg3 non-monotone: noise or bias?
+bg3 b4: wrong-sign 32; of those |dKL|>2SE 15, >3SE 9; median SE 0.001881
+bg3 b8: wrong-sign 21; of those |dKL|>2SE 12, >3SE 6; median SE 0.00177
+bg3 b2: wrong-sign 12; of those |dKL|>2SE 5, >3SE 2; median SE 0.004371
+bg16 b4: median SE 3.281e-05, median dKL/SE 21.8; bg3 b4 median |dKL|/SE 5.2
+
+== 8-bit extrapolation check (bg16 rule: cost8 = cost4/256)
+uniform8 probe dKL measured 0.0041466; sum of extrapolated 8-bit singles 0.001131; measured/extrapolated 3.67
+rule check on measured widths: cost4/(cost3/4) median 0.90 (IQR 0.84-1.01); cost3/(cost2/4) median 0.75
+
+== s5 rest4 predicted (additive, bg16 singles) vs measured
+rest4: top-9 share of sum singles 0.368 -> predicted ratio 0.632; measured E1 0.724 E2 0.672
+rest3: top-9 share of sum singles 0.299 -> predicted ratio 0.701; measured E1 0.770 E2 0.764
+
+== additive-model ceiling with bg16 costs (MILP; estimate, extrapolated 5/6/8-bit costs)
+B3 (8, 4, 2)                obj 1.6930 obj/sum-singles(uniform) 1.526 obj/measured-uniform-probe 0.967 counts {2: 99, 4: 97}
+B3 (8, 4, 3)                obj 1.1095 obj/sum-singles(uniform) 1.000 obj/measured-uniform-probe 0.634 counts {3: 196}
+B3 (6, 4, 3)                obj 1.1095 obj/sum-singles(uniform) 1.000 obj/measured-uniform-probe 0.634 counts {3: 196}
+B3 (5, 4, 3)                obj 1.1095 obj/sum-singles(uniform) 1.000 obj/measured-uniform-probe 0.634 counts {3: 196}
+B3 (8, 6, 5, 4, 3)          obj 1.1095 obj/sum-singles(uniform) 1.000 obj/measured-uniform-probe 0.634 counts {3: 196}
+B3 (4, 3, 2)                obj 0.9510 obj/sum-singles(uniform) 0.857 obj/measured-uniform-probe 0.543 counts {2: 10, 3: 173, 4: 13}
+B3 (5, 4, 3, 2)             obj 0.9243 obj/sum-singles(uniform) 0.833 obj/measured-uniform-probe 0.528 counts {2: 13, 3: 171, 4: 9, 5: 3}
+B3 (8, 6, 5, 4, 3, 2)       obj 0.9243 obj/sum-singles(uniform) 0.833 obj/measured-uniform-probe 0.528 counts {2: 13, 3: 171, 4: 9, 5: 3}
+B3 (16, 4, 3)               obj 1.1095 obj/sum-singles(uniform) 1.000 obj/measured-uniform-probe 0.634 counts {3: 196}
+B3 (16, 4, 3, 2)            obj 0.9510 obj/sum-singles(uniform) 0.857 obj/measured-uniform-probe 0.543 counts {2: 10, 3: 173, 4: 13}
+B3 (16, 8, 4, 3, 2)         obj 0.9510 obj/sum-singles(uniform) 0.857 obj/measured-uniform-probe 0.543 counts {2: 10, 3: 173, 4: 13}
+B4 (8, 4, 2)                obj 0.2667 obj/sum-singles(uniform) 0.921 obj/measured-uniform-probe 0.905 counts {2: 4, 4: 190, 8: 2}
+B4 (8, 4, 3)                obj 0.2290 obj/sum-singles(uniform) 0.791 obj/measured-uniform-probe 0.777 counts {3: 21, 4: 170, 8: 5}
+B4 (6, 4, 3)                obj 0.2133 obj/sum-singles(uniform) 0.737 obj/measured-uniform-probe 0.724 counts {3: 21, 4: 162, 6: 13}
+B4 (5, 4, 3)                obj 0.2117 obj/sum-singles(uniform) 0.731 obj/measured-uniform-probe 0.718 counts {3: 24, 4: 136, 5: 36}
+B4 (8, 6, 5, 4, 3)          obj 0.2035 obj/sum-singles(uniform) 0.703 obj/measured-uniform-probe 0.691 counts {3: 27, 4: 134, 5: 31, 6: 4}
+B4 (4, 3, 2)                obj 0.2895 obj/sum-singles(uniform) 1.000 obj/measured-uniform-probe 0.983 counts {4: 196}
+B4 (5, 4, 3, 2)             obj 0.2117 obj/sum-singles(uniform) 0.731 obj/measured-uniform-probe 0.718 counts {3: 24, 4: 136, 5: 36}
+B4 (8, 6, 5, 4, 3, 2)       obj 0.2035 obj/sum-singles(uniform) 0.703 obj/measured-uniform-probe 0.691 counts {3: 27, 4: 134, 5: 31, 6: 4}
+B4 (16, 4, 3)               obj 0.2686 obj/sum-singles(uniform) 0.928 obj/measured-uniform-probe 0.911 counts {3: 31, 4: 163, 16: 2}
+B4 (16, 4, 3, 2)            obj 0.2686 obj/sum-singles(uniform) 0.928 obj/measured-uniform-probe 0.911 counts {3: 31, 4: 163, 16: 2}
+B4 (16, 8, 4, 3, 2)         obj 0.2290 obj/sum-singles(uniform) 0.791 obj/measured-uniform-probe 0.777 counts {3: 21, 4: 170, 8: 5}
+
+== sensitivity of the B4 {6,4,3} prediction to the 6-bit cost
+21 matrices to 3 bits: predicted extra cost 0.0301; 13 matrices to 6 bits: predicted gain 0.1064 (rule), 0.0851 if 6-bit cost were 4x the rule; uniform4 sum 0.2895
+net predicted ratio: rule 0.737; 4x 0.810
+
+== superadditivity vs total damage (measured/sum singles, bg16)
+sum singles in [0,0.05): n 58 ratio median 1.000 max 1.059 (Counter({'pair4': 30, 'pair2': 19, 'set104': 9}))
+sum singles in [0.05,0.2): n 15 ratio median 1.024 max 1.136 (Counter({'pair2': 11, 'set102': 3, 'set104': 1}))
+sum singles in [0.2,0.5): n 7 ratio median 1.116 max 1.196 (Counter({'set102': 6, 'uniform4': 1}))
+sum singles in [0.5,1.0): n 1 ratio median 1.039 max 1.039 (Counter({'set102': 1}))
+sum singles in [1.0,3): n 1 ratio median 1.577 max 1.577 (Counter({'uniform3': 1}))
+sum singles in [3,100): n 1 ratio median 1.993 max 1.993 (Counter({'uniform2': 1}))
+
+== decile 9 share and per-weight cost of 2-bit units vs 4-bit (probe)
+row: decile9 9.002 = 0.66 of sum of deciles; decile0 per 10% of weights vs uniform4 per 100%: 1.156 -> per-weight cost ratio 11.6x
+col: decile9 6.014 = 0.73 of sum of deciles; decile0 per 10% of weights vs uniform4 per 100%: 0.656 -> per-weight cost ratio 6.6x
+hidden: decile9 2.483 = 0.47 of sum of deciles; decile0 per 10% of weights vs uniform4 per 100%: 0.571 -> per-weight cost ratio 5.7x
+
+== domain asymmetry: singles C1p vs C2 totals
+b3: sum singles C1p 1.0598 C2 1.1591
+b4: sum singles C1p 0.2806 C2 0.2984

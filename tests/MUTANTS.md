@@ -112,6 +112,7 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-S3 | m4 drops 2 mantissa bits instead of 3 | test_m4_matches_reference |
 | M-S4 | mapped plans skip the copy when the plan object is reused | test_testmodel_reloads |
 | M-S5 | original weights kept as a view of the state dict (no copy) | test_testmodel_reloads |
+| M-S6 | `{"file": ...}` plan entries ignored (branch disabled in `Weights.resolve`) | test_file_spec_loads_exact_tensor (KeyError) |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

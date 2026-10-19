@@ -62,3 +62,13 @@ KL measured 1.153e-3 nat/token (`results/devbox/noise_floor_smollm2/summary.md`)
 | H8: Spearman C1p vs C2 in 0.7–0.95 | 0.861–0.869 (bg16); bg3 0.524–0.680 | holds for bg16 |
 | Noise floor ≤ 1e-4, ≥ 10× below U₄ | 9.510e-4; U₄ is 299× larger | **miss** on the bound, holds on the ratio |
 | H9 | track B, weighted run in progress | untested |
+
+#### Corrections to the check above, 2026-10-19 (after the independent review, `results/devbox/review_session_a/REPORT.md`)
+- H1, B₃ {8,4,3}: "not testable (design)", not a miss: at the uniform-3 size a tier set whose smallest width is 3 cannot
+  differ from uniform (the protocol says so).
+- H1c: untested with a valid cost model. The k-tier and continuous arms used only the bg3 costs, which are noisy and
+  biased (`RESULTS.md`); the B₄ "miss" stands as measured for those costs only.
+- H4 at 2 bits: the "more additive than predicted" verdict holds for sets of up to 10 matrices (Σ singles ≤ 0.81 nat).
+  For all 196 matrices at 2 bits the ratio is 1.99, and at 3 bits 1.58.
+- H4 rankings at 4 bits: the like-for-like Spearman (bg16 ΔKL₃ − ΔKL₄ vs the bg3 4-bit gain) is 0.416; verdict unchanged.
+- H6 dip test: "does not reject unimodality" (n = 196, low power), not "confirmed".

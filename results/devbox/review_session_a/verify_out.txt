@@ -1,0 +1,236 @@
+n_evals 1401
+mean_kl != mean(kl_seq): []
+
+== V1 uniform arms (E1, E2, E3 | C1p, C2)
+s1/emb8_only     E1 0.00017998 E2 0.00018213 E3 0.00011565 
+s1/uniform8      E1 0.0048918 E2 0.0048059 E3 0.0043177 | C1p 0.004339 C2 0.0043512
+s1/uniform4      E1 0.26252 E2 0.30645 E3 0.18073 | C1p 0.2857 C2 0.30402
+s1/uniform3      E1 1.627 E2 1.6908 E3 1.1882 | C1p 1.6927 C2 1.8079
+s1/uniform2      E1 11.061 E2 11.455 E3 12.893 | C1p 11.246 C2 11.642
+s2/bg16 probe 0.00020915297680887006 0.00018776570749481333  s2/bg3 probe 1.6927104812715905 1.8078669632329298
+full/probe ratio uniform4 E1/C1p 0.919 E2/C2 1.008; uniform3 0.961 0.935; uniform2 0.984 0.984
+
+== V2 allocation ratios vs uniform (plain + bootstrap for a sample), E1 E2 E3, weights per bits
+s4/B3/bg16/t8-4-2/sens           E1 2.567 E2 2.454 E3 3.697 frac {'2': 0.5, '4': 0.5}
+s4/B3/bg3/t8-4-2/inverted        E1 5.244 E2 5.157 E3 9.014 frac {'2': 0.51, '4': 0.486, '8': 0.005}
+s4/B3/bg3/t8-4-2/random0         E1 4.069 E2 4.408 E3 6.887 frac {'2': 0.505, '4': 0.49, '8': 0.005}
+s4/B3/bg3/t8-4-2/random1         E1 3.875 E2 4.134 E3 6.586 frac {'2': 0.505, '4': 0.49, '8': 0.005}
+s4/B3/bg3/t8-4-2/random2         E1 3.928 E2 3.653 E3 6.666 frac {'2': 0.514, '4': 0.476, '8': 0.01}
+s4/B3/bg3/t8-4-2/random3         E1 3.450 E2 4.113 E3 6.298 frac {'2': 0.514, '4': 0.479, '8': 0.007}
+s4/B3/bg3/t8-4-2/random4         E1 3.698 E2 4.156 E3 6.573 frac {'2': 0.519, '4': 0.471, '8': 0.01}
+s4/B3/bg3/t8-4-2/sens            E1 2.518 E2 2.627 E3 3.634 frac {'2': 0.514, '4': 0.479, '8': 0.007} CI E1[2.474,2.565] E2[2.579,2.679]
+s4/B3/continuous                 E1 1.019 E2 0.998 E3 1.370 frac {'2': 0.129, '3': 0.752, '4': 0.11, '5': 0.01} CI E1[1.003,1.036] E2[0.984,1.012]
+s4/B3/k2                         E1 1.075 E2 1.076 E3 1.376 frac {'2': 0.043, '3': 0.957}
+s4/B3/k3                         E1 1.020 E2 1.017 E3 1.370 frac {'2': 0.129, '3': 0.743, '4': 0.129}
+s4/B3/k4                         E1 1.019 E2 0.998 E3 1.370 frac {'2': 0.129, '3': 0.752, '4': 0.11, '5': 0.01}
+s4/B3/units/t8-4-2/random0       E1 4.420 E2 3.959 E3 6.519 frac {'2': 0.501, '4': 0.498, '8': 0.001}
+s4/B3/units/t8-4-2/random1       E1 3.382 E2 3.513 E3 5.666 frac {'2': 0.501, '4': 0.498, '8': 0.001}
+s4/B3/units/t8-4-2/sens          E1 2.072 E2 1.945 E3 3.364 frac {'2': 0.501, '4': 0.498, '8': 0.001}
+s4/B4/bg16/t6-4-3/sens           E1 0.879 E2 0.789 E3 0.946 frac {'3': 0.124, '4': 0.814, '6': 0.062} CI E1[0.871,0.888] E2[0.781,0.797]
+s4/B4/bg16/t8-4-2/sens           E1 1.106 E2 1.013 E3 1.233 frac {'2': 0.029, '4': 0.957, '8': 0.014}
+s4/B4/bg16/t8-4-3/sens           E1 0.957 E2 0.875 E3 1.009 frac {'3': 0.124, '4': 0.845, '8': 0.031}
+s4/B4/bg3/t6-4-3/inverted        E1 5.502 E2 3.126 E3 2.840 frac {'3': 0.224, '4': 0.662, '6': 0.114}
+s4/B4/bg3/t6-4-3/random0         E1 1.888 E2 1.712 E3 1.781 frac {'3': 0.221, '4': 0.664, '6': 0.114}
+s4/B4/bg3/t6-4-3/random1         E1 1.482 E2 1.691 E3 1.503 frac {'3': 0.221, '4': 0.664, '6': 0.114}
+s4/B4/bg3/t6-4-3/random2         E1 1.540 E2 1.458 E3 1.560 frac {'3': 0.224, '4': 0.66, '6': 0.117}
+s4/B4/bg3/t6-4-3/random3         E1 3.650 E2 1.808 E3 1.881 frac {'3': 0.224, '4': 0.66, '6': 0.117}
+s4/B4/bg3/t6-4-3/random4         E1 1.592 E2 1.585 E3 1.543 frac {'3': 0.217, '4': 0.671, '6': 0.112}
+s4/B4/bg3/t6-4-3/sens            E1 1.117 E2 1.115 E3 1.273 frac {'3': 0.224, '4': 0.664, '6': 0.112}
+s4/B4/bg3/t8-4-2/inverted        E1 8.558 E2 7.676 E3 9.072 frac {'2': 0.048, '4': 0.929, '8': 0.024}
+s4/B4/bg3/t8-4-2/random0         E1 1.848 E2 1.664 E3 2.000 frac {'2': 0.043, '4': 0.936, '8': 0.021}
+s4/B4/bg3/t8-4-2/random1         E1 1.796 E2 2.247 E3 1.886 frac {'2': 0.045, '4': 0.931, '8': 0.024}
+s4/B4/bg3/t8-4-2/random2         E1 1.925 E2 2.113 E3 2.455 frac {'2': 0.045, '4': 0.931, '8': 0.024}
+s4/B4/bg3/t8-4-2/random3         E1 1.961 E2 1.896 E3 1.916 frac {'2': 0.045, '4': 0.931, '8': 0.024}
+s4/B4/bg3/t8-4-2/random4         E1 2.015 E2 2.285 E3 1.933 frac {'2': 0.045, '4': 0.931, '8': 0.024}
+s4/B4/bg3/t8-4-2/sens            E1 1.575 E2 1.307 E3 1.798 frac {'2': 0.048, '4': 0.929, '8': 0.024}
+s4/B4/bg3/t8-4-3/inverted        E1 5.152 E2 3.025 E3 2.830 frac {'3': 0.224, '4': 0.719, '8': 0.057}
+s4/B4/bg3/t8-4-3/random0         E1 1.940 E2 1.766 E3 1.870 frac {'3': 0.219, '4': 0.726, '8': 0.055}
+s4/B4/bg3/t8-4-3/random1         E1 1.539 E2 1.755 E3 1.591 frac {'3': 0.214, '4': 0.731, '8': 0.055}
+s4/B4/bg3/t8-4-3/random2         E1 1.562 E2 1.489 E3 1.585 frac {'3': 0.221, '4': 0.721, '8': 0.057}
+s4/B4/bg3/t8-4-3/random3         E1 3.677 E2 1.885 E3 1.931 frac {'3': 0.217, '4': 0.729, '8': 0.055}
+s4/B4/bg3/t8-4-3/random4         E1 1.661 E2 1.661 E3 1.620 frac {'3': 0.224, '4': 0.719, '8': 0.057}
+s4/B4/bg3/t8-4-3/sens            E1 1.182 E2 1.199 E3 1.353 frac {'3': 0.219, '4': 0.726, '8': 0.055}
+s4/B4/continuous                 E1 1.496 E2 1.290 E3 1.735 frac {'2': 0.026, '3': 0.19, '4': 0.576, '5': 0.171, '6': 0.036}
+s4/B4/k2                         E1 1.311 E2 1.290 E3 1.384 frac {'3': 0.143, '4': 0.857}
+s4/B4/k3                         E1 1.088 E2 1.053 E3 1.240 frac {'3': 0.21, '4': 0.581, '5': 0.21} CI E1[1.073,1.103] E2[1.041,1.066]
+s4/B4/k4                         E1 1.509 E2 1.288 E3 1.744 frac {'2': 0.026, '3': 0.181, '4': 0.56, '5': 0.233}
+s4/B4/units/t8-4-2/random0       E1 1.049 E2 1.062 E3 1.070 frac {'2': 0.004, '4': 0.994, '8': 0.002}
+s4/B4/units/t8-4-2/random1       E1 1.037 E2 1.052 E3 1.035 frac {'2': 0.002, '4': 0.996, '8': 0.002}
+s4/B4/units/t8-4-2/sens          E1 0.834 E2 0.856 E3 0.900 frac {'2': 0.004, '4': 0.994, '8': 0.002} CI E1[0.827,0.842] E2[0.851,0.862]
+s4/B4/units/t8-4-3/random0       E1 1.117 E2 1.096 E3 1.126 frac {'3': 0.057, '4': 0.929, '8': 0.014}
+s4/B4/units/t8-4-3/random1       E1 1.179 E2 1.163 E3 1.170 frac {'3': 0.057, '4': 0.929, '8': 0.014}
+s4/B4/units/t8-4-3/sens          E1 0.858 E2 0.862 E3 0.972 frac {'3': 0.057, '4': 0.929, '8': 0.014}
+
+n matrices 196
+
+== V3 monotonicity of singles
+bg16 [mean] violations: b2<=b3 0, b3<=b4 0, b4<=0 0
+bg3  [mean] cost4>0 32, cost8>0 21, cost2<0 12, cost8>cost4 50
+bg16 [C1p] violations: b2<=b3 0, b3<=b4 0, b4<=0 0
+bg3  [C1p] cost4>0 37, cost8>0 26, cost2<0 23, cost8>cost4 50
+bg16 [C2] violations: b2<=b3 0, b3<=b4 0, b4<=0 0
+bg3  [C2] cost4>0 31, cost8>0 31, cost2<0 11, cost8>cost4 58
+bg3 cost4>0 on both domains: 17  on mean only: 32
+bg3 cost2<0 on both domains: 8
+
+== V4 probe-set sampling noise of singles (paired SE over 32 sequences)
+bg16 b2: median |dKL| 0.01793, median SE 0.0007784, frac |dKL|<2SE 0.00, min dKL 0.005513, max 0.4564, sum 5.741
+bg16 b3: median |dKL| 0.003332, median SE 0.0001415, frac |dKL|<2SE 0.00, min dKL 0.0008958, max 0.127, sum 1.109
+bg16 b4: median |dKL| 0.0008254, median SE 3.281e-05, frac |dKL|<2SE 0.00, min dKL 0.0001848, max 0.04062, sum 0.2895
+bg3 b2: median |dKL| 0.03952, median SE 0.004371, frac |dKL|<2SE 0.07, min dKL -0.01893, max 0.364, sum 10.15
+bg3 b4: median |dKL| 0.00893, median SE 0.001881, frac |dKL|<2SE 0.17, min dKL -0.09421, max 0.3047, sum -1.675
+bg3 b8: median |dKL| 0.01106, median SE 0.00177, frac |dKL|<2SE 0.12, min dKL -0.12, max 0.04074, sum -2.463
+bg16 b3: Spearman C1p vs C2 0.861
+bg3 b4: Spearman C1p vs C2 0.524
+bg3 b2: Spearman C1p vs C2 0.680
+
+== V5 additivity recompute and ratio vs magnitude
+('pair', 2): n 30 ratio median 1.003 min 0.920 max 1.087; sum-singles range 0.0204-0.191; Spearman(ratio, sum) 0.39
+('pair', 4): n 30 ratio median 0.999 min 0.963 max 1.018; sum-singles range 0.000764-0.0256; Spearman(ratio, sum) 0.30
+('set10', 2): n 10 ratio median 1.114 min 1.039 max 1.196; sum-singles range 0.154-0.809; Spearman(ratio, sum) -0.13
+('set10', 4): n 10 ratio median 0.992 min 0.942 max 1.004; sum-singles range 0.00692-0.0739; Spearman(ratio, sum) -0.30
+2-bit pairs+sets: Spearman(ratio, sum singles) 0.70; ratio at top-5 magnitudes [1.039 1.113 1.196 1.063 1.116]
+
+== V6 additivity at full scale: uniform@probe - bg16 vs sum of bg16 singles
+uniform2: measured probe dKL 11.44, sum singles 5.741, ratio 1.993
+uniform3: measured probe dKL 1.75, sum singles 1.109, ratio 1.577
+uniform4: measured probe dKL 0.2947, sum singles 0.2895, ratio 1.018
+bg3 -> uniform2: measured probe dKL 9.694, sum singles 10.15, ratio 0.955
+bg3 -> uniform4: measured probe dKL -1.455, sum singles -1.675, ratio 0.869
+bg3 -> uniform8: measured probe dKL -1.746, sum singles -2.463, ratio 0.709
+
+== V6b predicted (objective, probe scale) vs measured (full E1E2 mean) for s4 arms
+calibration: uniform4 full/probe 0.965; uniform3 0.948
+s4/B3/bg16/t8-4-2/sens           obj    1.6930 pred_probe   1.6932 pred/uniform_probe  0.967 | meas_full   4.1633 meas/uniform_full  2.510 | meas/pred  2.46 (uniform calib 0.95)
+s4/B3/bg3/t8-4-2/inverted        obj    7.3181 pred_probe   9.0684 pred/uniform_probe  5.181 | meas_full   8.6258 meas/uniform_full  5.200 | meas/pred  0.95 (uniform calib 0.95)
+s4/B3/bg3/t8-4-2/random0         obj    4.3773 pred_probe   6.1276 pred/uniform_probe  3.501 | meas_full   7.0369 meas/uniform_full  4.242 | meas/pred  1.15 (uniform calib 0.95)
+s4/B3/bg3/t8-4-2/random1         obj    4.4070 pred_probe   6.1573 pred/uniform_probe  3.518 | meas_full   6.6471 meas/uniform_full  4.007 | meas/pred  1.08 (uniform calib 0.95)
+s4/B3/bg3/t8-4-2/random2         obj    4.0713 pred_probe   5.8216 pred/uniform_probe  3.326 | meas_full   6.2840 meas/uniform_full  3.788 | meas/pred  1.08 (uniform calib 0.95)
+s4/B3/bg3/t8-4-2/random3         obj    3.9224 pred_probe   5.6727 pred/uniform_probe  3.241 | meas_full   6.2842 meas/uniform_full  3.788 | meas/pred  1.11 (uniform calib 0.95)
+s4/B3/bg3/t8-4-2/random4         obj    3.7756 pred_probe   5.5259 pred/uniform_probe  3.157 | meas_full   6.5219 meas/uniform_full  3.931 | meas/pred  1.18 (uniform calib 0.95)
+s4/B3/bg3/t8-4-2/sens            obj    1.1118 pred_probe   2.8621 pred/uniform_probe  1.635 | meas_full   4.2700 meas/uniform_full  2.574 | meas/pred  1.49 (uniform calib 0.95)
+s4/B3/continuous                 obj   -0.8045 pred_probe   0.9458 pred/uniform_probe  0.540 | meas_full   1.6725 meas/uniform_full  1.008 | meas/pred  1.77 (uniform calib 0.95)
+s4/B3/k2                         obj   -0.0891 pred_probe   1.6612 pred/uniform_probe  0.949 | meas_full   1.7849 meas/uniform_full  1.076 | meas/pred  1.07 (uniform calib 0.95)
+s4/B3/k3                         obj   -0.7912 pred_probe   0.9591 pred/uniform_probe  0.548 | meas_full   1.6895 meas/uniform_full  1.018 | meas/pred  1.76 (uniform calib 0.95)
+s4/B3/k4                         obj   -0.8045 pred_probe   0.9458 pred/uniform_probe  0.540 | meas_full   1.6725 meas/uniform_full  1.008 | meas/pred  1.77 (uniform calib 0.95)
+s4/B3/units/t8-4-2/random0 no record None
+s4/B3/units/t8-4-2/random1 no record None
+s4/B3/units/t8-4-2/sens          obj    1.5375 pred_probe   1.5377 pred/uniform_probe  0.879 | meas_full   3.3298 meas/uniform_full  2.007 | meas/pred  2.17 (uniform calib 0.95)
+s4/B4/bg16/t6-4-3/sens           obj    0.2133 pred_probe   0.2135 pred/uniform_probe  0.724 | meas_full   0.2363 meas/uniform_full  0.831 | meas/pred  1.11 (uniform calib 0.96)
+s4/B4/bg16/t8-4-2/sens           obj    0.2667 pred_probe   0.2669 pred/uniform_probe  0.905 | meas_full   0.3004 meas/uniform_full  1.056 | meas/pred  1.13 (uniform calib 0.96)
+s4/B4/bg16/t8-4-3/sens           obj    0.2290 pred_probe   0.2292 pred/uniform_probe  0.777 | meas_full   0.2597 meas/uniform_full  0.913 | meas/pred  1.13 (uniform calib 0.96)
+s4/B4/bg3/t6-4-3/inverted        obj   -0.6896 pred_probe   1.0607 pred/uniform_probe  3.597 | meas_full   1.2011 meas/uniform_full  4.222 | meas/pred  1.13 (uniform calib 0.96)
+s4/B4/bg3/t6-4-3/random0         obj   -1.5224 pred_probe   0.2279 pred/uniform_probe  0.773 | meas_full   0.5101 meas/uniform_full  1.793 | meas/pred  2.24 (uniform calib 0.96)
+s4/B4/bg3/t6-4-3/random1         obj   -1.6643 pred_probe   0.0859 pred/uniform_probe  0.291 | meas_full   0.4538 meas/uniform_full  1.595 | meas/pred  5.28 (uniform calib 0.96)
+s4/B4/bg3/t6-4-3/random2         obj   -1.3556 pred_probe   0.3947 pred/uniform_probe  1.339 | meas_full   0.4256 meas/uniform_full  1.496 | meas/pred  1.08 (uniform calib 0.96)
+s4/B4/bg3/t6-4-3/random3         obj   -1.1409 pred_probe   0.6094 pred/uniform_probe  2.067 | meas_full   0.7561 meas/uniform_full  2.658 | meas/pred  1.24 (uniform calib 0.96)
+s4/B4/bg3/t6-4-3/random4         obj   -1.3983 pred_probe   0.3520 pred/uniform_probe  1.194 | meas_full   0.4519 meas/uniform_full  1.588 | meas/pred  1.28 (uniform calib 0.96)
+s4/B4/bg3/t6-4-3/sens            obj   -2.3993 pred_probe  -0.6490 pred/uniform_probe -2.201 | meas_full   0.3174 meas/uniform_full  1.116 | meas/pred -0.49 (uniform calib 0.96)
+s4/B4/bg3/t8-4-2/inverted        obj    0.3873 pred_probe   2.1376 pred/uniform_probe  7.250 | meas_full   2.2995 meas/uniform_full  8.083 | meas/pred  1.08 (uniform calib 0.96)
+s4/B4/bg3/t8-4-2/random0         obj   -1.2052 pred_probe   0.5451 pred/uniform_probe  1.849 | meas_full   0.4976 meas/uniform_full  1.749 | meas/pred  0.91 (uniform calib 0.96)
+s4/B4/bg3/t8-4-2/random1         obj   -1.2746 pred_probe   0.4757 pred/uniform_probe  1.613 | meas_full   0.5799 meas/uniform_full  2.039 | meas/pred  1.22 (uniform calib 0.96)
+s4/B4/bg3/t8-4-2/random2         obj   -1.1870 pred_probe   0.5632 pred/uniform_probe  1.910 | meas_full   0.5764 meas/uniform_full  2.026 | meas/pred  1.02 (uniform calib 0.96)
+s4/B4/bg3/t8-4-2/random3         obj   -1.1718 pred_probe   0.5785 pred/uniform_probe  1.962 | meas_full   0.5479 meas/uniform_full  1.926 | meas/pred  0.95 (uniform calib 0.96)
+s4/B4/bg3/t8-4-2/random4         obj   -1.1311 pred_probe   0.6192 pred/uniform_probe  2.100 | meas_full   0.6146 meas/uniform_full  2.160 | meas/pred  0.99 (uniform calib 0.96)
+s4/B4/bg3/t8-4-2/sens            obj   -2.0682 pred_probe  -0.3179 pred/uniform_probe -1.078 | meas_full   0.4070 meas/uniform_full  1.431 | meas/pred -1.28 (uniform calib 0.96)
+s4/B4/bg3/t8-4-3/inverted        obj   -0.7117 pred_probe   1.0386 pred/uniform_probe  3.522 | meas_full   1.1398 meas/uniform_full  4.006 | meas/pred  1.10 (uniform calib 0.96)
+s4/B4/bg3/t8-4-3/random0         obj   -1.5180 pred_probe   0.2323 pred/uniform_probe  0.788 | meas_full   0.5252 meas/uniform_full  1.846 | meas/pred  2.26 (uniform calib 0.96)
+s4/B4/bg3/t8-4-3/random1         obj   -1.6502 pred_probe   0.1001 pred/uniform_probe  0.339 | meas_full   0.4709 meas/uniform_full  1.655 | meas/pred  4.71 (uniform calib 0.96)
+s4/B4/bg3/t8-4-3/random2         obj   -1.3849 pred_probe   0.3654 pred/uniform_probe  1.239 | meas_full   0.4332 meas/uniform_full  1.523 | meas/pred  1.19 (uniform calib 0.96)
+s4/B4/bg3/t8-4-3/random3         obj   -1.1103 pred_probe   0.6400 pred/uniform_probe  2.170 | meas_full   0.7715 meas/uniform_full  2.712 | meas/pred  1.21 (uniform calib 0.96)
+s4/B4/bg3/t8-4-3/random4         obj   -1.3682 pred_probe   0.3821 pred/uniform_probe  1.296 | meas_full   0.4725 meas/uniform_full  1.661 | meas/pred  1.24 (uniform calib 0.96)
+s4/B4/bg3/t8-4-3/sens            obj   -2.3316 pred_probe  -0.5813 pred/uniform_probe -1.972 | meas_full   0.3388 meas/uniform_full  1.191 | meas/pred -0.58 (uniform calib 0.96)
+s4/B4/continuous                 obj   -2.4710 pred_probe  -0.7207 pred/uniform_probe -2.444 | meas_full   0.3941 meas/uniform_full  1.385 | meas/pred -0.55 (uniform calib 0.96)
+s4/B4/k2                         obj   -2.1579 pred_probe  -0.4077 pred/uniform_probe -1.383 | meas_full   0.3697 meas/uniform_full  1.300 | meas/pred -0.91 (uniform calib 0.96)
+s4/B4/k3                         obj   -2.4238 pred_probe  -0.6735 pred/uniform_probe -2.284 | meas_full   0.3042 meas/uniform_full  1.069 | meas/pred -0.45 (uniform calib 0.96)
+s4/B4/k4                         obj   -2.4595 pred_probe  -0.7092 pred/uniform_probe -2.405 | meas_full   0.3954 meas/uniform_full  1.390 | meas/pred -0.56 (uniform calib 0.96)
+s4/B4/units/t8-4-2/random0 no record None
+s4/B4/units/t8-4-2/random1 no record None
+s4/B4/units/t8-4-2/sens          obj    0.2215 pred_probe   0.2217 pred/uniform_probe  0.752 | meas_full   0.2407 meas/uniform_full  0.846 | meas/pred  1.09 (uniform calib 0.96)
+s4/B4/units/t8-4-3/random0 no record None
+s4/B4/units/t8-4-3/random1 no record None
+s4/B4/units/t8-4-3/sens          obj    0.2124 pred_probe   0.2126 pred/uniform_probe  0.721 | meas_full   0.2448 meas/uniform_full  0.860 | meas/pred  1.15 (uniform calib 0.96)
+
+== V7 bits per matrix for key arms (count by width; 2-bit matrices by type)
+s4/B3/bg3/t8-4-2       counts {2: 102, 4: 93, 8: 1} obj 1.1118 tiers  2-bit by type {'down_proj': 15, 'o_proj': 12, 'gate_proj': 18, 'k_proj': 17, 'up_proj': 11, 'v_proj': 18, 'q_proj': 11} >=6 by type {'q_proj': 1}
+s4/B3/bg16/t8-4-2      counts {2: 99, 4: 97} obj 1.6930 tiers  2-bit by type {'down_proj': 14, 'gate_proj': 12, 'k_proj': 27, 'q_proj': 10, 'v_proj': 14, 'o_proj': 11, 'up_proj': 11} >=6 by type {}
+s4/B3/k2               counts {2: 12, 3: 184} obj -0.0891 tiers [2, 3] 2-bit by type {'o_proj': 1, 'up_proj': 3, 'gate_proj': 5, 'k_proj': 1, 'q_proj': 1, 'down_proj': 1} >=6 by type {}
+s4/B3/k3               counts {2: 29, 3: 134, 4: 33} obj -0.7912 tiers [2, 3, 4] 2-bit by type {'k_proj': 5, 'gate_proj': 9, 'o_proj': 3, 'v_proj': 5, 'up_proj': 4, 'q_proj': 1, 'down_proj': 2} >=6 by type {}
+s4/B3/k4               counts {2: 29, 3: 136, 4: 29, 5: 2} obj -0.8045 tiers [2, 3, 4, 5] 2-bit by type {'k_proj': 5, 'gate_proj': 9, 'o_proj': 3, 'v_proj': 5, 'up_proj': 4, 'q_proj': 1, 'down_proj': 2} >=6 by type {}
+s4/B3/continuous       counts {2: 29, 3: 136, 4: 29, 5: 2} obj -0.8045 tiers  2-bit by type {'k_proj': 5, 'gate_proj': 9, 'o_proj': 3, 'v_proj': 5, 'up_proj': 4, 'q_proj': 1, 'down_proj': 2} >=6 by type {}
+s4/B4/bg16/t6-4-3      counts {3: 21, 4: 162, 6: 13} obj 0.2133 tiers  2-bit by type {} >=6 by type {'up_proj': 6, 'k_proj': 1, 'v_proj': 3, 'q_proj': 2, 'o_proj': 1}
+s4/B4/bg16/t8-4-3      counts {3: 21, 4: 170, 8: 5} obj 0.2290 tiers  2-bit by type {} >=6 by type {'up_proj': 1, 'v_proj': 2, 'o_proj': 1, 'q_proj': 1}
+s4/B4/bg16/t8-4-2      counts {2: 4, 4: 190, 8: 2} obj 0.2667 tiers  2-bit by type {'o_proj': 3, 'v_proj': 1} >=6 by type {'v_proj': 2}
+s4/B4/bg3/t6-4-3       counts {3: 46, 4: 119, 6: 31} obj -2.3993 tiers  2-bit by type {} >=6 by type {'up_proj': 16, 'k_proj': 1, 'v_proj': 2, 'o_proj': 1, 'q_proj': 4, 'gate_proj': 6, 'down_proj': 1}
+s4/B4/bg3/t8-4-3       counts {3: 46, 4: 133, 8: 17} obj -2.3316 tiers  2-bit by type {} >=6 by type {'up_proj': 10, 'k_proj': 1, 'q_proj': 1, 'gate_proj': 3, 'down_proj': 1, 'v_proj': 1}
+s4/B4/bg3/t8-4-2       counts {2: 11, 4: 179, 8: 6} obj -2.0682 tiers  2-bit by type {'gate_proj': 5, 'k_proj': 1, 'o_proj': 2, 'q_proj': 1, 'down_proj': 2} >=6 by type {'up_proj': 4, 'q_proj': 1, 'v_proj': 1}
+s4/B4/k2               counts {3: 32, 4: 164} obj -2.1579 tiers [3, 4] 2-bit by type {} >=6 by type {}
+s4/B4/k3               counts {3: 43, 4: 106, 5: 47} obj -2.4238 tiers [3, 4, 5] 2-bit by type {} >=6 by type {}
+s4/B4/k4               counts {2: 6, 3: 36, 4: 103, 5: 51} obj -2.4595 tiers [2, 3, 4, 5] 2-bit by type {'o_proj': 1, 'gate_proj': 3, 'q_proj': 1, 'down_proj': 1} >=6 by type {}
+s4/B4/continuous       counts {2: 6, 3: 39, 4: 105, 5: 34, 6: 12} obj -2.4710 tiers  2-bit by type {'o_proj': 1, 'gate_proj': 3, 'q_proj': 1, 'down_proj': 1} >=6 by type {'up_proj': 7, 'gate_proj': 3, 'down_proj': 1, 'v_proj': 1}
+WARNING: lin (sorted) may differ from state-dict order used by s4 bits; by-type counts above assume sorted order
+
+== V9 Spearman checks
+b2: P1 all 0.285; P1/n vs dKL/n 0.410; params 0.670; typemean -0.189
+   within type P1: {'q_proj': np.float64(0.386), 'k_proj': np.float64(0.338), 'v_proj': np.float64(-0.153), 'o_proj': np.float64(-0.106), 'gate_proj': np.float64(0.771), 'up_proj': np.float64(0.312), 'down_proj': np.float64(0.412)} median 0.338
+b3: P1 all 0.270; P1/n vs dKL/n 0.347; params 0.496; typemean -0.258
+   within type P1: {'q_proj': np.float64(0.516), 'k_proj': np.float64(0.416), 'v_proj': np.float64(-0.015), 'o_proj': np.float64(-0.252), 'gate_proj': np.float64(0.749), 'up_proj': np.float64(0.249), 'down_proj': np.float64(0.495)} median 0.416
+b4: P1 all 0.271; P1/n vs dKL/n 0.349; params 0.361; typemean -0.125
+   within type P1: {'q_proj': np.float64(0.572), 'k_proj': np.float64(0.377), 'v_proj': np.float64(0.133), 'o_proj': np.float64(-0.266), 'gate_proj': np.float64(0.692), 'up_proj': np.float64(0.369), 'down_proj': np.float64(0.472)} median 0.377
+b3: Spearman(layer index, dKL) 0.085; per-weight 0.125
+b4: Spearman(layer index, dKL) 0.085; per-weight 0.112
+H8 bg16 b2: C1p vs C2 0.862
+H8 bg16 b3: C1p vs C2 0.861
+H8 bg16 b4: C1p vs C2 0.869
+H8 bg3 b2: C1p vs C2 0.680
+H8 bg3 b4: C1p vs C2 0.524
+H8 bg3 b8: C1p vs C2 0.553
+bg16 (dKL3-dKL4) vs bg3 gain(4)=-cost4: 0.416
+bg16 (dKL2-dKL3) vs bg3 cost2: 0.712
+bg16 dKL4 vs bg3 -cost4 (as analysis): 0.428
+bg16 dKL2 vs bg3 cost2 (as analysis): 0.704
+bg16 dKL3 vs dKL4 (same bg): 0.933 ; dKL2 vs dKL3: 0.805
+
+== V10 H6 concentration and per-type means (bg16)
+b4: top 10 matrices by dKL/weight = 0.0500 of weights carry 0.3650 of sum dKL; top-10 by total dKL 0.384; max/min per-weight ratio 100.2
+   per-weight dKL by type (median, min, max) x1e9: {'down_proj': (np.float64(0.4), np.float64(0.15), np.float64(12.91)), 'gate_proj': (np.float64(0.3), np.float64(0.13), np.float64(2.62)), 'up_proj': (np.float64(0.48), np.float64(0.31), np.float64(3.84)), 'k_proj': (np.float64(0.51), np.float64(0.18), np.float64(0.84)), 'o_proj': (np.float64(0.22), np.float64(0.16), np.float64(1.78)), 'q_proj': (np.float64(0.25), np.float64(0.13), np.float64(0.61)), 'v_proj': (np.float64(1.16), np.float64(0.83), np.float64(5.25))}
+   var(log10 dKL/w) 0.1154, within-type residual var 0.0645 -> type explains 0.44
+   top: ['model.layers.27.mlp.down_proj', 'model.layers.2.mlp.down_proj', 'model.layers.0.self_attn.v_proj', 'model.layers.27.mlp.up_proj', 'model.layers.27.mlp.gate_proj', 'model.layers.15.self_attn.v_proj', 'model.layers.11.self_attn.v_proj', 'model.layers.0.self_attn.o_proj', 'model.layers.26.mlp.down_proj', 'model.layers.26.self_attn.v_proj']
+b3: top 9 matrices by dKL/weight = 0.0524 of weights carry 0.2990 of sum dKL; top-10 by total dKL 0.315; max/min per-weight ratio 94.5
+   per-weight dKL by type (median, min, max) x1e9: {'down_proj': (np.float64(1.78), np.float64(0.67), np.float64(40.38)), 'gate_proj': (np.float64(1.53), np.float64(0.57), np.float64(8.65)), 'up_proj': (np.float64(2.16), np.float64(1.4), np.float64(10.93)), 'k_proj': (np.float64(2.17), np.float64(0.88), np.float64(4.54)), 'o_proj': (np.float64(1.0), np.float64(0.74), np.float64(8.38)), 'q_proj': (np.float64(1.13), np.float64(0.43), np.float64(2.57)), 'v_proj': (np.float64(3.33), np.float64(2.39), np.float64(24.49))}
+   var(log10 dKL/w) 0.0875, within-type residual var 0.0579 -> type explains 0.34
+   top: ['model.layers.27.mlp.down_proj', 'model.layers.0.self_attn.v_proj', 'model.layers.2.mlp.down_proj', 'model.layers.27.mlp.up_proj', 'model.layers.26.mlp.down_proj', 'model.layers.27.mlp.gate_proj', 'model.layers.0.self_attn.o_proj', 'model.layers.11.self_attn.v_proj', 'model.layers.26.mlp.up_proj']
+
+== V11 H5 deciles (probe mean)
+row: d0 0.3408 /U4 1.156 min-decile 0.3408 (idx 0) random [0.659 0.613 0.599] sum deciles 13.572 vs uniform2@probe 11.444
+col: d0 0.1936 /U4 0.657 min-decile 0.1783 (idx 1) random [0.591 0.586 0.528] sum deciles 8.278 vs uniform2@probe 11.444
+hidden: d0 0.1684 /U4 0.571 min-decile 0.1684 (idx 0) random [0.444 0.414 0.465] sum deciles 5.241 vs uniform2@probe 11.444
+kvgroup: d0 0.2085 /U4 0.707 min-decile 0.0002 (idx 4) random [0.217 0.219 0.235] sum deciles 1.852 vs uniform2@probe 11.444
+
+== V12 token/sequence heterogeneity (full sets)
+s1_uniform4 E1: mean 0.2625; top1% tokens share 0.095; top10% 0.345; seq CV 0.13; max seq share 0.010; median token 0.2010
+s1_uniform4 E2: mean 0.3065; top1% tokens share 0.097; top10% 0.375; seq CV 0.15; max seq share 0.010; median token 0.2207
+s1_uniform3 E1: mean 1.6270; top1% tokens share 0.045; top10% 0.267; seq CV 0.12; max seq share 0.010; median token 1.3688
+s1_uniform3 E2: mean 1.6908; top1% tokens share 0.048; top10% 0.283; seq CV 0.12; max seq share 0.010; median token 1.3505
+s4_B4_bg16_t6-4-3_sens E1: mean 0.2308; top1% tokens share 0.087; top10% 0.358; seq CV 0.13; max seq share 0.010; median token 0.1649
+s4_B4_bg16_t6-4-3_sens E2: mean 0.2418; top1% tokens share 0.102; top10% 0.400; seq CV 0.14; max seq share 0.010; median token 0.1549
+s4_B4_units_t8-4-2_sens E1: mean 0.2190; top1% tokens share 0.095; top10% 0.369; seq CV 0.13; max seq share 0.010; median token 0.1542
+s4_B4_units_t8-4-2_sens E2: mean 0.2624; top1% tokens share 0.100; top10% 0.396; seq CV 0.15; max seq share 0.010; median token 0.1708
+s4/B4/bg16/t6-4-3/sens E1: frac sequences arm<uniform 0.992; median per-seq ratio 0.875; ratio of means 0.879
+s4/B4/bg16/t6-4-3/sens E2: frac sequences arm<uniform 1.000; median per-seq ratio 0.785; ratio of means 0.789
+s4/B4/bg16/t6-4-3/sens E3: frac sequences arm<uniform 0.734; median per-seq ratio 0.931; ratio of means 0.946
+s4/B4/units/t8-4-2/sens E1: frac sequences arm<uniform 1.000; median per-seq ratio 0.833; ratio of means 0.834
+s4/B4/units/t8-4-2/sens E2: frac sequences arm<uniform 1.000; median per-seq ratio 0.852; ratio of means 0.856
+s4/B4/units/t8-4-2/sens E3: frac sequences arm<uniform 0.984; median per-seq ratio 0.896; ratio of means 0.900
+s4/B4/bg16/t8-4-3/sens E1: frac sequences arm<uniform 0.805; median per-seq ratio 0.955; ratio of means 0.957
+s4/B4/bg16/t8-4-3/sens E2: frac sequences arm<uniform 0.984; median per-seq ratio 0.872; ratio of means 0.875
+s4/B4/bg16/t8-4-3/sens E3: frac sequences arm<uniform 0.453; median per-seq ratio 1.004; ratio of means 1.009
+
+== V13 s5 and E3
+s5/rest3/top_bf16: vs bf16-top E1 1.0000 E2 1.0000; vs uniform E1 0.7698 E2 0.7644 E3 0.8145
+s5/rest3/top_rtn8: vs bf16-top E1 1.0020 E2 1.0038; vs uniform E1 0.7713 E2 0.7673 E3 0.8185
+s5/rest3/top_m4: vs bf16-top E1 0.9980 E2 1.0009; vs uniform E1 0.7682 E2 0.7651 E3 0.8140
+s5/rest4/top_bf16: vs bf16-top E1 1.0000 E2 1.0000; vs uniform E1 0.7242 E2 0.6722 E3 0.7367
+s5/rest4/top_rtn8: vs bf16-top E1 1.0245 E2 1.0175; vs uniform E1 0.7420 E2 0.6840 E3 0.7566
+s5/rest4/top_m4: vs bf16-top E1 1.0089 E2 1.0110; vs uniform E1 0.7306 E2 0.6796 E3 0.7457
+top20 16 vs 128 seq: n 20 Spearman 0.980 median ratio 1.055 range 0.911-1.201

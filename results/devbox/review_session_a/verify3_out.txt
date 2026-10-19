@@ -1,0 +1,10 @@
+k4 2-bit matrices: ['model.layers.8.mlp.gate_proj', 'model.layers.12.self_attn.k_proj', 'model.layers.14.mlp.up_proj', 'model.layers.15.self_attn.k_proj', 'model.layers.16.self_attn.q_proj', 'model.layers.16.self_attn.k_proj']
+their bg3 2-bit costs: [-0.0093, -0.0053, -0.0046, -0.0, -0.0057, -0.0189]
+their bg16 2-bit singles: [0.0228, 0.0092, 0.0234, 0.0055, 0.0337, 0.0068] sum 0.1014
+their bg16 4-bit singles sum 0.0039
+measured k4-k3 (E1E2 mean): 0.0912  continuous-k3: 0.0899
+k3 vs k4 other differences (matrices whose bits differ, excluding the 2-bit ones): 8
+B3 k3: 29 at 2 bits, bg16 2-bit singles sum 0.382 their bg16 3-bit sum 0.073
+ln KL slope uniform2->3: 1.900 per bpw
+ln KL slope uniform3->4: 1.750 per bpw
+ln KL slope uniform4->8: 1.010 per bpw

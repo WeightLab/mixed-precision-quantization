@@ -1,6 +1,6 @@
 """Tests of scripts/session_a.py helpers.
 
-Mutants (tests/MUTANTS.md, M-S1..M-S4):
+Mutants (tests/MUTANTS.md, M-S1..M-S6):
 - M-S1: kl_eval scores the first position too (``logits[:, :-1]`` -> ``logits[:, :]`` with targets shifted wrong);
   test_kl_eval_matches_mpq_eval fails.
 - M-S2: kl_eval swaps P and Q (``lp - lq`` -> ``lq - lp``); test_kl_eval_matches_mpq_eval fails.
@@ -8,6 +8,8 @@ Mutants (tests/MUTANTS.md, M-S1..M-S4):
 - M-S4: TestModel.load skips the copy when the key is unchanged even for mapped plans; test_testmodel_reloads fails.
 - M-S5: Weights keeps a view of the state dict instead of a copy (``.copy()`` removed); on CPU the original weights
   are overwritten by the first quantized load; test_testmodel_reloads fails.
+- M-S6: ``{"file": ...}`` plan entries ignored (branch disabled in ``Weights.resolve``); test_file_spec_loads_exact_tensor
+  fails.
 """
 
 from __future__ import annotations

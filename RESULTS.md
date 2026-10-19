@@ -24,22 +24,43 @@ sets.
 | B₄ | matrix, bg3, k = 2 / 3 / 4 / continuous | 1.311 / 1.088 / 1.509 / 1.496 | 1.290 / 1.053 / 1.288 / 1.290 |
 | B₄ | units, {8,4,2} / {8,4,3} | **0.834** [0.827, 0.842] / 0.858 | **0.856** [0.851, 0.862] / 0.862 |
 
+Budgets: B₃ / B₄ are the allocator's bits per linear weight, Σ n·(b + (16+b)/128) / n = 3.1484 / 4.1563 (the values in
+`PREDICTIONS.md`); the table's 3.1508 / 4.1585 are container bits per non-embedding weight from `bpw.json` (440,467,456
+weights: the linears plus 65,536 norm weights stored at 16 bits, plus the header). Matrix-level sensitivity arms have the
+same container size as their uniform arm to the byte.
+
 - No arm reaches the 0.75 threshold fixed for H1. The lowest are matrix-level {6,4,3} with BF16-background costs at B₄
-  (E2 0.789, E1 0.879) and unit-level {8,4,2} at B₄ (0.834 / 0.856).
-- Any allocation with a 2-bit tier is worse than uniform at B₃ (ratios 1.9–2.6), although single-matrix ΔKL at 2 bits adds
-  up within 11% on sets of 10 matrices (H4 below). The interaction appears only with many matrices at 2 bits at once
-  (hypothesis; not separated by this session).
+  (E2 0.789, E1 0.879) and unit-level {8,4,2} at B₄ (0.834 / 0.856). On E3 (code, informational) they are 0.946 and
+  0.900; at B₃ the best arm (bg3 continuous) is 1.370 on E3.
+- At B₃ the {8,4,2} tier set has no 3-bit option and puts 50–51% of the weights at 2 bits; those arms are 1.9–2.6 ×
+  uniform. Arms that put fewer weights at 2 bits (k = 3/4/continuous: 29 matrices, 12.9% of the weights) are
+  1.00–1.02 ×. No B₃ arm with BF16-background costs and a 3-bit tier was run.
+- The additive cost model fails with total damage, not only with 2-bit matrices (`results/devbox/review_session_a/`):
+  measured ΔKL / Σ single ΔKL (bg16, probes) is 1.000 below 0.05 nat (58 sets), 1.024 at 0.05–0.2 (15), 1.116 at 0.2–0.5
+  (7), 1.018 for uniform 4, **1.577 for uniform 3** (no 2-bit matrix) and 1.993 for uniform 2. The B₃ {8,4,2} arms are
+  2.46 × their prediction, so a 2-bit-specific term on top is possible but not shown.
 - The 3-bit-background costs (bg3, named primary in the protocol) give worse allocations at B₄ than the BF16-background
   costs, on all three tier sets. They are not monotone in bits: from the 3-bit background, raising one matrix to 4 bits
   *raised* the probe KL for 32 of 196 matrices, to 8 bits for 21, and lowering it to 2 bits lowered the KL for 12
-  (bg16 costs: 0 non-monotone cases). Their rankings agree less with bg16 (Spearman 0.43 at 4 bits) and across domains
-  (C1p vs C2 0.52–0.68 against 0.86–0.87). A likely cause is that one matrix moves the KL by little against a 1.75 nat
-  background (hypothesis).
+  (bg16 costs: 0 non-monotone cases). Their paired standard error is 57 × that of bg16 (median 1.88e-3 vs 3.3e-5); of the
+  32 wrong-sign 4-bit costs, 15 exceed 2 SE, so about half are sampling noise. They are also biased: the summed 3→4 gains
+  predict −1.675 nat against −1.455 measured for uniform 4, and the bg3 additive model predicts a negative KL for every
+  B₄ bg3 arm. Rankings agree less with bg16 (Spearman 0.416 between bg16 ΔKL₃ − ΔKL₄ and the bg3 4-bit gain) and across
+  domains (C1p vs C2 0.52–0.68 against 0.86–0.87).
+- Width extrapolation: between measured widths the 4^-Δb rule holds (median ΔKL₄ / (ΔKL₃/4) = 0.90), but at 8 bits it
+  is 3.7 × low (Σ ΔKL₄/256 = 0.00113 against 0.00415 measured for uniform 8 on the probes). The 6- and 8-bit tiers of
+  every allocation were priced with this rule, so they are likely under-priced (estimate).
+- With these costs the allocator's own prediction of its best B₄ arm is 0.737 of uniform ({6,4,3}) and 0.703 over
+  {8,6,5,4,3} (estimate, extrapolated widths); measured arms land at 1.09–1.15 × their prediction. The 0.75 threshold
+  corresponds to about 0.16 bpw on the uniform curve; the measured best arms to 0.07–0.14 bpw (estimate, log-linear
+  between uniform 3 and 4).
 - Sensitivity order beats every random draw, and the inverted order where it was run, in the 7 groups with controls, on
-  E1 and E2 (`analysis.md`, H2). Random draws at the same size are 1.04–4.42 × uniform.
-- k = 2 at B₃ and B₄ stays below the budget (3.108 and 4.015 bpw), so the k = 2 comparison is not at equal size. It
-  follows the non-monotone bg3 costs: 12 matrices at 2 bits (B₃) and 32 at 3 bits (B₄) where those costs were negative. At B₄, k = 4 and continuous (which use the estimated 5- and 6-bit costs) are
-  worse than k = 3.
+  E1 and E2 (`analysis.md`, H2; its rows marked False are groups with no controls). Random draws at the same size are
+  1.04–4.42 × uniform and 0.005–0.010 bpw larger than the sensitivity arm.
+- k = 2 at B₃ and B₄ stays below the budget (3.108 and 4.015 bpw), so the k = 2 comparison is not at equal size: with
+  negative bg3 costs the allocator put 12 matrices at 2 bits (B₃) and 32 at 3 bits (B₄). At B₄, k = 4 and continuous are
+  worse than k = 3 ({3,4,5}) because they put 6 matrices at 2 bits whose bg3 costs were negative; those matrices' bg16
+  2-bit singles sum to 0.101 nat, against 0.090–0.091 measured.
 - Unit-level sizes are the allocator's count (weights plus 172,480 bits of tier maps), not a container measurement.
 
 ### Noise, cost model, rankings
@@ -51,7 +72,7 @@ sets.
 | GPU vs CPU fp32 (2 sequences) | −3.28e-5 (negative: rounding of the per-token KL in fp32) |
 | additivity, measured / Σ singles, 30 pairs at 2 / 4 bits | median 1.00 / 0.999, range 0.92–1.09 / 0.963–1.02 |
 | additivity, 10 sets of 10 at 2 / 4 bits | median 1.11 / 0.992, range 1.04–1.20 / 0.942–1.00 |
-| Spearman bg16 vs bg3 single ΔKL, 2 bits / 4 bits | 0.704 / 0.428 |
+| Spearman bg16 ΔKL₂ vs bg3 cost₂ / bg16 ΔKL₃ − ΔKL₄ vs bg3 gain₄ | 0.704 / 0.416 (`analysis.json` 0.428 compares bg16 ΔKL₄ with the bg3 gain) |
 | Spearman C1p vs C2 (bg16, 2/3/4 bits) | 0.862 / 0.861 / 0.869 (bg3: 0.52–0.68) |
 | Spearman P1 (activation-weighted) vs bg16 ΔKL, all 196 / median within type, 3 bits | 0.270 / 0.416 |
 | same, P3 (unweighted) and the size-only control, all 196, 3 bits | 0.468 and 0.496 |
@@ -60,7 +81,8 @@ sets.
 
 ### Concentration and top tier (H6, H7)
 - The most sensitive matrices per weight that make up ≥ 5% of the weights (10 matrices at 4 bits) carry 36.5% of Σ single
-  ΔKL at 4 bits (29.9% at 3 bits). Dip test on log ΔKL per weight: p = 0.98 (4 bits), no sign of clusters.
+  ΔKL at 4 bits (29.9% at 3 bits). Dip test on log ΔKL per weight: p = 0.98 (4 bits), so unimodality is not rejected (n = 196, low power). Matrix type
+  explains 44% of the variance of log ΔKL per weight at 4 bits; v_proj has a median 2.3–5 × that of the other types.
 - Top 5.24% of linear weights (9 matrices, `s5_top.json`) kept at BF16 with the rest at 3 / 4 bits: 0.770 / 0.724 of
   uniform 3 / 4 on E1 (larger size; not an equal-size comparison). Storing that tier at RTN 8 g128 or m4 instead of BF16
   changes KL by −0.20% to +2.45% (E1, E2).
@@ -74,7 +96,13 @@ sets.
 | KV group | 0.209 | 0.707 | 0.290 (decile 8) | 0.22–0.24 |
 
 Qwen3-0.6B has 8 KV groups per layer, so KV "deciles" 4 and 9 are empty (their KL is the embedding-only 1.98e-4) and each
-other decile is one group: a defect of the protocol, the KV-group row is not a decile ranking.
+other decile is one group: a defect of the protocol, the KV-group row is not a decile ranking. The most sensitive decile
+by P1 carries 66% (rows), 73% (cols) and 47% (hidden) of the sum over the ten deciles, against 0.41–0.66 for a random 10%.
+
+### Review
+An independent review (2026-10-19, `results/devbox/review_session_a/REPORT.md`, recomputed from `evals.jsonl`) found
+three wrong statements in the first version of this section (2-bit tiers at B₃, the cause of the k = 4 result at B₄,
+"no sign of clusters") and the missing E3, budget and extrapolation caveats; they are corrected above.
 
 ### Failures in this session
 - Two pod runs were OOM-killed by the 13 GiB container cap (`SESSION.md`), the second only in the bpw stage, re-run alone.
