@@ -29,7 +29,15 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ecsq_study import TYPES, env_info, linear_names, load_bf16, model_file, mtype
+from ecsq_study import (
+    TYPES,
+    env_info,
+    linear_names,
+    load_bf16,
+    load_hessian,
+    model_file,
+    mtype,
+)
 
 from mpq import ecsq
 from mpq import entropy_code as ec
@@ -94,11 +102,11 @@ def main():
         d2 = (W - R) ** 2
         scores = {"mag": np.abs(W), "err3": d2}
         if a.hdir:
-            hp = Path(a.hdir) / f"{nm}.npy"
-            if not hp.exists():
+            try:  # follows H/map.json: k/v share q's input, up shares gate's
+                H = load_hessian(a.hdir, nm).astype(np.float64)
+            except (FileNotFoundError, KeyError):
                 print(f"SKIP {nm}: no H file", flush=True)
                 continue
-            H = np.load(hp).astype(np.float64)
             hd = np.diag(H).copy()
             Hd = H + 0.01 * hd.mean() * np.eye(len(H))
             hinv = np.diag(np.linalg.inv(Hd))

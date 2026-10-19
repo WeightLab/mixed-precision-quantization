@@ -34,6 +34,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mpq import ecsq
 from mpq import entropy_code as ec
 
+
+def load_hessian(hdir, matrix: str) -> np.ndarray:
+    """Input-side H of `matrix` from H/map.json (as mpq.proxies.load_hessian, without importing torch)."""
+    mp = json.loads((Path(hdir) / "map.json").read_text())
+    return np.load(Path(hdir) / mp[matrix])
+
+
 MODEL = "Qwen/Qwen3-0.6B-Base"
 REVISION = "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
 E_GRID = [x / 2 for x in range(3, -13, -1)]  # 1.5 .. -6.0 in steps of 0.5
@@ -229,11 +236,11 @@ def cmd_run(args):
         W = np.ascontiguousarray(load_bf16(path, nm + ".weight"))
         H = None
         if args.hdir:
-            hp = Path(args.hdir) / f"{nm}.npy"
-            if not hp.exists():
+            try:  # follows H/map.json: k/v share q's input, up shares gate's
+                H = load_hessian(args.hdir, nm).astype(np.float32)
+            except (FileNotFoundError, KeyError):
                 print(f"SKIP {nm}: no H file", flush=True)
                 continue
-            H = np.load(hp).astype(np.float32)
         res = measure_matrix(W, H, verify=(i % args.verify_every == 0))
         res.update(
             {
