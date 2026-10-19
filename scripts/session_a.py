@@ -151,6 +151,11 @@ class Weights:
                 mapped.append((name, spec))
             elif spec.get("m4"):
                 out[name] = (("m4",), m4_round(torch.from_numpy(_W[name])))
+            elif spec.get("file"):  # precomputed dequantized weights (GPTQ, llama.cpp; session B)
+                w = np.load(spec["file"]).astype(np.float32, copy=False)
+                if w.shape != _W[name].shape:
+                    raise ValueError(f"{spec['file']}: shape {w.shape} != {_W[name].shape}")
+                out[name] = (("file", spec["file"]), torch.from_numpy(w))
             else:
                 uni.append((name, int(spec["bits"])))
         got = self.ensure(uni)
@@ -209,8 +214,9 @@ def plan_summary(plan: dict, W: Weights) -> dict:
     cnt: dict[str, int] = {}
     for n in W.linears:
         spec = plan.get(n, {"bits": 16})
-        if spec.get("m4"):
-            cnt["m4"] = cnt.get("m4", 0) + W.n[n]
+        if spec.get("m4") or spec.get("file"):
+            k = "m4" if spec.get("m4") else spec.get("label", "file")
+            cnt[k] = cnt.get(k, 0) + W.n[n]
             continue
         m = quant.spec_map(n, spec, _W[n].shape)
         if m is None:
@@ -221,7 +227,7 @@ def plan_summary(plan: dict, W: Weights) -> dict:
             for b, c in zip(*np.unique(per, return_counts=True), strict=True):
                 cnt[str(int(b))] = cnt.get(str(int(b)), 0) + int(c) * other
     emb = plan.get(EMB, {"bits": 16})
-    return {"weights_per_bits": cnt, "embedding_bits": emb.get("bits", 16)}
+    return {"weights_per_bits": cnt, "embedding_bits": emb.get("bits", emb.get("label", 16))}
 
 
 # ------------------------------------------------------------------------------------------------------- evaluation
@@ -805,7 +811,24 @@ def env_info(args) -> dict:
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = build_parser(__doc__)
+    ap.add_argument("--stages", default="s0,s1,s2,s5,s4,s3,bpw")
+    args = ap.parse_args()
+    fns = {
+        "s0": stage_s0,
+        "s1": stage_s1,
+        "s2": stage_s2,
+        "s3": stage_s3,
+        "s4": stage_s4,
+        "s5": stage_s5,
+        "bpw": stage_bpw,
+    }
+    run(args, fns, "SESSION A DONE")
+
+
+def build_parser(doc: str) -> argparse.ArgumentParser:
+    """Arguments shared by the session scripts (``--stages`` is added by each script)."""
+    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--revision")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
@@ -813,7 +836,6 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--machine", default="pod")
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--stages", default="s0,s1,s2,s5,s4,s3,bpw")
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 1))
     ap.add_argument("--cache-gb", type=float, default=2.0, help="host RAM for cached RTN versions")
@@ -824,7 +846,11 @@ def main():
     ap.add_argument("--seq", type=int, default=512)
     ap.add_argument("--limit-matrices", type=int, default=0, help="dry runs only: use the first N linears")
     ap.add_argument("--dry-run", action="store_true", help="tiny sizes for a CPU check of every stage")
-    args = ap.parse_args()
+    return ap
+
+
+def run(args, fns: dict, done_msg: str) -> None:
+    """Fork the worker pool, load the session, run ``args.stages`` in order."""
     if args.dry_run:
         args.probe_seqs, args.eval_seqs, args.e3_seqs, args.seq = 1, 1, 1, 32
         args.limit_matrices = args.limit_matrices or 14
@@ -840,15 +866,6 @@ def main():
     if args.workers > 1:
         POOL = get_context("fork").Pool(args.workers)
     S = Session(args)
-    fns = {
-        "s0": stage_s0,
-        "s1": stage_s1,
-        "s2": stage_s2,
-        "s3": stage_s3,
-        "s4": stage_s4,
-        "s5": stage_s5,
-        "bpw": stage_bpw,
-    }
     for st in args.stages.split(","):
         if st in ("s3",) and not args.proxies:
             log(f"SKIP {st}: no --proxies")
@@ -857,7 +874,7 @@ def main():
         t = time.time()
         fns[st](S)
         log(f"=== stage {st} done in {time.time() - t:.0f} s")
-    log("SESSION A DONE")
+    log(done_msg)
 
 
 if __name__ == "__main__":

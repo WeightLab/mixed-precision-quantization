@@ -154,3 +154,25 @@ def test_cache_bounded_and_exact():
         np.testing.assert_array_equal(t.numpy(), sa.quant.rtn(sa._W[n], b, 128))
     again = W.ensure([(lin[0], 2)])[(lin[0], 2)]  # evicted earlier: recomputed, same values
     np.testing.assert_array_equal(again.numpy(), got[(lin[0], 2)].numpy())
+
+
+def test_file_spec_loads_exact_tensor(tmp_path):
+    ref, _ = tiny_pair()
+    orig = {k: v.detach().clone() for k, v in ref.state_dict().items()}
+    sd = {k: v.detach().clone() for k, v in ref.state_dict().items()}
+    lin = [n.removesuffix(".weight") for n in sd if n.split(".")[-2] in sa.LINEAR_SUFFIXES and n.endswith(".weight")]
+    W = sa.Weights(sd, lin, workers=1)
+    tm = sa.TestModel(ref, W, torch.device("cpu"))
+    m = "model.layers.1.self_attn.o_proj"
+    w = np.random.default_rng(3).standard_normal(sa._W[m].shape).astype(np.float32)
+    p = tmp_path / "w.npy"
+    np.save(p, w)
+    plan = {m: {"file": str(p), "label": "gptq3"}}
+    tm.load(plan)
+    np.testing.assert_array_equal(ref.get_submodule(m).weight.detach().numpy(), w)
+    assert sa.plan_summary(plan, W)["weights_per_bits"]["gptq3"] == w.size
+    tm.load({})
+    assert torch.equal(ref.get_submodule(m).weight.detach(), orig[m + ".weight"])
+    np.save(p, w[:, :-1])
+    with pytest.raises(ValueError):
+        sa.TestModel(ref, W, torch.device("cpu")).load(plan)

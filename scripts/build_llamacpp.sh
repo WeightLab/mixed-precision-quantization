@@ -20,7 +20,7 @@ COMMIT="8f97d82da33b5f4262a87b9c4208298378b8a165"   # refs/tags/b11727, 2026-10-
 JOBS="${1:-2}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/work/llama.cpp"
-PY="$ROOT/.venv/bin/python"
+PY="${PY:-$ROOT/.venv/bin/python}"   # override on machines without the repo venv (pods: PY=python3)
 export PATH="$ROOT/.venv/bin:$PATH"
 
 mkdir -p "$ROOT/work"
