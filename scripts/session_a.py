@@ -757,7 +757,9 @@ def stage_bpw(S: Session):
     tmp = S.out / "tmp_bpw"
     tmp.mkdir(exist_ok=True)
     args = [(str(tmp / f"{i}.mpq"), p, S.n_lin) for i, p in enumerate(jobs.values())]
-    with get_context("spawn").Pool(min(4, len(args))) as pool:
+    # each worker holds the model file and its packed copy; 4 at once on top of the session's models exceeded the 13 GiB
+    # container cap of the RTX 3090 pod (2026-10-19, run.log of session_a), so the default is 1
+    with get_context("spawn").Pool(max(1, min(S.a.bpw_workers, len(args)))) as pool:
         res = pool.map(_bpw_worker, args)
     out = {k: r for k, r in zip(jobs, res, strict=True)}
     (S.out / "bpw.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
@@ -815,6 +817,7 @@ def main():
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 1))
     ap.add_argument("--cache-gb", type=float, default=2.0, help="host RAM for cached RTN versions")
+    ap.add_argument("--bpw-workers", type=int, default=1, help="processes for the bpw stage (host RAM bound)")
     ap.add_argument("--probe-seqs", type=int, default=16)
     ap.add_argument("--eval-seqs", type=int, default=128)
     ap.add_argument("--e3-seqs", type=int, default=64)
