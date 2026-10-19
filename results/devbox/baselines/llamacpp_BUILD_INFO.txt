@@ -1,0 +1,6 @@
+tag: b11727
+commit: 8f97d82da33b5f4262a87b9c4208298378b8a165
+date: 2026-10-19T09:45:31Z
+cmake: cmake version 4.4.4
+compiler: c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+targets: llama-quantize llama-imatrix llama-perplexity llama-tokenize

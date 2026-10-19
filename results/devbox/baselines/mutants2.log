@@ -1,0 +1,14 @@
+M10 awq exponent alpha + 0.5 | FAILED tests/test_baselines.py::test_awq_alpha0_is_rtn - AssertionError: mode...
+M10 awq exponent alpha + 0.5 | FAILED tests/test_baselines.py::test_awq_best_not_worse_than_rtn - AssertionE...
+M10 awq exponent alpha + 0.5 |   E   AssertionError: model.layers.0.self_attn.q_proj
+M10 awq exponent alpha + 0.5 |   tests/test_baselines.py:236: AssertionError: model.layers.0.self_attn.q_proj
+M10 awq exponent alpha + 0.5 |   E   AssertionError: ('model.layers.0.self_attn.q_proj', 5.74456306026538, 4.507894740364311)
+M10 awq exponent alpha + 0.5 |   tests/test_baselines.py:251: AssertionError: ('model.layers.0.self_attn.q_proj', 5.74456306026538, 4.507894740364311)
+M13 rotate v/o head rotation on v only | FAILED tests/test_baselines.py::test_rotation_preserves_logits - AssertionErr...
+M13 rotate v/o head rotation on v only |   E   AssertionError: max |dlogit| 4.139e+01 (max |logit| 40.3)
+M13 rotate v/o head rotation on v only |   tests/test_baselines.py:316: AssertionError: max |dlogit| 4.139e+01 (max |logit| 40.3)
+M15 llamacpp un-permutation forced for every arch | PASSED tests/test_baselines.py::test_gguf_roundtrip_bf16_smollm2
+M15 llamacpp un-permutation forced for every arch | FAILED tests/test_baselines.py::test_gguf_roundtrip_bf16_tiny_qwen3 - Asserti...
+M15 llamacpp un-permutation forced for every arch |   E   AssertionError: ['model.layers.0.self_attn.k_proj.weight', 'model.layers.0.self_attn.q_proj.weight', 'model.layers.1.self_attn.k_proj.weight', 'model.layers.1.self_attn.q_proj.weight']
+M15 llamacpp un-permutation forced for every arch |   tests/test_baselines.py:406: AssertionError: ['model.layers.0.self_attn.k_proj.weight', 'model.layers.0.self_attn.q_proj.weight', 'model.layers.1.self_attn.k_proj.weight', 'model.layers.1.self_attn.q_proj.weight']
+MUT_EXIT 0

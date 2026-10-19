@@ -1,0 +1,66 @@
+M1 gptq Cholesky of H^-1 lower instead of upper | PASSED tests/test_baselines.py::test_gptq_identity_hessian_is_rtn
+M1 gptq Cholesky of H^-1 lower instead of upper | FAILED tests/test_baselines.py::test_gptq_matches_naive_obs - AssertionError:...
+M1 gptq Cholesky of H^-1 lower instead of upper | FAILED tests/test_baselines.py::test_gptq_beats_rtn - AssertionError: [('mode...
+M1 gptq Cholesky of H^-1 lower instead of upper |   E   AssertionError: block 128: 61.9086% of codes differ from the naive OBS
+M1 gptq Cholesky of H^-1 lower instead of upper |   tests/test_baselines.py:155: AssertionError: block 128: 61.9086% of codes differ from the naive OBS
+M1 gptq Cholesky of H^-1 lower instead of upper |   E   AssertionError: [('model.layers.0.self_attn.q_proj', 2, 23.108015697201566, 23.108015697201566), ('model.layers.0.self_attn.q_proj', 3...681628803304, 2.5996681628803304), ('model.layers.0.self_attn.k_proj', 4, 0.5649799816422738, 0.5649799816422738), ...]
+M1 gptq Cholesky of H^-1 lower instead of upper |   tests/test_baselines.py:169: AssertionError: [('model.layers.0.self_attn.q_proj', 2, 23.108015697201566, 23.108015697201566), ('model.layers.0.self_attn.q_proj', 3...681628803304, 2.5996681628803304), ('model.layers.0.self_attn.k_proj', 4
+M2 gptq no error feedback (both updates removed) | PASSED tests/test_baselines.py::test_gptq_identity_hessian_is_rtn
+M2 gptq no error feedback (both updates removed) | FAILED tests/test_baselines.py::test_gptq_matches_naive_obs - AssertionError:...
+M2 gptq no error feedback (both updates removed) | FAILED tests/test_baselines.py::test_gptq_beats_rtn - AssertionError: [('mode...
+M2 gptq no error feedback (both updates removed) |   E   AssertionError: block 128: 61.9086% of codes differ from the naive OBS
+M2 gptq no error feedback (both updates removed) |   tests/test_baselines.py:155: AssertionError: block 128: 61.9086% of codes differ from the naive OBS
+M2 gptq no error feedback (both updates removed) |   E   AssertionError: [('model.layers.0.self_attn.q_proj', 2, 23.108015697201566, 23.108015697201566), ('model.layers.0.self_attn.q_proj', 3...681628803304, 2.5996681628803304), ('model.layers.0.self_attn.k_proj', 4, 0.5649799816422738, 0.5649799816422738), ...]
+M2 gptq no error feedback (both updates removed) |   tests/test_baselines.py:169: AssertionError: [('model.layers.0.self_attn.q_proj', 2, 23.108015697201566, 23.108015697201566), ('model.layers.0.self_attn.q_proj', 3...681628803304, 2.5996681628803304), ('model.layers.0.self_attn.k_proj', 4
+M3 gptq lazy batch update removed | FAILED tests/test_baselines.py::test_gptq_matches_naive_obs - AssertionError:...
+M3 gptq lazy batch update removed | FAILED tests/test_baselines.py::test_gptq_beats_rtn - AssertionError: [('mode...
+M3 gptq lazy batch update removed |   E   AssertionError: block 128: 60.0369% of codes differ from the naive OBS
+M3 gptq lazy batch update removed |   tests/test_baselines.py:155: AssertionError: block 128: 60.0369% of codes differ from the naive OBS
+M3 gptq lazy batch update removed |   E   AssertionError: [('model.layers.0.self_attn.o_proj', 3, 0.1179580190958868, 0.07353839874954488), ('model.layers.0.self_attn.o_proj', 4, 0.014134562291195316, 0.013345042669102261)]
+M3 gptq lazy batch update removed |   tests/test_baselines.py:169: AssertionError: [('model.layers.0.self_attn.o_proj', 3, 0.1179580190958868, 0.07353839874954488), ('model.layers.0.self_attn.o_proj', 4, 0.014134562291195316, 0.013345042669102261)]
+M4 gptq group params at block starts | FAILED tests/test_baselines.py::test_gptq_identity_hessian_is_rtn - Assertion...
+M4 gptq group params at block starts | FAILED tests/test_baselines.py::test_gptq_matches_naive_obs - AssertionError:...
+M4 gptq group params at block starts |   E   AssertionError: (2, 64, False)
+M4 gptq group params at block starts |   tests/test_baselines.py:125: AssertionError: (2, 64, False)
+M4 gptq group params at block starts |   E   AssertionError: block 32: 74.6419% of codes differ from the naive OBS
+M4 gptq group params at block starts |   tests/test_baselines.py:155: AssertionError: block 32: 74.6419% of codes differ from the naive OBS
+M5 llamacpp no Q/K un-permutation | PASSED tests/test_baselines.py::test_gguf_roundtrip_bf16_tiny_qwen3
+M5 llamacpp no Q/K un-permutation | FAILED tests/test_baselines.py::test_gguf_roundtrip_bf16_smollm2 - AssertionE...
+M5 llamacpp no Q/K un-permutation |   E   AssertionError: ['model.layers.0.self_attn.k_proj.weight', 'model.layers.0.self_attn.q_proj.weight', 'model.layers.1.self_attn.k_proj.weight', 'model.layers.1.self_attn.q_proj.weight', 'model.layers.10.self_attn.k_proj.weight']
+M5 llamacpp no Q/K un-permutation |   tests/test_baselines.py:360: AssertionError: ['model.layers.0.self_attn.k_proj.weight', 'model.layers.0.self_attn.q_proj.weight', 'model.layers.1.self_attn.k_proj.weight', 'model.layers.1.self_attn.q_proj.weight', 'model.layers.10.self_at
+M6 llamacpp bytes = n_elements * type_size | FAILED tests/test_baselines.py::test_gguf_quantize_bpw_and_load - AssertionEr...
+M6 llamacpp bytes = n_elements * type_size |   E   AssertionError: ('Q8_0', 'token_embd.weight')
+M6 llamacpp bytes = n_elements * type_size |   tests/test_baselines.py:428: AssertionError: ('Q8_0', 'token_embd.weight')
+M7 hqq fp16 rounding of scale/zero dropped | PASSED tests/test_baselines.py::test_hqq_error_decreases_with_bits
+M7 hqq fp16 rounding of scale/zero dropped | FAILED tests/test_baselines.py::test_hqq_decode_matches_counted_tensors - Ass...
+M7 hqq fp16 rounding of scale/zero dropped |   E   AssertionError: 2
+M7 hqq fp16 rounding of scale/zero dropped |   tests/test_baselines.py:223: AssertionError: 2
+M8 hqq nbits ignored (always 4) | FAILED tests/test_baselines.py::test_hqq_error_decreases_with_bits - Assertio...
+M8 hqq nbits ignored (always 4) | FAILED tests/test_baselines.py::test_hqq_decode_matches_counted_tensors - ass...
+M8 hqq nbits ignored (always 4) |   E   AssertionError: ('model.layers.0.self_attn.q_proj', [0.0008226053905673325, 0.0008226053905673325, 0.0008226053905673325, 0.0008226053905673325])
+M8 hqq nbits ignored (always 4) |   tests/test_baselines.py:211: AssertionError: ('model.layers.0.self_attn.q_proj', [0.0008226053905673325, 0.0008226053905673325, 0.0008226053905673325, 0.0008226053905673325])
+M8 hqq nbits ignored (always 4) |   E   assert 4.25 >= (8 + (32 / 128))
+M8 hqq nbits ignored (always 4) |   tests/test_baselines.py:226: assert 4.25 >= (8 + (32 / 128))
+M9 awq 1/s not folded back | PASSED tests/test_baselines.py::test_awq_alpha0_is_rtn
+M9 awq 1/s not folded back | PASSED tests/test_baselines.py::test_awq_best_not_worse_than_rtn
+M9 awq 1/s not folded back | FAILED tests/test_baselines.py::test_awq_fold_into_norm_same_function - Asser...
+M9 awq 1/s not folded back |   E   AssertionError: test needs a non-trivial scale
+M9 awq 1/s not folded back |   tests/test_baselines.py:256: AssertionError: test needs a non-trivial scale
+M10 awq scales s = a^alpha without normalisation and +1 offset | PASSED tests/test_baselines.py::test_awq_alpha0_is_rtn
+M10 awq scales s = a^alpha without normalisation and +1 offset | PASSED tests/test_baselines.py::test_awq_best_not_worse_than_rtn
+M11 rotate down_proj output side not rotated | FAILED tests/test_baselines.py::test_rotation_preserves_logits - AssertionErr...
+M11 rotate down_proj output side not rotated |   E   AssertionError: max |dlogit| 5.011e+01 (max |logit| 40.3)
+M11 rotate down_proj output side not rotated |   tests/test_baselines.py:309: AssertionError: max |dlogit| 5.011e+01 (max |logit| 40.3)
+M12 rotate norms not folded (weights kept, not multiplied) | FAILED tests/test_baselines.py::test_rotation_preserves_logits - AssertionErr...
+M12 rotate norms not folded (weights kept, not multiplied) |   E   AssertionError: max |dlogit| 4.874e+01 (max |logit| 40.3)
+M12 rotate norms not folded (weights kept, not multiplied) |   tests/test_baselines.py:309: AssertionError: max |dlogit| 4.874e+01 (max |logit| 40.3)
+M13 rotate v/o head rotation on v only | ERROR tests/test_baselines.py
+M13 rotate v/o head rotation on v only |   /usr/lib/python3.12/importlib/__init__.py:90: in import_module
+M13 rotate v/o head rotation on v only |   E     File "mpq/baselines/rotate.py", line 187
+M13 rotate v/o head rotation on v only |   E       out[k] = o.to(dtype)
+M13 rotate v/o head rotation on v only |   E       ^^^
+M13 rotate v/o head rotation on v only |   E   IndentationError: expected an indented block after 'if' statement on line 186
+M14 rotate_hessian without the 1/g scaling | FAILED tests/test_baselines.py::test_rotate_hessian_matches_recomputed - Asse...
+M14 rotate_hessian without the 1/g scaling |   E   AssertionError: Tensor-likes are not close!
+M14 rotate_hessian without the 1/g scaling |   tests/test_baselines.py:321: AssertionError: Tensor-likes are not close!
+MUT_EXIT 0

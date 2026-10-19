@@ -1,0 +1,12 @@
+...                                                                      [100%]
+==================================== PASSES ====================================
+____________________________ test_awq_alpha0_is_rtn ____________________________
+---------------------------- Captured stderr setup -----------------------------
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 406.13it/s]
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 66/272 [00:00<00:00, 650.50it/s]Loading weights:  49%|████▊     | 132/272 [00:00<00:00, 468.73it/s]Loading weights:  67%|██████▋   | 182/272 [00:00<00:00, 440.88it/s]Loading weights:  84%|████████▍ | 228/272 [00:00<00:00, 421.95it/s]Loading weights: 100%|█████████▉| 271/272 [00:00<00:00, 421.54it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 442.17it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (23653 > 8192). Running this sequence through the model will result in indexing errors
+=========================== short test summary info ============================
+PASSED tests/test_baselines.py::test_awq_alpha0_is_rtn
+PASSED tests/test_baselines.py::test_awq_best_not_worse_than_rtn
+PASSED tests/test_baselines.py::test_awq_fold_into_norm_same_function
+3 passed, 14 deselected in 91.28s (0:01:31)

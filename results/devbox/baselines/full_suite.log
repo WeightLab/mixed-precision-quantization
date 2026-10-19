@@ -1,0 +1,53 @@
+....s............                                                        [100%]
+==================================== PASSES ====================================
+_________________________ test_gptq_matches_naive_obs __________________________
+---------------------------- Captured stderr setup -----------------------------
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 446.71it/s]
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 64/272 [00:00<00:00, 619.06it/s]Loading weights:  46%|████▋     | 126/272 [00:00<00:00, 467.50it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 430.33it/s]Loading weights:  81%|████████  | 220/272 [00:00<00:00, 411.35it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 451.43it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (23653 > 8192). Running this sequence through the model will result in indexing errors
+_____________________ test_gguf_roundtrip_bf16_tiny_qwen3 ______________________
+----------------------------- Captured stderr call -----------------------------
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 522.82it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 19.29it/s]
+============================== slowest durations ===============================
+396.47s call     tests/test_baselines.py::test_gguf_quantize_bpw_and_load
+82.44s call     tests/test_baselines.py::test_gguf_roundtrip_bf16_tiny_qwen3
+76.24s setup    tests/test_baselines.py::test_gptq_matches_naive_obs
+62.12s call     tests/test_baselines.py::test_rotate_hessian_matches_recomputed
+56.44s call     tests/test_baselines.py::test_gptq_beats_rtn
+29.15s call     tests/test_baselines.py::test_quantize_rotated_rtn_runs
+26.13s call     tests/test_baselines.py::test_rotation_preserves_logits
+20.84s call     tests/test_baselines.py::test_awq_best_not_worse_than_rtn
+15.24s call     tests/test_baselines.py::test_gguf_roundtrip_bf16_smollm2
+4.89s call     tests/test_baselines.py::test_gptq_identity_hessian_is_rtn
+3.50s call     tests/test_baselines.py::test_gptq_matches_naive_obs
+3.28s call     tests/test_baselines.py::test_hqq_error_decreases_with_bits
+3.16s call     tests/test_baselines.py::test_gptq_quantize_all_and_assemble
+2.72s call     tests/test_baselines.py::test_awq_fold_into_norm_same_function
+2.24s call     tests/test_baselines.py::test_awq_alpha0_is_rtn
+2.21s setup    tests/test_baselines.py::test_rotation_preserves_logits
+1.00s teardown tests/test_baselines.py::test_gguf_quantize_bpw_and_load
+0.45s call     tests/test_baselines.py::test_hadamard_orders
+0.44s call     tests/test_baselines.py::test_hqq_decode_matches_counted_tensors
+
+(32 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED tests/test_baselines.py::test_gptq_identity_hessian_is_rtn
+PASSED tests/test_baselines.py::test_gptq_matches_naive_obs
+PASSED tests/test_baselines.py::test_gptq_beats_rtn
+PASSED tests/test_baselines.py::test_gptq_quantize_all_and_assemble
+PASSED tests/test_baselines.py::test_hqq_error_decreases_with_bits
+PASSED tests/test_baselines.py::test_hqq_decode_matches_counted_tensors
+PASSED tests/test_baselines.py::test_awq_alpha0_is_rtn
+PASSED tests/test_baselines.py::test_awq_best_not_worse_than_rtn
+PASSED tests/test_baselines.py::test_awq_fold_into_norm_same_function
+PASSED tests/test_baselines.py::test_hadamard_orders
+PASSED tests/test_baselines.py::test_rotation_preserves_logits
+PASSED tests/test_baselines.py::test_rotate_hessian_matches_recomputed
+PASSED tests/test_baselines.py::test_quantize_rotated_rtn_runs
+PASSED tests/test_baselines.py::test_gguf_roundtrip_bf16_smollm2
+PASSED tests/test_baselines.py::test_gguf_roundtrip_bf16_tiny_qwen3
+PASSED tests/test_baselines.py::test_gguf_quantize_bpw_and_load
+SKIPPED [1] tests/test_baselines.py:195: SKIP: GPTQModel not installed. gptqmodel 7.6.0 (PyPI sdist, checked 2026-10-19) pins numpy==2.2.6 and pulls torchao/maturin/datasets; installing it would downgrade numpy 2.5.4 in the shared venv. Ground truth used instead: test_gptq_matches_naive_obs (explicit OBS equations)
+16 passed, 1 skipped in 793.67s (0:13:13)
+SUITE_EXIT 0

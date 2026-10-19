@@ -1,0 +1,7 @@
+M9 awq 1/s not folded back | PASSED tests/test_baselines.py::test_awq_alpha0_is_rtn
+M9 awq 1/s not folded back | FAILED tests/test_baselines.py::test_awq_best_not_worse_than_rtn - AssertionE...
+M9 awq 1/s not folded back | FAILED tests/test_baselines.py::test_awq_fold_into_norm_same_function - Asser...
+M9 awq 1/s not folded back |   E   AssertionError: ('model.layers.0.self_attn.q_proj', 4376.772058691075, 4.507894740364311)
+M9 awq 1/s not folded back |   tests/test_baselines.py:253: AssertionError: ('model.layers.0.self_attn.q_proj', 4376.772058691075, 4.507894740364311)
+M9 awq 1/s not folded back |   E   AssertionError: test needs a non-trivial scale
+M9 awq 1/s not folded back |   tests/test_baselines.py:263: AssertionError: test needs a non-trivial scale

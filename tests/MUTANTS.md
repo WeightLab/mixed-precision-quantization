@@ -116,3 +116,47 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed
 before any real run; on a GPU the state dict is a copy and the bug could not occur.
+
+## Baselines: tests/test_baselines.py (mpq/baselines/), run 2026-10-19
+
+Each mutant is an exact string replacement in one source file (pattern matched once), the listed tests run in one
+pytest call, the file restored. Runner and logs are in the git-ignored `work/baselines_run/` (`run_mutants.py`,
+`mutants.log` M1-M8 and M11-M14, `mutants2.log` M10, M13, M15, `mutants3.log` M9); the M13 run in `mutants.log` was
+an invalid mutant (it left an empty `if`, IndentationError) and was redone in `mutants2.log`. The unmutated suite
+passes: 16 passed, 1 skipped (GPTQModel, see the skip message) in `full_suite.log`; the AWQ test strengthened after
+the first M9 run passes unmutated (`awq_clean.log`, 3 passed). SmolLM2-135M at 93efa2f, llama.cpp b11727 (8f97d82).
+
+| mutant | change | test | observed |
+|---|---|---|---|
+| M1 | `gptq`: `cholesky(Hinv, upper=True)` -> lower | test_gptq_matches_naive_obs | FAIL: 61.9% of codes differ from the explicit OBS |
+| | | test_gptq_beats_rtn | FAIL: GPTQ error equal to RTN's (e.g. layer 0 q_proj 2-bit 23.108 vs 23.108) |
+| | | test_gptq_identity_hessian_is_rtn | PASS (expected: with H = I the factor is diagonal) |
+| M2 | `gptq`: both error-feedback updates removed | test_gptq_matches_naive_obs | FAIL: 61.9% of codes differ |
+| | | test_gptq_beats_rtn | FAIL: GPTQ error equal to RTN's |
+| | | test_gptq_identity_hessian_is_rtn | PASS (expected, as M1) |
+| M3 | `gptq`: lazy batch update `W[:, i2:] -= Err1 @ Hinv[...]` removed | test_gptq_matches_naive_obs | FAIL: 60.0% of codes differ |
+| | | test_gptq_beats_rtn | FAIL: layer 0 o_proj 3-bit 0.1180 vs RTN 0.0735, 4-bit 0.01413 vs 0.01335 |
+| M4 | `gptq`: group parameters at block starts (`i == 0`) instead of group starts | test_gptq_identity_hessian_is_rtn | FAIL at (2 bits, g64, asym) |
+| | | test_gptq_matches_naive_obs | FAIL: block 32, 74.6% of codes differ |
+| M5 | `llamacpp`: Q/K un-permutation off | test_gguf_roundtrip_bf16_smollm2 | FAIL: every q_proj/k_proj differs |
+| | | test_gguf_roundtrip_bf16_tiny_qwen3 | PASS (expected: Qwen3 is not permuted) |
+| M15 | `llamacpp`: un-permutation forced on for every arch | test_gguf_roundtrip_bf16_tiny_qwen3 | FAIL: q_proj/k_proj of both layers differ |
+| | | test_gguf_roundtrip_bf16_smollm2 | PASS (expected) |
+| M6 | `llamacpp.tensor_types`: bytes = n_elements x type_size | test_gguf_quantize_bpw_and_load | FAIL: reader bytes != type bytes (Q8_0, token_embd) |
+| M7 | `hqq_wrap`: fp16 rounding of scale/zero dropped | test_hqq_decode_matches_counted_tensors | FAIL at 2 bits: decode of counted fp16 tensors != returned W |
+| | | test_hqq_error_decreases_with_bits | PASS (expected: not what it tests) |
+| M8 | `hqq_wrap`: nbits ignored (always 4) | test_hqq_error_decreases_with_bits | FAIL: same MSE 8.226e-4 at 2/3/4/8 bits |
+| | | test_hqq_decode_matches_counted_tensors | FAIL: 4.25 bpw < 8 + 32/128 |
+| M9 | `awq_scale.scaled_rtn`: `/ s` (fold-back) removed | test_awq_best_not_worse_than_rtn | FAIL: error at alpha 0.5 4376.8 vs RTN 4.508 (layer 0 q_proj) |
+| | | test_awq_fold_into_norm_same_function | FAIL: search falls back to alpha = 0 |
+| | | test_awq_alpha0_is_rtn | PASS (expected: s = 1) |
+| M10 | `awq_scale.scales`: exponent `alpha + 0.5` | test_awq_alpha0_is_rtn | FAIL: alpha = 0 result != RTN (layer 0 q_proj) |
+| | | test_awq_best_not_worse_than_rtn | FAIL: best 5.745 > RTN 4.508 |
+| M11 | `rotate`: down_proj output side not rotated | test_rotation_preserves_logits | FAIL: max abs logit change 50.1 (max abs logit 40.3) |
+| M12 | `rotate.fold_norms`: weights not multiplied by the norm weight | test_rotation_preserves_logits | FAIL: 48.7 |
+| M13 | `rotate`: per-head Hadamard applied to v_proj only (o_proj line replaced by `pass`) | test_rotation_preserves_logits | FAIL: 41.4 |
+| M14 | `rotate_hessian`: 1/g scaling skipped | test_rotate_hessian_matches_recomputed | FAIL: H not close to the H recomputed on the rotated model |
+
+A first version of test_awq_best_not_worse_than_rtn passed under M9 (the search then picks alpha = 0 and matches RTN);
+it now also requires the error at alpha = 0.5 within 3x RTN's and alpha > 0 with a gain on at least half of the
+tested matrices. The first M10 (`s + 1`) was equivalent at alpha = 0 (power-of-two scaling is exact) and was replaced.
