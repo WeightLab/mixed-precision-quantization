@@ -745,7 +745,13 @@ def _bpw_worker(args):
     return r
 
 
-def stage_bpw(S: Session, record_file: str = "s4_allocations.json", prefix: str = "s4/", out_name: str = "bpw.json"):
+def stage_bpw(
+    S: Session,
+    record_file: str = "s4_allocations.json",
+    prefix: str = "s4/",
+    out_name: str = "bpw.json",
+    uniform_bits=(2, 3, 4, 8),
+):
     """Container sizes of the uniform arms and of the allocations in ``record_file`` (keys starting with ``prefix``)."""
     from huggingface_hub import hf_hub_download
 
@@ -754,7 +760,7 @@ def stage_bpw(S: Session, record_file: str = "s4_allocations.json", prefix: str 
     else:
         f = hf_hub_download(S.a.model, "model.safetensors", revision=S.a.revision or KNOWN_REVISIONS.get(S.a.model))
     os.environ["MPQ_MODEL_FILE"] = f
-    jobs = {f"uniform{b}": uniform_plan(S.W.linears, b) for b in (2, 3, 4, 8)}
+    jobs = {f"uniform{b}": uniform_plan(S.W.linears, b) for b in uniform_bits}
     rec = json.loads((S.out / record_file).read_text()) if (S.out / record_file).exists() else {}
     for k, v in rec.items():
         if isinstance(v, dict) and "bits" in v and k.startswith(prefix) and "/units/" not in k:

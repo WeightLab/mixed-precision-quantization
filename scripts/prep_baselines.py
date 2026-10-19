@@ -86,6 +86,8 @@ def cmd_llamacpp(a):
         lc.convert_hf(md, bf16, "bf16", log=logf)
         log("converted", bf16)
     man = {"versions": lc.versions(), "model_dir_revision": a.revision or KNOWN_REVISIONS.get(a.model), "arms": {}}
+    if Path(a.manifest).exists():  # a later call adds arms to the same manifest
+        man["arms"] = json.loads(Path(a.manifest).read_text())["arms"]
     imat = None
     if a.imatrix:
         tok = AutoTokenizer.from_pretrained(md)
@@ -99,12 +101,16 @@ def cmd_llamacpp(a):
         man["imatrix"] = {"calib": a.calib, "n_seq": int(ids.shape[0]), "seq": int(ids.shape[1]), "ctx": a.seq}
         log("imatrix done", man["retokenize"])
     n_nonemb = None
-    jobs = [(t, None) for t in a.types_plain] + [(t, imat) for t in (a.types if imat else [])]
-    for qt, im in jobs:
-        arm = qt + ("-imat" if im else "")
+    jobs = [(t, None, False) for t in a.types_plain] + [(t, imat, False) for t in (a.types if imat else [])]
+    jobs += [(t, im, True) for t in a.types_pure for im in ([None, imat] if imat else [None])]
+    for qt, im, pure in jobs:
+        arm = qt + ("-imat" if im else "") + ("-pure" if pure else "")
         path = str(out / f"{arm}.gguf")
+        if arm in man["arms"] and Path(path).exists() and (out / arm / f"{EMB}.npy").exists():
+            log(arm, "already done")
+            continue
         if not Path(path).exists():
-            lc.quantize(bf16, path, qt, imatrix_path=im, threads=a.threads, log=logf)
+            lc.quantize(bf16, path, qt, imatrix_path=im, pure=pure, threads=a.threads, log=logf)
         sd = lc.load_state_dict(path, keys)
         if n_nonemb is None:
             n_nonemb = int(sum(sd[n + ".weight"].numel() for n in lin))
@@ -115,6 +121,7 @@ def cmd_llamacpp(a):
             "gguf": os.path.basename(path),
             "qtype": qt,
             "imatrix": bool(im),
+            "pure": pure,
             "bpw": b,
             "tensor_type_counts": _count_types(types),
             "dir": str(out / arm),
@@ -254,11 +261,14 @@ def main():
             p.add_argument("--no-imatrix", dest="imatrix", action="store_false")
             p.add_argument(
                 "--types",
-                nargs="+",
+                nargs="*",
                 default=["Q2_K", "Q3_K_S", "Q3_K_M", "Q3_K_L", "Q4_K_S", "Q4_K_M", "Q5_K_M", "IQ3_XXS", "IQ4_XS"],
                 help="quantized with the imatrix",
             )
-            p.add_argument("--types-plain", nargs="+", default=["Q3_K_M", "Q4_K_M"], help="quantized without it")
+            p.add_argument("--types-plain", nargs="*", default=["Q3_K_M", "Q4_K_M"], help="quantized without it")
+            p.add_argument(
+                "--types-pure", nargs="*", default=[], help="--pure (one type for every tensor), +/- imatrix"
+            )
         if name == "hessians":
             p.add_argument("--device", default="cuda")
             p.add_argument("--batch", type=int, default=4)
