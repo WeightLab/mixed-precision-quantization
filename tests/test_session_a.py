@@ -140,3 +140,17 @@ def test_cost_table_measured_and_extrapolated(bg):
     else:
         assert C[0, tiers.index(3)] == 0.0
         assert C[0, tiers.index(8)] == pytest.approx(-0.4)
+
+
+def test_cache_bounded_and_exact():
+    ref, _ = tiny_pair()
+    sd = {k: v.detach().clone() for k, v in ref.state_dict().items()}
+    lin = [n.removesuffix(".weight") for n in sd if n.split(".")[-2] in sa.LINEAR_SUFFIXES and n.endswith(".weight")]
+    one = sa._W  # noqa: F841  (module global is replaced below)
+    W = sa.Weights(sd, lin, workers=1, cache_gb=3 * 64 * 32 * 4 / 2**30)  # room for about 3 small matrices
+    got = W.ensure([(n, b) for b in (2, 4) for n in lin])
+    assert W.cache_bytes <= W.cache_max
+    for (n, b), t in got.items():
+        np.testing.assert_array_equal(t.numpy(), sa.quant.rtn(sa._W[n], b, 128))
+    again = W.ensure([(lin[0], 2)])[(lin[0], 2)]  # evicted earlier: recomputed, same values
+    np.testing.assert_array_equal(again.numpy(), got[(lin[0], 2)].numpy())

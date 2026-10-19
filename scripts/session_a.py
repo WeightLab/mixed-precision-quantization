@@ -33,6 +33,7 @@ import platform
 import subprocess
 import sys
 import time
+from collections import OrderedDict
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -68,55 +69,79 @@ def _q_worker(args):
 
 
 class Weights:
-    """Original weights, a cache of uniform RTN versions, and a process pool for mapped plans."""
+    """Original weights, an LRU cache of uniform RTN versions (bounded in bytes: rented containers may cap host RAM
+    well below the advertised size), and a process pool for quantizing many matrices at once."""
 
-    def __init__(self, sd: dict, linears: list[str], workers: int):
+    def __init__(self, sd: dict, linears: list[str], workers: int, cache_gb: float = 4.0):
         global _W
         self.linears = linears
         # copy: on a CPU device the state dict aliases the parameters, which the test copy overwrites
         _W = {n: sd[n + ".weight"].float().numpy().copy() for n in [*linears, EMB]}
         self.n = {n: int(_W[n].size) for n in _W}
-        self.cache: dict[tuple[str, int], torch.Tensor] = {}
+        self.cache: OrderedDict[tuple[str, int], torch.Tensor] = OrderedDict()
+        self.cache_bytes = 0
+        self.cache_max = int(cache_gb * 2**30)
         self.pool = get_context("fork").Pool(workers) if workers > 1 else None
 
     def quantize_many(self, items: list[tuple[str, dict]]) -> dict[str, np.ndarray]:
-        if self.pool is None:
+        if self.pool is None or len(items) == 1:
             return dict(map(_q_worker, items))
         return dict(self.pool.imap_unordered(_q_worker, items, chunksize=1))
 
+    def _put(self, key, t: torch.Tensor):
+        self.cache[key] = t
+        self.cache_bytes += t.numel() * 4
+        while self.cache_bytes > self.cache_max and len(self.cache) > 1:
+            _k, old = self.cache.popitem(last=False)
+            self.cache_bytes -= old.numel() * 4
+
+    def ensure(self, pairs) -> dict:
+        """{(name, bits): tensor} for every pair; misses are quantized together in the pool."""
+        out, todo = {}, []
+        for n, b in pairs:
+            if b == 16:
+                out[(n, b)] = torch.from_numpy(_W[n])
+            elif (n, b) in self.cache:
+                self.cache.move_to_end((n, b))
+                out[(n, b)] = self.cache[(n, b)]
+            else:
+                todo.append((n, b))
+        if todo:
+            t = time.time()
+            for b in sorted({b for _, b in todo}):
+                items = [(n, {"bits": b, "group": 128}) for n, bb in todo if bb == b]
+                for n, w in self.quantize_many(items).items():
+                    out[(n, b)] = torch.from_numpy(w)
+                    self._put((n, b), out[(n, b)])
+            if len(todo) > 10:
+                log(
+                    f"RTN: {len(todo)} matrices quantized in {time.time() - t:.1f} s (cache {self.cache_bytes / 2**30:.2f} GiB)"
+                )
+        return out
+
     def uniform(self, name: str, bits: int) -> torch.Tensor:
-        if bits == 16:
-            return torch.from_numpy(_W[name])
-        if (name, bits) not in self.cache:
-            self.fill([bits], [name])
-        return self.cache[(name, bits)]
+        return self.ensure([(name, bits)])[(name, bits)]
 
     def fill(self, bits_list, names=None):
+        """Prefill only what fits in the cache (the rest is quantized on demand)."""
         names = names or [*self.linears, EMB]
-        todo = [
-            (n, {"bits": b, "group": 128}) for b in bits_list for n in names if (n, b) not in self.cache and b != 16
-        ]
-        if not todo:
-            return
-        t = time.time()
-        # one pass per width so the keys stay unambiguous
-        for b in bits_list:
-            items = [(n, s) for n, s in todo if s["bits"] == b]
-            for n, w in self.quantize_many(items).items():
-                self.cache[(n, b)] = torch.from_numpy(w)
-        log(f"RTN cache filled for bits {bits_list}: {len(todo)} matrices in {time.time() - t:.1f} s")
+        per = sum(self.n[n] for n in names) * 4
+        keep = [b for b in bits_list if b != 16][: max(1, self.cache_max // max(per, 1))]
+        self.ensure([(n, b) for b in keep for n in names])
 
     def resolve(self, plan: dict) -> dict[str, tuple]:
         """plan {name: spec} -> {name: (key, tensor)}; uniform specs come from the cache, mapped specs are quantized."""
-        out, mapped = {}, []
+        out, mapped, uni = {}, [], []
         for name, spec in plan.items():
             if spec.get("maps"):
                 mapped.append((name, spec))
             elif spec.get("m4"):
                 out[name] = (("m4",), m4_round(torch.from_numpy(_W[name])))
             else:
-                b = int(spec["bits"])
-                out[name] = ((b,), self.uniform(name, b))
+                uni.append((name, int(spec["bits"])))
+        got = self.ensure(uni)
+        for name, b in uni:
+            out[name] = ((b,), got[(name, b)])
         if mapped:
             for n, w in self.quantize_many(mapped).items():
                 out[n] = (("map", id(plan)), torch.from_numpy(w))
@@ -272,7 +297,7 @@ class Session:
         ]
         if args.limit_matrices:
             linears = linears[: args.limit_matrices]
-        self.W = Weights(sd, linears, args.workers)
+        self.W = Weights(sd, linears, args.workers, args.cache_gb)
         self.q = TestModel(self.qm, self.W, self.dev)
         self.cfg = self.ref.config
         self.sets = self._load_sets()
@@ -776,6 +801,7 @@ def main():
     ap.add_argument("--stages", default="s0,s1,s2,s5,s4,s3,bpw")
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 1))
+    ap.add_argument("--cache-gb", type=float, default=4.0, help="host RAM for cached RTN versions")
     ap.add_argument("--probe-seqs", type=int, default=16)
     ap.add_argument("--eval-seqs", type=int, default=128)
     ap.add_argument("--e3-seqs", type=int, default=64)
