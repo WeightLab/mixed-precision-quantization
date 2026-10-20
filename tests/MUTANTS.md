@@ -161,3 +161,25 @@ the first M9 run passes unmutated (`awq_clean.log`, 3 passed). SmolLM2-135M at 9
 A first version of test_awq_best_not_worse_than_rtn passed under M9 (the search then picks alpha = 0 and matches RTN);
 it now also requires the error at alpha = 0.5 within 3x RTN's and alpha > 0 with a gain on at least half of the
 tested matrices. The first M10 (`s + 1`) was equivalent at alpha = 0 (power-of-two scaling is exact) and was replaced.
+
+## Adapter study: tests/test_lowmem.py, tests/test_adapter.py (mpq/lowmem.py, mpq/adapter.py), run 2026-10-20
+
+Runner `results/devbox/adapter/mutants_run.py`, output `mutants_run.log`; each mutant applied alone, the named test run
+with `pytest -x`, the source restored. First pass: 9 of 10 failed their test; L3 (KL(Q‖P) instead of KL(P‖Q) in
+`evaluate_store`) **passed**, because at the test's perturbation (noise scale 1) the tiny model's KL is in the
+second-order regime and the two directions agree to 5 digits (0.00755 both). The test now perturbs at scale 3, checks
+that the two directions differ by more than 2% (0.0248 vs 0.0240) and requires agreement with `mpq.eval.evaluate`
+within 0.5%; L3 then fails (|0.02398 − 0.02475| = 7.6e-4 > 1.3e-4). The restored modules pass (10 tests).
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| L1 | `log_probs_chunked`: logsumexp subtraction dropped | test_chunked_log_probs_match_full | log-probs ≈ +0.2 instead of ≈ −5.5 |
+| L2 | `logit_chunks` result written at columns 0..rows (chunk offset dropped) | test_chunked_log_probs_match_full | values −3.7e19 in the overwritten columns |
+| L3 | `evaluate_store`: KL(Q‖P) | test_store_evaluation_matches_mpq_eval | passed at scale 1 (see above); fails after the change: 7.6e-4 > tolerance |
+| L4 | `evaluate_store`: sha256 check removed | test_store_rejects_other_ids | DID NOT RAISE ValueError |
+| L5 | `Embedding8`: 4-bit codes | test_embedding8_matches_rtn8 | rows differ from `quant.rtn(w, 8, 128)` |
+| A1 | `fit`: B not multiplied by L⁻¹ | test_weighted_fit_is_optimal | residual ≠ Σ dropped S² |
+| A2 | `fit`: solve with L instead of Lᵀ | test_weighted_fit_is_optimal | residual ≠ Σ dropped S² |
+| A3 | `damped_cholesky`: damping 1e-12 instead of 1% of mean diag | test_weighted_fit_is_optimal | residual ≠ Σ dropped S² (compared under H + damp I) |
+| A4 | `captured_fraction` uses S instead of S² | test_captured_fraction_matches_residual | fraction 0.164 vs residual-based value |
+| A5 | `adapter_bits`: 8 bits per value | test_adapter_bits | 524288 ≠ 16·16·4096 |

@@ -6,3 +6,5 @@ work/
 results/**/proxies/**/H/
 results/**/proxies/**/H_bg3/
 results/**/proxies/**/H_*/
+results/**/adapter/**/ref_*/
+results/**/adapter/**/fits/**/*.npz

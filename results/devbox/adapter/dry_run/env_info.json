@@ -1,0 +1,23 @@
+{
+ "runs": [
+  {
+   "date": "2026-10-20T08:24:45+00:00",
+   "git_commit": "938c63de1c6139c4615c0a7961339628ef454b75-dirty",
+   "command": "scripts/adapter_study.py --out results/devbox/adapter/dry_run --probe-seqs 1 --limit-matrices 2 --stages ref,fit,eval --arms u4,b4/w/r16,b3/alt16/r16 --verbose",
+   "machine": "devbox",
+   "cpu": "x86_64",
+   "cores": 4,
+   "threads": 4,
+   "python": "3.12.3",
+   "torch": "2.14.1+cpu",
+   "transformers": "5.17.0",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "model": "Qwen/Qwen3-0.6B-Base",
+   "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+   "hessians": "results/devbox/proxies/qwen3-0.6b-base/H",
+   "hessians_sha256_file": "results/devbox/proxies/qwen3-0.6b-base/H_sha256.txt",
+   "mem_total_kb": "3697896"
+  }
+ ]
+}

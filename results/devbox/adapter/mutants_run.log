@@ -1,0 +1,53 @@
+L1 (mpq/lowmem.py: 'lp -= torch.logsumexp(lp, dim=-1, keepdim=True)\n            ' -> 'yield p0, p1, lp') tests/test_lowmem.py::test_chunked_log_probs_match_full
+    E            +  where False = <built-in method allclose of type object at 0x749dc83e1300>(tensor([[ 0.2125,  0.1383,  0.2136,  ..., -0.2415,  0.0772,  0.1648],\n        [ 0.1163,  0.0504,  0.1673,  ..., -0.149...1561, -0.1308,  ...,  0.1620, -0.1902,  0.0447],\n        [ 0.2119, -0.1494, -0.0242,  ..., -0.2131,  0.1192, -0.1894]]), tensor([[-5.5082, -5.5824, -5.5071,  ..., -5.9622, -5.6435, -5.5559],\n        [-5.5951, -5.6609, -5.5440,  ..., -5.860...5668, -5.8536,  ..., -5.5609, -5.9131, -5.6782],\n        [-5.5084, -5.8697, -5.7445,  ..., -5.9334, -5.6012, -5.9097]]), atol=0.0002, rtol=0)
+    E            +    where <built-in method allclose of type object at 0x749dc83e1300> = torch.allclose
+    FAILED tests/test_lowmem.py::test_chunked_log_probs_match_full - AssertionErr...
+    1 failed in 20.77s
+L2 (mpq/lowmem.py: 'lp[:, r0:r1] = lg' -> 'lp[:, 0 : r1 - r0] = lg') tests/test_lowmem.py::test_chunked_log_probs_match_full
+    E            +  where False = <built-in method allclose of type object at 0x7727513e1300>(tensor([[-5.8355e+00, -5.6685e+00, -5.9032e+00,  ..., -5.6248e+00,\n         -5.6443e+00, -5.5460e+00],\n        [-5.811..., -3.6983e+19],\n        [-3.6979e+19, -3.6979e+19, -3.6979e+19,  ..., -3.6979e+19,\n         -3.6979e+19, -3.6979e+19]]), tensor([[-5.5082, -5.5824, -5.5071,  ..., -5.9622, -5.6435, -5.5559],\n        [-5.5951, -5.6609, -5.5440,  ..., -5.860...5668, -5.8536,  ..., -5.5609, -5.9131, -5.6782],\n        [-5.5084, -5.8697, -5.7445,  ..., -5.9334, -5.6012, -5.9097]]), atol=0.0002, rtol=0)
+    E            +    where <built-in method allclose of type object at 0x7727513e1300> = torch.allclose
+    FAILED tests/test_lowmem.py::test_chunked_log_probs_match_full - AssertionErr...
+    1 failed in 19.36s
+L3 (mpq/lowmem.py: 'kl[p0:p1] = (lp.exp() * (lp - lq)).sum(-1).double().numpy()' -> 'kl[p0:p1] = (lq.exp() * (lq - lp)).sum(-') tests/test_lowmem.py::test_store_evaluation_matches_mpq_eval
+    1 passed in 18.97s
+L4 (mpq/lowmem.py: 'if meta["seq_sha256"][i] != ids_sha256(ids[i]):\n            ' -> 'if False:\n            raise') tests/test_lowmem.py::test_store_rejects_other_ids
+    E       Failed: DID NOT RAISE ValueError
+    FAILED tests/test_lowmem.py::test_store_rejects_other_ids - Failed: DID NOT R...
+    1 failed in 20.03s
+L5 (mpq/lowmem.py: 'q = quant.quantize(w_bf16[r0:r1].float().numpy(), 8, group)' -> 'q = quant.quantize(w_bf16[r0:r1].float()') tests/test_lowmem.py::test_embedding8_matches_rtn8
+    E        +        where tensor([[ 0.0346,  0.0138, -0.0346,  ...,  0.0065, -0.0194,  0.0129],\n        [ 0.0064,  0.0320, -0.0128,  ...,  0.026...0355, -0.0295,  ...,  0.0290,  0.0362, -0.0072],\n        [ 0.0000,  0.0121, -0.0061,  ...,  0.0246, -0.0246,  0.0164]]) = row_range(0, 1000)
+    E        +          where row_range = <mpq.lowmem.Embedding8 object at 0x71d1ba9ca0f0>.row_range
+    FAILED tests/test_lowmem.py::test_embedding8_matches_rtn8 - assert False
+    1 failed in 4.25s
+A1 (mpq/adapter.py: 'Bt = linalg.solve_triangular(L.T, Bt, lower=False)' -> 'pass') tests/test_adapter.py::test_weighted_fit_is_optimal
+    E        +    and   np.float64(0.0063614098358669895) = <built-in method sum of numpy.ndarray object at 0x7e8eccecee50>()
+    E        +      where <built-in method sum of numpy.ndarray object at 0x7e8eccecee50> = (array([0.03521128, 0.03431992, 0.03052093, 0.02648915, 0.01919673,\n       0.01862845, 0.01741732, 0.01651967, 0.014958...0440306, 0.00381353,\n       0.00338099, 0.00325547, 0.00296816, 0.00265701, 0.00244759,\n       0.00145629, 0.00126757]) ** 2).sum
+    FAILED tests/test_adapter.py::test_weighted_fit_is_optimal - assert np.False_
+    1 failed in 5.35s
+A2 (mpq/adapter.py: 'Bt = linalg.solve_triangular(L.T, Bt, lower=False)' -> 'Bt = linalg.solve_triangular(L, Bt, lowe') tests/test_adapter.py::test_weighted_fit_is_optimal
+    E        +    and   np.float64(0.0063614098358669895) = <built-in method sum of numpy.ndarray object at 0x7310be2badf0>()
+    E        +      where <built-in method sum of numpy.ndarray object at 0x7310be2badf0> = (array([0.03521128, 0.03431992, 0.03052093, 0.02648915, 0.01919673,\n       0.01862845, 0.01741732, 0.01651967, 0.014958...0440306, 0.00381353,\n       0.00338099, 0.00325547, 0.00296816, 0.00265701, 0.00244759,\n       0.00145629, 0.00126757]) ** 2).sum
+    FAILED tests/test_adapter.py::test_weighted_fit_is_optimal - assert np.False_
+    1 failed in 5.07s
+A3 (mpq/adapter.py: 'L = linalg.cholesky(H + damp * np.eye(H.shape[0]), lower=Tru' -> 'L = linalg.cholesky(H + 1e-12 * np.eye(H') tests/test_adapter.py::test_weighted_fit_is_optimal
+    E        +    and   np.float64(0.006188723206629421) = <built-in method sum of numpy.ndarray object at 0x7d202d5cedf0>()
+    E        +      where <built-in method sum of numpy.ndarray object at 0x7d202d5cedf0> = (array([0.03506435, 0.03415741, 0.03037691, 0.02628831, 0.01901445,\n       0.01834919, 0.01717533, 0.01616368, 0.014710...0385464, 0.0032279 ,\n       0.00288375, 0.00269351, 0.00230075, 0.00194514, 0.00169934,\n       0.00113454, 0.00085386]) ** 2).sum
+    FAILED tests/test_adapter.py::test_weighted_fit_is_optimal - assert np.False_
+    1 failed in 5.97s
+A4 (mpq/adapter.py: 's2 = self.singular**2' -> 's2 = self.singular') tests/test_adapter.py::test_captured_fraction_matches_residual
+    E            +    and   0.16358632807130497 = captured_fraction(1)
+    E            +      where captured_fraction = Fit(A=array([[-9.91173238e-02,  2.87602574e-01,  7.46066868e-01,\n         5.92873991e-01,  7.77617991e-02,  4.41235095... 0.19358713, 0.17642759, 0.07407389, 0.04601927]), total_weighted_error=137.49322115925378, damp=0.0016048862496758388).captured_fraction
+    FAILED tests/test_adapter.py::test_captured_fraction_matches_residual - asser...
+    1 failed in 5.20s
+A5 (mpq/adapter.py: 'return 16 * r * (out_f + in_f)' -> 'return 8 * r * (out_f + in_f)') tests/test_adapter.py::test_adapter_bits
+    E        +  where 524288 = <function adapter_bits at 0x78c833bbe700>((3072, 1024), 16)
+    E        +    where <function adapter_bits at 0x78c833bbe700> = adapter.adapter_bits
+    FAILED tests/test_adapter.py::test_adapter_bits - assert 524288 == ((16 * 16)...
+    1 failed in 4.90s
+restored: 10 passed in 20.09s
+
+L3 rerun after strengthening test_store_evaluation_matches_mpq_eval (perturbation scale 3, tolerance 0.5%): tests/test_lowmem.py::test_store_evaluation_matches_mpq_eval
+    E       assert 0.0007620067025224386 < ((0.005 * 0.02474668980217897) + 1e-05)
+    E        +  where 0.0007620067025224386 = abs((0.023984683099656533 - 0.02474668980217897))
+    FAILED tests/test_lowmem.py::test_store_evaluation_matches_mpq_eval - assert ...
+    1 failed in 46.07s

@@ -1,0 +1,40 @@
+[08:24:45 +      5s] start: scripts/adapter_study.py --out results/devbox/adapter/dry_run --probe-seqs 1 --limit-matrices 2 --stages ref,fit,eval --arms u4,b4/w/r16,b3/alt16/r16 --verbose @ 938c63de1c6139c4615c0a7961339628ef454b75-dirty
+[08:24:45 +      5s] === stage ref
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  35%|███▍      | 107/310 [00:00<00:00, 1069.45it/s]Loading weights:  86%|████████▌ | 267/310 [00:00<00:00, 1365.21it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1392.76it/s]
+[08:25:02 +     22s] model loaded (196 linears), threads 4, peak RSS 2579 MB
+[08:26:06 +     86s] ref seq 0/1: 63.5 s
+[08:26:06 +     86s] ref C1p: (1, 512) in 64 s, peak RSS 2579 MB
+[08:27:21 +    161s] ref seq 0/1: 75.1 s
+[08:27:21 +    161s] ref C2: (1, 512) in 75 s, peak RSS 2579 MB
+[08:27:22 +    162s] === stage fit
+[08:27:49 +    189s] fit b4/w model.layers.0.self_attn.q_proj: captured {'8': 0.5210462140666062, '16': 0.5978568723830544, '32': 0.6752102386941484, '64': 0.7473217404043065} (26.31 s)
+[08:28:01 +    201s] fit b4/w model.layers.0.self_attn.k_proj: captured {'8': 0.522319888308145, '16': 0.6019510898276463, '32': 0.6817016972751347, '64': 0.7606493440561708} (12.08 s)
+[08:28:01 +    201s] fit b4/w: 2 matrices, peak RSS 2579 MB
+[08:28:26 +    226s] fit b3/w model.layers.0.self_attn.q_proj: captured {'8': 0.514548798014232, '16': 0.5935545891601434, '32': 0.6696586159685032, '64': 0.7425997004459322} (25.62 s)
+[08:28:39 +    238s] fit b3/w model.layers.0.self_attn.k_proj: captured {'8': 0.5054620189800807, '16': 0.5912524518030411, '32': 0.6729591523020055, '64': 0.7536100084786612} (12.2 s)
+[08:28:39 +    238s] fit b3/w: 2 matrices, peak RSS 2579 MB
+[08:28:44 +    244s] fit b4/plain model.layers.0.self_attn.q_proj: captured {'8': 0.05862297765919288, '16': 0.09523569516261786, '32': 0.15020864859870672, '64': 0.23439264506955507} (5.65 s)
+[08:28:47 +    247s] fit b4/plain model.layers.0.self_attn.k_proj: captured {'8': 0.08050634001143794, '16': 0.12505467869627043, '32': 0.19236333768516092, '64': 0.2922417474290416} (3.28 s)
+[08:28:47 +    247s] fit b4/plain: 2 matrices, peak RSS 2579 MB
+[08:28:52 +    252s] fit b3/plain model.layers.0.self_attn.q_proj: captured {'8': 0.0609480842589072, '16': 0.09630122727551317, '32': 0.15090344186244853, '64': 0.23534500786672552} (4.69 s)
+[08:28:55 +    255s] fit b3/plain model.layers.0.self_attn.k_proj: captured {'8': 0.07995265490543332, '16': 0.12508691710236375, '32': 0.19184378605772112, '64': 0.29225262839926985} (3.03 s)
+[08:28:55 +    255s] fit b3/plain: 2 matrices, peak RSS 2579 MB
+[08:29:35 +    295s] fit b4/alt16 model.layers.0.self_attn.q_proj: captured {'8': 0.7049365125955968, '16': 0.8557698634390465} (39.43 s)
+[08:30:04 +    324s] fit b4/alt16 model.layers.0.self_attn.k_proj: captured {'8': 0.7109840315759378, '16': 0.8555685533713628} (29.54 s)
+[08:30:04 +    324s] fit b4/alt16: 2 matrices, peak RSS 2579 MB
+[08:30:41 +    361s] fit b3/alt16 model.layers.0.self_attn.q_proj: captured {'8': 0.7052577019625028, '16': 0.854351378129119} (36.97 s)
+[08:31:03 +    383s] fit b3/alt16 model.layers.0.self_attn.k_proj: captured {'8': 0.7061712487692071, '16': 0.8549436588238095} (21.76 s)
+[08:31:03 +    383s] fit b3/alt16: 2 matrices, peak RSS 2579 MB
+[08:31:03 +    383s] === stage eval
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 79/310 [00:00<00:00, 782.96it/s]Loading weights:  51%|█████     | 158/310 [00:00<00:00, 552.44it/s]Loading weights:  70%|███████   | 218/310 [00:00<00:00, 495.45it/s]Loading weights:  87%|████████▋ | 270/310 [00:00<00:00, 479.53it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 513.69it/s]
+[08:31:25 +    405s] model loaded, embedding RTN8, threads 4, peak RSS 2871 MB
+[08:32:30 +    470s]   seq 0/1: KL 0.00068551 (64.8 s)
+[08:33:46 +    546s]   seq 0/1: KL 0.00142451 (76.3 s)
+[08:33:46 +    546s] u4: C1p KL 0.00068551, C2 KL 0.00142451 bpw 4.1562 (141.6 s)
+[08:35:03 +    623s]   seq 0/1: KL 0.000428787 (76.2 s)
+[08:36:06 +    686s]   seq 0/1: KL 0.00118614 (62.6 s)
+[08:36:06 +    686s] b4/w/r16: C1p KL 0.000428787, C2 KL 0.00118614 bpw 4.5729 (139.2 s)
+[08:37:04 +    744s]   seq 0/1: KL 0.005495 (58.6 s)
+[08:38:02 +    802s]   seq 0/1: KL 0.009876 (57.9 s)
+[08:38:02 +    802s] b3/alt16/r16: C1p KL 0.005495, C2 KL 0.009876 bpw 3.5651 (116.8 s)
+[08:38:02 +    802s] ALL DONE
