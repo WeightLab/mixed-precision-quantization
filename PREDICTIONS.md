@@ -137,3 +137,26 @@ Ratios E1 / E2 unless stated; "miss" is any part of the prediction outside its r
 | b8: units B₄ {5,4,3} ≤ 0.85 | 0.922 / 0.778 | **miss** on E1 |
 | b8: GPTQ allocation / GPTQ uniform 0.85–1.00 | B₄ 0.967 / 0.828; B₃ 1.066 / 0.906 | **miss** (E2 below at B₄, E1 above at B₃) |
 | b8: every sensitivity arm below both random controls | 3 of 3 groups, E1, E2 and E3 | holds |
+
+## Adapter study predictions (written 2026-10-20 before the run; committed on their own; protocol `research/ADAPTER_PROTOCOL.md`)
+Qwen3-0.6B-Base, RTN g128 at 3/4 bits + low-rank fp16 adapter per matrix fitted on the C1 Hessians; KL on the probe
+sets C1p[:16], C2[:16] against the BF16 reference (fp16 store, CPU dev box). "Ratio" = KL(arm) / KL(uniform of the
+same bits, this run), both probe sets unless stated. Uniform curve for same-bpw comparisons: probe values of
+sessions A/B, log-linear in bpw.
+- **A1 captured weighted error.** Median over the 196 matrices of the share of tr(E H' Eᵀ) removed by the weighted
+  adapter: r 8 / 16 / 32 / 64 = 4–10% / 8–18% / 15–30% / 25–45% at 4 bits; at 3 bits within 1.3× of the 4-bit
+  values (the RTN error is close to white in both). The plain (H = I) rank-16 fit, scored on the weighted error,
+  captures 0.5–0.8 of what the weighted fit captures.
+- **A2 KL reduction.** Ratio at 4 bits: r 8 / 16 / 32 / 64 = 0.85–0.97 / 0.72–0.92 / 0.55–0.85 / 0.40–0.75. Same
+  ranges at 3 bits. The KL reduction tracks the captured fraction: 1 − ratio within 0.5–1.5 × the median captured
+  fraction.
+- **A3 against the uniform curve at equal bpw (the main question).** The adapter loses: KL(arm) / KL(uniform at the
+  same bpw) = 1.2–2.0 at r 16 (+0.367 bpw, where the uniform curve falls by about 4^−0.367 = 0.60) and 1.5–3.0 at
+  r 64 (+1.47 bpw). No adapter arm beats the uniform curve; none beats the B₄ allocation at its size either.
+- **A4 plain vs weighted.** KL(plain r16) / KL(w r16) = 1.05–1.30 (plain reduces less).
+- **A5 alternating.** KL(alt16) / KL(w r16) = 0.85–1.00; final weighted error 0.85–0.98 of the single fit's.
+- **A6 fp16 rounding of A, B** changes the weighted error by less than 2% of the RTN error on every matrix; no overflow.
+- **A7 cross-machine base.** u4 and u3 here within 1% (relative) of `s1/uniform4@probe` / `s1/uniform3@probe` of
+  session A on each set (different CPU/GPU kernels, fp16 store floor).
+- **A8 cost.** Fit 5–40 s per matrix (SVD of up to 1024 × 3072 on this CPU); one arm 24–32 minutes; no stage exceeds
+  2.6 GB RSS.
