@@ -1,0 +1,15 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 2316.27it/s]
+[19:41:21 +     21s] converted work/b_llama/model-bf16.gguf
+[19:44:44 +    225s] imatrix done {'n_orig': 65536, 'n_llama': 65536, 'prefix_match': 65536}
+[19:45:22 +    262s] Q3_K_M {'bpw_nonemb': 3.879166666666667, 'bpw_total': 5.16475785115448}
+[19:46:08 +    308s] Q4_K_M {'bpw_nonemb': 4.779761904761905, 'bpw_total': 5.8301784119021445}
+[19:47:06 +    366s] Q2_K-imat {'bpw_nonemb': 2.954761904761905, 'bpw_total': 4.481748213304013}
+[19:47:47 +    407s] Q3_K_S-imat {'bpw_nonemb': 3.4422619047619047, 'bpw_total': 4.84194612424409}
+[19:48:28 +    448s] Q3_K_M-imat {'bpw_nonemb': 3.879166666666667, 'bpw_total': 5.164760857614073}
+[19:49:12 +    492s] Q3_K_L-imat {'bpw_nonemb': 4.267261904761905, 'bpw_total': 5.451511819681143}
+[19:49:56 +    536s] Q4_K_S-imat {'bpw_nonemb': 4.535714285714286, 'bpw_total': 5.6498625618471685}
+[19:50:43 +    583s] Q4_K_M-imat {'bpw_nonemb': 4.779761904761905, 'bpw_total': 5.830181418361737}
+[19:51:52 +    652s] Q5_K_M-imat {'bpw_nonemb': 5.646428571428571, 'bpw_total': 6.470533260032985}
+[19:53:02 +    722s] IQ3_XXS-imat {'bpw_nonemb': 3.017261904761905, 'bpw_total': 4.527927432655305}
+[19:53:57 +    777s] IQ4_XS-imat {'bpw_nonemb': 4.254761904761905, 'bpw_total': 5.442275975810885}
+EXIT 0

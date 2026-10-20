@@ -1,0 +1,5318 @@
+{
+ "group": 128,
+ "sym": false,
+ "block": 128,
+ "damp": 0.01,
+ "act_order": false,
+ "bits": [
+  2,
+  3,
+  4,
+  6,
+  8
+ ],
+ "matrices": {
+  "model.layers.0.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 3.8158632649769872,
+    "rtn_proxy_error": 11.61899306098441,
+    "seconds": 0.46
+   },
+   "b3": {
+    "proxy_error": 0.646333139829351,
+    "rtn_proxy_error": 2.222721808812602,
+    "seconds": 0.44
+   },
+   "b4": {
+    "proxy_error": 0.13842665195080078,
+    "rtn_proxy_error": 0.4988225091879442,
+    "seconds": 0.46
+   },
+   "b6": {
+    "proxy_error": 0.0078136576564502,
+    "rtn_proxy_error": 0.027738970831483266,
+    "seconds": 0.48
+   },
+   "b8": {
+    "proxy_error": 0.0004768976248381608,
+    "rtn_proxy_error": 0.0016800114924932347,
+    "seconds": 0.64
+   }
+  },
+  "model.layers.1.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 1.2664613842898724,
+    "rtn_proxy_error": 3.9155386157332215,
+    "seconds": 0.41
+   },
+   "b3": {
+    "proxy_error": 0.20680577292829463,
+    "rtn_proxy_error": 0.7446905421594345,
+    "seconds": 0.48
+   },
+   "b4": {
+    "proxy_error": 0.04396923651098349,
+    "rtn_proxy_error": 0.16490478739183134,
+    "seconds": 0.54
+   },
+   "b6": {
+    "proxy_error": 0.002482371759508193,
+    "rtn_proxy_error": 0.009425913718619278,
+    "seconds": 0.57
+   },
+   "b8": {
+    "proxy_error": 0.00015145415259880233,
+    "rtn_proxy_error": 0.0005779694458462065,
+    "seconds": 0.61
+   }
+  },
+  "model.layers.0.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 2.849552484865539,
+    "rtn_proxy_error": 7.131734961367081,
+    "seconds": 0.42
+   },
+   "b3": {
+    "proxy_error": 0.49708803050698863,
+    "rtn_proxy_error": 1.5435541116021096,
+    "seconds": 0.46
+   },
+   "b4": {
+    "proxy_error": 0.10706045252512637,
+    "rtn_proxy_error": 0.35333885094375916,
+    "seconds": 0.6
+   },
+   "b6": {
+    "proxy_error": 0.006040700740673796,
+    "rtn_proxy_error": 0.019983780365390186,
+    "seconds": 0.6
+   },
+   "b8": {
+    "proxy_error": 0.0003683442903221237,
+    "rtn_proxy_error": 0.0012341763745820846,
+    "seconds": 0.65
+   }
+  },
+  "model.layers.0.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 8.141131154076444,
+    "rtn_proxy_error": 24.494593283727994,
+    "seconds": 0.78
+   },
+   "b3": {
+    "proxy_error": 1.4009455455996602,
+    "rtn_proxy_error": 4.99973256873038,
+    "seconds": 0.85
+   },
+   "b4": {
+    "proxy_error": 0.30026555407629324,
+    "rtn_proxy_error": 1.1093351986063134,
+    "seconds": 1.11
+   },
+   "b6": {
+    "proxy_error": 0.01693388750834065,
+    "rtn_proxy_error": 0.06252640351199718,
+    "seconds": 1.0
+   },
+   "b8": {
+    "proxy_error": 0.0010330418128022914,
+    "rtn_proxy_error": 0.0038062431842309044,
+    "seconds": 1.04
+   }
+  },
+  "model.layers.1.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 1.1741449967460087,
+    "rtn_proxy_error": 2.3696431109859164,
+    "seconds": 0.59
+   },
+   "b3": {
+    "proxy_error": 0.1968772270458457,
+    "rtn_proxy_error": 0.5325036902202801,
+    "seconds": 0.58
+   },
+   "b4": {
+    "proxy_error": 0.04224834333939266,
+    "rtn_proxy_error": 0.13941727119220904,
+    "seconds": 0.6
+   },
+   "b6": {
+    "proxy_error": 0.002381998811159891,
+    "rtn_proxy_error": 0.008189013822440035,
+    "seconds": 0.6
+   },
+   "b8": {
+    "proxy_error": 0.00014556121362689354,
+    "rtn_proxy_error": 0.0005134447050263006,
+    "seconds": 0.65
+   }
+  },
+  "model.layers.0.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 77.76503503540961,
+    "rtn_proxy_error": 239.38238586927136,
+    "seconds": 1.16
+   },
+   "b3": {
+    "proxy_error": 12.005352319122961,
+    "rtn_proxy_error": 43.656416740600946,
+    "seconds": 1.37
+   },
+   "b4": {
+    "proxy_error": 2.5293199218658198,
+    "rtn_proxy_error": 9.436867733459444,
+    "seconds": 1.4
+   },
+   "b6": {
+    "proxy_error": 0.14236910401304156,
+    "rtn_proxy_error": 0.538704098159569,
+    "seconds": 1.45
+   },
+   "b8": {
+    "proxy_error": 0.008696370718789271,
+    "rtn_proxy_error": 0.0326996583159484,
+    "seconds": 1.47
+   }
+  },
+  "model.layers.0.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 38.404253881604575,
+    "rtn_proxy_error": 81.24861576045238,
+    "seconds": 1.22
+   },
+   "b3": {
+    "proxy_error": 6.094349821385987,
+    "rtn_proxy_error": 18.517292305453715,
+    "seconds": 1.38
+   },
+   "b4": {
+    "proxy_error": 1.2993024423522148,
+    "rtn_proxy_error": 4.619826954407729,
+    "seconds": 1.48
+   },
+   "b6": {
+    "proxy_error": 0.07310176014730554,
+    "rtn_proxy_error": 0.27151224629410814,
+    "seconds": 1.64
+   },
+   "b8": {
+    "proxy_error": 0.004464055672171861,
+    "rtn_proxy_error": 0.016431375123709097,
+    "seconds": 1.59
+   }
+  },
+  "model.layers.1.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 450.5406591849722,
+    "rtn_proxy_error": 2798.426420943225,
+    "seconds": 1.36
+   },
+   "b3": {
+    "proxy_error": 70.82358737762016,
+    "rtn_proxy_error": 431.7905824062881,
+    "seconds": 1.5
+   },
+   "b4": {
+    "proxy_error": 15.119329987562189,
+    "rtn_proxy_error": 94.92478693130234,
+    "seconds": 1.37
+   },
+   "b6": {
+    "proxy_error": 0.851809173599667,
+    "rtn_proxy_error": 5.4638037761487,
+    "seconds": 1.51
+   },
+   "b8": {
+    "proxy_error": 0.05213529169686093,
+    "rtn_proxy_error": 0.334196417929081,
+    "seconds": 1.58
+   }
+  },
+  "model.layers.1.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 111.1008107693243,
+    "rtn_proxy_error": 273.17737272755,
+    "seconds": 1.31
+   },
+   "b3": {
+    "proxy_error": 19.761918634830472,
+    "rtn_proxy_error": 77.9224812681914,
+    "seconds": 1.45
+   },
+   "b4": {
+    "proxy_error": 4.415195542107483,
+    "rtn_proxy_error": 25.551015678772043,
+    "seconds": 1.43
+   },
+   "b6": {
+    "proxy_error": 0.2520259435822455,
+    "rtn_proxy_error": 1.611763046123875,
+    "seconds": 1.57
+   },
+   "b8": {
+    "proxy_error": 0.015377831548855988,
+    "rtn_proxy_error": 0.09698470743975454,
+    "seconds": 1.63
+   }
+  },
+  "model.layers.1.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 2.824838576479118,
+    "rtn_proxy_error": 9.441889476988573,
+    "seconds": 1.14
+   },
+   "b3": {
+    "proxy_error": 0.4670609607772119,
+    "rtn_proxy_error": 1.7167911127824367,
+    "seconds": 1.0
+   },
+   "b4": {
+    "proxy_error": 0.0993811735764564,
+    "rtn_proxy_error": 0.3775031766258763,
+    "seconds": 1.12
+   },
+   "b6": {
+    "proxy_error": 0.005602673083430848,
+    "rtn_proxy_error": 0.021699986815008385,
+    "seconds": 1.05
+   },
+   "b8": {
+    "proxy_error": 0.0003424171106694429,
+    "rtn_proxy_error": 0.001300718868089201,
+    "seconds": 0.98
+   }
+  },
+  "model.layers.10.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 54.33664066229408,
+    "rtn_proxy_error": 233.77951445811541,
+    "seconds": 0.6
+   },
+   "b3": {
+    "proxy_error": 9.210849390815685,
+    "rtn_proxy_error": 49.312382890774266,
+    "seconds": 0.53
+   },
+   "b4": {
+    "proxy_error": 1.965093945147565,
+    "rtn_proxy_error": 11.136528784226398,
+    "seconds": 0.55
+   },
+   "b6": {
+    "proxy_error": 0.11081003487719812,
+    "rtn_proxy_error": 0.6388251920815128,
+    "seconds": 0.51
+   },
+   "b8": {
+    "proxy_error": 0.006773621973031354,
+    "rtn_proxy_error": 0.03941183659697995,
+    "seconds": 0.54
+   }
+  },
+  "model.layers.10.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 50.68114921461061,
+    "rtn_proxy_error": 114.41911131740473,
+    "seconds": 0.59
+   },
+   "b3": {
+    "proxy_error": 9.001804449519046,
+    "rtn_proxy_error": 29.31274454255969,
+    "seconds": 0.56
+   },
+   "b4": {
+    "proxy_error": 1.9848128265244225,
+    "rtn_proxy_error": 8.776405711179416,
+    "seconds": 0.51
+   },
+   "b6": {
+    "proxy_error": 0.11284807686699447,
+    "rtn_proxy_error": 0.5257428723688244,
+    "seconds": 0.55
+   },
+   "b8": {
+    "proxy_error": 0.0068846752540610385,
+    "rtn_proxy_error": 0.03392696390150414,
+    "seconds": 0.58
+   }
+  },
+  "model.layers.10.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 280.4196490451397,
+    "rtn_proxy_error": 1183.651976961351,
+    "seconds": 1.57
+   },
+   "b3": {
+    "proxy_error": 47.47943415823468,
+    "rtn_proxy_error": 217.73503741006124,
+    "seconds": 1.49
+   },
+   "b4": {
+    "proxy_error": 10.158261413441704,
+    "rtn_proxy_error": 47.070248299831725,
+    "seconds": 1.32
+   },
+   "b6": {
+    "proxy_error": 0.5726652610418875,
+    "rtn_proxy_error": 2.632851878209147,
+    "seconds": 1.41
+   },
+   "b8": {
+    "proxy_error": 0.034957080638575354,
+    "rtn_proxy_error": 0.16229212426401526,
+    "seconds": 1.53
+   }
+  },
+  "model.layers.10.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 126.55100055818463,
+    "rtn_proxy_error": 681.2005196031166,
+    "seconds": 1.05
+   },
+   "b3": {
+    "proxy_error": 21.63818773316808,
+    "rtn_proxy_error": 118.17019848200046,
+    "seconds": 0.87
+   },
+   "b4": {
+    "proxy_error": 4.648734702101804,
+    "rtn_proxy_error": 26.870225490687464,
+    "seconds": 0.97
+   },
+   "b6": {
+    "proxy_error": 0.26273205268816485,
+    "rtn_proxy_error": 1.447277275877554,
+    "seconds": 1.02
+   },
+   "b8": {
+    "proxy_error": 0.016020155532166458,
+    "rtn_proxy_error": 0.09268406849418818,
+    "seconds": 1.12
+   }
+  },
+  "model.layers.1.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 0.46626997980422946,
+    "rtn_proxy_error": 1.3331777303997292,
+    "seconds": 2.39
+   },
+   "b3": {
+    "proxy_error": 0.07747802455415786,
+    "rtn_proxy_error": 0.24686079607657077,
+    "seconds": 2.3
+   },
+   "b4": {
+    "proxy_error": 0.01653375189180307,
+    "rtn_proxy_error": 0.05385956520928393,
+    "seconds": 2.47
+   },
+   "b6": {
+    "proxy_error": 0.0009344386189614357,
+    "rtn_proxy_error": 0.0030629405288191834,
+    "seconds": 2.2
+   },
+   "b8": {
+    "proxy_error": 5.70787451309409e-05,
+    "rtn_proxy_error": 0.00018688508141938723,
+    "seconds": 2.49
+   }
+  },
+  "model.layers.0.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 2.3162757128674656,
+    "rtn_proxy_error": 5.980822932812249,
+    "seconds": 2.42
+   },
+   "b3": {
+    "proxy_error": 0.34017485677838644,
+    "rtn_proxy_error": 1.1548140441010515,
+    "seconds": 2.44
+   },
+   "b4": {
+    "proxy_error": 0.07148485318101627,
+    "rtn_proxy_error": 0.25154564119893846,
+    "seconds": 2.29
+   },
+   "b6": {
+    "proxy_error": 0.003996188162551316,
+    "rtn_proxy_error": 0.014414610438069818,
+    "seconds": 2.29
+   },
+   "b8": {
+    "proxy_error": 0.00024406132882912493,
+    "rtn_proxy_error": 0.0008686142705760858,
+    "seconds": 2.5
+   }
+  },
+  "model.layers.10.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 163.36658209416055,
+    "rtn_proxy_error": 479.66852741998,
+    "seconds": 1.65
+   },
+   "b3": {
+    "proxy_error": 28.874503412142513,
+    "rtn_proxy_error": 114.01076461913263,
+    "seconds": 1.3
+   },
+   "b4": {
+    "proxy_error": 6.302037080221924,
+    "rtn_proxy_error": 27.259197182951908,
+    "seconds": 1.35
+   },
+   "b6": {
+    "proxy_error": 0.3568100199556913,
+    "rtn_proxy_error": 1.595119698247146,
+    "seconds": 1.53
+   },
+   "b8": {
+    "proxy_error": 0.02172154763339878,
+    "rtn_proxy_error": 0.09589377649391549,
+    "seconds": 1.45
+   }
+  },
+  "model.layers.11.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 95.41048873198376,
+    "rtn_proxy_error": 442.33926933158875,
+    "seconds": 0.62
+   },
+   "b3": {
+    "proxy_error": 17.805921316022495,
+    "rtn_proxy_error": 95.05145813248208,
+    "seconds": 0.47
+   },
+   "b4": {
+    "proxy_error": 3.8569958344315842,
+    "rtn_proxy_error": 21.29888457162822,
+    "seconds": 0.49
+   },
+   "b6": {
+    "proxy_error": 0.2176936649057765,
+    "rtn_proxy_error": 1.3452518031255687,
+    "seconds": 0.5
+   },
+   "b8": {
+    "proxy_error": 0.013309221058189538,
+    "rtn_proxy_error": 0.07813861056579213,
+    "seconds": 0.49
+   }
+  },
+  "model.layers.11.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 79.24721778057418,
+    "rtn_proxy_error": 179.68664939058004,
+    "seconds": 0.53
+   },
+   "b3": {
+    "proxy_error": 15.214850985334534,
+    "rtn_proxy_error": 50.36518704126417,
+    "seconds": 0.5
+   },
+   "b4": {
+    "proxy_error": 3.386229731820789,
+    "rtn_proxy_error": 14.570025296224117,
+    "seconds": 0.51
+   },
+   "b6": {
+    "proxy_error": 0.19328163029304618,
+    "rtn_proxy_error": 0.9291604935451155,
+    "seconds": 0.48
+   },
+   "b8": {
+    "proxy_error": 0.011780331289489802,
+    "rtn_proxy_error": 0.05749685796664377,
+    "seconds": 0.53
+   }
+  },
+  "model.layers.11.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 200.90371094550989,
+    "rtn_proxy_error": 754.9506054829221,
+    "seconds": 1.48
+   },
+   "b3": {
+    "proxy_error": 33.76296171867042,
+    "rtn_proxy_error": 137.75869118166398,
+    "seconds": 1.55
+   },
+   "b4": {
+    "proxy_error": 7.226066903234729,
+    "rtn_proxy_error": 29.510136299510613,
+    "seconds": 1.22
+   },
+   "b6": {
+    "proxy_error": 0.40828554936653033,
+    "rtn_proxy_error": 1.709493269042613,
+    "seconds": 1.17
+   },
+   "b8": {
+    "proxy_error": 0.024805933418297524,
+    "rtn_proxy_error": 0.10197050784881151,
+    "seconds": 1.48
+   }
+  },
+  "model.layers.11.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 145.3366699989263,
+    "rtn_proxy_error": 378.8580653554703,
+    "seconds": 1.48
+   },
+   "b3": {
+    "proxy_error": 25.39907271334229,
+    "rtn_proxy_error": 87.13600904569844,
+    "seconds": 1.39
+   },
+   "b4": {
+    "proxy_error": 5.502025567050753,
+    "rtn_proxy_error": 21.09864528933998,
+    "seconds": 1.3
+   },
+   "b6": {
+    "proxy_error": 0.31083424499295204,
+    "rtn_proxy_error": 1.2063731937687003,
+    "seconds": 1.27
+   },
+   "b8": {
+    "proxy_error": 0.019003049429471005,
+    "rtn_proxy_error": 0.07515943267617678,
+    "seconds": 1.46
+   }
+  },
+  "model.layers.11.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 247.39095266997617,
+    "rtn_proxy_error": 1618.2885613668034,
+    "seconds": 0.88
+   },
+   "b3": {
+    "proxy_error": 45.45069468908015,
+    "rtn_proxy_error": 239.73487259602823,
+    "seconds": 0.85
+   },
+   "b4": {
+    "proxy_error": 9.882491783913542,
+    "rtn_proxy_error": 52.745714493281405,
+    "seconds": 0.87
+   },
+   "b6": {
+    "proxy_error": 0.5583231627541316,
+    "rtn_proxy_error": 3.1311226634928184,
+    "seconds": 1.1
+   },
+   "b8": {
+    "proxy_error": 0.034005313748046266,
+    "rtn_proxy_error": 0.19992080673306656,
+    "seconds": 1.06
+   }
+  },
+  "model.layers.10.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 7.8441163733917385,
+    "rtn_proxy_error": 26.930110816728664,
+    "seconds": 2.21
+   },
+   "b3": {
+    "proxy_error": 1.2889355696508096,
+    "rtn_proxy_error": 4.997764137716358,
+    "seconds": 2.35
+   },
+   "b4": {
+    "proxy_error": 0.27469337260961774,
+    "rtn_proxy_error": 1.084318210052733,
+    "seconds": 1.95
+   },
+   "b6": {
+    "proxy_error": 0.01546215317550705,
+    "rtn_proxy_error": 0.06233643784513919,
+    "seconds": 2.16
+   },
+   "b8": {
+    "proxy_error": 0.0009462910457923095,
+    "rtn_proxy_error": 0.003784269221814933,
+    "seconds": 2.23
+   }
+  },
+  "model.layers.12.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 77.57419433452617,
+    "rtn_proxy_error": 317.86023346127075,
+    "seconds": 0.56
+   },
+   "b3": {
+    "proxy_error": 13.218994567133441,
+    "rtn_proxy_error": 64.57903460099337,
+    "seconds": 0.57
+   },
+   "b4": {
+    "proxy_error": 2.824577909855787,
+    "rtn_proxy_error": 14.860227523631156,
+    "seconds": 0.57
+   },
+   "b6": {
+    "proxy_error": 0.15979563984013406,
+    "rtn_proxy_error": 0.8554090679350793,
+    "seconds": 0.62
+   },
+   "b8": {
+    "proxy_error": 0.00979415425804958,
+    "rtn_proxy_error": 0.050838216533970096,
+    "seconds": 0.56
+   }
+  },
+  "model.layers.12.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 76.58181404993174,
+    "rtn_proxy_error": 160.89910736463077,
+    "seconds": 0.54
+   },
+   "b3": {
+    "proxy_error": 13.411990281731457,
+    "rtn_proxy_error": 38.06825786581773,
+    "seconds": 0.47
+   },
+   "b4": {
+    "proxy_error": 2.92825972357051,
+    "rtn_proxy_error": 10.522260358210936,
+    "seconds": 0.57
+   },
+   "b6": {
+    "proxy_error": 0.1659661433949663,
+    "rtn_proxy_error": 0.6784791013967806,
+    "seconds": 0.53
+   },
+   "b8": {
+    "proxy_error": 0.010147934930008897,
+    "rtn_proxy_error": 0.04041618408533719,
+    "seconds": 0.55
+   }
+  },
+  "model.layers.12.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 181.17190435493194,
+    "rtn_proxy_error": 605.7550230023694,
+    "seconds": 1.51
+   },
+   "b3": {
+    "proxy_error": 30.769389657892276,
+    "rtn_proxy_error": 116.07120608036662,
+    "seconds": 1.54
+   },
+   "b4": {
+    "proxy_error": 6.604844740868639,
+    "rtn_proxy_error": 25.607501956077186,
+    "seconds": 1.41
+   },
+   "b6": {
+    "proxy_error": 0.3726040148418124,
+    "rtn_proxy_error": 1.4550107100208227,
+    "seconds": 1.25
+   },
+   "b8": {
+    "proxy_error": 0.022741214238100688,
+    "rtn_proxy_error": 0.08859378374531866,
+    "seconds": 1.49
+   }
+  },
+  "model.layers.12.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 215.2574982816857,
+    "rtn_proxy_error": 1061.3474868899766,
+    "seconds": 1.06
+   },
+   "b3": {
+    "proxy_error": 36.3452101336494,
+    "rtn_proxy_error": 166.13940242750687,
+    "seconds": 0.94
+   },
+   "b4": {
+    "proxy_error": 7.811364522790145,
+    "rtn_proxy_error": 36.18796401546973,
+    "seconds": 0.9
+   },
+   "b6": {
+    "proxy_error": 0.44061419736838014,
+    "rtn_proxy_error": 2.083785206501409,
+    "seconds": 0.9
+   },
+   "b8": {
+    "proxy_error": 0.026870460167763288,
+    "rtn_proxy_error": 0.12159602432663225,
+    "seconds": 0.88
+   }
+  },
+  "model.layers.12.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 140.36978699514646,
+    "rtn_proxy_error": 345.23243465167485,
+    "seconds": 1.57
+   },
+   "b3": {
+    "proxy_error": 24.80294485234399,
+    "rtn_proxy_error": 81.85533795459435,
+    "seconds": 1.52
+   },
+   "b4": {
+    "proxy_error": 5.387214639904312,
+    "rtn_proxy_error": 19.25556474418918,
+    "seconds": 1.21
+   },
+   "b6": {
+    "proxy_error": 0.30467662245626126,
+    "rtn_proxy_error": 1.1064659586237575,
+    "seconds": 1.25
+   },
+   "b8": {
+    "proxy_error": 0.018641777210368395,
+    "rtn_proxy_error": 0.06838291710188955,
+    "seconds": 1.38
+   }
+  },
+  "model.layers.11.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 21.122105477524567,
+    "rtn_proxy_error": 51.90297784358282,
+    "seconds": 2.2
+   },
+   "b3": {
+    "proxy_error": 3.8284607183624484,
+    "rtn_proxy_error": 10.462025349367263,
+    "seconds": 2.2
+   },
+   "b4": {
+    "proxy_error": 0.8330746120280381,
+    "rtn_proxy_error": 2.3135649294214597,
+    "seconds": 2.08
+   },
+   "b6": {
+    "proxy_error": 0.047305556102482854,
+    "rtn_proxy_error": 0.130548894853041,
+    "seconds": 2.26
+   },
+   "b8": {
+    "proxy_error": 0.002866788109981974,
+    "rtn_proxy_error": 0.008045006738968822,
+    "seconds": 2.3
+   }
+  },
+  "model.layers.13.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 80.80802251287233,
+    "rtn_proxy_error": 377.9821047606022,
+    "seconds": 0.64
+   },
+   "b3": {
+    "proxy_error": 13.672290264831203,
+    "rtn_proxy_error": 80.68509752644769,
+    "seconds": 0.57
+   },
+   "b4": {
+    "proxy_error": 2.9245743089035807,
+    "rtn_proxy_error": 17.385411743233984,
+    "seconds": 0.56
+   },
+   "b6": {
+    "proxy_error": 0.16548536467358776,
+    "rtn_proxy_error": 1.0019957513473072,
+    "seconds": 0.52
+   },
+   "b8": {
+    "proxy_error": 0.010096810322566192,
+    "rtn_proxy_error": 0.06262451935644188,
+    "seconds": 0.55
+   }
+  },
+  "model.layers.12.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 7.960370048263288,
+    "rtn_proxy_error": 30.843333471207472,
+    "seconds": 2.26
+   },
+   "b3": {
+    "proxy_error": 1.3273976345771556,
+    "rtn_proxy_error": 5.865471415997957,
+    "seconds": 2.15
+   },
+   "b4": {
+    "proxy_error": 0.28274134578878024,
+    "rtn_proxy_error": 1.2442471015137144,
+    "seconds": 2.12
+   },
+   "b6": {
+    "proxy_error": 0.016020615320170316,
+    "rtn_proxy_error": 0.07244244727286503,
+    "seconds": 2.11
+   },
+   "b8": {
+    "proxy_error": 0.00097540373059989,
+    "rtn_proxy_error": 0.004419434587707095,
+    "seconds": 2.16
+   }
+  },
+  "model.layers.13.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 84.58402535899981,
+    "rtn_proxy_error": 189.4662705345566,
+    "seconds": 0.59
+   },
+   "b3": {
+    "proxy_error": 15.040069312785324,
+    "rtn_proxy_error": 49.563452806660365,
+    "seconds": 0.52
+   },
+   "b4": {
+    "proxy_error": 3.304267602022685,
+    "rtn_proxy_error": 13.85969062417293,
+    "seconds": 0.58
+   },
+   "b6": {
+    "proxy_error": 0.18860563136987296,
+    "rtn_proxy_error": 0.8953411201969599,
+    "seconds": 0.54
+   },
+   "b8": {
+    "proxy_error": 0.011531623137579796,
+    "rtn_proxy_error": 0.05612085398185018,
+    "seconds": 0.5
+   }
+  },
+  "model.layers.13.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 207.53537954135328,
+    "rtn_proxy_error": 650.5534739719764,
+    "seconds": 1.44
+   },
+   "b3": {
+    "proxy_error": 35.441847533229875,
+    "rtn_proxy_error": 126.11265057896036,
+    "seconds": 1.32
+   },
+   "b4": {
+    "proxy_error": 7.620014781333359,
+    "rtn_proxy_error": 27.44930571669803,
+    "seconds": 1.31
+   },
+   "b6": {
+    "proxy_error": 0.4291778412289853,
+    "rtn_proxy_error": 1.539004992875304,
+    "seconds": 1.45
+   },
+   "b8": {
+    "proxy_error": 0.02628774954104634,
+    "rtn_proxy_error": 0.09674876907332405,
+    "seconds": 1.27
+   }
+  },
+  "model.layers.0.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 2.5286506332935548,
+    "rtn_proxy_error": 4.784130658360366,
+    "seconds": 5.89
+   },
+   "b3": {
+    "proxy_error": 0.41514276259574345,
+    "rtn_proxy_error": 0.9005690739527197,
+    "seconds": 5.59
+   },
+   "b4": {
+    "proxy_error": 0.08860447887970255,
+    "rtn_proxy_error": 0.19596694207598386,
+    "seconds": 5.19
+   },
+   "b6": {
+    "proxy_error": 0.005002316787498786,
+    "rtn_proxy_error": 0.011124047830299768,
+    "seconds": 5.33
+   },
+   "b8": {
+    "proxy_error": 0.00030513284753360694,
+    "rtn_proxy_error": 0.0006816446572163317,
+    "seconds": 5.15
+   }
+  },
+  "model.layers.1.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 3.5038696439049475,
+    "rtn_proxy_error": 6.082114996916302,
+    "seconds": 5.87
+   },
+   "b3": {
+    "proxy_error": 0.5379333452698982,
+    "rtn_proxy_error": 1.1628398333496714,
+    "seconds": 5.48
+   },
+   "b4": {
+    "proxy_error": 0.1134427179330174,
+    "rtn_proxy_error": 0.2525061838152197,
+    "seconds": 5.21
+   },
+   "b6": {
+    "proxy_error": 0.006376003579650755,
+    "rtn_proxy_error": 0.014257024833270363,
+    "seconds": 5.42
+   },
+   "b8": {
+    "proxy_error": 0.00038907198113592245,
+    "rtn_proxy_error": 0.0008734918867335294,
+    "seconds": 5.22
+   }
+  },
+  "model.layers.13.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 158.968072276391,
+    "rtn_proxy_error": 373.3242721550534,
+    "seconds": 1.43
+   },
+   "b3": {
+    "proxy_error": 28.209137910183397,
+    "rtn_proxy_error": 87.98584743657231,
+    "seconds": 1.41
+   },
+   "b4": {
+    "proxy_error": 6.129282891397084,
+    "rtn_proxy_error": 20.937908716333844,
+    "seconds": 1.41
+   },
+   "b6": {
+    "proxy_error": 0.3457609499763621,
+    "rtn_proxy_error": 1.1531893677725358,
+    "seconds": 1.59
+   },
+   "b8": {
+    "proxy_error": 0.02114636072516873,
+    "rtn_proxy_error": 0.07130341194052371,
+    "seconds": 1.01
+   }
+  },
+  "model.layers.13.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 230.11280441590975,
+    "rtn_proxy_error": 1365.9468684695905,
+    "seconds": 0.97
+   },
+   "b3": {
+    "proxy_error": 39.01276957366727,
+    "rtn_proxy_error": 199.32891364243585,
+    "seconds": 1.08
+   },
+   "b4": {
+    "proxy_error": 8.368370647434153,
+    "rtn_proxy_error": 41.909703803289794,
+    "seconds": 0.95
+   },
+   "b6": {
+    "proxy_error": 0.47360162220020047,
+    "rtn_proxy_error": 2.5178475738946258,
+    "seconds": 0.75
+   },
+   "b8": {
+    "proxy_error": 0.028823725278414293,
+    "rtn_proxy_error": 0.1429413980504849,
+    "seconds": 0.62
+   }
+  },
+  "model.layers.10.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 23.778325329196118,
+    "rtn_proxy_error": 41.38343230108271,
+    "seconds": 5.65
+   },
+   "b3": {
+    "proxy_error": 3.8619645117091537,
+    "rtn_proxy_error": 8.1701226529541,
+    "seconds": 5.33
+   },
+   "b4": {
+    "proxy_error": 0.817552738640692,
+    "rtn_proxy_error": 1.790172824639375,
+    "seconds": 5.41
+   },
+   "b6": {
+    "proxy_error": 0.04614955536541915,
+    "rtn_proxy_error": 0.10288704846154108,
+    "seconds": 5.44
+   },
+   "b8": {
+    "proxy_error": 0.002816168837738826,
+    "rtn_proxy_error": 0.006264571736184291,
+    "seconds": 5.11
+   }
+  },
+  "model.layers.13.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 10.972100823410202,
+    "rtn_proxy_error": 48.98667990307336,
+    "seconds": 2.43
+   },
+   "b3": {
+    "proxy_error": 1.7975751877838637,
+    "rtn_proxy_error": 9.932451921666622,
+    "seconds": 2.26
+   },
+   "b4": {
+    "proxy_error": 0.380174842058846,
+    "rtn_proxy_error": 2.1625869579193457,
+    "seconds": 1.84
+   },
+   "b6": {
+    "proxy_error": 0.021439526187714143,
+    "rtn_proxy_error": 0.12132851672564333,
+    "seconds": 1.28
+   },
+   "b8": {
+    "proxy_error": 0.001311323069439849,
+    "rtn_proxy_error": 0.007384249719656081,
+    "seconds": 1.58
+   }
+  },
+  "model.layers.14.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 115.02662474994636,
+    "rtn_proxy_error": 496.07094735795584,
+    "seconds": 0.48
+   },
+   "b3": {
+    "proxy_error": 19.784960749067423,
+    "rtn_proxy_error": 96.72483368785093,
+    "seconds": 0.45
+   },
+   "b4": {
+    "proxy_error": 4.292525400860779,
+    "rtn_proxy_error": 21.906597705238436,
+    "seconds": 0.41
+   },
+   "b6": {
+    "proxy_error": 0.24285855974807435,
+    "rtn_proxy_error": 1.2614509998414383,
+    "seconds": 0.44
+   },
+   "b8": {
+    "proxy_error": 0.01480779737711057,
+    "rtn_proxy_error": 0.07798163666940827,
+    "seconds": 0.55
+   }
+  },
+  "model.layers.11.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 23.654591332707987,
+    "rtn_proxy_error": 40.85159136716115,
+    "seconds": 5.51
+   },
+   "b3": {
+    "proxy_error": 3.738054129556655,
+    "rtn_proxy_error": 7.827044164698634,
+    "seconds": 5.55
+   },
+   "b4": {
+    "proxy_error": 0.7905122841210004,
+    "rtn_proxy_error": 1.726769264385141,
+    "seconds": 5.55
+   },
+   "b6": {
+    "proxy_error": 0.04431789380797721,
+    "rtn_proxy_error": 0.09707974036468636,
+    "seconds": 4.99
+   },
+   "b8": {
+    "proxy_error": 0.002700549772530373,
+    "rtn_proxy_error": 0.005902280401996966,
+    "seconds": 3.86
+   }
+  },
+  "model.layers.14.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 111.29230513794542,
+    "rtn_proxy_error": 224.4466698073154,
+    "seconds": 0.52
+   },
+   "b3": {
+    "proxy_error": 19.989028714991587,
+    "rtn_proxy_error": 56.27236802327968,
+    "seconds": 0.5
+   },
+   "b4": {
+    "proxy_error": 4.416991954568379,
+    "rtn_proxy_error": 16.15210956736489,
+    "seconds": 0.44
+   },
+   "b6": {
+    "proxy_error": 0.25161250201624435,
+    "rtn_proxy_error": 0.9858552692861691,
+    "seconds": 0.53
+   },
+   "b8": {
+    "proxy_error": 0.01535849773748658,
+    "rtn_proxy_error": 0.05972120859423646,
+    "seconds": 0.69
+   }
+  },
+  "model.layers.14.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 320.4490512943715,
+    "rtn_proxy_error": 1689.090912810144,
+    "seconds": 0.77
+   },
+   "b3": {
+    "proxy_error": 54.98266727303684,
+    "rtn_proxy_error": 258.61724100451977,
+    "seconds": 0.68
+   },
+   "b4": {
+    "proxy_error": 11.78140726326841,
+    "rtn_proxy_error": 56.333798391647775,
+    "seconds": 0.9
+   },
+   "b6": {
+    "proxy_error": 0.667129530989226,
+    "rtn_proxy_error": 3.189868465273705,
+    "seconds": 0.96
+   },
+   "b8": {
+    "proxy_error": 0.04087965032019958,
+    "rtn_proxy_error": 0.20391730353241314,
+    "seconds": 1.04
+   }
+  },
+  "model.layers.15.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 185.28462727315957,
+    "rtn_proxy_error": 755.8059902774165,
+    "seconds": 0.62
+   },
+   "b3": {
+    "proxy_error": 31.078487792343743,
+    "rtn_proxy_error": 168.78565779107782,
+    "seconds": 0.52
+   },
+   "b4": {
+    "proxy_error": 6.677554691195112,
+    "rtn_proxy_error": 35.83951178131847,
+    "seconds": 0.54
+   },
+   "b6": {
+    "proxy_error": 0.3750088386029926,
+    "rtn_proxy_error": 2.1770663818598064,
+    "seconds": 0.58
+   },
+   "b8": {
+    "proxy_error": 0.022859167914627682,
+    "rtn_proxy_error": 0.12270243237993,
+    "seconds": 0.52
+   }
+  },
+  "model.layers.14.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 164.32055543227548,
+    "rtn_proxy_error": 391.8530522090014,
+    "seconds": 1.18
+   },
+   "b3": {
+    "proxy_error": 29.0715457394943,
+    "rtn_proxy_error": 90.87744744946976,
+    "seconds": 1.28
+   },
+   "b4": {
+    "proxy_error": 6.294486234048478,
+    "rtn_proxy_error": 20.855720232977422,
+    "seconds": 1.5
+   },
+   "b6": {
+    "proxy_error": 0.35649029355955575,
+    "rtn_proxy_error": 1.1962518274564893,
+    "seconds": 1.59
+   },
+   "b8": {
+    "proxy_error": 0.02175814137076669,
+    "rtn_proxy_error": 0.07375173060828548,
+    "seconds": 1.6
+   }
+  },
+  "model.layers.14.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 211.91174981958716,
+    "rtn_proxy_error": 661.3129597993473,
+    "seconds": 1.24
+   },
+   "b3": {
+    "proxy_error": 36.35017825364536,
+    "rtn_proxy_error": 129.06505835232065,
+    "seconds": 1.27
+   },
+   "b4": {
+    "proxy_error": 7.764750808350566,
+    "rtn_proxy_error": 28.067533257313748,
+    "seconds": 1.49
+   },
+   "b6": {
+    "proxy_error": 0.43926968595796945,
+    "rtn_proxy_error": 1.5714544026424146,
+    "seconds": 1.6
+   },
+   "b8": {
+    "proxy_error": 0.02679702487341068,
+    "rtn_proxy_error": 0.0939159566987012,
+    "seconds": 1.59
+   }
+  },
+  "model.layers.15.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 208.32693624838075,
+    "rtn_proxy_error": 410.58187477458887,
+    "seconds": 0.63
+   },
+   "b3": {
+    "proxy_error": 37.787984370121535,
+    "rtn_proxy_error": 108.03533774515387,
+    "seconds": 0.55
+   },
+   "b4": {
+    "proxy_error": 8.362654533832375,
+    "rtn_proxy_error": 33.25245383731404,
+    "seconds": 0.63
+   },
+   "b6": {
+    "proxy_error": 0.47694132651160276,
+    "rtn_proxy_error": 2.155665481406633,
+    "seconds": 0.54
+   },
+   "b8": {
+    "proxy_error": 0.029231367973426566,
+    "rtn_proxy_error": 0.13299069054229107,
+    "seconds": 0.57
+   }
+  },
+  "model.layers.15.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 247.24078723584802,
+    "rtn_proxy_error": 920.804702892474,
+    "seconds": 1.4
+   },
+   "b3": {
+    "proxy_error": 42.70042052278824,
+    "rtn_proxy_error": 174.6853077116445,
+    "seconds": 1.51
+   },
+   "b4": {
+    "proxy_error": 9.114106627038659,
+    "rtn_proxy_error": 38.74670514631575,
+    "seconds": 1.6
+   },
+   "b6": {
+    "proxy_error": 0.5151704886859026,
+    "rtn_proxy_error": 2.0949945838603115,
+    "seconds": 1.4
+   },
+   "b8": {
+    "proxy_error": 0.03140759664060193,
+    "rtn_proxy_error": 0.13232707028643645,
+    "seconds": 1.16
+   }
+  },
+  "model.layers.12.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 23.584170801986254,
+    "rtn_proxy_error": 40.99934773404528,
+    "seconds": 5.4
+   },
+   "b3": {
+    "proxy_error": 3.7512731107208306,
+    "rtn_proxy_error": 7.776183927283196,
+    "seconds": 5.22
+   },
+   "b4": {
+    "proxy_error": 0.7960425749839678,
+    "rtn_proxy_error": 1.6976061158585296,
+    "seconds": 4.19
+   },
+   "b6": {
+    "proxy_error": 0.04469365579745455,
+    "rtn_proxy_error": 0.09631299188136996,
+    "seconds": 4.29
+   },
+   "b8": {
+    "proxy_error": 0.0027284600933119773,
+    "rtn_proxy_error": 0.005867876607255855,
+    "seconds": 5.37
+   }
+  },
+  "model.layers.15.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 584.682801221087,
+    "rtn_proxy_error": 3299.260352410061,
+    "seconds": 1.11
+   },
+   "b3": {
+    "proxy_error": 98.6437152896715,
+    "rtn_proxy_error": 477.16550110273016,
+    "seconds": 1.06
+   },
+   "b4": {
+    "proxy_error": 21.177012923408547,
+    "rtn_proxy_error": 105.87922573601944,
+    "seconds": 1.01
+   },
+   "b6": {
+    "proxy_error": 1.1942078926656663,
+    "rtn_proxy_error": 5.836569712390405,
+    "seconds": 0.9
+   },
+   "b8": {
+    "proxy_error": 0.07284544488968635,
+    "rtn_proxy_error": 0.3677552880422418,
+    "seconds": 0.68
+   }
+  },
+  "model.layers.15.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 193.91689297611956,
+    "rtn_proxy_error": 513.4028169516016,
+    "seconds": 1.51
+   },
+   "b3": {
+    "proxy_error": 34.43854814874661,
+    "rtn_proxy_error": 118.16965019655817,
+    "seconds": 1.56
+   },
+   "b4": {
+    "proxy_error": 7.487549670678766,
+    "rtn_proxy_error": 27.8973024429428,
+    "seconds": 1.57
+   },
+   "b6": {
+    "proxy_error": 0.42442009120228114,
+    "rtn_proxy_error": 1.619473478646281,
+    "seconds": 1.24
+   },
+   "b8": {
+    "proxy_error": 0.025928449419743607,
+    "rtn_proxy_error": 0.09848369364404747,
+    "seconds": 0.98
+   }
+  },
+  "model.layers.14.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 13.036791076068287,
+    "rtn_proxy_error": 36.85776287619635,
+    "seconds": 2.3
+   },
+   "b3": {
+    "proxy_error": 2.1248948539311048,
+    "rtn_proxy_error": 6.99583485302059,
+    "seconds": 2.47
+   },
+   "b4": {
+    "proxy_error": 0.452500945520884,
+    "rtn_proxy_error": 1.4937026570406733,
+    "seconds": 2.24
+   },
+   "b6": {
+    "proxy_error": 0.02554848024492387,
+    "rtn_proxy_error": 0.08563005618929542,
+    "seconds": 1.65
+   },
+   "b8": {
+    "proxy_error": 0.0015611794423782714,
+    "rtn_proxy_error": 0.0052687187958867,
+    "seconds": 2.01
+   }
+  },
+  "model.layers.16.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 232.14888515405656,
+    "rtn_proxy_error": 507.0684974511993,
+    "seconds": 0.55
+   },
+   "b3": {
+    "proxy_error": 42.07146092733815,
+    "rtn_proxy_error": 132.23828039697227,
+    "seconds": 0.6
+   },
+   "b4": {
+    "proxy_error": 9.410212156657732,
+    "rtn_proxy_error": 38.52620447264381,
+    "seconds": 0.53
+   },
+   "b6": {
+    "proxy_error": 0.541457268117172,
+    "rtn_proxy_error": 2.4929967513818334,
+    "seconds": 0.55
+   },
+   "b8": {
+    "proxy_error": 0.03286564253662977,
+    "rtn_proxy_error": 0.14940839306102371,
+    "seconds": 0.58
+   }
+  },
+  "model.layers.16.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 242.98292991063514,
+    "rtn_proxy_error": 918.4274345133754,
+    "seconds": 0.58
+   },
+   "b3": {
+    "proxy_error": 43.5534488719,
+    "rtn_proxy_error": 219.49779633466287,
+    "seconds": 0.56
+   },
+   "b4": {
+    "proxy_error": 9.611389613317744,
+    "rtn_proxy_error": 50.45137374436305,
+    "seconds": 0.61
+   },
+   "b6": {
+    "proxy_error": 0.5474926436146696,
+    "rtn_proxy_error": 3.1534453750585913,
+    "seconds": 0.64
+   },
+   "b8": {
+    "proxy_error": 0.033455698916768015,
+    "rtn_proxy_error": 0.19486729096177408,
+    "seconds": 0.57
+   }
+  },
+  "model.layers.15.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 15.681859880751361,
+    "rtn_proxy_error": 48.80747017151146,
+    "seconds": 2.24
+   },
+   "b3": {
+    "proxy_error": 2.631785698974145,
+    "rtn_proxy_error": 9.662180316805895,
+    "seconds": 2.2
+   },
+   "b4": {
+    "proxy_error": 0.5647573521125167,
+    "rtn_proxy_error": 2.1196736505715394,
+    "seconds": 1.84
+   },
+   "b6": {
+    "proxy_error": 0.03180961108636046,
+    "rtn_proxy_error": 0.12173794942549161,
+    "seconds": 1.72
+   },
+   "b8": {
+    "proxy_error": 0.0019462009745663754,
+    "rtn_proxy_error": 0.00732628437645339,
+    "seconds": 2.29
+   }
+  },
+  "model.layers.16.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 799.3078276398635,
+    "rtn_proxy_error": 4517.731671436861,
+    "seconds": 0.98
+   },
+   "b3": {
+    "proxy_error": 137.8403249678163,
+    "rtn_proxy_error": 676.0669558954194,
+    "seconds": 0.92
+   },
+   "b4": {
+    "proxy_error": 29.61515464768039,
+    "rtn_proxy_error": 146.97808916740388,
+    "seconds": 0.98
+   },
+   "b6": {
+    "proxy_error": 1.674657533581993,
+    "rtn_proxy_error": 8.98481284731055,
+    "seconds": 0.84
+   },
+   "b8": {
+    "proxy_error": 0.10224199639980569,
+    "rtn_proxy_error": 0.5198774394580401,
+    "seconds": 1.06
+   }
+  },
+  "model.layers.16.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 265.30165570637354,
+    "rtn_proxy_error": 1067.5158412391515,
+    "seconds": 1.8
+   },
+   "b3": {
+    "proxy_error": 45.97671017186524,
+    "rtn_proxy_error": 200.11146385173822,
+    "seconds": 1.08
+   },
+   "b4": {
+    "proxy_error": 9.885363300828573,
+    "rtn_proxy_error": 42.35539863435085,
+    "seconds": 1.34
+   },
+   "b6": {
+    "proxy_error": 0.5569339800381752,
+    "rtn_proxy_error": 2.458892767403088,
+    "seconds": 1.44
+   },
+   "b8": {
+    "proxy_error": 0.033944810738383804,
+    "rtn_proxy_error": 0.14999938944544783,
+    "seconds": 1.5
+   }
+  },
+  "model.layers.16.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 221.7071002810173,
+    "rtn_proxy_error": 632.513964934486,
+    "seconds": 0.88
+   },
+   "b3": {
+    "proxy_error": 40.310929448222325,
+    "rtn_proxy_error": 145.45489397465667,
+    "seconds": 1.41
+   },
+   "b4": {
+    "proxy_error": 8.827841709460035,
+    "rtn_proxy_error": 35.00586248240422,
+    "seconds": 1.38
+   },
+   "b6": {
+    "proxy_error": 0.5029187575080588,
+    "rtn_proxy_error": 2.0991905391569903,
+    "seconds": 1.34
+   },
+   "b8": {
+    "proxy_error": 0.030707197841483812,
+    "rtn_proxy_error": 0.12689227694793098,
+    "seconds": 1.31
+   }
+  },
+  "model.layers.13.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 26.03409382728012,
+    "rtn_proxy_error": 43.013981219861876,
+    "seconds": 5.56
+   },
+   "b3": {
+    "proxy_error": 4.297897656785504,
+    "rtn_proxy_error": 8.229141116637335,
+    "seconds": 3.75
+   },
+   "b4": {
+    "proxy_error": 0.9133472480848217,
+    "rtn_proxy_error": 1.7926535444284866,
+    "seconds": 5.3
+   },
+   "b6": {
+    "proxy_error": 0.051568413393195706,
+    "rtn_proxy_error": 0.10239068337540402,
+    "seconds": 4.74
+   },
+   "b8": {
+    "proxy_error": 0.003143744760005911,
+    "rtn_proxy_error": 0.006239740482307559,
+    "seconds": 5.56
+   }
+  },
+  "model.layers.17.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 586.4799864746443,
+    "rtn_proxy_error": 2737.7111577796168,
+    "seconds": 0.56
+   },
+   "b3": {
+    "proxy_error": 98.47594725607102,
+    "rtn_proxy_error": 536.789492331721,
+    "seconds": 0.59
+   },
+   "b4": {
+    "proxy_error": 21.051855815252512,
+    "rtn_proxy_error": 127.65245583754063,
+    "seconds": 0.6
+   },
+   "b6": {
+    "proxy_error": 1.191708302963986,
+    "rtn_proxy_error": 7.28831696530245,
+    "seconds": 0.49
+   },
+   "b8": {
+    "proxy_error": 0.07221715882579985,
+    "rtn_proxy_error": 0.4528375969545171,
+    "seconds": 0.51
+   }
+  },
+  "model.layers.17.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 625.3898061865445,
+    "rtn_proxy_error": 1451.1749107458868,
+    "seconds": 0.51
+   },
+   "b3": {
+    "proxy_error": 113.3320376189496,
+    "rtn_proxy_error": 362.8295194992958,
+    "seconds": 0.42
+   },
+   "b4": {
+    "proxy_error": 25.114429152946443,
+    "rtn_proxy_error": 104.86258296588889,
+    "seconds": 0.44
+   },
+   "b6": {
+    "proxy_error": 1.4410973447838573,
+    "rtn_proxy_error": 7.131579145234289,
+    "seconds": 0.57
+   },
+   "b8": {
+    "proxy_error": 0.0878306048165205,
+    "rtn_proxy_error": 0.43806466120785614,
+    "seconds": 0.58
+   }
+  },
+  "model.layers.17.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 394.10748327987517,
+    "rtn_proxy_error": 1880.232665543781,
+    "seconds": 1.39
+   },
+   "b3": {
+    "proxy_error": 67.08551891165556,
+    "rtn_proxy_error": 327.4409548837155,
+    "seconds": 1.32
+   },
+   "b4": {
+    "proxy_error": 14.371163288014838,
+    "rtn_proxy_error": 70.67084912677646,
+    "seconds": 1.18
+   },
+   "b6": {
+    "proxy_error": 0.810229187914345,
+    "rtn_proxy_error": 4.051377474578353,
+    "seconds": 1.41
+   },
+   "b8": {
+    "proxy_error": 0.04942848753847768,
+    "rtn_proxy_error": 0.2395738049309618,
+    "seconds": 1.46
+   }
+  },
+  "model.layers.17.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 342.595246486582,
+    "rtn_proxy_error": 1103.4692491777168,
+    "seconds": 1.52
+   },
+   "b3": {
+    "proxy_error": 60.2500232762549,
+    "rtn_proxy_error": 249.0395919949861,
+    "seconds": 1.32
+   },
+   "b4": {
+    "proxy_error": 13.032584368866733,
+    "rtn_proxy_error": 57.72284189308567,
+    "seconds": 1.29
+   },
+   "b6": {
+    "proxy_error": 0.7360213016878856,
+    "rtn_proxy_error": 3.2896354036538877,
+    "seconds": 1.36
+   },
+   "b8": {
+    "proxy_error": 0.04489825615619109,
+    "rtn_proxy_error": 0.19894091949556614,
+    "seconds": 1.4
+   }
+  },
+  "model.layers.17.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 1776.1399295268502,
+    "rtn_proxy_error": 9213.836258910425,
+    "seconds": 0.89
+   },
+   "b3": {
+    "proxy_error": 303.81096215794895,
+    "rtn_proxy_error": 1434.8327383537442,
+    "seconds": 0.93
+   },
+   "b4": {
+    "proxy_error": 65.56955428928313,
+    "rtn_proxy_error": 319.74867650701106,
+    "seconds": 0.98
+   },
+   "b6": {
+    "proxy_error": 3.6974216115672602,
+    "rtn_proxy_error": 17.678659856755836,
+    "seconds": 0.96
+   },
+   "b8": {
+    "proxy_error": 0.22654898561046705,
+    "rtn_proxy_error": 1.0949714400826256,
+    "seconds": 0.94
+   }
+  },
+  "model.layers.16.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 23.370994786005976,
+    "rtn_proxy_error": 78.8092195045547,
+    "seconds": 2.34
+   },
+   "b3": {
+    "proxy_error": 3.907451775548409,
+    "rtn_proxy_error": 15.678405337933302,
+    "seconds": 2.26
+   },
+   "b4": {
+    "proxy_error": 0.8328308873331518,
+    "rtn_proxy_error": 3.3601750366185383,
+    "seconds": 2.07
+   },
+   "b6": {
+    "proxy_error": 0.047016483882874736,
+    "rtn_proxy_error": 0.19075714861308238,
+    "seconds": 2.08
+   },
+   "b8": {
+    "proxy_error": 0.0028736542771093804,
+    "rtn_proxy_error": 0.011720894971447843,
+    "seconds": 2.3
+   }
+  },
+  "model.layers.18.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 561.9370848604485,
+    "rtn_proxy_error": 2314.0288272377247,
+    "seconds": 0.53
+   },
+   "b3": {
+    "proxy_error": 97.28957074486131,
+    "rtn_proxy_error": 515.4465194742136,
+    "seconds": 0.54
+   },
+   "b4": {
+    "proxy_error": 21.09057538765664,
+    "rtn_proxy_error": 123.61559772873343,
+    "seconds": 0.6
+   },
+   "b6": {
+    "proxy_error": 1.196213612345189,
+    "rtn_proxy_error": 7.096223167553254,
+    "seconds": 0.57
+   },
+   "b8": {
+    "proxy_error": 0.07261227955229296,
+    "rtn_proxy_error": 0.43389990532121125,
+    "seconds": 0.57
+   }
+  },
+  "model.layers.18.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 482.6372567745925,
+    "rtn_proxy_error": 2268.9983547549955,
+    "seconds": 1.45
+   },
+   "b3": {
+    "proxy_error": 82.77924372697242,
+    "rtn_proxy_error": 408.167299840719,
+    "seconds": 1.35
+   },
+   "b4": {
+    "proxy_error": 17.768832002952276,
+    "rtn_proxy_error": 85.9599999928516,
+    "seconds": 1.44
+   },
+   "b6": {
+    "proxy_error": 0.9991435688734951,
+    "rtn_proxy_error": 4.7470939852256375,
+    "seconds": 1.47
+   },
+   "b8": {
+    "proxy_error": 0.06121890982095517,
+    "rtn_proxy_error": 0.29256404996400664,
+    "seconds": 1.28
+   }
+  },
+  "model.layers.18.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 603.1752089277334,
+    "rtn_proxy_error": 1516.9991809783335,
+    "seconds": 0.6
+   },
+   "b3": {
+    "proxy_error": 111.31155529540274,
+    "rtn_proxy_error": 418.9830948110729,
+    "seconds": 0.55
+   },
+   "b4": {
+    "proxy_error": 24.83876587655476,
+    "rtn_proxy_error": 123.90346980869674,
+    "seconds": 0.55
+   },
+   "b6": {
+    "proxy_error": 1.4289892188685447,
+    "rtn_proxy_error": 8.036682588342273,
+    "seconds": 0.46
+   },
+   "b8": {
+    "proxy_error": 0.08717129679553483,
+    "rtn_proxy_error": 0.48989298597313247,
+    "seconds": 0.47
+   }
+  },
+  "model.layers.18.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 1882.9223422377331,
+    "rtn_proxy_error": 10041.331437234396,
+    "seconds": 1.0
+   },
+   "b3": {
+    "proxy_error": 319.0798846469273,
+    "rtn_proxy_error": 1509.388309569057,
+    "seconds": 1.05
+   },
+   "b4": {
+    "proxy_error": 67.90104050486929,
+    "rtn_proxy_error": 328.9215810595372,
+    "seconds": 0.88
+   },
+   "b6": {
+    "proxy_error": 3.833796578372085,
+    "rtn_proxy_error": 19.661709800644914,
+    "seconds": 0.86
+   },
+   "b8": {
+    "proxy_error": 0.2334297720522564,
+    "rtn_proxy_error": 1.1476186213642054,
+    "seconds": 0.86
+   }
+  },
+  "model.layers.18.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 436.17231355511103,
+    "rtn_proxy_error": 1446.0240882300563,
+    "seconds": 1.34
+   },
+   "b3": {
+    "proxy_error": 76.14657918782832,
+    "rtn_proxy_error": 311.73632234113245,
+    "seconds": 1.44
+   },
+   "b4": {
+    "proxy_error": 16.434903851842112,
+    "rtn_proxy_error": 71.87624924658506,
+    "seconds": 1.5
+   },
+   "b6": {
+    "proxy_error": 0.9263041665937678,
+    "rtn_proxy_error": 3.999346910060018,
+    "seconds": 1.33
+   },
+   "b8": {
+    "proxy_error": 0.05660808595137315,
+    "rtn_proxy_error": 0.24948580482273625,
+    "seconds": 1.16
+   }
+  },
+  "model.layers.19.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 981.1779573719839,
+    "rtn_proxy_error": 4709.6354430113915,
+    "seconds": 0.56
+   },
+   "b3": {
+    "proxy_error": 167.8448103355126,
+    "rtn_proxy_error": 923.016164089523,
+    "seconds": 0.6
+   },
+   "b4": {
+    "proxy_error": 36.21117997908483,
+    "rtn_proxy_error": 214.8446963724328,
+    "seconds": 0.56
+   },
+   "b6": {
+    "proxy_error": 2.044678402290643,
+    "rtn_proxy_error": 12.228533047006378,
+    "seconds": 0.57
+   },
+   "b8": {
+    "proxy_error": 0.12449173482561461,
+    "rtn_proxy_error": 0.7400971788287886,
+    "seconds": 0.62
+   }
+  },
+  "model.layers.17.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 47.27851351080504,
+    "rtn_proxy_error": 183.98356928447606,
+    "seconds": 2.33
+   },
+   "b3": {
+    "proxy_error": 8.244641787355238,
+    "rtn_proxy_error": 38.630311261253695,
+    "seconds": 2.37
+   },
+   "b4": {
+    "proxy_error": 1.76921359024477,
+    "rtn_proxy_error": 8.561209318098122,
+    "seconds": 2.33
+   },
+   "b6": {
+    "proxy_error": 0.09974801040576844,
+    "rtn_proxy_error": 0.484203246318027,
+    "seconds": 1.95
+   },
+   "b8": {
+    "proxy_error": 0.00608705620448982,
+    "rtn_proxy_error": 0.029558520858243145,
+    "seconds": 2.37
+   }
+  },
+  "model.layers.15.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 43.98825556026665,
+    "rtn_proxy_error": 74.95661000215966,
+    "seconds": 5.71
+   },
+   "b3": {
+    "proxy_error": 7.131623292767657,
+    "rtn_proxy_error": 14.578108516876348,
+    "seconds": 4.6
+   },
+   "b4": {
+    "proxy_error": 1.5174031084585078,
+    "rtn_proxy_error": 3.184815992762723,
+    "seconds": 5.3
+   },
+   "b6": {
+    "proxy_error": 0.08516627242806254,
+    "rtn_proxy_error": 0.17967908559668894,
+    "seconds": 5.72
+   },
+   "b8": {
+    "proxy_error": 0.0051989518180522235,
+    "rtn_proxy_error": 0.011055969832183493,
+    "seconds": 5.18
+   }
+  },
+  "model.layers.14.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 30.116848860656976,
+    "rtn_proxy_error": 50.12973940711497,
+    "seconds": 5.8
+   },
+   "b3": {
+    "proxy_error": 5.026398551614053,
+    "rtn_proxy_error": 9.823959676057157,
+    "seconds": 4.62
+   },
+   "b4": {
+    "proxy_error": 1.0716389778209632,
+    "rtn_proxy_error": 2.1645618651369,
+    "seconds": 5.34
+   },
+   "b6": {
+    "proxy_error": 0.06039242439087738,
+    "rtn_proxy_error": 0.12171790841067782,
+    "seconds": 5.78
+   },
+   "b8": {
+    "proxy_error": 0.003686757368499275,
+    "rtn_proxy_error": 0.007472256836862843,
+    "seconds": 5.4
+   }
+  },
+  "model.layers.19.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 533.1480235576391,
+    "rtn_proxy_error": 2496.1122839341015,
+    "seconds": 1.29
+   },
+   "b3": {
+    "proxy_error": 91.01549362897998,
+    "rtn_proxy_error": 418.48138004563793,
+    "seconds": 1.4
+   },
+   "b4": {
+    "proxy_error": 19.51075038058553,
+    "rtn_proxy_error": 88.87636836540622,
+    "seconds": 1.35
+   },
+   "b6": {
+    "proxy_error": 1.095203805809497,
+    "rtn_proxy_error": 5.014390781696564,
+    "seconds": 1.23
+   },
+   "b8": {
+    "proxy_error": 0.0670565515388091,
+    "rtn_proxy_error": 0.3034435758595174,
+    "seconds": 1.39
+   }
+  },
+  "model.layers.18.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 42.09666716958898,
+    "rtn_proxy_error": 141.84856279544422,
+    "seconds": 2.36
+   },
+   "b3": {
+    "proxy_error": 6.936108691072968,
+    "rtn_proxy_error": 27.843980272530004,
+    "seconds": 2.01
+   },
+   "b4": {
+    "proxy_error": 1.4786321262029778,
+    "rtn_proxy_error": 6.06523385935807,
+    "seconds": 2.27
+   },
+   "b6": {
+    "proxy_error": 0.08336423212785088,
+    "rtn_proxy_error": 0.33612519426902177,
+    "seconds": 2.29
+   },
+   "b8": {
+    "proxy_error": 0.0050965716630636424,
+    "rtn_proxy_error": 0.0211332636481824,
+    "seconds": 2.18
+   }
+  },
+  "model.layers.19.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 1055.9571627738972,
+    "rtn_proxy_error": 2498.788492212654,
+    "seconds": 0.64
+   },
+   "b3": {
+    "proxy_error": 196.88801749293862,
+    "rtn_proxy_error": 715.3253169656414,
+    "seconds": 0.62
+   },
+   "b4": {
+    "proxy_error": 43.96665712867499,
+    "rtn_proxy_error": 206.31788232704855,
+    "seconds": 0.55
+   },
+   "b6": {
+    "proxy_error": 2.558283065003711,
+    "rtn_proxy_error": 14.460119173972238,
+    "seconds": 0.63
+   },
+   "b8": {
+    "proxy_error": 0.1547312115714537,
+    "rtn_proxy_error": 0.8316773070655346,
+    "seconds": 0.54
+   }
+  },
+  "model.layers.19.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 549.554613749046,
+    "rtn_proxy_error": 1731.1375980290697,
+    "seconds": 1.21
+   },
+   "b3": {
+    "proxy_error": 96.53269891328307,
+    "rtn_proxy_error": 368.13889899053925,
+    "seconds": 1.5
+   },
+   "b4": {
+    "proxy_error": 20.970783523185467,
+    "rtn_proxy_error": 85.8019603155699,
+    "seconds": 1.57
+   },
+   "b6": {
+    "proxy_error": 1.191070710553333,
+    "rtn_proxy_error": 4.910694748319539,
+    "seconds": 1.45
+   },
+   "b8": {
+    "proxy_error": 0.07278081093037053,
+    "rtn_proxy_error": 0.308017987414771,
+    "seconds": 1.28
+   }
+  },
+  "model.layers.19.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 3486.1310792704603,
+    "rtn_proxy_error": 18105.767027439095,
+    "seconds": 1.08
+   },
+   "b3": {
+    "proxy_error": 582.4710951621274,
+    "rtn_proxy_error": 2859.1789057908345,
+    "seconds": 1.02
+   },
+   "b4": {
+    "proxy_error": 124.76852931168466,
+    "rtn_proxy_error": 629.9026568427713,
+    "seconds": 0.89
+   },
+   "b6": {
+    "proxy_error": 7.006123687579736,
+    "rtn_proxy_error": 34.33838245797097,
+    "seconds": 0.78
+   },
+   "b8": {
+    "proxy_error": 0.4262214521621783,
+    "rtn_proxy_error": 2.1362597831815826,
+    "seconds": 0.92
+   }
+  },
+  "model.layers.2.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 2.346619534881232,
+    "rtn_proxy_error": 7.703573629812721,
+    "seconds": 0.57
+   },
+   "b3": {
+    "proxy_error": 0.3869511167688586,
+    "rtn_proxy_error": 1.4726366763617298,
+    "seconds": 0.6
+   },
+   "b4": {
+    "proxy_error": 0.08283313117588359,
+    "rtn_proxy_error": 0.3261278946059904,
+    "seconds": 0.58
+   },
+   "b6": {
+    "proxy_error": 0.004663004085679046,
+    "rtn_proxy_error": 0.018425581830138222,
+    "seconds": 0.61
+   },
+   "b8": {
+    "proxy_error": 0.0002852973844890955,
+    "rtn_proxy_error": 0.0011155446512620684,
+    "seconds": 0.53
+   }
+  },
+  "model.layers.2.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 308.1855405043626,
+    "rtn_proxy_error": 1423.8801824055818,
+    "seconds": 1.46
+   },
+   "b3": {
+    "proxy_error": 49.25616744524058,
+    "rtn_proxy_error": 244.974838461577,
+    "seconds": 1.29
+   },
+   "b4": {
+    "proxy_error": 10.448711433469708,
+    "rtn_proxy_error": 52.44943388591096,
+    "seconds": 1.2
+   },
+   "b6": {
+    "proxy_error": 0.5924784341978625,
+    "rtn_proxy_error": 3.0679329511306324,
+    "seconds": 1.33
+   },
+   "b8": {
+    "proxy_error": 0.03606005827998558,
+    "rtn_proxy_error": 0.1846351926966236,
+    "seconds": 1.43
+   }
+  },
+  "model.layers.2.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 2.187033024117612,
+    "rtn_proxy_error": 4.689139407018495,
+    "seconds": 0.56
+   },
+   "b3": {
+    "proxy_error": 0.37479528636906767,
+    "rtn_proxy_error": 1.0956914389421903,
+    "seconds": 0.58
+   },
+   "b4": {
+    "proxy_error": 0.08092855489427597,
+    "rtn_proxy_error": 0.277461549350817,
+    "seconds": 0.56
+   },
+   "b6": {
+    "proxy_error": 0.004566964938752139,
+    "rtn_proxy_error": 0.016239857481923366,
+    "seconds": 0.57
+   },
+   "b8": {
+    "proxy_error": 0.0002791676037481396,
+    "rtn_proxy_error": 0.0010154715487895479,
+    "seconds": 0.55
+   }
+  },
+  "model.layers.19.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 75.39217633882673,
+    "rtn_proxy_error": 243.6158877472254,
+    "seconds": 2.33
+   },
+   "b3": {
+    "proxy_error": 12.688438032443873,
+    "rtn_proxy_error": 48.31426533273477,
+    "seconds": 2.53
+   },
+   "b4": {
+    "proxy_error": 2.712248945282445,
+    "rtn_proxy_error": 10.370024472592062,
+    "seconds": 2.07
+   },
+   "b6": {
+    "proxy_error": 0.15307207425876013,
+    "rtn_proxy_error": 0.5964604674643741,
+    "seconds": 2.33
+   },
+   "b8": {
+    "proxy_error": 0.00935527178485801,
+    "rtn_proxy_error": 0.03625005299837214,
+    "seconds": 2.25
+   }
+  },
+  "model.layers.2.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 5.389111090256618,
+    "rtn_proxy_error": 20.141137312238786,
+    "seconds": 0.9
+   },
+   "b3": {
+    "proxy_error": 0.9015569687806829,
+    "rtn_proxy_error": 3.4881509616380875,
+    "seconds": 0.99
+   },
+   "b4": {
+    "proxy_error": 0.1928330330556117,
+    "rtn_proxy_error": 0.7735347169311722,
+    "seconds": 0.94
+   },
+   "b6": {
+    "proxy_error": 0.010859720101453635,
+    "rtn_proxy_error": 0.04417224750594903,
+    "seconds": 0.91
+   },
+   "b8": {
+    "proxy_error": 0.0006633361721988179,
+    "rtn_proxy_error": 0.0027046575182643594,
+    "seconds": 0.92
+   }
+  },
+  "model.layers.16.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 109.78783382048697,
+    "rtn_proxy_error": 199.9859659857318,
+    "seconds": 5.22
+   },
+   "b3": {
+    "proxy_error": 17.07892889595822,
+    "rtn_proxy_error": 40.928500088041574,
+    "seconds": 5.3
+   },
+   "b4": {
+    "proxy_error": 3.6556607455390306,
+    "rtn_proxy_error": 9.292027861122522,
+    "seconds": 5.35
+   },
+   "b6": {
+    "proxy_error": 0.20453362196899194,
+    "rtn_proxy_error": 0.5231806007951282,
+    "seconds": 5.64
+   },
+   "b8": {
+    "proxy_error": 0.012517788206763684,
+    "rtn_proxy_error": 0.03222039814771149,
+    "seconds": 5.39
+   }
+  },
+  "model.layers.2.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 92.19191428935844,
+    "rtn_proxy_error": 204.71101650914565,
+    "seconds": 1.26
+   },
+   "b3": {
+    "proxy_error": 16.396678699519352,
+    "rtn_proxy_error": 51.821115738465856,
+    "seconds": 1.25
+   },
+   "b4": {
+    "proxy_error": 3.7253922151156083,
+    "rtn_proxy_error": 16.677824609209573,
+    "seconds": 1.36
+   },
+   "b6": {
+    "proxy_error": 0.21517663052534777,
+    "rtn_proxy_error": 1.0850254069347605,
+    "seconds": 1.34
+   },
+   "b8": {
+    "proxy_error": 0.01311936972064593,
+    "rtn_proxy_error": 0.06713245712978774,
+    "seconds": 1.38
+   }
+  },
+  "model.layers.17.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 156.1870230460544,
+    "rtn_proxy_error": 260.8981991120163,
+    "seconds": 5.58
+   },
+   "b3": {
+    "proxy_error": 23.644040363038208,
+    "rtn_proxy_error": 51.746959413974096,
+    "seconds": 5.52
+   },
+   "b4": {
+    "proxy_error": 4.970843364397501,
+    "rtn_proxy_error": 11.288376853355622,
+    "seconds": 5.2
+   },
+   "b6": {
+    "proxy_error": 0.2793733478671268,
+    "rtn_proxy_error": 0.6371510696878236,
+    "seconds": 4.99
+   },
+   "b8": {
+    "proxy_error": 0.017038494978235834,
+    "rtn_proxy_error": 0.03906564111920678,
+    "seconds": 5.37
+   }
+  },
+  "model.layers.20.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 1414.8217012063224,
+    "rtn_proxy_error": 6529.014940397634,
+    "seconds": 0.63
+   },
+   "b3": {
+    "proxy_error": 246.5744831997106,
+    "rtn_proxy_error": 1378.8648575556808,
+    "seconds": 0.51
+   },
+   "b4": {
+    "proxy_error": 53.25724863390941,
+    "rtn_proxy_error": 316.6147035221926,
+    "seconds": 0.48
+   },
+   "b6": {
+    "proxy_error": 2.996685356891439,
+    "rtn_proxy_error": 18.17325322851571,
+    "seconds": 0.58
+   },
+   "b8": {
+    "proxy_error": 0.18347027156204374,
+    "rtn_proxy_error": 1.1236731419471928,
+    "seconds": 0.54
+   }
+  },
+  "model.layers.20.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 1504.6927160201521,
+    "rtn_proxy_error": 3718.918684795006,
+    "seconds": 0.61
+   },
+   "b3": {
+    "proxy_error": 285.38148764856544,
+    "rtn_proxy_error": 1054.4382005332197,
+    "seconds": 0.52
+   },
+   "b4": {
+    "proxy_error": 64.10791152947499,
+    "rtn_proxy_error": 292.82559747750815,
+    "seconds": 0.53
+   },
+   "b6": {
+    "proxy_error": 3.7374057393523454,
+    "rtn_proxy_error": 20.688133438707954,
+    "seconds": 0.47
+   },
+   "b8": {
+    "proxy_error": 0.22867160256056646,
+    "rtn_proxy_error": 1.2703975563729166,
+    "seconds": 0.48
+   }
+  },
+  "model.layers.20.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 636.8879989980687,
+    "rtn_proxy_error": 2808.939728203035,
+    "seconds": 1.46
+   },
+   "b3": {
+    "proxy_error": 108.241933578322,
+    "rtn_proxy_error": 476.9428883391748,
+    "seconds": 1.19
+   },
+   "b4": {
+    "proxy_error": 23.110949337661,
+    "rtn_proxy_error": 102.92560811318843,
+    "seconds": 1.46
+   },
+   "b6": {
+    "proxy_error": 1.2991562467685118,
+    "rtn_proxy_error": 5.770165403504255,
+    "seconds": 1.13
+   },
+   "b8": {
+    "proxy_error": 0.07951995277055324,
+    "rtn_proxy_error": 0.3590677399941625,
+    "seconds": 1.08
+   }
+  },
+  "model.layers.20.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 704.5485384229348,
+    "rtn_proxy_error": 2236.8258965098075,
+    "seconds": 1.43
+   },
+   "b3": {
+    "proxy_error": 121.83511966821305,
+    "rtn_proxy_error": 466.73095305839377,
+    "seconds": 1.2
+   },
+   "b4": {
+    "proxy_error": 26.34636491010562,
+    "rtn_proxy_error": 105.87858282246248,
+    "seconds": 1.25
+   },
+   "b6": {
+    "proxy_error": 1.4897126606135702,
+    "rtn_proxy_error": 6.115193390252185,
+    "seconds": 1.1
+   },
+   "b8": {
+    "proxy_error": 0.09092664864678911,
+    "rtn_proxy_error": 0.37265366346145523,
+    "seconds": 1.05
+   }
+  },
+  "model.layers.20.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 4471.710731130928,
+    "rtn_proxy_error": 23044.959863688302,
+    "seconds": 1.05
+   },
+   "b3": {
+    "proxy_error": 771.6567465709419,
+    "rtn_proxy_error": 3656.062594151684,
+    "seconds": 0.84
+   },
+   "b4": {
+    "proxy_error": 165.29758876516337,
+    "rtn_proxy_error": 844.258066101605,
+    "seconds": 0.76
+   },
+   "b6": {
+    "proxy_error": 9.323696539863917,
+    "rtn_proxy_error": 47.21207153194699,
+    "seconds": 0.7
+   },
+   "b8": {
+    "proxy_error": 0.569095783852633,
+    "rtn_proxy_error": 2.955072773571404,
+    "seconds": 0.88
+   }
+  },
+  "model.layers.2.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 0.7616108636274622,
+    "rtn_proxy_error": 2.1941560434060214,
+    "seconds": 2.21
+   },
+   "b3": {
+    "proxy_error": 0.12709951491731541,
+    "rtn_proxy_error": 0.4128671817842834,
+    "seconds": 2.15
+   },
+   "b4": {
+    "proxy_error": 0.027107712111660274,
+    "rtn_proxy_error": 0.08998672246689934,
+    "seconds": 2.15
+   },
+   "b6": {
+    "proxy_error": 0.0015337472584715062,
+    "rtn_proxy_error": 0.005000623075787659,
+    "seconds": 1.8
+   },
+   "b8": {
+    "proxy_error": 9.356897936276456e-05,
+    "rtn_proxy_error": 0.00030951344236998366,
+    "seconds": 2.11
+   }
+  },
+  "model.layers.18.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 248.87182042634922,
+    "rtn_proxy_error": 384.941443430094,
+    "seconds": 5.52
+   },
+   "b3": {
+    "proxy_error": 38.08451134171368,
+    "rtn_proxy_error": 77.43969477609016,
+    "seconds": 5.31
+   },
+   "b4": {
+    "proxy_error": 8.01619409246674,
+    "rtn_proxy_error": 17.098703956762513,
+    "seconds": 4.95
+   },
+   "b6": {
+    "proxy_error": 0.45029782457706713,
+    "rtn_proxy_error": 0.9707707050814056,
+    "seconds": 5.51
+   },
+   "b8": {
+    "proxy_error": 0.027442846071364296,
+    "rtn_proxy_error": 0.05883229748717149,
+    "seconds": 4.92
+   }
+  },
+  "model.layers.21.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 2490.7583507180934,
+    "rtn_proxy_error": 9269.087780783102,
+    "seconds": 0.66
+   },
+   "b3": {
+    "proxy_error": 445.8229650142123,
+    "rtn_proxy_error": 1971.971942209049,
+    "seconds": 0.55
+   },
+   "b4": {
+    "proxy_error": 96.80884036964551,
+    "rtn_proxy_error": 438.28830800042806,
+    "seconds": 0.57
+   },
+   "b6": {
+    "proxy_error": 5.445752068455979,
+    "rtn_proxy_error": 25.131580805417485,
+    "seconds": 0.63
+   },
+   "b8": {
+    "proxy_error": 0.3311584860858452,
+    "rtn_proxy_error": 1.482370497877995,
+    "seconds": 0.52
+   }
+  },
+  "model.layers.21.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 2961.0787805351833,
+    "rtn_proxy_error": 6454.646667322611,
+    "seconds": 0.61
+   },
+   "b3": {
+    "proxy_error": 548.9087076533307,
+    "rtn_proxy_error": 1748.7582079141498,
+    "seconds": 0.5
+   },
+   "b4": {
+    "proxy_error": 122.03435302530931,
+    "rtn_proxy_error": 453.60956180576557,
+    "seconds": 0.53
+   },
+   "b6": {
+    "proxy_error": 6.957011056385797,
+    "rtn_proxy_error": 27.764163490204464,
+    "seconds": 0.58
+   },
+   "b8": {
+    "proxy_error": 0.42358154315178115,
+    "rtn_proxy_error": 1.681817638228865,
+    "seconds": 0.57
+   }
+  },
+  "model.layers.21.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 8133.45542454719,
+    "rtn_proxy_error": 33431.75645227375,
+    "seconds": 0.96
+   },
+   "b3": {
+    "proxy_error": 1440.2341721080234,
+    "rtn_proxy_error": 5823.988630703328,
+    "seconds": 1.04
+   },
+   "b4": {
+    "proxy_error": 308.1865172049125,
+    "rtn_proxy_error": 1310.3655135418508,
+    "seconds": 0.88
+   },
+   "b6": {
+    "proxy_error": 17.34790270804586,
+    "rtn_proxy_error": 71.93541960875358,
+    "seconds": 1.0
+   },
+   "b8": {
+    "proxy_error": 1.060202730832137,
+    "rtn_proxy_error": 4.2947507790227455,
+    "seconds": 0.97
+   }
+  },
+  "model.layers.21.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 882.6995749547339,
+    "rtn_proxy_error": 2503.4654112456856,
+    "seconds": 1.55
+   },
+   "b3": {
+    "proxy_error": 153.49861888928473,
+    "rtn_proxy_error": 550.5648890010891,
+    "seconds": 1.52
+   },
+   "b4": {
+    "proxy_error": 33.13632420276387,
+    "rtn_proxy_error": 125.66400997931291,
+    "seconds": 1.5
+   },
+   "b6": {
+    "proxy_error": 1.8758197457871035,
+    "rtn_proxy_error": 7.187872339532655,
+    "seconds": 1.32
+   },
+   "b8": {
+    "proxy_error": 0.1141687262599649,
+    "rtn_proxy_error": 0.43440715360330406,
+    "seconds": 1.41
+   }
+  },
+  "model.layers.21.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 717.526918553441,
+    "rtn_proxy_error": 2876.320415994728,
+    "seconds": 1.57
+   },
+   "b3": {
+    "proxy_error": 121.30474276852884,
+    "rtn_proxy_error": 493.0731804460894,
+    "seconds": 1.56
+   },
+   "b4": {
+    "proxy_error": 26.063801129563444,
+    "rtn_proxy_error": 106.93057761594126,
+    "seconds": 1.48
+   },
+   "b6": {
+    "proxy_error": 1.4649076010305837,
+    "rtn_proxy_error": 6.044703019708886,
+    "seconds": 1.33
+   },
+   "b8": {
+    "proxy_error": 0.0893737009805286,
+    "rtn_proxy_error": 0.3671901996612606,
+    "seconds": 1.43
+   }
+  },
+  "model.layers.20.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 86.06683495361617,
+    "rtn_proxy_error": 308.18861047247395,
+    "seconds": 2.09
+   },
+   "b3": {
+    "proxy_error": 14.47920597080034,
+    "rtn_proxy_error": 59.572970480631184,
+    "seconds": 1.91
+   },
+   "b4": {
+    "proxy_error": 3.084476517036194,
+    "rtn_proxy_error": 13.049226650021284,
+    "seconds": 2.49
+   },
+   "b6": {
+    "proxy_error": 0.17497102410386395,
+    "rtn_proxy_error": 0.7439634978949029,
+    "seconds": 2.29
+   },
+   "b8": {
+    "proxy_error": 0.01064923421659322,
+    "rtn_proxy_error": 0.04489867612113378,
+    "seconds": 2.27
+   }
+  },
+  "model.layers.22.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 2997.2774496746756,
+    "rtn_proxy_error": 12109.14809628693,
+    "seconds": 0.57
+   },
+   "b3": {
+    "proxy_error": 521.689599218761,
+    "rtn_proxy_error": 2530.5880177008935,
+    "seconds": 0.56
+   },
+   "b4": {
+    "proxy_error": 111.7004072949481,
+    "rtn_proxy_error": 535.5304701342228,
+    "seconds": 0.61
+   },
+   "b6": {
+    "proxy_error": 6.319021105603198,
+    "rtn_proxy_error": 32.00310785801358,
+    "seconds": 0.51
+   },
+   "b8": {
+    "proxy_error": 0.3859392325678204,
+    "rtn_proxy_error": 2.0442687131160264,
+    "seconds": 0.53
+   }
+  },
+  "model.layers.19.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 484.5097044254864,
+    "rtn_proxy_error": 765.6697323645011,
+    "seconds": 5.54
+   },
+   "b3": {
+    "proxy_error": 74.08353859501437,
+    "rtn_proxy_error": 158.55469597322696,
+    "seconds": 5.06
+   },
+   "b4": {
+    "proxy_error": 15.852011738144721,
+    "rtn_proxy_error": 36.08118160915447,
+    "seconds": 5.38
+   },
+   "b6": {
+    "proxy_error": 0.8945776947147277,
+    "rtn_proxy_error": 2.076109301284458,
+    "seconds": 5.41
+   },
+   "b8": {
+    "proxy_error": 0.05438669688484804,
+    "rtn_proxy_error": 0.12671226026879095,
+    "seconds": 5.51
+   }
+  },
+  "model.layers.22.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 807.6665848712166,
+    "rtn_proxy_error": 3042.6734983353426,
+    "seconds": 1.41
+   },
+   "b3": {
+    "proxy_error": 135.65591978304727,
+    "rtn_proxy_error": 541.4722521434062,
+    "seconds": 1.48
+   },
+   "b4": {
+    "proxy_error": 29.14519058765101,
+    "rtn_proxy_error": 117.57363558241022,
+    "seconds": 1.4
+   },
+   "b6": {
+    "proxy_error": 1.6417273382395106,
+    "rtn_proxy_error": 6.706170339098926,
+    "seconds": 1.2
+   },
+   "b8": {
+    "proxy_error": 0.10029974311199219,
+    "rtn_proxy_error": 0.40166433513031863,
+    "seconds": 1.43
+   }
+  },
+  "model.layers.22.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 3468.431278490139,
+    "rtn_proxy_error": 7979.051182221441,
+    "seconds": 0.55
+   },
+   "b3": {
+    "proxy_error": 655.0042096656175,
+    "rtn_proxy_error": 2248.192239340776,
+    "seconds": 0.57
+   },
+   "b4": {
+    "proxy_error": 146.2917252128923,
+    "rtn_proxy_error": 599.7581802665502,
+    "seconds": 0.54
+   },
+   "b6": {
+    "proxy_error": 8.322637916630036,
+    "rtn_proxy_error": 36.81794747352928,
+    "seconds": 0.56
+   },
+   "b8": {
+    "proxy_error": 0.5077946642867261,
+    "rtn_proxy_error": 2.122850231200376,
+    "seconds": 0.53
+   }
+  },
+  "model.layers.22.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 1030.9649877079678,
+    "rtn_proxy_error": 2925.8578336211363,
+    "seconds": 1.57
+   },
+   "b3": {
+    "proxy_error": 177.84269324713324,
+    "rtn_proxy_error": 628.5311712623318,
+    "seconds": 1.47
+   },
+   "b4": {
+    "proxy_error": 38.26475336576091,
+    "rtn_proxy_error": 143.32121512544538,
+    "seconds": 1.23
+   },
+   "b6": {
+    "proxy_error": 2.156953208644979,
+    "rtn_proxy_error": 8.07038384810489,
+    "seconds": 1.37
+   },
+   "b8": {
+    "proxy_error": 0.13180911910094772,
+    "rtn_proxy_error": 0.49089338904398216,
+    "seconds": 1.67
+   }
+  },
+  "model.layers.21.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 132.0223873147841,
+    "rtn_proxy_error": 393.9404827126756,
+    "seconds": 2.54
+   },
+   "b3": {
+    "proxy_error": 22.793666881382354,
+    "rtn_proxy_error": 77.33289720726734,
+    "seconds": 2.35
+   },
+   "b4": {
+    "proxy_error": 4.891596431888054,
+    "rtn_proxy_error": 16.657057368719727,
+    "seconds": 2.27
+   },
+   "b6": {
+    "proxy_error": 0.2766186660321799,
+    "rtn_proxy_error": 0.9618278517163072,
+    "seconds": 2.24
+   },
+   "b8": {
+    "proxy_error": 0.016901113044704923,
+    "rtn_proxy_error": 0.05906044924319766,
+    "seconds": 2.2
+   }
+  },
+  "model.layers.22.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 8643.741269234133,
+    "rtn_proxy_error": 41553.67010724527,
+    "seconds": 0.95
+   },
+   "b3": {
+    "proxy_error": 1517.074739449779,
+    "rtn_proxy_error": 6601.751140618653,
+    "seconds": 1.02
+   },
+   "b4": {
+    "proxy_error": 324.5661138242193,
+    "rtn_proxy_error": 1460.9461485304764,
+    "seconds": 0.86
+   },
+   "b6": {
+    "proxy_error": 18.310708073203486,
+    "rtn_proxy_error": 82.10764686266391,
+    "seconds": 0.94
+   },
+   "b8": {
+    "proxy_error": 1.1178469732258005,
+    "rtn_proxy_error": 4.88595244582967,
+    "seconds": 0.88
+   }
+  },
+  "model.layers.23.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 3785.281637069777,
+    "rtn_proxy_error": 17598.460071230307,
+    "seconds": 0.57
+   },
+   "b3": {
+    "proxy_error": 679.3882642040455,
+    "rtn_proxy_error": 3662.3293411563172,
+    "seconds": 0.52
+   },
+   "b4": {
+    "proxy_error": 146.62408725076196,
+    "rtn_proxy_error": 864.9053156231834,
+    "seconds": 0.47
+   },
+   "b6": {
+    "proxy_error": 8.240204340927667,
+    "rtn_proxy_error": 45.8423618972998,
+    "seconds": 0.55
+   },
+   "b8": {
+    "proxy_error": 0.5035791529661164,
+    "rtn_proxy_error": 2.8025796932087013,
+    "seconds": 0.59
+   }
+  },
+  "model.layers.2.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 19.611324432966445,
+    "rtn_proxy_error": 275.29998684365955,
+    "seconds": 5.28
+   },
+   "b3": {
+    "proxy_error": 7.923322034476442,
+    "rtn_proxy_error": 376.50100421286504,
+    "seconds": 5.29
+   },
+   "b4": {
+    "proxy_error": 2.732255038059161,
+    "rtn_proxy_error": 66.43708556388566,
+    "seconds": 4.78
+   },
+   "b6": {
+    "proxy_error": 0.6074021171894293,
+    "rtn_proxy_error": 23.01687655769589,
+    "seconds": 5.59
+   },
+   "b8": {
+    "proxy_error": 0.04278452053506468,
+    "rtn_proxy_error": 1.475353803199998,
+    "seconds": 5.68
+   }
+  },
+  "model.layers.23.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 4025.5889433925513,
+    "rtn_proxy_error": 8949.289701855963,
+    "seconds": 0.59
+   },
+   "b3": {
+    "proxy_error": 768.2089627696005,
+    "rtn_proxy_error": 2611.3269700546484,
+    "seconds": 0.55
+   },
+   "b4": {
+    "proxy_error": 171.0404018934064,
+    "rtn_proxy_error": 723.9875410943198,
+    "seconds": 0.59
+   },
+   "b6": {
+    "proxy_error": 9.742392893637149,
+    "rtn_proxy_error": 41.85887328382405,
+    "seconds": 0.63
+   },
+   "b8": {
+    "proxy_error": 0.5966391293034916,
+    "rtn_proxy_error": 2.5730525981475525,
+    "seconds": 0.63
+   }
+  },
+  "model.layers.23.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 943.5601638201265,
+    "rtn_proxy_error": 3433.383753759971,
+    "seconds": 1.55
+   },
+   "b3": {
+    "proxy_error": 157.77756545626158,
+    "rtn_proxy_error": 594.3439798995695,
+    "seconds": 1.51
+   },
+   "b4": {
+    "proxy_error": 33.859961703084416,
+    "rtn_proxy_error": 126.8807661920467,
+    "seconds": 1.5
+   },
+   "b6": {
+    "proxy_error": 1.9143560747157187,
+    "rtn_proxy_error": 7.3274664280445245,
+    "seconds": 1.42
+   },
+   "b8": {
+    "proxy_error": 0.11650061668830249,
+    "rtn_proxy_error": 0.4435844929235051,
+    "seconds": 1.41
+   }
+  },
+  "model.layers.23.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 9107.187129459175,
+    "rtn_proxy_error": 43334.94641069359,
+    "seconds": 0.99
+   },
+   "b3": {
+    "proxy_error": 1666.8737236359193,
+    "rtn_proxy_error": 8148.32490474833,
+    "seconds": 0.97
+   },
+   "b4": {
+    "proxy_error": 360.64714797461585,
+    "rtn_proxy_error": 1761.2522084063723,
+    "seconds": 1.09
+   },
+   "b6": {
+    "proxy_error": 20.393100781846595,
+    "rtn_proxy_error": 105.65157445036675,
+    "seconds": 1.01
+   },
+   "b8": {
+    "proxy_error": 1.2403783183062518,
+    "rtn_proxy_error": 6.296198105330555,
+    "seconds": 0.97
+   }
+  },
+  "model.layers.23.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 1216.93269867846,
+    "rtn_proxy_error": 3252.174754093449,
+    "seconds": 1.67
+   },
+   "b3": {
+    "proxy_error": 209.89230597846444,
+    "rtn_proxy_error": 712.508086456085,
+    "seconds": 1.54
+   },
+   "b4": {
+    "proxy_error": 45.24948560418852,
+    "rtn_proxy_error": 161.3732510155169,
+    "seconds": 1.47
+   },
+   "b6": {
+    "proxy_error": 2.550445894300485,
+    "rtn_proxy_error": 9.2379056649206,
+    "seconds": 1.38
+   },
+   "b8": {
+    "proxy_error": 0.15570954768451117,
+    "rtn_proxy_error": 0.5585316853260577,
+    "seconds": 1.44
+   }
+  },
+  "model.layers.24.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 6509.740721190116,
+    "rtn_proxy_error": 26920.119479318997,
+    "seconds": 0.57
+   },
+   "b3": {
+    "proxy_error": 1187.9758677754116,
+    "rtn_proxy_error": 5446.145623931867,
+    "seconds": 0.5
+   },
+   "b4": {
+    "proxy_error": 256.19154969168835,
+    "rtn_proxy_error": 1219.8848072500462,
+    "seconds": 0.56
+   },
+   "b6": {
+    "proxy_error": 14.488929028985531,
+    "rtn_proxy_error": 71.06618361549438,
+    "seconds": 0.66
+   },
+   "b8": {
+    "proxy_error": 0.8806692840039558,
+    "rtn_proxy_error": 4.2979289595400685,
+    "seconds": 0.55
+   }
+  },
+  "model.layers.22.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 177.48651726287085,
+    "rtn_proxy_error": 615.8199201404027,
+    "seconds": 2.17
+   },
+   "b3": {
+    "proxy_error": 30.49691630995472,
+    "rtn_proxy_error": 113.24333085588194,
+    "seconds": 2.23
+   },
+   "b4": {
+    "proxy_error": 6.57260662955945,
+    "rtn_proxy_error": 25.54715429354883,
+    "seconds": 2.4
+   },
+   "b6": {
+    "proxy_error": 0.37078134609054747,
+    "rtn_proxy_error": 1.4352680971988143,
+    "seconds": 2.19
+   },
+   "b8": {
+    "proxy_error": 0.02260226599839599,
+    "rtn_proxy_error": 0.08745773316790117,
+    "seconds": 2.21
+   }
+  },
+  "model.layers.20.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 720.3280192618677,
+    "rtn_proxy_error": 1041.5848456720214,
+    "seconds": 5.05
+   },
+   "b3": {
+    "proxy_error": 104.7010550833121,
+    "rtn_proxy_error": 208.60929745076007,
+    "seconds": 5.24
+   },
+   "b4": {
+    "proxy_error": 22.174091931755743,
+    "rtn_proxy_error": 46.921287515750365,
+    "seconds": 5.36
+   },
+   "b6": {
+    "proxy_error": 1.2505140895617535,
+    "rtn_proxy_error": 2.6767389773773997,
+    "seconds": 5.8
+   },
+   "b8": {
+    "proxy_error": 0.07613565769065142,
+    "rtn_proxy_error": 0.16324261571793297,
+    "seconds": 5.66
+   }
+  },
+  "model.layers.24.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 888.424189881977,
+    "rtn_proxy_error": 3071.829687402357,
+    "seconds": 1.6
+   },
+   "b3": {
+    "proxy_error": 150.69917150629863,
+    "rtn_proxy_error": 551.7561405405362,
+    "seconds": 1.44
+   },
+   "b4": {
+    "proxy_error": 32.327992995900274,
+    "rtn_proxy_error": 118.38981672275216,
+    "seconds": 1.4
+   },
+   "b6": {
+    "proxy_error": 1.8266441659139292,
+    "rtn_proxy_error": 6.651207893770131,
+    "seconds": 1.39
+   },
+   "b8": {
+    "proxy_error": 0.1113629548649334,
+    "rtn_proxy_error": 0.4095549408055639,
+    "seconds": 1.47
+   }
+  },
+  "model.layers.24.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 1215.6861645204672,
+    "rtn_proxy_error": 3114.7183834871075,
+    "seconds": 1.42
+   },
+   "b3": {
+    "proxy_error": 210.95620772110573,
+    "rtn_proxy_error": 689.1509248695669,
+    "seconds": 1.44
+   },
+   "b4": {
+    "proxy_error": 45.30121301370388,
+    "rtn_proxy_error": 154.573170814663,
+    "seconds": 1.49
+   },
+   "b6": {
+    "proxy_error": 2.5633803073285724,
+    "rtn_proxy_error": 8.922645066354931,
+    "seconds": 1.25
+   },
+   "b8": {
+    "proxy_error": 0.15640957698602198,
+    "rtn_proxy_error": 0.5317678921967604,
+    "seconds": 1.1
+   }
+  },
+  "model.layers.24.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 18033.311078277715,
+    "rtn_proxy_error": 77215.18052193726,
+    "seconds": 1.0
+   },
+   "b3": {
+    "proxy_error": 3474.3601855120305,
+    "rtn_proxy_error": 14380.379069237308,
+    "seconds": 1.07
+   },
+   "b4": {
+    "proxy_error": 759.8840944501418,
+    "rtn_proxy_error": 3316.1628992912065,
+    "seconds": 0.97
+   },
+   "b6": {
+    "proxy_error": 42.81861060596098,
+    "rtn_proxy_error": 186.1900973842927,
+    "seconds": 0.75
+   },
+   "b8": {
+    "proxy_error": 2.6255603281301383,
+    "rtn_proxy_error": 11.43448430696396,
+    "seconds": 0.77
+   }
+  },
+  "model.layers.24.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 6589.647883074049,
+    "rtn_proxy_error": 13972.047467686109,
+    "seconds": 0.54
+   },
+   "b3": {
+    "proxy_error": 1269.7787248636164,
+    "rtn_proxy_error": 3845.085444248505,
+    "seconds": 0.53
+   },
+   "b4": {
+    "proxy_error": 283.39649247161753,
+    "rtn_proxy_error": 1009.2713746756468,
+    "seconds": 0.48
+   },
+   "b6": {
+    "proxy_error": 16.026477183665616,
+    "rtn_proxy_error": 58.69272641733643,
+    "seconds": 0.44
+   },
+   "b8": {
+    "proxy_error": 0.9754826074867464,
+    "rtn_proxy_error": 3.5693634041316633,
+    "seconds": 0.51
+   }
+  },
+  "model.layers.23.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 192.58481827855366,
+    "rtn_proxy_error": 598.676493789189,
+    "seconds": 2.43
+   },
+   "b3": {
+    "proxy_error": 32.6298411112864,
+    "rtn_proxy_error": 115.9447055262773,
+    "seconds": 2.34
+   },
+   "b4": {
+    "proxy_error": 7.009849921300866,
+    "rtn_proxy_error": 25.707184397179116,
+    "seconds": 2.34
+   },
+   "b6": {
+    "proxy_error": 0.3958346673438239,
+    "rtn_proxy_error": 1.462619864711439,
+    "seconds": 2.15
+   },
+   "b8": {
+    "proxy_error": 0.02412355893077233,
+    "rtn_proxy_error": 0.08982635647704398,
+    "seconds": 1.83
+   }
+  },
+  "model.layers.21.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 1106.1983873631352,
+    "rtn_proxy_error": 1635.6341712436133,
+    "seconds": 5.85
+   },
+   "b3": {
+    "proxy_error": 159.141506379968,
+    "rtn_proxy_error": 328.82852182192255,
+    "seconds": 5.49
+   },
+   "b4": {
+    "proxy_error": 33.42048677214372,
+    "rtn_proxy_error": 72.73349364868989,
+    "seconds": 5.64
+   },
+   "b6": {
+    "proxy_error": 1.883166026211713,
+    "rtn_proxy_error": 4.1393229447679225,
+    "seconds": 5.21
+   },
+   "b8": {
+    "proxy_error": 0.1145341114720565,
+    "rtn_proxy_error": 0.25144549793055304,
+    "seconds": 4.37
+   }
+  },
+  "model.layers.25.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 7892.030632204918,
+    "rtn_proxy_error": 28020.85040874558,
+    "seconds": 0.59
+   },
+   "b3": {
+    "proxy_error": 1465.2740291126897,
+    "rtn_proxy_error": 5802.4374400829665,
+    "seconds": 0.54
+   },
+   "b4": {
+    "proxy_error": 316.3902870171479,
+    "rtn_proxy_error": 1281.5446025099827,
+    "seconds": 0.48
+   },
+   "b6": {
+    "proxy_error": 17.89463764133467,
+    "rtn_proxy_error": 73.98459139146752,
+    "seconds": 0.52
+   },
+   "b8": {
+    "proxy_error": 1.0899607359526546,
+    "rtn_proxy_error": 4.518394449996419,
+    "seconds": 0.53
+   }
+  },
+  "model.layers.25.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 11164.433217949583,
+    "rtn_proxy_error": 21834.73648083294,
+    "seconds": 0.6
+   },
+   "b3": {
+    "proxy_error": 2146.2012027671867,
+    "rtn_proxy_error": 5746.323832860771,
+    "seconds": 0.6
+   },
+   "b4": {
+    "proxy_error": 481.4661223945425,
+    "rtn_proxy_error": 1463.4644691631092,
+    "seconds": 0.6
+   },
+   "b6": {
+    "proxy_error": 27.434705253367785,
+    "rtn_proxy_error": 85.09521110876338,
+    "seconds": 0.6
+   },
+   "b8": {
+    "proxy_error": 1.6737576272296186,
+    "rtn_proxy_error": 5.22710166197643,
+    "seconds": 0.58
+   }
+  },
+  "model.layers.24.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 234.35737407983999,
+    "rtn_proxy_error": 790.5165361556602,
+    "seconds": 2.33
+   },
+   "b3": {
+    "proxy_error": 40.351860536494456,
+    "rtn_proxy_error": 150.7007841525642,
+    "seconds": 2.02
+   },
+   "b4": {
+    "proxy_error": 8.66778595738218,
+    "rtn_proxy_error": 33.194808913155875,
+    "seconds": 1.7
+   },
+   "b6": {
+    "proxy_error": 0.4895640146299638,
+    "rtn_proxy_error": 1.8458018545234287,
+    "seconds": 1.94
+   },
+   "b8": {
+    "proxy_error": 0.029878416960587652,
+    "rtn_proxy_error": 0.11352137697765974,
+    "seconds": 2.21
+   }
+  },
+  "model.layers.25.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 1243.5566587950336,
+    "rtn_proxy_error": 3236.3605638826075,
+    "seconds": 1.15
+   },
+   "b3": {
+    "proxy_error": 217.231990509608,
+    "rtn_proxy_error": 736.0607220188988,
+    "seconds": 0.88
+   },
+   "b4": {
+    "proxy_error": 46.921262072712196,
+    "rtn_proxy_error": 171.25767979966918,
+    "seconds": 1.39
+   },
+   "b6": {
+    "proxy_error": 2.6477154658471864,
+    "rtn_proxy_error": 9.678045912926283,
+    "seconds": 1.34
+   },
+   "b8": {
+    "proxy_error": 0.16159469917481412,
+    "rtn_proxy_error": 0.5917426203084993,
+    "seconds": 1.32
+   }
+  },
+  "model.layers.25.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 860.6266341780481,
+    "rtn_proxy_error": 3076.9309103612154,
+    "seconds": 1.13
+   },
+   "b3": {
+    "proxy_error": 147.03630991879115,
+    "rtn_proxy_error": 560.9975538554477,
+    "seconds": 0.91
+   },
+   "b4": {
+    "proxy_error": 31.56183391308916,
+    "rtn_proxy_error": 122.54326843616776,
+    "seconds": 1.44
+   },
+   "b6": {
+    "proxy_error": 1.783374013206518,
+    "rtn_proxy_error": 6.942775796754757,
+    "seconds": 1.43
+   },
+   "b8": {
+    "proxy_error": 0.10888998044203646,
+    "rtn_proxy_error": 0.4179785883203171,
+    "seconds": 1.44
+   }
+  },
+  "model.layers.25.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 23732.445854253365,
+    "rtn_proxy_error": 91444.95287888532,
+    "seconds": 1.0
+   },
+   "b3": {
+    "proxy_error": 4837.519484205595,
+    "rtn_proxy_error": 17939.951277855376,
+    "seconds": 0.98
+   },
+   "b4": {
+    "proxy_error": 1073.9473066877072,
+    "rtn_proxy_error": 4012.5706811086025,
+    "seconds": 1.04
+   },
+   "b6": {
+    "proxy_error": 60.720869632134296,
+    "rtn_proxy_error": 231.253415228219,
+    "seconds": 1.01
+   },
+   "b8": {
+    "proxy_error": 3.700937801866261,
+    "rtn_proxy_error": 14.109806657027207,
+    "seconds": 0.78
+   }
+  },
+  "model.layers.22.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 1331.6290030031678,
+    "rtn_proxy_error": 1983.442325078735,
+    "seconds": 5.62
+   },
+   "b3": {
+    "proxy_error": 197.4761968039246,
+    "rtn_proxy_error": 408.6264495854891,
+    "seconds": 6.02
+   },
+   "b4": {
+    "proxy_error": 41.58024051439732,
+    "rtn_proxy_error": 89.45322334409961,
+    "seconds": 5.74
+   },
+   "b6": {
+    "proxy_error": 2.331214727457378,
+    "rtn_proxy_error": 5.085167353560216,
+    "seconds": 4.03
+   },
+   "b8": {
+    "proxy_error": 0.14209090765406357,
+    "rtn_proxy_error": 0.3052695954189293,
+    "seconds": 5.14
+   }
+  },
+  "model.layers.26.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 8886.74287399814,
+    "rtn_proxy_error": 30787.859666170243,
+    "seconds": 0.7
+   },
+   "b3": {
+    "proxy_error": 1616.008814595498,
+    "rtn_proxy_error": 6388.644923105929,
+    "seconds": 0.51
+   },
+   "b4": {
+    "proxy_error": 345.4082416549332,
+    "rtn_proxy_error": 1430.1859538797394,
+    "seconds": 0.51
+   },
+   "b6": {
+    "proxy_error": 19.53111590862715,
+    "rtn_proxy_error": 80.66514428468923,
+    "seconds": 0.53
+   },
+   "b8": {
+    "proxy_error": 1.1928535336329826,
+    "rtn_proxy_error": 4.827351867765745,
+    "seconds": 0.6
+   }
+  },
+  "model.layers.26.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 12636.563031752785,
+    "rtn_proxy_error": 24844.34861348307,
+    "seconds": 0.68
+   },
+   "b3": {
+    "proxy_error": 2310.302398785274,
+    "rtn_proxy_error": 6337.412664016396,
+    "seconds": 0.5
+   },
+   "b4": {
+    "proxy_error": 509.8469055475697,
+    "rtn_proxy_error": 1541.4211973923493,
+    "seconds": 0.56
+   },
+   "b6": {
+    "proxy_error": 28.97331951935876,
+    "rtn_proxy_error": 90.54840987575169,
+    "seconds": 0.59
+   },
+   "b8": {
+    "proxy_error": 1.7700839968706394,
+    "rtn_proxy_error": 5.690341337452413,
+    "seconds": 0.58
+   }
+  },
+  "model.layers.26.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 891.2416545523033,
+    "rtn_proxy_error": 4213.772026274136,
+    "seconds": 1.33
+   },
+   "b3": {
+    "proxy_error": 154.10118994413304,
+    "rtn_proxy_error": 833.3636397919245,
+    "seconds": 1.26
+   },
+   "b4": {
+    "proxy_error": 33.21045199393154,
+    "rtn_proxy_error": 172.80132839374886,
+    "seconds": 1.27
+   },
+   "b6": {
+    "proxy_error": 1.877867916417459,
+    "rtn_proxy_error": 10.363659517388331,
+    "seconds": 1.3
+   },
+   "b8": {
+    "proxy_error": 0.11416196563201433,
+    "rtn_proxy_error": 0.6235392998145801,
+    "seconds": 1.29
+   }
+  },
+  "model.layers.26.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 1260.5508635919323,
+    "rtn_proxy_error": 4018.64363273773,
+    "seconds": 1.45
+   },
+   "b3": {
+    "proxy_error": 223.49224159441832,
+    "rtn_proxy_error": 984.102587310472,
+    "seconds": 1.31
+   },
+   "b4": {
+    "proxy_error": 48.60748901082259,
+    "rtn_proxy_error": 247.36942072408164,
+    "seconds": 1.35
+   },
+   "b6": {
+    "proxy_error": 2.7455076593096224,
+    "rtn_proxy_error": 14.04995625668111,
+    "seconds": 1.22
+   },
+   "b8": {
+    "proxy_error": 0.16746472626222902,
+    "rtn_proxy_error": 0.8389967568351768,
+    "seconds": 1.3
+   }
+  },
+  "model.layers.26.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 28633.562921778022,
+    "rtn_proxy_error": 113761.3361364707,
+    "seconds": 1.01
+   },
+   "b3": {
+    "proxy_error": 6173.154642114736,
+    "rtn_proxy_error": 22313.36554883302,
+    "seconds": 0.94
+   },
+   "b4": {
+    "proxy_error": 1379.7150855599652,
+    "rtn_proxy_error": 5018.637690358646,
+    "seconds": 0.98
+   },
+   "b6": {
+    "proxy_error": 78.05915070390058,
+    "rtn_proxy_error": 282.02712785299957,
+    "seconds": 0.76
+   },
+   "b8": {
+    "proxy_error": 4.76915586461232,
+    "rtn_proxy_error": 17.17992308985017,
+    "seconds": 1.04
+   }
+  },
+  "model.layers.23.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 1416.5032213948361,
+    "rtn_proxy_error": 2120.8821735176944,
+    "seconds": 5.93
+   },
+   "b3": {
+    "proxy_error": 221.93608015113026,
+    "rtn_proxy_error": 425.90819405616793,
+    "seconds": 5.58
+   },
+   "b4": {
+    "proxy_error": 47.0125325842765,
+    "rtn_proxy_error": 92.73796301134124,
+    "seconds": 4.07
+   },
+   "b6": {
+    "proxy_error": 2.651956623672346,
+    "rtn_proxy_error": 5.330031769201015,
+    "seconds": 5.17
+   },
+   "b8": {
+    "proxy_error": 0.16121646310433602,
+    "rtn_proxy_error": 0.3228531449726056,
+    "seconds": 5.04
+   }
+  },
+  "model.layers.25.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 338.3928685874923,
+    "rtn_proxy_error": 1096.1151972972084,
+    "seconds": 2.37
+   },
+   "b3": {
+    "proxy_error": 57.094050273707566,
+    "rtn_proxy_error": 209.7693552420145,
+    "seconds": 2.07
+   },
+   "b4": {
+    "proxy_error": 12.25944002547848,
+    "rtn_proxy_error": 45.0643841362969,
+    "seconds": 2.23
+   },
+   "b6": {
+    "proxy_error": 0.6904911994030285,
+    "rtn_proxy_error": 2.6453669241533992,
+    "seconds": 1.98
+   },
+   "b8": {
+    "proxy_error": 0.042230133016073756,
+    "rtn_proxy_error": 0.15869508918312925,
+    "seconds": 1.99
+   }
+  },
+  "model.layers.27.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 7981.825728839681,
+    "rtn_proxy_error": 32740.288128815242,
+    "seconds": 0.64
+   },
+   "b3": {
+    "proxy_error": 1400.7630385180153,
+    "rtn_proxy_error": 6908.931423216627,
+    "seconds": 0.55
+   },
+   "b4": {
+    "proxy_error": 302.8767310723078,
+    "rtn_proxy_error": 1462.7632478679193,
+    "seconds": 0.49
+   },
+   "b6": {
+    "proxy_error": 17.22671407143316,
+    "rtn_proxy_error": 90.896054608224,
+    "seconds": 0.6
+   },
+   "b8": {
+    "proxy_error": 1.0464549230301077,
+    "rtn_proxy_error": 5.271942530949717,
+    "seconds": 0.56
+   }
+  },
+  "model.layers.27.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 9497.893029668445,
+    "rtn_proxy_error": 23542.383029504854,
+    "seconds": 0.54
+   },
+   "b3": {
+    "proxy_error": 1744.3536967923362,
+    "rtn_proxy_error": 6400.205544715379,
+    "seconds": 0.68
+   },
+   "b4": {
+    "proxy_error": 382.0620032466938,
+    "rtn_proxy_error": 1628.1761599397564,
+    "seconds": 0.56
+   },
+   "b6": {
+    "proxy_error": 21.592658931334142,
+    "rtn_proxy_error": 94.8378282205718,
+    "seconds": 0.58
+   },
+   "b8": {
+    "proxy_error": 1.3168185660638763,
+    "rtn_proxy_error": 5.791516507237999,
+    "seconds": 0.55
+   }
+  },
+  "model.layers.24.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 1520.7227432855161,
+    "rtn_proxy_error": 2644.4943982359086,
+    "seconds": 5.74
+   },
+   "b3": {
+    "proxy_error": 246.1167949149212,
+    "rtn_proxy_error": 530.1620610344366,
+    "seconds": 4.5
+   },
+   "b4": {
+    "proxy_error": 52.35031143513686,
+    "rtn_proxy_error": 115.42038669905646,
+    "seconds": 5.44
+   },
+   "b6": {
+    "proxy_error": 2.95150700257733,
+    "rtn_proxy_error": 6.624926515040476,
+    "seconds": 4.96
+   },
+   "b8": {
+    "proxy_error": 0.18002758215704373,
+    "rtn_proxy_error": 0.40243827145412114,
+    "seconds": 5.08
+   }
+  },
+  "model.layers.26.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 1128.9135548473491,
+    "rtn_proxy_error": 2655.6580427745216,
+    "seconds": 2.28
+   },
+   "b3": {
+    "proxy_error": 205.28763713325807,
+    "rtn_proxy_error": 502.79967252369363,
+    "seconds": 1.94
+   },
+   "b4": {
+    "proxy_error": 44.494898186074536,
+    "rtn_proxy_error": 106.20639324914758,
+    "seconds": 1.85
+   },
+   "b6": {
+    "proxy_error": 2.5258760827026454,
+    "rtn_proxy_error": 6.25898238588378,
+    "seconds": 2.06
+   },
+   "b8": {
+    "proxy_error": 0.1546456713112443,
+    "rtn_proxy_error": 0.37187680352154207,
+    "seconds": 2.41
+   }
+  },
+  "model.layers.27.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 1955.6017881192474,
+    "rtn_proxy_error": 8973.928350144863,
+    "seconds": 1.36
+   },
+   "b3": {
+    "proxy_error": 391.2042975512314,
+    "rtn_proxy_error": 1951.514340969376,
+    "seconds": 1.38
+   },
+   "b4": {
+    "proxy_error": 89.64785470140706,
+    "rtn_proxy_error": 544.748034207372,
+    "seconds": 1.27
+   },
+   "b6": {
+    "proxy_error": 5.278407036581514,
+    "rtn_proxy_error": 31.475311250682367,
+    "seconds": 1.41
+   },
+   "b8": {
+    "proxy_error": 0.3299580979494096,
+    "rtn_proxy_error": 1.9535059953929528,
+    "seconds": 1.55
+   }
+  },
+  "model.layers.27.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 1758.2941697670406,
+    "rtn_proxy_error": 11620.441960045137,
+    "seconds": 1.34
+   },
+   "b3": {
+    "proxy_error": 330.69384514643764,
+    "rtn_proxy_error": 2205.5094674234006,
+    "seconds": 1.35
+   },
+   "b4": {
+    "proxy_error": 80.56146258326305,
+    "rtn_proxy_error": 447.6089448836103,
+    "seconds": 1.34
+   },
+   "b6": {
+    "proxy_error": 4.691716199686745,
+    "rtn_proxy_error": 27.672879334899747,
+    "seconds": 1.46
+   },
+   "b8": {
+    "proxy_error": 0.28459860034614426,
+    "rtn_proxy_error": 1.6553069401840195,
+    "seconds": 1.5
+   }
+  },
+  "model.layers.27.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 18458.46633555302,
+    "rtn_proxy_error": 88509.9014222368,
+    "seconds": 0.96
+   },
+   "b3": {
+    "proxy_error": 3228.5223223338344,
+    "rtn_proxy_error": 15444.392071718892,
+    "seconds": 1.11
+   },
+   "b4": {
+    "proxy_error": 694.0910569328744,
+    "rtn_proxy_error": 3366.284048765062,
+    "seconds": 1.01
+   },
+   "b6": {
+    "proxy_error": 39.37313737474338,
+    "rtn_proxy_error": 197.61321646915002,
+    "seconds": 1.02
+   },
+   "b8": {
+    "proxy_error": 2.3976474833817543,
+    "rtn_proxy_error": 12.303751028427163,
+    "seconds": 1.05
+   }
+  },
+  "model.layers.3.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 18.393789851097747,
+    "rtn_proxy_error": 58.730950494563146,
+    "seconds": 0.55
+   },
+   "b3": {
+    "proxy_error": 3.2646121624105144,
+    "rtn_proxy_error": 12.419388785081956,
+    "seconds": 0.62
+   },
+   "b4": {
+    "proxy_error": 0.7006554571172701,
+    "rtn_proxy_error": 2.8178149271980137,
+    "seconds": 0.58
+   },
+   "b6": {
+    "proxy_error": 0.039631037616738723,
+    "rtn_proxy_error": 0.16727618393646806,
+    "seconds": 0.57
+   },
+   "b8": {
+    "proxy_error": 0.0024280645692142406,
+    "rtn_proxy_error": 0.010066985586199792,
+    "seconds": 0.54
+   }
+  },
+  "model.layers.3.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 18.508458258249036,
+    "rtn_proxy_error": 36.026265373764005,
+    "seconds": 0.53
+   },
+   "b3": {
+    "proxy_error": 3.298042620480876,
+    "rtn_proxy_error": 9.16102573289213,
+    "seconds": 0.58
+   },
+   "b4": {
+    "proxy_error": 0.7170158352067587,
+    "rtn_proxy_error": 2.2698824123561616,
+    "seconds": 0.59
+   },
+   "b6": {
+    "proxy_error": 0.040826995681998164,
+    "rtn_proxy_error": 0.1448048891194919,
+    "seconds": 0.56
+   },
+   "b8": {
+    "proxy_error": 0.002498048808643282,
+    "rtn_proxy_error": 0.008962951786854743,
+    "seconds": 0.62
+   }
+  },
+  "model.layers.3.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 403.9707816169105,
+    "rtn_proxy_error": 1965.6652532130583,
+    "seconds": 1.52
+   },
+   "b3": {
+    "proxy_error": 64.71610283623683,
+    "rtn_proxy_error": 299.72662350851647,
+    "seconds": 1.4
+   },
+   "b4": {
+    "proxy_error": 13.889173204184534,
+    "rtn_proxy_error": 64.95657117273369,
+    "seconds": 1.43
+   },
+   "b6": {
+    "proxy_error": 0.785536444459539,
+    "rtn_proxy_error": 3.743500203978087,
+    "seconds": 1.38
+   },
+   "b8": {
+    "proxy_error": 0.04778113261999962,
+    "rtn_proxy_error": 0.22665027191228804,
+    "seconds": 1.58
+   }
+  },
+  "model.layers.3.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 39.531359227461294,
+    "rtn_proxy_error": 147.12152802498795,
+    "seconds": 0.96
+   },
+   "b3": {
+    "proxy_error": 6.818961482751661,
+    "rtn_proxy_error": 27.33702316701221,
+    "seconds": 1.02
+   },
+   "b4": {
+    "proxy_error": 1.4600094664846763,
+    "rtn_proxy_error": 5.7326542085051075,
+    "seconds": 1.0
+   },
+   "b6": {
+    "proxy_error": 0.08239659277510847,
+    "rtn_proxy_error": 0.31977307229231344,
+    "seconds": 1.04
+   },
+   "b8": {
+    "proxy_error": 0.005025165017335539,
+    "rtn_proxy_error": 0.020923865737859704,
+    "seconds": 1.01
+   }
+  },
+  "model.layers.3.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 131.34818936746152,
+    "rtn_proxy_error": 285.8093419168712,
+    "seconds": 1.49
+   },
+   "b3": {
+    "proxy_error": 23.64470721719632,
+    "rtn_proxy_error": 75.25386093488514,
+    "seconds": 1.47
+   },
+   "b4": {
+    "proxy_error": 5.328228244387057,
+    "rtn_proxy_error": 22.99129734093334,
+    "seconds": 1.28
+   },
+   "b6": {
+    "proxy_error": 0.3039564306571072,
+    "rtn_proxy_error": 1.362653373430343,
+    "seconds": 1.68
+   },
+   "b8": {
+    "proxy_error": 0.018557144228927586,
+    "rtn_proxy_error": 0.08393640864432535,
+    "seconds": 1.47
+   }
+  },
+  "model.layers.27.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 864.8127688121326,
+    "rtn_proxy_error": 2098.044496265005,
+    "seconds": 2.02
+   },
+   "b3": {
+    "proxy_error": 148.48858616658578,
+    "rtn_proxy_error": 388.141420431192,
+    "seconds": 2.36
+   },
+   "b4": {
+    "proxy_error": 31.99688562609015,
+    "rtn_proxy_error": 85.21642756063136,
+    "seconds": 2.34
+   },
+   "b6": {
+    "proxy_error": 1.801387158538651,
+    "rtn_proxy_error": 4.777980581906524,
+    "seconds": 2.41
+   },
+   "b8": {
+    "proxy_error": 0.11010239537471334,
+    "rtn_proxy_error": 0.2894482941540147,
+    "seconds": 2.39
+   }
+  },
+  "model.layers.4.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 16.893761586856204,
+    "rtn_proxy_error": 56.2852875041272,
+    "seconds": 0.6
+   },
+   "b3": {
+    "proxy_error": 2.9349805128384867,
+    "rtn_proxy_error": 12.537338549018058,
+    "seconds": 0.6
+   },
+   "b4": {
+    "proxy_error": 0.6328908565632765,
+    "rtn_proxy_error": 2.916934027225114,
+    "seconds": 0.62
+   },
+   "b6": {
+    "proxy_error": 0.03562619526414697,
+    "rtn_proxy_error": 0.1662468221741989,
+    "seconds": 0.58
+   },
+   "b8": {
+    "proxy_error": 0.002175055043183668,
+    "rtn_proxy_error": 0.010187019540816904,
+    "seconds": 0.53
+   }
+  },
+  "model.layers.4.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 17.359139620569188,
+    "rtn_proxy_error": 36.290282342756875,
+    "seconds": 0.6
+   },
+   "b3": {
+    "proxy_error": 3.113718052553516,
+    "rtn_proxy_error": 9.77861243589103,
+    "seconds": 0.55
+   },
+   "b4": {
+    "proxy_error": 0.6786793649499796,
+    "rtn_proxy_error": 2.5996947867247187,
+    "seconds": 0.55
+   },
+   "b6": {
+    "proxy_error": 0.03857411846887331,
+    "rtn_proxy_error": 0.15869238870089458,
+    "seconds": 0.54
+   },
+   "b8": {
+    "proxy_error": 0.0023533580680673693,
+    "rtn_proxy_error": 0.009784338629056413,
+    "seconds": 0.48
+   }
+  },
+  "model.layers.4.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 350.3001121513092,
+    "rtn_proxy_error": 1310.9996700828176,
+    "seconds": 1.62
+   },
+   "b3": {
+    "proxy_error": 58.339457545497744,
+    "rtn_proxy_error": 223.05197297911047,
+    "seconds": 1.42
+   },
+   "b4": {
+    "proxy_error": 12.521655295741429,
+    "rtn_proxy_error": 49.08891130876939,
+    "seconds": 1.44
+   },
+   "b6": {
+    "proxy_error": 0.7083966351565791,
+    "rtn_proxy_error": 2.790025645469016,
+    "seconds": 1.31
+   },
+   "b8": {
+    "proxy_error": 0.043148454165692005,
+    "rtn_proxy_error": 0.16712965071330316,
+    "seconds": 1.37
+   }
+  },
+  "model.layers.4.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 140.1066241442765,
+    "rtn_proxy_error": 289.9529475793225,
+    "seconds": 1.56
+   },
+   "b3": {
+    "proxy_error": 24.912451987183886,
+    "rtn_proxy_error": 73.0669095319852,
+    "seconds": 1.37
+   },
+   "b4": {
+    "proxy_error": 5.4589565407263,
+    "rtn_proxy_error": 19.46188079066482,
+    "seconds": 1.54
+   },
+   "b6": {
+    "proxy_error": 0.30956303328892526,
+    "rtn_proxy_error": 1.1177610741203108,
+    "seconds": 1.37
+   },
+   "b8": {
+    "proxy_error": 0.0188989672721216,
+    "rtn_proxy_error": 0.06922915832605922,
+    "seconds": 1.15
+   }
+  },
+  "model.layers.4.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 36.418580027817306,
+    "rtn_proxy_error": 141.097063464094,
+    "seconds": 1.03
+   },
+   "b3": {
+    "proxy_error": 6.294101873502201,
+    "rtn_proxy_error": 27.071097210793287,
+    "seconds": 1.0
+   },
+   "b4": {
+    "proxy_error": 1.3497544554582959,
+    "rtn_proxy_error": 5.888868321037102,
+    "seconds": 0.96
+   },
+   "b6": {
+    "proxy_error": 0.07620380468740581,
+    "rtn_proxy_error": 0.3385547526500533,
+    "seconds": 0.86
+   },
+   "b8": {
+    "proxy_error": 0.004660182116387996,
+    "rtn_proxy_error": 0.02097728038344382,
+    "seconds": 0.67
+   }
+  },
+  "model.layers.3.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 1.1604676437074415,
+    "rtn_proxy_error": 3.2151632481043917,
+    "seconds": 2.28
+   },
+   "b3": {
+    "proxy_error": 0.20239122882984317,
+    "rtn_proxy_error": 0.6189136185921895,
+    "seconds": 2.38
+   },
+   "b4": {
+    "proxy_error": 0.043721065802876144,
+    "rtn_proxy_error": 0.13526779186990132,
+    "seconds": 2.21
+   },
+   "b6": {
+    "proxy_error": 0.002472477902269081,
+    "rtn_proxy_error": 0.0076949537435322905,
+    "seconds": 2.05
+   },
+   "b8": {
+    "proxy_error": 0.00015119819773241764,
+    "rtn_proxy_error": 0.00046353472277698956,
+    "seconds": 1.68
+   }
+  },
+  "model.layers.25.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 1970.41562396356,
+    "rtn_proxy_error": 3477.0464277453857,
+    "seconds": 5.7
+   },
+   "b3": {
+    "proxy_error": 321.3208157640986,
+    "rtn_proxy_error": 690.7139988469469,
+    "seconds": 5.07
+   },
+   "b4": {
+    "proxy_error": 68.71399478000377,
+    "rtn_proxy_error": 152.01732706224746,
+    "seconds": 5.41
+   },
+   "b6": {
+    "proxy_error": 3.872262980538972,
+    "rtn_proxy_error": 8.682359735207424,
+    "seconds": 5.77
+   },
+   "b8": {
+    "proxy_error": 0.23644433579569407,
+    "rtn_proxy_error": 0.5290415317735555,
+    "seconds": 4.91
+   }
+  },
+  "model.layers.26.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 2607.1586682145175,
+    "rtn_proxy_error": 5850.859191272909,
+    "seconds": 5.23
+   },
+   "b3": {
+    "proxy_error": 451.3253199553283,
+    "rtn_proxy_error": 1193.5520114524884,
+    "seconds": 5.63
+   },
+   "b4": {
+    "proxy_error": 98.9213161301092,
+    "rtn_proxy_error": 275.3143004550739,
+    "seconds": 5.65
+   },
+   "b6": {
+    "proxy_error": 5.51208119939649,
+    "rtn_proxy_error": 15.833327147793337,
+    "seconds": 5.79
+   },
+   "b8": {
+    "proxy_error": 0.33484766412623423,
+    "rtn_proxy_error": 0.9427220331657675,
+    "seconds": 4.29
+   }
+  },
+  "model.layers.5.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 25.27045557516196,
+    "rtn_proxy_error": 55.374787496575664,
+    "seconds": 0.52
+   },
+   "b3": {
+    "proxy_error": 4.521417244711975,
+    "rtn_proxy_error": 14.643397136145289,
+    "seconds": 0.48
+   },
+   "b4": {
+    "proxy_error": 0.9965830049637693,
+    "rtn_proxy_error": 4.140111274123499,
+    "seconds": 0.51
+   },
+   "b6": {
+    "proxy_error": 0.05695203451606577,
+    "rtn_proxy_error": 0.2681570595656268,
+    "seconds": 0.5
+   },
+   "b8": {
+    "proxy_error": 0.0034676807247743372,
+    "rtn_proxy_error": 0.016375748167508027,
+    "seconds": 0.49
+   }
+  },
+  "model.layers.5.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 25.694014883533775,
+    "rtn_proxy_error": 100.07503556466958,
+    "seconds": 0.51
+   },
+   "b3": {
+    "proxy_error": 4.40486556532162,
+    "rtn_proxy_error": 21.20515343008403,
+    "seconds": 0.48
+   },
+   "b4": {
+    "proxy_error": 0.9408895431261965,
+    "rtn_proxy_error": 4.563086124458333,
+    "seconds": 0.51
+   },
+   "b6": {
+    "proxy_error": 0.053179813399547166,
+    "rtn_proxy_error": 0.26789351391935895,
+    "seconds": 0.5
+   },
+   "b8": {
+    "proxy_error": 0.0032571733767974903,
+    "rtn_proxy_error": 0.016656635806803,
+    "seconds": 0.5
+   }
+  },
+  "model.layers.4.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 2.507578416228338,
+    "rtn_proxy_error": 6.096549909229128,
+    "seconds": 2.26
+   },
+   "b3": {
+    "proxy_error": 0.4321120096804053,
+    "rtn_proxy_error": 1.1673425581172632,
+    "seconds": 2.08
+   },
+   "b4": {
+    "proxy_error": 0.09308605753277394,
+    "rtn_proxy_error": 0.2559633939277775,
+    "seconds": 1.66
+   },
+   "b6": {
+    "proxy_error": 0.005269030706074103,
+    "rtn_proxy_error": 0.014335698437875724,
+    "seconds": 1.71
+   },
+   "b8": {
+    "proxy_error": 0.000321362938521932,
+    "rtn_proxy_error": 0.0008703535869161389,
+    "seconds": 1.7
+   }
+  },
+  "model.layers.5.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 61.903700843541856,
+    "rtn_proxy_error": 281.7809150591966,
+    "seconds": 0.85
+   },
+   "b3": {
+    "proxy_error": 10.642811809986105,
+    "rtn_proxy_error": 50.698155489306245,
+    "seconds": 0.84
+   },
+   "b4": {
+    "proxy_error": 2.285816859450127,
+    "rtn_proxy_error": 10.936642950410295,
+    "seconds": 0.78
+   },
+   "b6": {
+    "proxy_error": 0.12891830003863217,
+    "rtn_proxy_error": 0.6287106178226829,
+    "seconds": 0.65
+   },
+   "b8": {
+    "proxy_error": 0.007886459008425458,
+    "rtn_proxy_error": 0.03730706154044766,
+    "seconds": 0.64
+   }
+  },
+  "model.layers.5.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 130.76622545060877,
+    "rtn_proxy_error": 274.6194779039845,
+    "seconds": 0.99
+   },
+   "b3": {
+    "proxy_error": 22.99788729853058,
+    "rtn_proxy_error": 64.86959223430222,
+    "seconds": 1.11
+   },
+   "b4": {
+    "proxy_error": 5.0107480807472164,
+    "rtn_proxy_error": 15.662398865217922,
+    "seconds": 1.16
+   },
+   "b6": {
+    "proxy_error": 0.28419755558709636,
+    "rtn_proxy_error": 0.9392182647128526,
+    "seconds": 1.01
+   },
+   "b8": {
+    "proxy_error": 0.017325117545388253,
+    "rtn_proxy_error": 0.05565994264871445,
+    "seconds": 0.93
+   }
+  },
+  "model.layers.27.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 2696.01844617624,
+    "rtn_proxy_error": 42260.649971976825,
+    "seconds": 4.88
+   },
+   "b3": {
+    "proxy_error": 565.8601898346969,
+    "rtn_proxy_error": 12361.975157621695,
+    "seconds": 5.47
+   },
+   "b4": {
+    "proxy_error": 132.0689034876483,
+    "rtn_proxy_error": 3342.609919559336,
+    "seconds": 5.69
+   },
+   "b6": {
+    "proxy_error": 7.6195949961444525,
+    "rtn_proxy_error": 191.37181918658106,
+    "seconds": 4.52
+   },
+   "b8": {
+    "proxy_error": 0.4602865823635414,
+    "rtn_proxy_error": 12.143643567296916,
+    "seconds": 4.08
+   }
+  },
+  "model.layers.5.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 234.73344601065813,
+    "rtn_proxy_error": 775.4502257059188,
+    "seconds": 1.05
+   },
+   "b3": {
+    "proxy_error": 39.35794758363306,
+    "rtn_proxy_error": 131.0047752892219,
+    "seconds": 1.21
+   },
+   "b4": {
+    "proxy_error": 8.452436752962397,
+    "rtn_proxy_error": 28.57639236830956,
+    "seconds": 1.13
+   },
+   "b6": {
+    "proxy_error": 0.47728448684661906,
+    "rtn_proxy_error": 1.6315969369866212,
+    "seconds": 0.98
+   },
+   "b8": {
+    "proxy_error": 0.0291635259156238,
+    "rtn_proxy_error": 0.09765226161780337,
+    "seconds": 0.99
+   }
+  },
+  "model.layers.6.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 18.206798198355745,
+    "rtn_proxy_error": 62.311437223704345,
+    "seconds": 0.44
+   },
+   "b3": {
+    "proxy_error": 3.166663249620989,
+    "rtn_proxy_error": 13.110460775041025,
+    "seconds": 0.43
+   },
+   "b4": {
+    "proxy_error": 0.678736935395569,
+    "rtn_proxy_error": 3.018588371261104,
+    "seconds": 0.48
+   },
+   "b6": {
+    "proxy_error": 0.038380199520628544,
+    "rtn_proxy_error": 0.17739296805491725,
+    "seconds": 0.53
+   },
+   "b8": {
+    "proxy_error": 0.002347744361463065,
+    "rtn_proxy_error": 0.0106124526160285,
+    "seconds": 0.59
+   }
+  },
+  "model.layers.6.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 16.72176374575559,
+    "rtn_proxy_error": 32.97965916037226,
+    "seconds": 0.45
+   },
+   "b3": {
+    "proxy_error": 2.987088740989006,
+    "rtn_proxy_error": 8.212856301830467,
+    "seconds": 0.44
+   },
+   "b4": {
+    "proxy_error": 0.6529618193584399,
+    "rtn_proxy_error": 2.2386261297164367,
+    "seconds": 0.45
+   },
+   "b6": {
+    "proxy_error": 0.037060830462890174,
+    "rtn_proxy_error": 0.14204064681802253,
+    "seconds": 0.55
+   },
+   "b8": {
+    "proxy_error": 0.0022633965739472734,
+    "rtn_proxy_error": 0.008182644143182113,
+    "seconds": 0.54
+   }
+  },
+  "model.layers.6.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 42.54685172894998,
+    "rtn_proxy_error": 188.11169504875596,
+    "seconds": 0.74
+   },
+   "b3": {
+    "proxy_error": 7.208264371864984,
+    "rtn_proxy_error": 29.215625287483554,
+    "seconds": 0.83
+   },
+   "b4": {
+    "proxy_error": 1.5431723603845509,
+    "rtn_proxy_error": 6.571305095494813,
+    "seconds": 0.92
+   },
+   "b6": {
+    "proxy_error": 0.08728721147735408,
+    "rtn_proxy_error": 0.3797616571120467,
+    "seconds": 0.94
+   },
+   "b8": {
+    "proxy_error": 0.005326827678347867,
+    "rtn_proxy_error": 0.022699889886538843,
+    "seconds": 1.07
+   }
+  },
+  "model.layers.6.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 270.7268765767094,
+    "rtn_proxy_error": 883.7396520172779,
+    "seconds": 1.07
+   },
+   "b3": {
+    "proxy_error": 45.05015340650084,
+    "rtn_proxy_error": 149.43052669170612,
+    "seconds": 1.09
+   },
+   "b4": {
+    "proxy_error": 9.672655487608019,
+    "rtn_proxy_error": 32.69216990779853,
+    "seconds": 1.31
+   },
+   "b6": {
+    "proxy_error": 0.5457865785243023,
+    "rtn_proxy_error": 1.8293352169570718,
+    "seconds": 1.5
+   },
+   "b8": {
+    "proxy_error": 0.03332882001263364,
+    "rtn_proxy_error": 0.1127950681226844,
+    "seconds": 1.54
+   }
+  },
+  "model.layers.6.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 157.73650299325354,
+    "rtn_proxy_error": 319.0386098556151,
+    "seconds": 1.01
+   },
+   "b3": {
+    "proxy_error": 27.759179589993153,
+    "rtn_proxy_error": 74.87160841008168,
+    "seconds": 1.24
+   },
+   "b4": {
+    "proxy_error": 6.047688481478115,
+    "rtn_proxy_error": 18.740340220037492,
+    "seconds": 1.44
+   },
+   "b6": {
+    "proxy_error": 0.34278830499167,
+    "rtn_proxy_error": 1.0831338675312299,
+    "seconds": 1.52
+   },
+   "b8": {
+    "proxy_error": 0.020917685097982336,
+    "rtn_proxy_error": 0.06579658695248357,
+    "seconds": 1.45
+   }
+  },
+  "model.layers.3.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 8.522930634821755,
+    "rtn_proxy_error": 14.031868450103987,
+    "seconds": 5.75
+   },
+   "b3": {
+    "proxy_error": 1.4007577813540724,
+    "rtn_proxy_error": 2.6117672772199394,
+    "seconds": 5.72
+   },
+   "b4": {
+    "proxy_error": 0.2990459294628761,
+    "rtn_proxy_error": 0.5720644043117226,
+    "seconds": 4.3
+   },
+   "b6": {
+    "proxy_error": 0.016854863041947568,
+    "rtn_proxy_error": 0.03241979184449534,
+    "seconds": 4.23
+   },
+   "b8": {
+    "proxy_error": 0.001030280978255308,
+    "rtn_proxy_error": 0.0019755314079009448,
+    "seconds": 5.75
+   }
+  },
+  "model.layers.7.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 33.7247649524915,
+    "rtn_proxy_error": 124.10125773962775,
+    "seconds": 0.65
+   },
+   "b3": {
+    "proxy_error": 5.662406051866106,
+    "rtn_proxy_error": 24.547773461546875,
+    "seconds": 0.58
+   },
+   "b4": {
+    "proxy_error": 1.2091337049845456,
+    "rtn_proxy_error": 5.5416554940695955,
+    "seconds": 0.55
+   },
+   "b6": {
+    "proxy_error": 0.06846561903166694,
+    "rtn_proxy_error": 0.30870761062704255,
+    "seconds": 0.53
+   },
+   "b8": {
+    "proxy_error": 0.004181816577263129,
+    "rtn_proxy_error": 0.017979250796369518,
+    "seconds": 0.54
+   }
+  },
+  "model.layers.7.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 301.2742688538699,
+    "rtn_proxy_error": 999.1981834411711,
+    "seconds": 1.46
+   },
+   "b3": {
+    "proxy_error": 50.85180594461215,
+    "rtn_proxy_error": 170.91971141984652,
+    "seconds": 1.45
+   },
+   "b4": {
+    "proxy_error": 10.910475147305261,
+    "rtn_proxy_error": 36.81982383262521,
+    "seconds": 1.43
+   },
+   "b6": {
+    "proxy_error": 0.6167747720576604,
+    "rtn_proxy_error": 2.0493439236266333,
+    "seconds": 1.35
+   },
+   "b8": {
+    "proxy_error": 0.03757003448006588,
+    "rtn_proxy_error": 0.12587643158910494,
+    "seconds": 1.42
+   }
+  },
+  "model.layers.7.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 172.47302663174617,
+    "rtn_proxy_error": 353.64662494866917,
+    "seconds": 1.42
+   },
+   "b3": {
+    "proxy_error": 30.653392214896755,
+    "rtn_proxy_error": 84.99343659972092,
+    "seconds": 1.36
+   },
+   "b4": {
+    "proxy_error": 6.696836232391436,
+    "rtn_proxy_error": 20.917734898053713,
+    "seconds": 1.45
+   },
+   "b6": {
+    "proxy_error": 0.3783337648805179,
+    "rtn_proxy_error": 1.1972142504582548,
+    "seconds": 1.43
+   },
+   "b8": {
+    "proxy_error": 0.023120761327086344,
+    "rtn_proxy_error": 0.07295653420486345,
+    "seconds": 1.42
+   }
+  },
+  "model.layers.4.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 11.491852986960845,
+    "rtn_proxy_error": 17.807796205174725,
+    "seconds": 5.67
+   },
+   "b3": {
+    "proxy_error": 1.7931122133347952,
+    "rtn_proxy_error": 3.4318493322895085,
+    "seconds": 4.79
+   },
+   "b4": {
+    "proxy_error": 0.3784622183290085,
+    "rtn_proxy_error": 0.7419774152798841,
+    "seconds": 4.11
+   },
+   "b6": {
+    "proxy_error": 0.021328610437328956,
+    "rtn_proxy_error": 0.04239098998025992,
+    "seconds": 4.66
+   },
+   "b8": {
+    "proxy_error": 0.0012987997613378897,
+    "rtn_proxy_error": 0.0025601700304285187,
+    "seconds": 5.65
+   }
+  },
+  "model.layers.7.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 33.56088861989416,
+    "rtn_proxy_error": 64.69658919307415,
+    "seconds": 0.57
+   },
+   "b3": {
+    "proxy_error": 6.025203717640625,
+    "rtn_proxy_error": 16.155545741924595,
+    "seconds": 0.63
+   },
+   "b4": {
+    "proxy_error": 1.3326215682122582,
+    "rtn_proxy_error": 4.604103139803105,
+    "seconds": 0.57
+   },
+   "b6": {
+    "proxy_error": 0.07620457201606913,
+    "rtn_proxy_error": 0.2865711297495229,
+    "seconds": 0.61
+   },
+   "b8": {
+    "proxy_error": 0.0046696302835144985,
+    "rtn_proxy_error": 0.01797307144369449,
+    "seconds": 0.52
+   }
+  },
+  "model.layers.5.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 3.3842123693284294,
+    "rtn_proxy_error": 7.096897751784558,
+    "seconds": 2.0
+   },
+   "b3": {
+    "proxy_error": 0.5918015949385901,
+    "rtn_proxy_error": 1.3535015614438086,
+    "seconds": 2.3
+   },
+   "b4": {
+    "proxy_error": 0.1274206432536922,
+    "rtn_proxy_error": 0.29406975493584314,
+    "seconds": 2.36
+   },
+   "b6": {
+    "proxy_error": 0.0071924298545143865,
+    "rtn_proxy_error": 0.016697823137521176,
+    "seconds": 2.26
+   },
+   "b8": {
+    "proxy_error": 0.00043888065480808964,
+    "rtn_proxy_error": 0.0010152251377655173,
+    "seconds": 2.31
+   }
+  },
+  "model.layers.7.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 79.61394887704802,
+    "rtn_proxy_error": 324.3674998476433,
+    "seconds": 1.01
+   },
+   "b3": {
+    "proxy_error": 13.656953002416152,
+    "rtn_proxy_error": 57.38621362357475,
+    "seconds": 0.97
+   },
+   "b4": {
+    "proxy_error": 2.9308036266457838,
+    "rtn_proxy_error": 12.941787025438595,
+    "seconds": 0.91
+   },
+   "b6": {
+    "proxy_error": 0.16591929158372754,
+    "rtn_proxy_error": 0.7572268851980302,
+    "seconds": 0.94
+   },
+   "b8": {
+    "proxy_error": 0.010104240971999502,
+    "rtn_proxy_error": 0.04555917199586725,
+    "seconds": 1.0
+   }
+  },
+  "model.layers.6.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 2.7727938043615397,
+    "rtn_proxy_error": 7.521085489295853,
+    "seconds": 2.12
+   },
+   "b3": {
+    "proxy_error": 0.4780151132608886,
+    "rtn_proxy_error": 1.4227272230740478,
+    "seconds": 2.33
+   },
+   "b4": {
+    "proxy_error": 0.10284797516548888,
+    "rtn_proxy_error": 0.30948749870670306,
+    "seconds": 2.18
+   },
+   "b6": {
+    "proxy_error": 0.005830469401460789,
+    "rtn_proxy_error": 0.017272169389871726,
+    "seconds": 2.14
+   },
+   "b8": {
+    "proxy_error": 0.0003554075282355847,
+    "rtn_proxy_error": 0.001073341856534533,
+    "seconds": 2.16
+   }
+  },
+  "model.layers.8.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 39.794487421008114,
+    "rtn_proxy_error": 131.90935367635237,
+    "seconds": 0.57
+   },
+   "b3": {
+    "proxy_error": 7.125247941814944,
+    "rtn_proxy_error": 27.47181267092045,
+    "seconds": 0.61
+   },
+   "b4": {
+    "proxy_error": 1.5694149859716764,
+    "rtn_proxy_error": 6.649066444255485,
+    "seconds": 0.5
+   },
+   "b6": {
+    "proxy_error": 0.08863883117469894,
+    "rtn_proxy_error": 0.37825318855674406,
+    "seconds": 0.69
+   },
+   "b8": {
+    "proxy_error": 0.00544542640215535,
+    "rtn_proxy_error": 0.02452467687262036,
+    "seconds": 0.58
+   }
+  },
+  "model.layers.8.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 38.16274014911431,
+    "rtn_proxy_error": 75.34679671797795,
+    "seconds": 0.69
+   },
+   "b3": {
+    "proxy_error": 6.77967031868087,
+    "rtn_proxy_error": 18.742347402072404,
+    "seconds": 0.54
+   },
+   "b4": {
+    "proxy_error": 1.5025632395980058,
+    "rtn_proxy_error": 5.220397802316942,
+    "seconds": 0.48
+   },
+   "b6": {
+    "proxy_error": 0.08489194523139365,
+    "rtn_proxy_error": 0.2991671130412114,
+    "seconds": 0.47
+   },
+   "b8": {
+    "proxy_error": 0.005165695625139016,
+    "rtn_proxy_error": 0.017845183003746518,
+    "seconds": 0.47
+   }
+  },
+  "model.layers.8.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 286.23790327720394,
+    "rtn_proxy_error": 944.3641804048691,
+    "seconds": 1.29
+   },
+   "b3": {
+    "proxy_error": 47.98988086837737,
+    "rtn_proxy_error": 163.87902494266086,
+    "seconds": 1.49
+   },
+   "b4": {
+    "proxy_error": 10.279094431402633,
+    "rtn_proxy_error": 35.50278683514699,
+    "seconds": 1.18
+   },
+   "b6": {
+    "proxy_error": 0.5806115287396274,
+    "rtn_proxy_error": 2.019002609010411,
+    "seconds": 1.04
+   },
+   "b8": {
+    "proxy_error": 0.035489785978644516,
+    "rtn_proxy_error": 0.12310402910559642,
+    "seconds": 1.39
+   }
+  },
+  "model.layers.8.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 170.80597072168823,
+    "rtn_proxy_error": 362.66232817171357,
+    "seconds": 1.49
+   },
+   "b3": {
+    "proxy_error": 29.999875949878604,
+    "rtn_proxy_error": 86.65085611219718,
+    "seconds": 1.22
+   },
+   "b4": {
+    "proxy_error": 6.531201593291763,
+    "rtn_proxy_error": 20.77941619080027,
+    "seconds": 1.19
+   },
+   "b6": {
+    "proxy_error": 0.37000144384187317,
+    "rtn_proxy_error": 1.199371344248009,
+    "seconds": 1.05
+   },
+   "b8": {
+    "proxy_error": 0.02263259263793756,
+    "rtn_proxy_error": 0.07444226496206081,
+    "seconds": 1.46
+   }
+  },
+  "model.layers.8.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 96.08994982544453,
+    "rtn_proxy_error": 362.7341597631677,
+    "seconds": 1.03
+   },
+   "b3": {
+    "proxy_error": 16.595948615191567,
+    "rtn_proxy_error": 63.87216222578873,
+    "seconds": 0.82
+   },
+   "b4": {
+    "proxy_error": 3.590513329468351,
+    "rtn_proxy_error": 14.51028585684133,
+    "seconds": 0.76
+   },
+   "b6": {
+    "proxy_error": 0.2032028525495037,
+    "rtn_proxy_error": 0.8315567943616005,
+    "seconds": 0.91
+   },
+   "b8": {
+    "proxy_error": 0.01243324050915388,
+    "rtn_proxy_error": 0.050732317734550905,
+    "seconds": 1.01
+   }
+  },
+  "model.layers.7.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 4.487461945708306,
+    "rtn_proxy_error": 10.85731214778755,
+    "seconds": 2.35
+   },
+   "b3": {
+    "proxy_error": 0.766956782615652,
+    "rtn_proxy_error": 2.0522247633556545,
+    "seconds": 2.15
+   },
+   "b4": {
+    "proxy_error": 0.16473861882541208,
+    "rtn_proxy_error": 0.4495550219611223,
+    "seconds": 1.86
+   },
+   "b6": {
+    "proxy_error": 0.009299551311705134,
+    "rtn_proxy_error": 0.025446471691949517,
+    "seconds": 1.93
+   },
+   "b8": {
+    "proxy_error": 0.0005683390005842275,
+    "rtn_proxy_error": 0.001555226400190434,
+    "seconds": 1.93
+   }
+  },
+  "model.layers.8.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 4.994398354581203,
+    "rtn_proxy_error": 12.29960049848215,
+    "seconds": 2.35
+   },
+   "b3": {
+    "proxy_error": 0.8527739459163598,
+    "rtn_proxy_error": 2.3150223473891267,
+    "seconds": 2.02
+   },
+   "b4": {
+    "proxy_error": 0.18341749336491076,
+    "rtn_proxy_error": 0.507597069827769,
+    "seconds": 2.12
+   },
+   "b6": {
+    "proxy_error": 0.010313532976093958,
+    "rtn_proxy_error": 0.02877954313981278,
+    "seconds": 1.71
+   },
+   "b8": {
+    "proxy_error": 0.0006322358106058202,
+    "rtn_proxy_error": 0.0017552462877800934,
+    "seconds": 2.4
+   }
+  },
+  "model.layers.9.self_attn.v_proj": {
+   "b2": {
+    "proxy_error": 61.809197233786286,
+    "rtn_proxy_error": 125.0008459481054,
+    "seconds": 0.53
+   },
+   "b3": {
+    "proxy_error": 11.472454813005957,
+    "rtn_proxy_error": 32.009015742884294,
+    "seconds": 0.56
+   },
+   "b4": {
+    "proxy_error": 2.5613112741497877,
+    "rtn_proxy_error": 9.3861739860054,
+    "seconds": 0.57
+   },
+   "b6": {
+    "proxy_error": 0.14906010178452855,
+    "rtn_proxy_error": 0.610005891857546,
+    "seconds": 0.58
+   },
+   "b8": {
+    "proxy_error": 0.00913399040233093,
+    "rtn_proxy_error": 0.039985885085624465,
+    "seconds": 0.54
+   }
+  },
+  "model.layers.9.mlp.gate_proj": {
+   "b2": {
+    "proxy_error": 293.3547758172401,
+    "rtn_proxy_error": 1194.480605636837,
+    "seconds": 1.52
+   },
+   "b3": {
+    "proxy_error": 48.8207766210492,
+    "rtn_proxy_error": 203.8902816046193,
+    "seconds": 1.05
+   },
+   "b4": {
+    "proxy_error": 10.43411774472954,
+    "rtn_proxy_error": 44.42508016319344,
+    "seconds": 0.94
+   },
+   "b6": {
+    "proxy_error": 0.5887687048600317,
+    "rtn_proxy_error": 2.5104265475241014,
+    "seconds": 1.3
+   },
+   "b8": {
+    "proxy_error": 0.03591595250040237,
+    "rtn_proxy_error": 0.15539826632394338,
+    "seconds": 1.4
+   }
+  },
+  "model.layers.9.mlp.up_proj": {
+   "b2": {
+    "proxy_error": 169.25653592792867,
+    "rtn_proxy_error": 424.59961824438165,
+    "seconds": 1.44
+   },
+   "b3": {
+    "proxy_error": 29.839788751758412,
+    "rtn_proxy_error": 105.58544380141058,
+    "seconds": 0.99
+   },
+   "b4": {
+    "proxy_error": 6.480392980691027,
+    "rtn_proxy_error": 25.928247095972207,
+    "seconds": 1.03
+   },
+   "b6": {
+    "proxy_error": 0.36672901582925044,
+    "rtn_proxy_error": 1.4804111042807888,
+    "seconds": 1.35
+   },
+   "b8": {
+    "proxy_error": 0.022341267386993796,
+    "rtn_proxy_error": 0.08880614350687172,
+    "seconds": 1.42
+   }
+  },
+  "model.layers.9.self_attn.k_proj": {
+   "b2": {
+    "proxy_error": 66.13208204638367,
+    "rtn_proxy_error": 265.30784949736005,
+    "seconds": 0.57
+   },
+   "b3": {
+    "proxy_error": 11.729363164670893,
+    "rtn_proxy_error": 54.79793223197366,
+    "seconds": 0.56
+   },
+   "b4": {
+    "proxy_error": 2.5522217706216557,
+    "rtn_proxy_error": 13.223750951361806,
+    "seconds": 0.61
+   },
+   "b6": {
+    "proxy_error": 0.14455986435955465,
+    "rtn_proxy_error": 0.8022520114040924,
+    "seconds": 0.61
+   },
+   "b8": {
+    "proxy_error": 0.00884449038334221,
+    "rtn_proxy_error": 0.04493420538208608,
+    "seconds": 0.52
+   }
+  },
+  "model.layers.9.self_attn.q_proj": {
+   "b2": {
+    "proxy_error": 167.9470817603374,
+    "rtn_proxy_error": 884.1032126538972,
+    "seconds": 0.87
+   },
+   "b3": {
+    "proxy_error": 29.188445728223932,
+    "rtn_proxy_error": 144.58876844981793,
+    "seconds": 1.02
+   },
+   "b4": {
+    "proxy_error": 6.286372585814366,
+    "rtn_proxy_error": 30.0249261697407,
+    "seconds": 0.92
+   },
+   "b6": {
+    "proxy_error": 0.3562758508430268,
+    "rtn_proxy_error": 1.7000284774302075,
+    "seconds": 0.61
+   },
+   "b8": {
+    "proxy_error": 0.021676757498606255,
+    "rtn_proxy_error": 0.10280187357272119,
+    "seconds": 0.61
+   }
+  },
+  "model.layers.5.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 11.085740730614257,
+    "rtn_proxy_error": 17.7300987008309,
+    "seconds": 5.49
+   },
+   "b3": {
+    "proxy_error": 1.856546314143567,
+    "rtn_proxy_error": 3.39799931451872,
+    "seconds": 5.38
+   },
+   "b4": {
+    "proxy_error": 0.3973679217253894,
+    "rtn_proxy_error": 0.747086804834572,
+    "seconds": 5.02
+   },
+   "b6": {
+    "proxy_error": 0.022402576010554585,
+    "rtn_proxy_error": 0.04219343231748616,
+    "seconds": 4.79
+   },
+   "b8": {
+    "proxy_error": 0.0013661376199532484,
+    "rtn_proxy_error": 0.0025767059037527062,
+    "seconds": 3.24
+   }
+  },
+  "model.layers.7.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 15.85814600247984,
+    "rtn_proxy_error": 24.381755464869833,
+    "seconds": 5.66
+   },
+   "b3": {
+    "proxy_error": 2.5248397559535873,
+    "rtn_proxy_error": 4.56104763197417,
+    "seconds": 5.43
+   },
+   "b4": {
+    "proxy_error": 0.5443203865194187,
+    "rtn_proxy_error": 1.0172407927369256,
+    "seconds": 4.9
+   },
+   "b6": {
+    "proxy_error": 0.030512011512974703,
+    "rtn_proxy_error": 0.057165805929624086,
+    "seconds": 4.63
+   },
+   "b8": {
+    "proxy_error": 0.0018734708552129204,
+    "rtn_proxy_error": 0.0035289755312673133,
+    "seconds": 3.19
+   }
+  },
+  "model.layers.6.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 13.876043804222874,
+    "rtn_proxy_error": 21.027479143446822,
+    "seconds": 5.75
+   },
+   "b3": {
+    "proxy_error": 2.272093863166443,
+    "rtn_proxy_error": 4.030353688909254,
+    "seconds": 5.53
+   },
+   "b4": {
+    "proxy_error": 0.4835819964488745,
+    "rtn_proxy_error": 0.8720676587379202,
+    "seconds": 4.74
+   },
+   "b6": {
+    "proxy_error": 0.02726240026318931,
+    "rtn_proxy_error": 0.05006898095355357,
+    "seconds": 4.74
+   },
+   "b8": {
+    "proxy_error": 0.0016647976077562043,
+    "rtn_proxy_error": 0.0030230513639509108,
+    "seconds": 3.17
+   }
+  },
+  "model.layers.9.self_attn.o_proj": {
+   "b2": {
+    "proxy_error": 7.964555120721226,
+    "rtn_proxy_error": 21.355506173624704,
+    "seconds": 2.24
+   },
+   "b3": {
+    "proxy_error": 1.3508593243459224,
+    "rtn_proxy_error": 4.195655625959308,
+    "seconds": 1.42
+   },
+   "b4": {
+    "proxy_error": 0.28921927763243066,
+    "rtn_proxy_error": 0.8956104203826569,
+    "seconds": 1.32
+   },
+   "b6": {
+    "proxy_error": 0.01637793246971861,
+    "rtn_proxy_error": 0.05129929858638695,
+    "seconds": 1.32
+   },
+   "b8": {
+    "proxy_error": 0.0010006506997089517,
+    "rtn_proxy_error": 0.003203966985029071,
+    "seconds": 1.23
+   }
+  },
+  "model.layers.8.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 15.11387965209864,
+    "rtn_proxy_error": 23.55095188300851,
+    "seconds": 5.31
+   },
+   "b3": {
+    "proxy_error": 2.506814461821421,
+    "rtn_proxy_error": 4.504142861169306,
+    "seconds": 4.73
+   },
+   "b4": {
+    "proxy_error": 0.5353765451540089,
+    "rtn_proxy_error": 0.9671484119549532,
+    "seconds": 4.37
+   },
+   "b6": {
+    "proxy_error": 0.030206446990164098,
+    "rtn_proxy_error": 0.055259549464486635,
+    "seconds": 3.04
+   },
+   "b8": {
+    "proxy_error": 0.001843334583726274,
+    "rtn_proxy_error": 0.0033624550840854646,
+    "seconds": 2.54
+   }
+  },
+  "model.layers.9.mlp.down_proj": {
+   "b2": {
+    "proxy_error": 18.17005124929488,
+    "rtn_proxy_error": 30.435818757248697,
+    "seconds": 4.82
+   },
+   "b3": {
+    "proxy_error": 2.92713515202531,
+    "rtn_proxy_error": 5.839265639431343,
+    "seconds": 3.84
+   },
+   "b4": {
+    "proxy_error": 0.6197106327732955,
+    "rtn_proxy_error": 1.2667454398138434,
+    "seconds": 2.99
+   },
+   "b6": {
+    "proxy_error": 0.03485433841260846,
+    "rtn_proxy_error": 0.07286775199771384,
+    "seconds": 2.52
+   },
+   "b8": {
+    "proxy_error": 0.0021326610108777615,
+    "rtn_proxy_error": 0.004426897658007235,
+    "seconds": 2.44
+   }
+  }
+ },
+ "hessians": {
+  "calib": "C1",
+  "n_seq": 128,
+  "seq": 512,
+  "tokens": 65536,
+  "forward": "fp32, TF32 off, x^T x per batch in fp32, accumulated in fp64, stored fp32 (/ n tokens)",
+  "device": "cuda",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+ },
+ "seconds": 164.1
+}

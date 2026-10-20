@@ -107,3 +107,33 @@ the same size), E1 and E2 unless stated.
 | ECSQ ≥ 0.2 bpw below RTN of the same granularity at equal weighted error on ≥ 90% of matrices at 3–5 bpw | 196/196; median 0.466–0.511, minimum 0.365 | holds |
 | size of the saving 0.16–0.43 bpw | medians 0.466–0.511 | **miss** (larger) |
 | vs Q4_K 0.1–0.3 bpw | median 0.276 | holds |
+
+### Check of the session B predictions, 2026-10-20 (`results/rtx3090/session_b/analysis.json`, written up in `RESULTS.md` § Session B; predictions above unchanged)
+Ratios E1 / E2 unless stated; "miss" is any part of the prediction outside its range.
+| prediction | result | verdict |
+|---|---|---|
+| b0: bit-exact across processes | not identical: per-sequence KL differs by up to 0.31%, 6e-5 on the E1 mean; within-process repeats identical | **miss** |
+| b1: U5 E1 0.04–0.09, U6 0.008–0.025 | 0.0669, 0.0184 | holds |
+| b1: U6 − BF16 > 2 × Σ ΔKL₄/16 | 1.12 × | **miss** |
+| b1: U5 − BF16 within 1.5 × Σ ΔKL₄/4 | 1.01 × | holds |
+| b2: GPTQ / RTN 0.45–0.80 at 4 bits, 0.30–0.70 at 3 | 4 bits 0.365 / 0.823, 3 bits 0.287 / 0.787: below the range on E1, above it on E2 (E3 0.97 / 0.93) | **miss** (domain-dependent) |
+| b2: GPTQ 2 bits > 2 nat on E1 | 12.4 (1.125 × RTN 2) | holds |
+| b2: Q4_K_M imatrix vs none −20…−50% | −32% / −28% | holds |
+| b2: Q4_K_M-imat below Q4_K_S-imat and below uniform RTN 4 | 0.865 / 0.818 and 0.271 / 0.266 | holds |
+| H1b refuted, ours ≥ 1.3 × Q4_K_M-imat | ours / Q4_K_M-imat 1.157 / 1.065 (E3 1.007): refuted, but by less than 1.3 | holds / **miss** on the size |
+| b3: top decile ≥ 50% of the sum (rows, cols) | rows 26.2%, cols 68.4% (hidden 34.2%) | **miss** for rows |
+| b3: least decile ≤ 0.5 × random mean | row 0.573, col 0.283, hidden 0.383 | **miss** for rows |
+| b4: ratio increases with Σ; ≥ 1.3 where Σ ≥ 0.6 | Spearman 0.878 over the 18 sets; 5 of 6 sets with Σ ≥ 0.6 are ≥ 1.3 (one 1.28); session A's set of 10 at Σ 0.81 is 1.04 | holds / **miss** (Σ alone does not fix the ratio) |
+| b4: 2- and 3-bit sets within ±15% at equal Σ | fits at Σ 0.51: 1.36 vs 1.30 | holds |
+| b5: median ΔKL₆/ΔKL₄ ≥ 0.125 | 0.0581 (the 4^-Δb rule holds: 5/4 0.236, 6/5 0.247) | **miss** |
+| b5: median ΔKL₅/ΔKL₄ in 0.25–0.40 | 0.236 | **miss** (just below) |
+| b6: ≥ 80% within ±10%, Spearman ≥ 0.95 | 96.7–100%, 0.991–0.998 (nested sets) | holds |
+| b7: bg4 3-bit cost = bg16 ΔKL₃ − ΔKL₄ within ±10% for ≥ 80% | 23% within 10%; median bg4 / bg16 1.25, Spearman 0.89 | **miss** |
+| b8: no arm ≤ 0.75 on E1 and E2 | lowest E1 0.831 ({6,5,4,3}); its E2 0.743 [0.734, 0.753] | holds (E2 alone at the threshold) |
+| b8: B₃ {4,3,2}, {5,4,3,2}, {16,4,3,2} 0.85–1.00, > 1 on E3 | {4,3,2} = {16,4,3,2}: 0.997 / 0.955, E3 1.105; {5,4,3,2}: 1.075 / 1.017, E3 1.252 | holds for two, **miss** for {5,4,3,2} |
+| b8: B₄ {6,4,3} 0.80–0.90 on E1 | 0.879 | holds |
+| b8: measured / predicted 1.05–1.20 at B₄, ≥ 1.3 at B₃ | 1.08–1.10; 1.74–1.91 | holds |
+| b8: units B₃ {4,3} 0.80–0.95 | not run: infeasible (unit budget below the all-3-bit size, a protocol defect) | untested |
+| b8: units B₄ {5,4,3} ≤ 0.85 | 0.922 / 0.778 | **miss** on E1 |
+| b8: GPTQ allocation / GPTQ uniform 0.85–1.00 | B₄ 0.967 / 0.828; B₃ 1.066 / 0.906 | **miss** (E2 below at B₄, E1 above at B₃) |
+| b8: every sensitivity arm below both random controls | 3 of 3 groups, E1, E2 and E3 | holds |
