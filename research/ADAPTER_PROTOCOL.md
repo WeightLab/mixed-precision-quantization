@@ -51,3 +51,11 @@ six fits.
 (per matrix: damping, weighted error before/after, captured fraction per rank, top-64 singular values, max |A16|, |B16|,
 seconds; the A16/B16 files are not committed, regenerable by the fit stage), `ref_C1p/`, `ref_C2/` (fp16 stores,
 5 GB, not committed), `mutants_run.py` + `mutants_run.log`, `dry_run/` (one-sequence check of every stage).
+
+## Deviations during the run (2026-10-20)
+- 10:55 UTC: the weighted fit took 29 s per matrix (95 min for the 196 matrices at 4 bits; the full SVD of up to
+  1024 × 3072 dominates), against the predicted 5–40 s per matrix; six fits in sequence before any evaluation would
+  have pushed the first KL result to the next day. The run was stopped after the b3/w fit, the ten arms whose fits
+  existed (u4, u3, the eight `w` arms) were evaluated first, and the plain and alt16 fits followed. `alt16` was cut
+  from three extra alternating rounds to one (`ALT_ROUNDS = 1` in the script); prediction A5 stands as written and
+  is checked against the one-round variant.

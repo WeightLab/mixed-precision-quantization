@@ -43,8 +43,11 @@ RANKS = (8, 16, 32, 64)
 PROBE_SEQS = 16
 
 # (bits, variant): variant "w" = C1-Hessian-weighted fit, "plain" = data-free SVD, "alt16" = weighted, rank 16,
-# 3 alternating rounds (rank-specific).
+# ALT_ROUNDS alternating rounds (rank-specific).
 FITS = [(4, "w"), (3, "w"), (4, "plain"), (3, "plain"), (4, "alt16"), (3, "alt16")]
+# 2026-10-20 10:55 UTC: the weighted fits take 29 s per matrix (95 min per config) on this CPU, not the 5-40 s
+# predicted; alt16 was cut from 3 extra rounds to 1 so the study ends within a day (research/ADAPTER_PROTOCOL.md).
+ALT_ROUNDS = 1
 # evaluation order: most informative first
 ARMS = [
     ("u4", 4, None, 0),
@@ -191,7 +194,9 @@ def stage_fit(a, out: Path):
             W = load_bf16(path, name)
             H = None if variant == "plain" else load_hessian(name)
             if variant == "alt16":
-                Q, f, A16, B16 = adapter.fit_rtn(W, bits, H, r_max=16, alternate=3)
+                Q, f, A16, B16 = adapter.fit_rtn(
+                    W, bits, H, r_max=16, alternate=ALT_ROUNDS
+                )
             else:
                 Q, f, A16, B16 = adapter.fit_rtn(W, bits, H, r_max=R_MAX)
             Hd = (
