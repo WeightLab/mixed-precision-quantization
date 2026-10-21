@@ -59,3 +59,5 @@ seconds; the A16/B16 files are not committed, regenerable by the fit stage), `re
   existed (u4, u3, the eight `w` arms) were evaluated first, and the plain and alt16 fits followed. `alt16` was cut
   from three extra alternating rounds to one (`ALT_ROUNDS = 1` in the script); prediction A5 stands as written and
   is checked against the one-round variant.
+- 2026-10-20 23:30 UTC: the chain finished (14 arms; the watcher fired at the first stage's "ALL DONE" at 17:22,
+  not at the end of the chain). Analysis 2026-10-21 (`scripts/adapter_analysis.py`), results in RESULTS.md.

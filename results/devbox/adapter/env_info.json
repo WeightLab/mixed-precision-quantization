@@ -1,0 +1,61 @@
+{
+ "runs": [
+  {
+   "date": "2026-10-20T08:41:34+00:00",
+   "git_commit": "bdc2fd54627f09b35f87ddfac305ae3567e8b4e7-dirty",
+   "command": "scripts/adapter_study.py --out results/devbox/adapter --stages ref,fit,eval",
+   "machine": "devbox",
+   "cpu": "x86_64",
+   "cores": 4,
+   "threads": 4,
+   "python": "3.12.3",
+   "torch": "2.14.1+cpu",
+   "transformers": "5.17.0",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "model": "Qwen/Qwen3-0.6B-Base",
+   "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+   "hessians": "results/devbox/proxies/qwen3-0.6b-base/H",
+   "hessians_sha256_file": "results/devbox/proxies/qwen3-0.6b-base/H_sha256.txt",
+   "mem_total_kb": "3697896"
+  },
+  {
+   "date": "2026-10-20T12:16:54+00:00",
+   "git_commit": "3d6ac419dc32fdeafb4a3794767d6f2e2a744f04-dirty",
+   "command": "scripts/adapter_study.py --out results/devbox/adapter --stages eval --arms u4,u3,b4/w/r16,b3/w/r16,b4/w/r64,b3/w/r64,b4/w/r32,b3/w/r32,b4/w/r8,b3/w/r8",
+   "machine": "devbox",
+   "cpu": "x86_64",
+   "cores": 4,
+   "threads": 4,
+   "python": "3.12.3",
+   "torch": "2.14.1+cpu",
+   "transformers": "5.17.0",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "model": "Qwen/Qwen3-0.6B-Base",
+   "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+   "hessians": "results/devbox/proxies/qwen3-0.6b-base/H",
+   "hessians_sha256_file": "results/devbox/proxies/qwen3-0.6b-base/H_sha256.txt",
+   "mem_total_kb": "3697896"
+  },
+  {
+   "date": "2026-10-20T17:22:59+00:00",
+   "git_commit": "3d6ac419dc32fdeafb4a3794767d6f2e2a744f04-dirty",
+   "command": "scripts/adapter_study.py --out results/devbox/adapter --stages fit,eval",
+   "machine": "devbox",
+   "cpu": "x86_64",
+   "cores": 4,
+   "threads": 4,
+   "python": "3.12.3",
+   "torch": "2.14.1+cpu",
+   "transformers": "5.17.0",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "model": "Qwen/Qwen3-0.6B-Base",
+   "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+   "hessians": "results/devbox/proxies/qwen3-0.6b-base/H",
+   "hessians_sha256_file": "results/devbox/proxies/qwen3-0.6b-base/H_sha256.txt",
+   "mem_total_kb": "3697896"
+  }
+ ]
+}
