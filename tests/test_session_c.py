@@ -164,3 +164,26 @@ def test_f_exact7_order():
     assert sf.size_of(bits, n, idx8) <= budget + 1e-6
     big = sf.exact7_alloc(LIN, n, idx8, cost7, 1e12)
     assert big[3] == 7 and (big[:3] == 16).all()
+
+
+# ---------------------------------------------------------------------------------------------- session E analysis
+# Mutants (tests/MUTANTS.md, M-E2..M-E3):
+# - M-E2: cost_ci resamples the two arms with independent indices; test_e_cost_ci_paired fails (CI too wide).
+# - M-E3: spearman correlates the values instead of their ranks; test_e_spearman_ranks fails.
+def test_e_cost_ci_paired():
+    import analyze_session_e as ae
+
+    rng = np.random.default_rng(1)
+    base = {d: rng.uniform(0.005, 0.015, 16) for d in ("C1p", "C2")}
+    r7 = {"domains": {d: {"kl_seq": base[d].tolist()} for d in base}}
+    r = {"domains": {d: {"kl_seq": (base[d] - 0.001).tolist()} for d in base}}  # every sequence 0.001 lower
+    lo, hi = ae.cost_ci(r7, r, n=2000)
+    assert lo == pytest.approx(0.001, abs=1e-12) and hi == pytest.approx(0.001, abs=1e-12)
+
+
+def test_e_spearman_ranks():
+    import analyze_session_e as ae
+
+    x = np.array([1.0, 2.0, 3.0, 4.0, 100.0])
+    assert ae.spearman(x, np.arange(5.0)) == pytest.approx(1.0)  # Pearson of the values: 0.72
+    assert ae.spearman(x, -x) == pytest.approx(-1.0)

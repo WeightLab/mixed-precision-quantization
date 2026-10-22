@@ -1,0 +1,2 @@
+pytest exit 0 (full suite on the desktop before the run, commit 0b52637)
+190 passed, 2 skipped in 229.75s (0:03:49)

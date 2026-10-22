@@ -268,3 +268,12 @@ order; if the run stops early, the checks below apply to the arms that finished.
   0.002095 = 0.00713): additivity holds inside the uniform-7 background.
 - E3. Spearman between 7-bit and 6-bit costs over the measured matrices: at least 0.6.
 - E4. The largest single 7-bit cost belongs to layers.2.mlp.down_proj or layers.27.mlp.up_proj and is at least 0.0015.
+
+### Check of the session E predictions, 2026-10-22 (`results/desktop/session_e/analysis.json`, written up in `RESULTS.md` § Session E; predictions above unchanged)
+
+48 of 48 arms ran.
+
+- E1 held: the first four carry 0.00507 (≥ 0.0045).
+- E2 held: ranks 0-38 sum 0.00631, 0.885 of the joint removal 0.00713 (inside ±15%; the sum is below the joint).
+- E3 held: Spearman 0.82 (≥ 0.6).
+- E4 held: the largest is layers.27.mlp.up_proj, 0.00223 (≥ 0.0015).

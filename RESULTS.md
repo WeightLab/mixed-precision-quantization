@@ -404,3 +404,46 @@ Scope: one model, RTN g128, probe sets (16 × 512 tokens per domain), matrix lev
 - D3 missed: the d2 arms measured 0.64-0.65 of the estimate, below the 0.7-1.5 range. The assumption that was wrong:
   that matrices' 7-bit costs are proportional to their 6-bit costs; the sensitive matrices carry more of the KL at 7
   bits than at 6.
+
+## Session E: 7-bit costs in a uniform-7 background (Qwen3-0.6B-Base, desktop CPU, 2026-10-22)
+
+Same harness, CPU and probe sets as sessions C and D; predictions `PREDICTIONS.md` § Session E; data
+`results/desktop/session_e/` (`e_plan.json` before the run, `evals.jsonl`, `e1_costs.json`, `run.log`,
+`analysis.json` and `analysis.md` from `scripts/analyze_session_e.py`). Each arm is uniform RTN 7 with one matrix left
+exact, for the first 48 matrices of session D's d2 order; the matrix's 7-bit cost is KL(uniform 7) − KL(arm), with
+uniform 7 = 0.009222 (session C; 0.009023 above the bg16 base). 95% intervals from a paired bootstrap over the 16
+sequences of each probe domain. 48 of 48 arms ran (5.6 h).
+
+| matrix | 7-bit cost [95% CI] | 6-bit cost (bg16, session B) | 7-bit / 6-bit |
+|---|---|---|---|
+| layers.27.mlp.up_proj | 0.00223 [0.00178, 0.00271] | 0.00375 | 0.595 |
+| layers.2.mlp.down_proj | 0.00153 [0.00141, 0.00167] | 0.00387 | 0.396 |
+| layers.27.mlp.gate_proj | 0.00085 [0.00067, 0.00106] | 0.00197 | 0.430 |
+| layers.27.mlp.down_proj | 0.00046 [0.00043, 0.00049] | 0.00162 | 0.283 |
+| layers.26.mlp.up_proj | 0.00015 [0.00013, 0.00017] | 0.00028 | 0.547 |
+| layers.0.self_attn.v_proj | 0.00012 [0.00008, 0.00016] | 0.00034 | 0.348 |
+| the other 42 | 0.00122 in total, each below 0.00009 | | |
+
+By matrix type (sum of the measured 7-bit costs / sum of their 6-bit costs): up_proj 7 matrices, 0.00265 (0.544);
+down_proj 5, 0.00215 (0.354); gate_proj 3, 0.00091 (0.398); v_proj 28, 0.00077 (0.264); k_proj 4 and o_proj 1,
+together 0.00009.
+
+- **Four MLP matrices carry 56% of uniform 7's excess KL.** layers.27 up/gate/down_proj and layers.2 down_proj
+  (2.9% of the linear weights) sum 0.00507 of the 0.00902 excess. The other 44 measured matrices together add 0.00149;
+  43 of the 48 costs have an interval above zero, the 5 that do not are v_proj/k_proj below 0.00002.
+- **The 7-bit costs are not proportional to the 6-bit costs.** The ratio ranges from 0.26 (v_proj, as a type) to
+  0.60 (layers.27 up_proj); uniform 7's excess over uniform 6's (session C, above session A's bg16 base) is 0.44.
+  The rank order is largely kept (Spearman 0.82 over the 48). This is the assumption that failed in session D's D3.
+- **Additivity inside the uniform-7 background is approximate.** The 39 matrices that session D's d2 arm at B7.5 made
+  exact are all among the 48; their single costs sum to 0.00631, 0.885 of the joint removal measured in session D
+  (0.00713): removing them together lowers KL 13% more than the sum.
+- The 48 matrices are the first of a ranking, not all 196 linears; session F uses these costs for the matrices it
+  makes exact first, and session D's 6-bit order for any bits left.
+
+Scope: one model, RTN g128, probe sets (16 × 512 tokens per domain), matrix level, CPU.
+
+### Failures in this session
+
+- None of the four predictions missed (check in `PREDICTIONS.md`). `suite.txt` as written by the run script held the
+  log's last line (a HiGHS solver message) instead of pytest's summary; it was rewritten from the fetched pytest log
+  (190 passed, 2 skipped).

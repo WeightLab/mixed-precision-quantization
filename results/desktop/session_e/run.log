@@ -1,0 +1,103 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   6%|▌         | 19/310 [00:00<00:02, 139.00it/s]Loading weights:  11%|█         | 33/310 [00:01<00:14, 19.05it/s] Loading weights:  13%|█▎        | 41/310 [00:01<00:11, 23.94it/s]Loading weights:  15%|█▌        | 48/310 [00:02<00:13, 19.22it/s]Loading weights:  17%|█▋        | 53/310 [00:02<00:12, 20.74it/s]Loading weights:  18%|█▊        | 57/310 [00:02<00:12, 20.67it/s]Loading weights:  21%|██▏       | 66/310 [00:02<00:08, 27.36it/s]Loading weights:  23%|██▎       | 70/310 [00:02<00:08, 26.67it/s]Loading weights:  25%|██▍       | 77/310 [00:03<00:07, 30.39it/s]Loading weights:  26%|██▋       | 82/310 [00:03<00:07, 30.14it/s]Loading weights:  28%|██▊       | 87/310 [00:03<00:07, 28.45it/s]Loading weights:  30%|██▉       | 92/310 [00:03<00:07, 28.88it/s]Loading weights:  31%|███       | 96/310 [00:03<00:07, 27.43it/s]Loading weights:  36%|███▌      | 111/310 [00:03<00:04, 44.82it/s]Loading weights:  37%|███▋      | 116/310 [00:04<00:04, 39.96it/s]Loading weights:  39%|███▉      | 122/310 [00:04<00:04, 38.38it/s]Loading weights:  41%|████      | 126/310 [00:04<00:05, 33.34it/s]Loading weights:  43%|████▎     | 133/310 [00:04<00:05, 35.33it/s]Loading weights:  44%|████▍     | 137/310 [00:04<00:05, 31.25it/s]Loading weights:  45%|████▌     | 141/310 [00:04<00:05, 28.31it/s]Loading weights:  49%|████▉     | 152/310 [00:05<00:04, 38.14it/s]Loading weights:  51%|█████     | 157/310 [00:05<00:04, 34.52it/s]Loading weights:  53%|█████▎    | 163/310 [00:05<00:05, 26.05it/s]Loading weights:  56%|█████▌    | 174/310 [00:05<00:03, 34.01it/s]Loading weights:  57%|█████▋    | 178/310 [00:06<00:04, 31.21it/s]Loading weights:  59%|█████▊    | 182/310 [00:06<00:04, 27.74it/s]Loading weights:  62%|██████▏   | 192/310 [00:06<00:03, 35.52it/s]Loading weights:  64%|██████▎   | 197/310 [00:06<00:03, 32.75it/s]Loading weights:  65%|██████▌   | 203/310 [00:06<00:03, 32.84it/s]Loading weights:  69%|██████▉   | 214/310 [00:06<00:02, 46.79it/s]Loading weights:  73%|███████▎  | 225/310 [00:07<00:02, 31.85it/s]Loading weights:  75%|███████▍  | 232/310 [00:07<00:02, 33.31it/s]Loading weights:  76%|███████▋  | 237/310 [00:07<00:02, 31.20it/s]Loading weights:  78%|███████▊  | 243/310 [00:08<00:02, 31.17it/s]Loading weights:  80%|███████▉  | 247/310 [00:08<00:02, 21.58it/s]Loading weights:  82%|████████▏ | 254/310 [00:08<00:02, 23.31it/s]Loading weights:  85%|████████▍ | 262/310 [00:09<00:02, 20.69it/s]Loading weights:  88%|████████▊ | 272/310 [00:09<00:01, 26.55it/s]Loading weights:  90%|████████▉ | 278/310 [00:09<00:01, 28.04it/s]Loading weights:  91%|█████████ | 282/310 [00:09<00:01, 26.47it/s]Loading weights:  94%|█████████▎| 290/310 [00:09<00:00, 29.13it/s]Loading weights:  95%|█████████▌| 295/310 [00:10<00:00, 29.30it/s]Loading weights: 100%|██████████| 310/310 [00:10<00:00, 30.55it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<01:53,  2.73it/s]Loading weights:  55%|█████▍    | 170/310 [00:00<00:00, 470.00it/s]Loading weights:  86%|████████▌ | 266/310 [00:00<00:00, 475.29it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 398.18it/s]
+[19:39:52 +     24s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cpu
+[19:39:52 +     24s] === stage e1
+[19:40:05 +     36s] RTN: 196 matrices quantized in 12.7 s (cache 2.00 GiB)
+[19:47:33 +    485s] e1/bg7/model.layers.2.mlp.down_proj/exact: C1p KL 0.00801715, C2 KL 0.00736229 (461.26 s)
+[19:47:34 +    486s] RTN: 27 matrices quantized in 0.9 s (cache 2.00 GiB)
+[19:55:28 +    959s] e1/bg7/model.layers.27.mlp.up_proj/exact: C1p KL 0.00668345, C2 KL 0.00730066 (474.25 s)
+[19:55:29 +    960s] RTN: 27 matrices quantized in 1.0 s (cache 2.00 GiB)
+[20:03:45 +   1456s] e1/bg7/model.layers.27.mlp.gate_proj/exact: C1p KL 0.00838043, C2 KL 0.00837172 (497.17 s)
+[20:03:46 +   1457s] RTN: 27 matrices quantized in 0.8 s (cache 2.00 GiB)
+[20:11:46 +   1938s] e1/bg7/model.layers.27.mlp.down_proj/exact: C1p KL 0.00858357, C2 KL 0.00894097 (481.19 s)
+[20:11:47 +   1938s] RTN: 26 matrices quantized in 0.9 s (cache 2.00 GiB)
+[20:19:22 +   2393s] e1/bg7/model.layers.0.self_attn.v_proj/exact: C1p KL 0.00919076, C2 KL 0.00901836 (455.88 s)
+[20:19:23 +   2394s] RTN: 28 matrices quantized in 0.9 s (cache 1.99 GiB)
+[20:27:25 +   2877s] e1/bg7/model.layers.18.self_attn.v_proj/exact: C1p KL 0.00921398, C2 KL 0.00915496 (483.6 s)
+[20:27:27 +   2878s] RTN: 27 matrices quantized in 1.1 s (cache 1.99 GiB)
+[20:34:47 +   3319s] e1/bg7/model.layers.11.self_attn.v_proj/exact: C1p KL 0.00918342, C2 KL 0.00917651 (441.81 s)
+[20:34:48 +   3320s] RTN: 29 matrices quantized in 1.1 s (cache 1.99 GiB)
+[20:42:38 +   3790s] e1/bg7/model.layers.20.self_attn.v_proj/exact: C1p KL 0.00922329, C2 KL 0.00916418 (471.07 s)
+[20:42:39 +   3791s] RTN: 27 matrices quantized in 0.9 s (cache 2.00 GiB)
+[20:49:55 +   4226s] e1/bg7/model.layers.3.self_attn.v_proj/exact: C1p KL 0.00920018, C2 KL 0.0091966 (436.42 s)
+[20:49:56 +   4227s] RTN: 28 matrices quantized in 0.9 s (cache 1.99 GiB)
+[20:57:53 +   4704s] e1/bg7/model.layers.17.self_attn.v_proj/exact: C1p KL 0.00921159, C2 KL 0.00916646 (477.92 s)
+[20:57:54 +   4705s] RTN: 27 matrices quantized in 0.9 s (cache 1.99 GiB)
+[21:05:36 +   5167s] e1/bg7/model.layers.15.self_attn.v_proj/exact: C1p KL 0.00917121, C2 KL 0.00915302 (463.12 s)
+[21:05:37 +   5168s] RTN: 29 matrices quantized in 0.9 s (cache 1.99 GiB)
+[21:13:00 +   5611s] e1/bg7/model.layers.19.self_attn.v_proj/exact: C1p KL 0.0092141, C2 KL 0.0091917 (443.7 s)
+[21:13:00 +   5612s] RTN: 27 matrices quantized in 0.9 s (cache 1.99 GiB)
+[21:20:20 +   6052s] e1/bg7/model.layers.9.self_attn.v_proj/exact: C1p KL 0.0092067, C2 KL 0.00915729 (440.78 s)
+[21:20:21 +   6053s] RTN: 29 matrices quantized in 0.9 s (cache 1.99 GiB)
+[21:27:26 +   6477s] e1/bg7/model.layers.26.self_attn.v_proj/exact: C1p KL 0.00921558, C2 KL 0.00917661 (425.49 s)
+[21:27:27 +   6478s] RTN: 27 matrices quantized in 1.0 s (cache 1.99 GiB)
+[21:34:33 +   6904s] e1/bg7/model.layers.27.self_attn.v_proj/exact: C1p KL 0.00921696, C2 KL 0.00922137 (426.77 s)
+[21:34:33 +   6905s] RTN: 28 matrices quantized in 0.9 s (cache 1.99 GiB)
+[21:41:29 +   7321s] e1/bg7/model.layers.0.self_attn.o_proj/exact: C1p KL 0.00920854, C2 KL 0.00915893 (416.74 s)
+[21:41:30 +   7322s] RTN: 26 matrices quantized in 0.9 s (cache 1.99 GiB)
+[21:48:30 +   7741s] e1/bg7/model.layers.5.self_attn.v_proj/exact: C1p KL 0.00922954, C2 KL 0.00919072 (420.24 s)
+[21:48:30 +   7742s] RTN: 29 matrices quantized in 0.9 s (cache 2.00 GiB)
+[21:55:28 +   8159s] e1/bg7/model.layers.26.mlp.up_proj/exact: C1p KL 0.00912258, C2 KL 0.00901353 (418.3 s)
+[21:55:29 +   8160s] RTN: 25 matrices quantized in 0.9 s (cache 1.99 GiB)
+[22:02:24 +   8576s] e1/bg7/model.layers.21.self_attn.v_proj/exact: C1p KL 0.00923237, C2 KL 0.00916481 (416.28 s)
+[22:02:25 +   8577s] RTN: 30 matrices quantized in 1.0 s (cache 2.00 GiB)
+[22:09:22 +   8993s] e1/bg7/model.layers.4.self_attn.v_proj/exact: C1p KL 0.00922163, C2 KL 0.00915538 (417.78 s)
+[22:09:23 +   8994s] RTN: 25 matrices quantized in 0.9 s (cache 1.99 GiB)
+[22:16:14 +   9406s] e1/bg7/model.layers.14.self_attn.v_proj/exact: C1p KL 0.00919088, C2 KL 0.00917801 (412.54 s)
+[22:16:15 +   9407s] RTN: 30 matrices quantized in 0.9 s (cache 1.99 GiB)
+[22:23:06 +   9818s] e1/bg7/model.layers.25.self_attn.v_proj/exact: C1p KL 0.00922003, C2 KL 0.00917697 (411.86 s)
+[22:23:07 +   9819s] RTN: 26 matrices quantized in 0.9 s (cache 1.99 GiB)
+[22:29:57 +  10228s] e1/bg7/model.layers.22.self_attn.v_proj/exact: C1p KL 0.00924079, C2 KL 0.00916904 (410.59 s)
+[22:29:58 +  10229s] RTN: 30 matrices quantized in 0.9 s (cache 1.99 GiB)
+[22:36:48 +  10640s] e1/bg7/model.layers.23.self_attn.v_proj/exact: C1p KL 0.00925606, C2 KL 0.00917928 (411.42 s)
+[22:36:49 +  10641s] RTN: 26 matrices quantized in 0.8 s (cache 2.00 GiB)
+[22:43:37 +  11048s] e1/bg7/model.layers.26.mlp.down_proj/exact: C1p KL 0.00920047, C2 KL 0.00909482 (408.49 s)
+[22:43:38 +  11049s] RTN: 28 matrices quantized in 0.9 s (cache 1.99 GiB)
+[22:50:28 +  11460s] e1/bg7/model.layers.16.self_attn.v_proj/exact: C1p KL 0.00922934, C2 KL 0.00917384 (411.33 s)
+[22:50:29 +  11461s] RTN: 27 matrices quantized in 0.9 s (cache 2.00 GiB)
+[22:57:16 +  11867s] e1/bg7/model.layers.1.self_attn.v_proj/exact: C1p KL 0.00922463, C2 KL 0.00918421 (407.67 s)
+[22:57:17 +  11868s] RTN: 28 matrices quantized in 0.8 s (cache 1.99 GiB)
+[23:04:04 +  12276s] e1/bg7/model.layers.24.self_attn.v_proj/exact: C1p KL 0.00922633, C2 KL 0.00916319 (408.24 s)
+[23:04:05 +  12276s] RTN: 26 matrices quantized in 0.8 s (cache 1.99 GiB)
+[23:10:52 +  12684s] e1/bg7/model.layers.6.self_attn.v_proj/exact: C1p KL 0.0092137, C2 KL 0.0091668 (408.41 s)
+[23:10:53 +  12685s] RTN: 29 matrices quantized in 0.8 s (cache 2.00 GiB)
+[23:17:37 +  13089s] e1/bg7/model.layers.10.self_attn.v_proj/exact: C1p KL 0.00921501, C2 KL 0.0091895 (404.97 s)
+[23:17:38 +  13090s] RTN: 25 matrices quantized in 0.8 s (cache 1.99 GiB)
+[23:24:17 +  13489s] e1/bg7/model.layers.7.self_attn.v_proj/exact: C1p KL 0.00922413, C2 KL 0.00919187 (399.89 s)
+[23:24:18 +  13490s] RTN: 30 matrices quantized in 0.9 s (cache 1.99 GiB)
+[23:31:05 +  13896s] e1/bg7/model.layers.8.self_attn.v_proj/exact: C1p KL 0.00920912, C2 KL 0.00917744 (407.21 s)
+[23:31:05 +  13897s] RTN: 26 matrices quantized in 0.8 s (cache 1.99 GiB)
+[23:37:48 +  14299s] e1/bg7/model.layers.2.self_attn.v_proj/exact: C1p KL 0.00924979, C2 KL 0.00919589 (403.18 s)
+[23:37:49 +  14300s] RTN: 29 matrices quantized in 0.8 s (cache 1.99 GiB)
+[23:44:30 +  14701s] e1/bg7/model.layers.2.mlp.up_proj/exact: C1p KL 0.00914806, C2 KL 0.00912425 (402.06 s)
+[23:44:31 +  14702s] RTN: 25 matrices quantized in 0.8 s (cache 2.00 GiB)
+[23:51:11 +  15102s] e1/bg7/model.layers.13.self_attn.v_proj/exact: C1p KL 0.0092316, C2 KL 0.00918687 (400.92 s)
+[23:51:12 +  15103s] RTN: 30 matrices quantized in 0.9 s (cache 2.00 GiB)
+[23:57:55 +  15506s] e1/bg7/model.layers.12.self_attn.v_proj/exact: C1p KL 0.00923084, C2 KL 0.00916572 (404.02 s)
+[23:57:56 +  15507s] RTN: 25 matrices quantized in 0.8 s (cache 1.99 GiB)
+[00:04:36 +  15908s] e1/bg7/model.layers.1.mlp.up_proj/exact: C1p KL 0.00918493, C2 KL 0.00910933 (401.41 s)
+[00:04:37 +  15908s] RTN: 30 matrices quantized in 0.8 s (cache 2.00 GiB)
+[00:11:14 +  16306s] e1/bg7/model.layers.16.self_attn.k_proj/exact: C1p KL 0.00923961, C2 KL 0.00919487 (397.99 s)
+[00:11:15 +  16306s] RTN: 25 matrices quantized in 0.8 s (cache 1.99 GiB)
+[00:17:54 +  16706s] e1/bg7/model.layers.23.mlp.down_proj/exact: C1p KL 0.00922248, C2 KL 0.00913859 (399.98 s)
+[00:17:55 +  16706s] RTN: 30 matrices quantized in 0.9 s (cache 2.00 GiB)
+[00:24:29 +  17101s] e1/bg7/model.layers.16.mlp.up_proj/exact: C1p KL 0.00919786, C2 KL 0.00916651 (395.09 s)
+[00:24:30 +  17102s] RTN: 24 matrices quantized in 0.8 s (cache 2.00 GiB)
+[00:31:10 +  17502s] e1/bg7/model.layers.3.self_attn.k_proj/exact: C1p KL 0.00924864, C2 KL 0.00916713 (401.03 s)
+[00:31:11 +  17503s] RTN: 30 matrices quantized in 0.8 s (cache 2.00 GiB)
+[00:37:46 +  17898s] e1/bg7/model.layers.25.mlp.down_proj/exact: C1p KL 0.00923259, C2 KL 0.00913336 (395.88 s)
+[00:37:47 +  17899s] RTN: 24 matrices quantized in 0.9 s (cache 2.00 GiB)
+[00:44:27 +  18298s] e1/bg7/model.layers.1.mlp.gate_proj/exact: C1p KL 0.00920218, C2 KL 0.00916285 (400.77 s)
+[00:44:28 +  18299s] RTN: 30 matrices quantized in 0.8 s (cache 1.99 GiB)
+[00:51:04 +  18696s] e1/bg7/model.layers.26.self_attn.k_proj/exact: C1p KL 0.00924627, C2 KL 0.00917858 (397.15 s)
+[00:51:05 +  18696s] RTN: 25 matrices quantized in 0.8 s (cache 2.00 GiB)
+[00:57:44 +  19096s] e1/bg7/model.layers.2.mlp.gate_proj/exact: C1p KL 0.00925866, C2 KL 0.00914207 (400.45 s)
+[00:57:45 +  19097s] RTN: 30 matrices quantized in 0.8 s (cache 2.00 GiB)
+[01:04:19 +  19490s] e1/bg7/model.layers.25.mlp.up_proj/exact: C1p KL 0.00922905, C2 KL 0.00913944 (394.1 s)
+[01:04:22 +  19493s] RTN: 23 matrices quantized in 3.0 s (cache 2.00 GiB)
+[01:10:56 +  19888s] e1/bg7/model.layers.3.mlp.up_proj/exact: C1p KL 0.00923433, C2 KL 0.00914756 (397.64 s)
+[01:10:57 +  19889s] RTN: 29 matrices quantized in 0.8 s (cache 2.00 GiB)
+[01:17:27 +  20279s] e1/bg7/model.layers.4.self_attn.k_proj/exact: C1p KL 0.00921536, C2 KL 0.00918644 (391.12 s)
+[01:17:27 +  20279s] === stage e1 done in 20255 s
+[01:17:27 +  20279s] SESSION E DONE
+exit 0

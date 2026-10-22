@@ -120,6 +120,8 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-D1 | session D: `d2_alloc` ranks by the 6-bit cost alone, not per extra bit | test_d2_greedy_order |
 | M-D2 | session D: `d2_predicted` takes the cost share of the non-exact matrices | test_d2_prediction |
 | M-E1 | session E: `ranking` orders by the 6-bit cost alone | test_e_ranking_and_plan |
+| M-E2 | session E analysis: `cost_ci` resamples the two arms with independent indices | test_e_cost_ci_paired (CI [-0.00036, ...] instead of 0.001) |
+| M-E3 | session E analysis: `spearman` correlates the values, not their ranks | test_e_spearman_ranks (0.725 instead of 1) |
 | M-F1 | session F: `linear_bpw` keeps the F32 norms | test_f_linear_bpw |
 | M-F2 | session F: `exact7_alloc` ranks by the measured cost alone | test_f_exact7_order |
 

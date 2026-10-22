@@ -1,0 +1,18 @@
+{
+ "date": "2026-10-22T19:39:30+0200",
+ "git_commit": "",
+ "git_dirty": "",
+ "command": "scripts/session_e.py --prev results/rtx3090/session_a results/rtx3090/session_b results/desktop/session_c --idx8-sizes results/devbox/idx8_sizes/qwen3-0.6b-base.json --out results/desktop/session_e --machine desktop --device cpu --workers 1 --k 48",
+ "machine": "desktop",
+ "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "cpu": "Model name:                              AMD Ryzen 3 1300X Quad-Core Processor",
+ "cpu_count": 4,
+ "python": "3.12.3",
+ "torch": "2.14.1+cpu",
+ "cuda": null,
+ "transformers": "5.17.0",
+ "numpy": "2.5.4",
+ "tf32_matmul": false,
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+}
