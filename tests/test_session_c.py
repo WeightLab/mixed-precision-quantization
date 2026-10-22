@@ -126,3 +126,16 @@ def test_d2_prediction():
     bits = np.array([16, 7, 7, 7])
     share = costs[6][0] / sum(costs[6])
     assert sd.d2_predicted(R, LIN, bits) == pytest.approx(0.01 - (0.01 - 0.001) * share)
+
+
+# ---------------------------------------------------------------------------------------------- session E helpers
+# Mutant (tests/MUTANTS.md, M-E1): session_e.ranking orders by the 6-bit cost alone; test_e_ranking fails.
+def test_e_ranking_and_plan():
+    import session_e as se
+
+    R = records6([0.0030, 0.0025, 0.0001, 0.0001])
+    n = np.array([128 * 48, 128 * 32, 128 * 240, 128 * 240], np.float64)
+    assert se.ranking(R, LIN, n, n * 10.83)[:2] == [1, 0]
+    p = se.plan_e(LIN, 7, "m2")
+    assert p["m2"]["bits"] == 16 and all(p[m]["bits"] == 7 for m in LIN if m != "m2")
+    assert p[sc.sa.EMB]["bits"] == 8

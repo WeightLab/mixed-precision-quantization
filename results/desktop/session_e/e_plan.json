@@ -1,0 +1,293 @@
+{
+ "k": 48,
+ "order": [
+  {
+   "rank": 0,
+   "matrix": "model.layers.2.mlp.down_proj",
+   "cost6": 0.003866648050401009,
+   "n": 3145728
+  },
+  {
+   "rank": 1,
+   "matrix": "model.layers.27.mlp.up_proj",
+   "cost6": 0.003747934380108605,
+   "n": 3145728
+  },
+  {
+   "rank": 2,
+   "matrix": "model.layers.27.mlp.gate_proj",
+   "cost6": 0.0019657084355655064,
+   "n": 3145728
+  },
+  {
+   "rank": 3,
+   "matrix": "model.layers.27.mlp.down_proj",
+   "cost6": 0.0016224758797273604,
+   "n": 3145728
+  },
+  {
+   "rank": 4,
+   "matrix": "model.layers.0.self_attn.v_proj",
+   "cost6": 0.0003364682903109381,
+   "n": 1048576
+  },
+  {
+   "rank": 5,
+   "matrix": "model.layers.18.self_attn.v_proj",
+   "cost6": 0.00014978326411405169,
+   "n": 1048576
+  },
+  {
+   "rank": 6,
+   "matrix": "model.layers.11.self_attn.v_proj",
+   "cost6": 0.00013801703355109687,
+   "n": 1048576
+  },
+  {
+   "rank": 7,
+   "matrix": "model.layers.20.self_attn.v_proj",
+   "cost6": 0.0001345376922742326,
+   "n": 1048576
+  },
+  {
+   "rank": 8,
+   "matrix": "model.layers.3.self_attn.v_proj",
+   "cost6": 0.00012400025989308378,
+   "n": 1048576
+  },
+  {
+   "rank": 9,
+   "matrix": "model.layers.17.self_attn.v_proj",
+   "cost6": 0.00012365447154402798,
+   "n": 1048576
+  },
+  {
+   "rank": 10,
+   "matrix": "model.layers.15.self_attn.v_proj",
+   "cost6": 0.00011870402485635899,
+   "n": 1048576
+  },
+  {
+   "rank": 11,
+   "matrix": "model.layers.19.self_attn.v_proj",
+   "cost6": 0.00011781667016408454,
+   "n": 1048576
+  },
+  {
+   "rank": 12,
+   "matrix": "model.layers.9.self_attn.v_proj",
+   "cost6": 0.00011637513337645346,
+   "n": 1048576
+  },
+  {
+   "rank": 13,
+   "matrix": "model.layers.26.self_attn.v_proj",
+   "cost6": 0.00011447469241292421,
+   "n": 1048576
+  },
+  {
+   "rank": 14,
+   "matrix": "model.layers.27.self_attn.v_proj",
+   "cost6": 0.00011095478926785788,
+   "n": 1048576
+  },
+  {
+   "rank": 15,
+   "matrix": "model.layers.0.self_attn.o_proj",
+   "cost6": 0.00021830600637999626,
+   "n": 2097152
+  },
+  {
+   "rank": 16,
+   "matrix": "model.layers.5.self_attn.v_proj",
+   "cost6": 0.00010252933065500429,
+   "n": 1048576
+  },
+  {
+   "rank": 17,
+   "matrix": "model.layers.26.mlp.up_proj",
+   "cost6": 0.0002807043407985425,
+   "n": 3145728
+  },
+  {
+   "rank": 18,
+   "matrix": "model.layers.21.self_attn.v_proj",
+   "cost6": 9.64671300323472e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 19,
+   "matrix": "model.layers.4.self_attn.v_proj",
+   "cost6": 9.381367279449814e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 20,
+   "matrix": "model.layers.14.self_attn.v_proj",
+   "cost6": 8.42062963629503e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 21,
+   "matrix": "model.layers.25.self_attn.v_proj",
+   "cost6": 8.669920319757948e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 22,
+   "matrix": "model.layers.22.self_attn.v_proj",
+   "cost6": 8.139295997743086e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 23,
+   "matrix": "model.layers.23.self_attn.v_proj",
+   "cost6": 7.788167489980878e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 24,
+   "matrix": "model.layers.26.mlp.down_proj",
+   "cost6": 0.00022584606737191545,
+   "n": 3145728
+  },
+  {
+   "rank": 25,
+   "matrix": "model.layers.16.self_attn.v_proj",
+   "cost6": 7.391290867211499e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 26,
+   "matrix": "model.layers.1.self_attn.v_proj",
+   "cost6": 7.222404162573513e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 27,
+   "matrix": "model.layers.24.self_attn.v_proj",
+   "cost6": 7.370324773783618e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 28,
+   "matrix": "model.layers.6.self_attn.v_proj",
+   "cost6": 7.172579386182729e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 29,
+   "matrix": "model.layers.10.self_attn.v_proj",
+   "cost6": 7.020109900157491e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 30,
+   "matrix": "model.layers.7.self_attn.v_proj",
+   "cost6": 6.93005170711271e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 31,
+   "matrix": "model.layers.8.self_attn.v_proj",
+   "cost6": 6.892256450337708e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 32,
+   "matrix": "model.layers.2.self_attn.v_proj",
+   "cost6": 6.892068713303478e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 33,
+   "matrix": "model.layers.2.mlp.up_proj",
+   "cost6": 0.00019976251289867454,
+   "n": 3145728
+  },
+  {
+   "rank": 34,
+   "matrix": "model.layers.13.self_attn.v_proj",
+   "cost6": 6.578262953740104e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 35,
+   "matrix": "model.layers.12.self_attn.v_proj",
+   "cost6": 6.419567928916207e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 36,
+   "matrix": "model.layers.1.mlp.up_proj",
+   "cost6": 0.00019059403280565659,
+   "n": 3145728
+  },
+  {
+   "rank": 37,
+   "matrix": "model.layers.16.self_attn.k_proj",
+   "cost6": 6.04689582096398e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 38,
+   "matrix": "model.layers.23.mlp.down_proj",
+   "cost6": 0.0001758569234629169,
+   "n": 3145728
+  },
+  {
+   "rank": 39,
+   "matrix": "model.layers.16.mlp.up_proj",
+   "cost6": 0.000168546402205258,
+   "n": 3145728
+  },
+  {
+   "rank": 40,
+   "matrix": "model.layers.3.self_attn.k_proj",
+   "cost6": 5.653651055743754e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 41,
+   "matrix": "model.layers.25.mlp.down_proj",
+   "cost6": 0.00016315235926761244,
+   "n": 3145728
+  },
+  {
+   "rank": 42,
+   "matrix": "model.layers.1.mlp.gate_proj",
+   "cost6": 0.00016535954063003828,
+   "n": 3145728
+  },
+  {
+   "rank": 43,
+   "matrix": "model.layers.26.self_attn.k_proj",
+   "cost6": 5.148107285342333e-05,
+   "n": 1048576
+  },
+  {
+   "rank": 44,
+   "matrix": "model.layers.2.mlp.gate_proj",
+   "cost6": 0.00014765687981392093,
+   "n": 3145728
+  },
+  {
+   "rank": 45,
+   "matrix": "model.layers.25.mlp.up_proj",
+   "cost6": 0.00014178468794781473,
+   "n": 3145728
+  },
+  {
+   "rank": 46,
+   "matrix": "model.layers.3.mlp.up_proj",
+   "cost6": 0.0001408217801007128,
+   "n": 3145728
+  },
+  {
+   "rank": 47,
+   "matrix": "model.layers.4.self_attn.k_proj",
+   "cost6": 4.7700245206456506e-05,
+   "n": 1048576
+  }
+ ]
+}
