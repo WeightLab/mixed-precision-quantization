@@ -1,0 +1,95 @@
+"""Tests of scripts/session_c.py helpers and scripts/idx8_sizes.py, on synthetic records (no model).
+
+Mutants (tests/MUTANTS.md, M-C1..M-C4):
+- M-C1: size_table ignores ``exact_bits`` (the exact tier keeps 16 bits per weight); test_exact_tier_size_override fails.
+- M-C2: singles uses the session A base for 5/6-bit costs; test_singles_bases fails.
+- M-C3: calibrate scales by estimated / measured (inverted); test_calibrate_sums_to_measured fails.
+- M-C4: estimate_bits drops the index term; test_estimate_bits_by_hand fails.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import idx8_sizes as isz
+import session_c as sc
+
+from mpq import alloc
+
+LIN = ["m0", "m1", "m2", "m3"]
+N = np.array([128 * 64, 128 * 32, 128 * 64, 128 * 16], np.float64)
+
+
+def rec(kl):
+    return {"domains": {"C1p": {"mean_kl": kl}, "C2": {"mean_kl": kl}}}
+
+
+def records():
+    R = {"s2/bg16": rec(0.001), "b5/bg16": rec(0.002)}
+    costs = {4: [0.04, 0.01, 0.02, 0.005], 5: [0.010, 0.0025, 0.005, 0.00125], 6: [0.0025, 0.0006, 0.0012, 0.0003]}
+    for b, cs in costs.items():
+        base, fmt = ("s2/bg16", "s2/bg16/{m}/{b}") if b == 4 else ("b5/bg16", "b5/bg16/{m}/{b}")
+        z = R[base]["domains"]["C1p"]["mean_kl"]
+        for m, c in zip(LIN, cs, strict=True):
+            R[fmt.format(m=m, b=b)] = rec(z + c)
+    return R, costs
+
+
+def test_singles_bases():
+    R, costs = records()
+    for b in (4, 5, 6):
+        np.testing.assert_allclose(sc.singles(R, LIN, b), costs[b], rtol=0, atol=1e-15)
+    with pytest.raises(KeyError):
+        sc.singles(R, LIN, 7)
+
+
+def test_exact_tier_size_override():
+    exact = N * 10.83
+    C = sc.size_table(N, (16, 6, 5), exact)
+    np.testing.assert_array_equal(C[:, 0], exact)
+    np.testing.assert_array_equal(C[:, 1:], alloc.size_table(N, (6, 5)))
+    np.testing.assert_array_equal(sc.size_table(N, (16, 6, 5))[:, 0], 16 * N)
+
+
+def test_allocation_respects_budget_and_uses_cheaper_exact_tier():
+    R, _ = records()
+    idx8 = N * 10.83
+    for bname in ("B5", "B6", "B7"):
+        budget = sc.budget_bits(int(N.sum()), int(bname[1:]))
+        a_idx8, _, C = sc.allocate_arm(R, LIN, N, idx8, bname, (16, 6, 5), "idx8")
+        a_raw, _, _ = sc.allocate_arm(R, LIN, N, idx8, bname, (16, 6, 5), "raw")
+        assert a_idx8.size_bits <= budget + 1e-6 and a_raw.size_bits <= budget + 1e-6
+        assert a_idx8.size_bits == pytest.approx(C[np.arange(len(LIN)), a_idx8.tier_idx].sum())
+        assert a_idx8.objective <= a_raw.objective + 1e-15  # a cheaper exact tier can only help
+    a, _, _ = sc.allocate_arm(R, LIN, N, idx8, "B7", (16, 6, 5), "idx8")
+    assert (a.bits == 16).any()  # at 7 bpw some matrix fits exact at 10.83 bits but not at 16
+
+
+def test_plan_arms_predictions():
+    R, costs = records()
+    p = sc.plan_arms({**R, "b1/uniform5@probe": rec(0.01), "b1/uniform6@probe": rec(0.003)}, LIN, N, N * 10.83)
+    for v in p["arms"].values():
+        assert v["predicted_probe_kl"] == pytest.approx(p["base_probe_kl"] + v["objective"])
+        assert v["size_bits"] <= v["budget_bits"] + 1e-6
+    assert p["uniform6_predicted"] == pytest.approx(0.001 + sum(costs[6]))
+
+
+def test_estimate_bits_by_hand():
+    # 128 weights: exponents 120 (64 times) and 121 (64 times) -> 1-bit codes; sign/mantissa 8 bits
+    w = np.concatenate([np.full(64, 120 << 7, np.uint16), np.full(64, (121 << 7) | 5, np.uint16)])
+    assert isz.estimate_bits(w) == pytest.approx(8 * 128 + 128 + 2 * 8 + 2 / 32 * 32)
+
+
+def test_calibrate_sums_to_measured():
+    est = {"a": 100.0, "b": 300.0, "c": 50.0}
+    layer = {"a": "L0", "b": "L0", "c": "L1"}
+    cal = isz.calibrate(est, layer, {"L0": 440.0, "L1": 45.0})
+    assert cal["a"] + cal["b"] == pytest.approx(440.0) and cal["c"] == pytest.approx(45.0)
+    assert cal["b"] / cal["a"] == pytest.approx(3.0)

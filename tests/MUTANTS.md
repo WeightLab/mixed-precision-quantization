@@ -113,6 +113,10 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-S4 | mapped plans skip the copy when the plan object is reused | test_testmodel_reloads |
 | M-S5 | original weights kept as a view of the state dict (no copy) | test_testmodel_reloads |
 | M-S6 | `{"file": ...}` plan entries ignored (branch disabled in `Weights.resolve`) | test_file_spec_loads_exact_tensor (KeyError) |
+| M-C1 | session C: `size_table` ignores `exact_bits` (exact tier stays at 16 bits per weight) | test_exact_tier_size_override |
+| M-C2 | session C: 5/6-bit costs taken against session A's base instead of b5/bg16 | test_singles_bases, test_plan_arms_predictions |
+| M-C3 | `idx8_sizes.calibrate` scales by estimated / measured | test_calibrate_sums_to_measured |
+| M-C4 | `idx8_sizes.estimate_bits` drops the index term | test_estimate_bits_by_hand |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

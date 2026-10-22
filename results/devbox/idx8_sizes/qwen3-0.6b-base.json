@@ -1,0 +1,989 @@
+{
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+ "measured_file": "../idx8-kernels/cuda/results/m3/sizes_qwen3-0.6b.json",
+ "estimated_bits_per_weight": 10.819161403746833,
+ "measured_bits_per_weight": 10.834818540300642,
+ "matrices": {
+  "model.layers.0.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22696348.0,
+   "bits": 22731819.550192643
+  },
+  "model.layers.0.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11321742.0,
+   "bits": 11339436.465189781
+  },
+  "model.layers.0.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11285550.0,
+   "bits": 11303187.901625257
+  },
+  "model.layers.0.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22746409.0,
+   "bits": 22781958.789267678
+  },
+  "model.layers.0.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33972402.0,
+   "bits": 34025496.61075886
+  },
+  "model.layers.0.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33838450.0,
+   "bits": 33891335.26055453
+  },
+  "model.layers.0.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33795044.0,
+   "bits": 33847861.42241125
+  },
+  "model.layers.1.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22750645.0,
+   "bits": 22864669.286275957
+  },
+  "model.layers.1.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11346011.0,
+   "bits": 11402876.236407766
+  },
+  "model.layers.1.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11285458.0,
+   "bits": 11342019.749952465
+  },
+  "model.layers.1.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22616750.0,
+   "bits": 22730103.215991534
+  },
+  "model.layers.1.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33948113.0,
+   "bits": 34118258.03787653
+  },
+  "model.layers.1.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33939888.0,
+   "bits": 34109991.81488024
+  },
+  "model.layers.1.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33949434.0,
+   "bits": 34119585.658615515
+  },
+  "model.layers.2.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22795188.0,
+   "bits": 22872135.27098136
+  },
+  "model.layers.2.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11410605.0,
+   "bits": 11449122.555327741
+  },
+  "model.layers.2.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11329361.0,
+   "bits": 11367604.308671666
+  },
+  "model.layers.2.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22629631.0,
+   "bits": 22706019.41797511
+  },
+  "model.layers.2.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33974396.0,
+   "bits": 34089079.72427725
+  },
+  "model.layers.2.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33893256.0,
+   "bits": 34007665.82868282
+  },
+  "model.layers.2.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33925566.0,
+   "bits": 34040084.89408405
+  },
+  "model.layers.3.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22770399.0,
+   "bits": 22840404.86500241
+  },
+  "model.layers.3.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11403295.0,
+   "bits": 11438353.565743739
+  },
+  "model.layers.3.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11313742.0,
+   "bits": 11348525.241836214
+  },
+  "model.layers.3.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22624150.0,
+   "bits": 22693706.233542252
+  },
+  "model.layers.3.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33939533.0,
+   "bits": 34043877.52050853
+  },
+  "model.layers.3.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33873693.0,
+   "bits": 33977835.1004213
+  },
+  "model.layers.3.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33904389.0,
+   "bits": 34008625.47294556
+  },
+  "model.layers.4.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22725204.0,
+   "bits": 22781028.24652369
+  },
+  "model.layers.4.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11377204.0,
+   "bits": 11405151.992935346
+  },
+  "model.layers.4.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11319495.0,
+   "bits": 11347301.231328163
+  },
+  "model.layers.4.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22628865.0,
+   "bits": 22684452.590690553
+  },
+  "model.layers.4.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33928522.0,
+   "bits": 34011867.090161234
+  },
+  "model.layers.4.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33868789.0,
+   "bits": 33951987.35661738
+  },
+  "model.layers.4.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33911995.0,
+   "bits": 33995299.491743624
+  },
+  "model.layers.5.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22726397.0,
+   "bits": 22750158.6554466
+  },
+  "model.layers.5.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11342448.0,
+   "bits": 11354307.13197314
+  },
+  "model.layers.5.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11327083.0,
+   "bits": 11338926.067049345
+  },
+  "model.layers.5.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22649251.0,
+   "bits": 22672931.99520507
+  },
+  "model.layers.5.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33936898.0,
+   "bits": 33972380.8298213
+  },
+  "model.layers.5.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33846761.0,
+   "bits": 33882149.5867991
+  },
+  "model.layers.5.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33867943.0,
+   "bits": 33903353.73370544
+  },
+  "model.layers.6.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22887857.0,
+   "bits": 22915776.791322
+  },
+  "model.layers.6.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11468359.0,
+   "bits": 11482348.697248012
+  },
+  "model.layers.6.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11324235.0,
+   "bits": 11338048.887341278
+  },
+  "model.layers.6.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22677718.0,
+   "bits": 22705381.452905145
+  },
+  "model.layers.6.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33924327.0,
+   "bits": 33965709.648038186
+  },
+  "model.layers.6.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33854302.0,
+   "bits": 33895599.22792274
+  },
+  "model.layers.6.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33923218.0,
+   "bits": 33964599.29522265
+  },
+  "model.layers.7.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22691219.0,
+   "bits": 22718387.393511586
+  },
+  "model.layers.7.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11340996.0,
+   "bits": 11354574.67297219
+  },
+  "model.layers.7.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11311363.0,
+   "bits": 11324906.193124019
+  },
+  "model.layers.7.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22621046.0,
+   "bits": 22648130.374769453
+  },
+  "model.layers.7.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33952055.0,
+   "bits": 33992706.09021983
+  },
+  "model.layers.7.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33870116.0,
+   "bits": 33910668.98394375
+  },
+  "model.layers.7.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33968092.0,
+   "bits": 34008762.291459166
+  },
+  "model.layers.8.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22871285.0,
+   "bits": 22896420.435295485
+  },
+  "model.layers.8.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11395922.0,
+   "bits": 11408446.06500393
+  },
+  "model.layers.8.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11302253.0,
+   "bits": 11314674.123210818
+  },
+  "model.layers.8.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22665387.0,
+   "bits": 22690296.154356025
+  },
+  "model.layers.8.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33971565.0,
+   "bits": 34008899.59112349
+  },
+  "model.layers.8.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33862374.0,
+   "bits": 33899588.590724945
+  },
+  "model.layers.8.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33980163.0,
+   "bits": 34017507.0402853
+  },
+  "model.layers.9.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22843635.0,
+   "bits": 22870859.64929692
+  },
+  "model.layers.9.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11374883.0,
+   "bits": 11388439.388922714
+  },
+  "model.layers.9.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11359439.0,
+   "bits": 11372976.983030492
+  },
+  "model.layers.9.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22715795.0,
+   "bits": 22742867.29179488
+  },
+  "model.layers.9.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34033760.0,
+   "bits": 34074320.84682913
+  },
+  "model.layers.9.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33889560.0,
+   "bits": 33929948.9917619
+  },
+  "model.layers.9.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34041313.0,
+   "bits": 34081882.84836396
+  },
+  "model.layers.10.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22686289.0,
+   "bits": 22717175.403792854
+  },
+  "model.layers.10.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11339464.0,
+   "bits": 11354902.191054454
+  },
+  "model.layers.10.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11304092.0,
+   "bits": 11319482.033602392
+  },
+  "model.layers.10.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22689123.0,
+   "bits": 22720013.262161598
+  },
+  "model.layers.10.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34153040.0,
+   "bits": 34199537.89060668
+  },
+  "model.layers.10.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33935684.0,
+   "bits": 33981885.96978936
+  },
+  "model.layers.10.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34079118.0,
+   "bits": 34125515.24899266
+  },
+  "model.layers.11.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22981568.0,
+   "bits": 23016045.565561347
+  },
+  "model.layers.11.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11457488.0,
+   "bits": 11474676.831227196
+  },
+  "model.layers.11.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11403253.0,
+   "bits": 11420360.466423532
+  },
+  "model.layers.11.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22744823.0,
+   "bits": 22778945.39435376
+  },
+  "model.layers.11.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34036369.0,
+   "bits": 34087431.27493562
+  },
+  "model.layers.11.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33913778.0,
+   "bits": 33964656.36062483
+  },
+  "model.layers.11.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34016260.0,
+   "bits": 34067292.10687373
+  },
+  "model.layers.12.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22822455.0,
+   "bits": 22836154.88908186
+  },
+  "model.layers.12.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11387774.0,
+   "bits": 11394609.865847442
+  },
+  "model.layers.12.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11307920.0,
+   "bits": 11314707.93099807
+  },
+  "model.layers.12.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22686786.0,
+   "bits": 22700404.449541204
+  },
+  "model.layers.12.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34016254.0,
+   "bits": 34036673.31539707
+  },
+  "model.layers.12.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33925297.0,
+   "bits": 33945661.71562631
+  },
+  "model.layers.12.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34018783.0,
+   "bits": 34039203.833508044
+  },
+  "model.layers.13.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22857063.0,
+   "bits": 22876595.311468367
+  },
+  "model.layers.13.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11381727.0,
+   "bits": 11391453.15934129
+  },
+  "model.layers.13.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11308850.0,
+   "bits": 11318513.882912211
+  },
+  "model.layers.13.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22708604.0,
+   "bits": 22728009.447075147
+  },
+  "model.layers.13.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34054524.0,
+   "bits": 34083625.007844925
+  },
+  "model.layers.13.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33945792.0,
+   "bits": 33974800.09182634
+  },
+  "model.layers.13.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34074525.0,
+   "bits": 34103643.09953172
+  },
+  "model.layers.14.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22884397.0,
+   "bits": 22908497.148185316
+  },
+  "model.layers.14.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11403878.0,
+   "bits": 11415887.717786632
+  },
+  "model.layers.14.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11318005.0,
+   "bits": 11329924.282717483
+  },
+  "model.layers.14.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22683604.0,
+   "bits": 22707492.687902812
+  },
+  "model.layers.14.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34099334.0,
+   "bits": 34135244.88733605
+  },
+  "model.layers.14.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33977244.0,
+   "bits": 34013026.31121094
+  },
+  "model.layers.14.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34062375.0,
+   "bits": 34098246.96486077
+  },
+  "model.layers.15.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22892317.0,
+   "bits": 22912996.887523778
+  },
+  "model.layers.15.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11357903.0,
+   "bits": 11368163.21772047
+  },
+  "model.layers.15.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11343504.0,
+   "bits": 11353751.210312767
+  },
+  "model.layers.15.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22712799.0,
+   "bits": 22733316.71905265
+  },
+  "model.layers.15.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34131948.0,
+   "bits": 34162781.263649434
+  },
+  "model.layers.15.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33994495.0,
+   "bits": 34025204.094803624
+  },
+  "model.layers.15.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34061481.0,
+   "bits": 34092250.60693727
+  },
+  "model.layers.16.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 23001632.0,
+   "bits": 23022653.55594408
+  },
+  "model.layers.16.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11412565.0,
+   "bits": 11422995.123984808
+  },
+  "model.layers.16.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11337587.0,
+   "bits": 11347948.600402588
+  },
+  "model.layers.16.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22719446.0,
+   "bits": 22740209.661687464
+  },
+  "model.layers.16.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34186482.0,
+   "bits": 34217725.56758226
+  },
+  "model.layers.16.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 34085079.0,
+   "bits": 34116229.89377384
+  },
+  "model.layers.16.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34034421.0,
+   "bits": 34065525.59662496
+  },
+  "model.layers.17.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22918231.0,
+   "bits": 22940514.657032415
+  },
+  "model.layers.17.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11354519.0,
+   "bits": 11365559.128147937
+  },
+  "model.layers.17.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11349974.0,
+   "bits": 11361009.708992671
+  },
+  "model.layers.17.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22705351.0,
+   "bits": 22727427.67138378
+  },
+  "model.layers.17.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34117914.0,
+   "bits": 34151087.23637402
+  },
+  "model.layers.17.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33994574.0,
+   "bits": 34027627.31148722
+  },
+  "model.layers.17.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33989406.0,
+   "bits": 34022454.286581956
+  },
+  "model.layers.18.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22947758.0,
+   "bits": 22975701.42137531
+  },
+  "model.layers.18.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11393033.0,
+   "bits": 11406906.264737312
+  },
+  "model.layers.18.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11335102.0,
+   "bits": 11348904.72231902
+  },
+  "model.layers.18.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22656725.0,
+   "bits": 22684314.031297065
+  },
+  "model.layers.18.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34128120.0,
+   "bits": 34169677.7172248
+  },
+  "model.layers.18.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33996813.0,
+   "bits": 34038210.82505448
+  },
+  "model.layers.18.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34002720.0,
+   "bits": 34044125.01799202
+  },
+  "model.layers.19.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 23011953.0,
+   "bits": 23039020.426239185
+  },
+  "model.layers.19.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11379155.0,
+   "bits": 11392539.541443603
+  },
+  "model.layers.19.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11385153.0,
+   "bits": 11398544.59649115
+  },
+  "model.layers.19.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22680223.0,
+   "bits": 22706900.234354716
+  },
+  "model.layers.19.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34118255.0,
+   "bits": 34158386.02888843
+  },
+  "model.layers.19.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 34021663.0,
+   "bits": 34061680.41415806
+  },
+  "model.layers.19.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34018555.0,
+   "bits": 34058568.758424856
+  },
+  "model.layers.20.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 23025143.0,
+   "bits": 23049385.721657187
+  },
+  "model.layers.20.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11394266.0,
+   "bits": 11406262.79928702
+  },
+  "model.layers.20.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11400656.0,
+   "bits": 11412659.527192743
+  },
+  "model.layers.20.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22711412.0,
+   "bits": 22735324.400437977
+  },
+  "model.layers.20.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 34020979.0,
+   "bits": 34056799.021808416
+  },
+  "model.layers.20.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33976327.0,
+   "bits": 34012100.00859302
+  },
+  "model.layers.20.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33988211.0,
+   "bits": 34023996.52102363
+  },
+  "model.layers.21.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 23035453.0,
+   "bits": 23054224.787019067
+  },
+  "model.layers.21.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11463699.0,
+   "bits": 11473040.866039218
+  },
+  "model.layers.21.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11427012.0,
+   "bits": 11436323.969490174
+  },
+  "model.layers.21.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22675597.0,
+   "bits": 22694075.537297018
+  },
+  "model.layers.21.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33936677.0,
+   "bits": 33964332.28738588
+  },
+  "model.layers.21.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33931100.0,
+   "bits": 33958750.74264104
+  },
+  "model.layers.21.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33988858.0,
+   "bits": 34016555.8101276
+  },
+  "model.layers.22.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 23034561.0,
+   "bits": 23055995.696898174
+  },
+  "model.layers.22.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11433878.0,
+   "bits": 11444517.7386649
+  },
+  "model.layers.22.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11394021.0,
+   "bits": 11404623.64993053
+  },
+  "model.layers.22.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22640538.0,
+   "bits": 22661606.040742848
+  },
+  "model.layers.22.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33886301.0,
+   "bits": 33917833.729924195
+  },
+  "model.layers.22.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33900107.0,
+   "bits": 33931652.57702926
+  },
+  "model.layers.22.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34004336.0,
+   "bits": 34035978.566810094
+  },
+  "model.layers.23.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22852776.0,
+   "bits": 22874477.681288175
+  },
+  "model.layers.23.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11390347.0,
+   "bits": 11401163.615029864
+  },
+  "model.layers.23.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11404695.0,
+   "bits": 11415525.240320863
+  },
+  "model.layers.23.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22622974.0,
+   "bits": 22644457.454418786
+  },
+  "model.layers.23.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33835017.0,
+   "bits": 33867147.74662413
+  },
+  "model.layers.23.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33875268.0,
+   "bits": 33907436.970180586
+  },
+  "model.layers.23.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 34000919.0,
+   "bits": 34033207.2921376
+  },
+  "model.layers.24.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22998372.0,
+   "bits": 23029863.983922318
+  },
+  "model.layers.24.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11430440.0,
+   "bits": 11446091.857127324
+  },
+  "model.layers.24.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11409601.0,
+   "bits": 11425224.322000882
+  },
+  "model.layers.24.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22627319.0,
+   "bits": 22658302.89599721
+  },
+  "model.layers.24.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33823440.0,
+   "bits": 33869754.89692738
+  },
+  "model.layers.24.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33880841.0,
+   "bits": 33927234.49689824
+  },
+  "model.layers.24.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33971434.0,
+   "bits": 34017951.54712664
+  },
+  "model.layers.25.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 23087588.0,
+   "bits": 23125984.427717023
+  },
+  "model.layers.25.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11431390.0,
+   "bits": 11450401.277394595
+  },
+  "model.layers.25.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11423639.0,
+   "bits": 11442637.386887746
+  },
+  "model.layers.25.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22618216.0,
+   "bits": 22655831.826119732
+  },
+  "model.layers.25.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33824072.0,
+   "bits": 33880324.02319287
+  },
+  "model.layers.25.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33885414.0,
+   "bits": 33941768.03963863
+  },
+  "model.layers.25.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33900434.0,
+   "bits": 33956813.0190494
+  },
+  "model.layers.26.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 23194987.0,
+   "bits": 23234275.2724371
+  },
+  "model.layers.26.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11415437.0,
+   "bits": 11434772.764182344
+  },
+  "model.layers.26.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11366255.0,
+   "bits": 11385507.458431192
+  },
+  "model.layers.26.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22686771.0,
+   "bits": 22725198.44295421
+  },
+  "model.layers.26.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33853864.0,
+   "bits": 33911206.555608265
+  },
+  "model.layers.26.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33895045.0,
+   "bits": 33952457.30905746
+  },
+  "model.layers.26.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33873135.0,
+   "bits": 33930510.19732943
+  },
+  "model.layers.27.self_attn.q_proj": {
+   "n": 2097152,
+   "estimated_bits": 22679722.0,
+   "bits": 22685972.6725059
+  },
+  "model.layers.27.self_attn.k_proj": {
+   "n": 1048576,
+   "estimated_bits": 11303534.0,
+   "bits": 11306649.324305708
+  },
+  "model.layers.27.self_attn.v_proj": {
+   "n": 1048576,
+   "estimated_bits": 11306738.0,
+   "bits": 11309854.207348045
+  },
+  "model.layers.27.self_attn.o_proj": {
+   "n": 2097152,
+   "estimated_bits": 22532989.0,
+   "bits": 22539199.231978066
+  },
+  "model.layers.27.mlp.gate_proj": {
+   "n": 3145728,
+   "estimated_bits": 33965480.0,
+   "bits": 33974841.097635396
+  },
+  "model.layers.27.mlp.up_proj": {
+   "n": 3145728,
+   "estimated_bits": 33930801.0,
+   "bits": 33940152.53988721
+  },
+  "model.layers.27.mlp.down_proj": {
+   "n": 3145728,
+   "estimated_bits": 33910433.0,
+   "bits": 33919778.92633967
+  }
+ }
+}
