@@ -244,3 +244,14 @@ below: `results/desktop/session_d/d_plan.json` (`--plan-only`, before the run).
 - D4. At each budget the d2 arm (rest at 7) has a lower KL than the d1 arm (rest at 6).
 - D5. d2 at B8 beats uniform 8: ratio below 0.80 in both domains.
 - D6. Both families improve from B7.5 to B8 (lower KL at B8).
+
+### Check of the session D predictions, 2026-10-22 (`results/desktop/session_d/analysis.json`, written up in `RESULTS.md` § Session D; predictions above unchanged)
+
+Note: the budget B7.5 is 7.6836 in the code that ran; "7.6797" above was a typing error (the arms and values in
+`d_plan.json` are those of 7.6836).
+- D1 held: d1 B7.5 KL 0.00504, above uniform 8.
+- D2 missed: d1 B8 KL 0.00379 (inside 0.0037-0.0040), ratios 0.925 (C1p) and 0.819 (C2); C2 below 0.85.
+- D3 missed: d2 measured / estimate 0.637 (B7.5) and 0.646 (B8), below 0.7.
+- D4 held: d2 below d1 at both budgets (0.0021 vs 0.0050; 0.0015 vs 0.0038).
+- D5 held: d2 B8 / uniform 8 0.344 in both domains.
+- D6 held: both families lower at B8 than at B7.5.

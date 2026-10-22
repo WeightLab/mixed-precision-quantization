@@ -353,3 +353,54 @@ Scope: one model (0.6 B parameters), RTN only (no GPTQ in this region), matrix-l
   (0.00434) already showed; the predictions were written without checking it.
 - C9 (measured / additive between 0.85 and 1.00) missed on two arms at 1.002 and 1.022: the range was copied from the
   uniform arms' overprediction, which the allocations do not share.
+
+## Session D: the frontier between 7 and 8.2 bits per weight (Qwen3-0.6B-Base, desktop CPU, 2026-10-22)
+
+Same harness, CPU, probe sets and idx8 accounting as session C; predictions `PREDICTIONS.md` § Session D; data
+`results/desktop/session_d/` (`d_plan.json` before the run, `evals.jsonl`, `run.log`, `analysis.json` and
+`analysis.md` from `scripts/analyze_session_d.py`). Budgets B7.5 = 7.6836 and B8 = 8.1875 bits per non-embedding
+weight. Two families: d1, measured-cost allocations over {exact, 6, 5} (as session C); d2, exact + rest at RTN 7, where
+the exact matrices are chosen by 6-bit cost per extra bit, a heuristic (no 7-bit single costs were measured).
+
+| arm | bpw | exact (share of weights) | KL C1p | KL C2 | / uniform 8, C1p [95% CI] | / uniform 8, C2 [95% CI] |
+|---|---|---|---|---|---|---|
+| d1, B7.5, {exact,6,5} | 7.678 | 75 (32.4%) | 0.00525 | 0.00483 | 1.210 [1.053, 1.408] | 1.111 [0.987, 1.267] |
+| d2, B7.5, exact + 7 | 7.683 | 39 (13.8%) | 0.00197 | 0.00222 | 0.454 [0.396, 0.528] | 0.512 [0.449, 0.589] |
+| d1, B8, {exact,6,5} | 8.188 | 95 (43.3%) | 0.00401 | 0.00356 | 0.925 [0.807, 1.072] | 0.819 [0.729, 0.936] |
+| d2, B8, exact + 7 | 8.187 | 65 (27.6%) | 0.00149 | 0.00150 | 0.344 [0.302, 0.398] | 0.344 [0.303, 0.397] |
+| uniform 8 (session C) | 8.188 | | 0.00434 | 0.00435 | 1 | 1 |
+
+Frontier of the measured arms, mean probe KL (sessions B, C, D):
+
+| bpw | uniform RTN | best allocation measured |
+|---|---|---|
+| 5.16 | 0.0730 | 0.0538 (B5 {6,5,4}) |
+| 6.17 | 0.0205 | 0.0139 (exact + 6/5) |
+| 7.18 | 0.0092 | 0.0065 (exact + 6) |
+| 7.68 | | 0.0021 (exact + 7) |
+| 8.19 | 0.0043 | 0.0015 (exact + 7) |
+
+- **Exact matrices plus the rest at 7 bits is the best family measured above 7 bits per weight.** At 7.68 bits per
+  weight its KL is about half of uniform 8's at 0.5 bits per weight less; at 8.19 bits (0.756 of the idx8 size) it is
+  0.34 of uniform 8. Keeping the rest at 6 bits instead needs 43% of the weights exact to beat uniform 8, and only
+  in C2 (0.82; C1p 0.93 with the interval crossing 1).
+- **Uniform RTN 7's excess KL is concentrated in few matrices.** 39 matrices (13.8% of the weights) made exact remove
+  77% of it (KL 0.0092 to 0.0021, base 0.0002). The estimate that assumed 7-bit costs proportional to 6-bit costs
+  predicted 66% (0.0033); the measured values are 0.64-0.65 of the estimates.
+- The d2 arms come from a heuristic ranking; an allocation with measured 7-bit (and 8-bit) single costs could only
+  match or improve them under the additive model, which held within 3% for the measured-cost allocations here
+  (d1: 0.983, 0.990).
+
+Goal check: at 7.7 bits per weight (0.71 of idx8) the KL is 0.0021 nat per token, and at 8.2 bits (0.76 of idx8)
+0.0015, against 0.0043 for uniform RTN 8. No downstream task was evaluated.
+
+Scope: one model, RTN g128, probe sets (16 × 512 tokens per domain), matrix level, CPU.
+
+### Failures in this session
+
+- The budget B7.5 was written as 7.6797 in `PREDICTIONS.md` and in the script's docstring; the code computed 7.6836
+  (the midpoint of 7.1797 and 8.1875), which is what ran. Docstring corrected; the prediction text is left as written.
+- D2 missed: d1 at B8 is 0.819 of uniform 8 in C2, below the predicted 0.85-0.93 (C1p 0.925 inside).
+- D3 missed: the d2 arms measured 0.64-0.65 of the estimate, below the 0.7-1.5 range. The assumption that was wrong:
+  that matrices' 7-bit costs are proportional to their 6-bit costs; the sensitive matrices carry more of the KL at 7
+  bits than at 6.

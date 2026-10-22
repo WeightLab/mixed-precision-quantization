@@ -1,7 +1,7 @@
 """Session D (predictions in PREDICTIONS.md § Session D): the frontier between 7 and 8.2 bits per weight, above
 session C's B7 arm, with exact matrices counted at their idx8 size. Same harness and CPU as session C; probe sets only.
 
-Budgets (bits per non-embedding weight): B7.5 = 7.6797 (between uniform 7 and 8) and B8 = 8.1875 (uniform RTN 8 g128).
+Budgets (bits per non-embedding weight): B7.5 = 7.6836 (the midpoint of uniform 7 and 8) and B8 = 8.1875 (uniform RTN 8 g128).
 
   d1  measured-cost allocations, tiers {exact, 6, 5}, at B7.5 and B8 (mpq.alloc, MILP), as session C's c2.
   d2  "exact + rest at 7 bits" at B7.5 and B8. No 7-bit single costs were measured, so this is a heuristic: matrices
