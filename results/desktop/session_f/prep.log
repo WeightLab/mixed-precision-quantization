@@ -1,0 +1,7 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 30.41it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 35.93it/s]
+[01:25:30 +     65s] converted work/llamacpp_f/model-bf16.gguf
+[01:26:15 +    110s] Q8_0 {'bpw_nonemb': 8.504761904761905, 'bpw_total': 8.582459885239142}
+[01:27:02 +    157s] Q6_K {'bpw_nonemb': 6.567261904761905, 'bpw_total': 7.150904085349093}
+[01:27:56 +    211s] Q5_K_M {'bpw_nonemb': 5.646428571428571, 'bpw_total': 6.470530253573392}
+exit 0

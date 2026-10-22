@@ -187,3 +187,19 @@ def test_e_spearman_ranks():
     x = np.array([1.0, 2.0, 3.0, 4.0, 100.0])
     assert ae.spearman(x, np.arange(5.0)) == pytest.approx(1.0)  # Pearson of the values: 0.72
     assert ae.spearman(x, -x) == pytest.approx(-1.0)
+
+
+# Mutant (tests/MUTANTS.md, M-F3): fill_alloc ranks by the 6-bit cost alone (no division by the extra bits);
+# test_f_fill_order fails.
+def test_f_fill_order():
+    import session_f as sf
+
+    n = np.array([128 * 48, 128 * 32, 128 * 240, 128 * 240], np.float64)
+    idx8 = n * 10.83
+    start = np.array([16, 7, 7, 7])
+    c6 = np.array([0.0, 0.0010, 0.0040, 0.0001])  # per extra bit: m1 ahead of m2
+    budget = sf.size_of(start, n, idx8) + (idx8[2] - sf.alloc.unit_bits(n[2], 7)) + 1.0  # room for m2 alone
+    bits = sf.fill_alloc(start, LIN, n, idx8, c6, budget)
+    assert bits.tolist() == [16, 16, 7, 7]
+    assert sf.size_of(bits, n, idx8) <= budget
+    assert start.tolist() == [16, 7, 7, 7]  # input left unchanged

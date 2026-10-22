@@ -124,6 +124,7 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-E3 | session E analysis: `spearman` correlates the values, not their ranks | test_e_spearman_ranks (0.725 instead of 1) |
 | M-F1 | session F: `linear_bpw` keeps the F32 norms | test_f_linear_bpw |
 | M-F2 | session F: `exact7_alloc` ranks by the measured cost alone | test_f_exact7_order |
+| M-F3 | session F: `fill_alloc` ranks by the 6-bit cost alone | test_f_fill_order (passed with a budget that fitted only the right matrix; the budget now fits either one: [16, 7, 16, 7] instead of [16, 16, 7, 7]) |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

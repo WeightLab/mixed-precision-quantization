@@ -8,7 +8,9 @@ linear weights (the same denominator as our arms; the norms are 0.0048 bits per 
   f0  llama.cpp arms with our RTN 8 g128 embedding (only the linears differ from our arms), and Q8_0 with its own
       q8_0 embedding (a check of how much the embedding choice moves KL).
   f1  our arms at each llama.cpp size S: exact + rest at RTN 7 ranked by session E's measured 7-bit costs per extra
-      bit (where S >= uniform 7's size); measured-cost MILP over {exact, 6, 5} and over {exact, 6, 5, 4} (as session C).
+      bit (where S >= uniform 7's size), and the same with the bits left filled in session D's d2 order (t16-7-fill);
+      measured-cost MILP over {exact, 6, 5} and over {exact, 6, 5, 4} (as session C; the second is skipped when it
+      equals the first).
 
     python scripts/session_f.py --prev results/rtx3090/session_a results/rtx3090/session_b results/desktop/session_c \
         --cost7 results/desktop/session_e/e1_costs.json --llama-manifest results/desktop/session_f/llamacpp.json \
@@ -32,6 +34,8 @@ import session_c as sc
 from mpq import alloc
 
 TYPES = ("Q8_0", "Q6_K", "Q5_K_M")
+# 7-bit / 6-bit cost assumed for matrices without a measured 7-bit cost: uniform 7's excess over uniform 6's (session C)
+FILL_RATIO = 0.44
 
 
 def linear_bpw(arm: dict, n_lin: int) -> float:
@@ -58,6 +62,20 @@ def exact7_alloc(lin, n, idx8, cost7: dict, budget_bits: float) -> np.ndarray:
     return bits
 
 
+def fill_alloc(bits, lin, n, idx8, c6, budget_bits: float) -> np.ndarray:
+    """Matrices still at 7 bits made exact, greedy by 6-bit cost per extra bit (session D's d2 order), within the bits
+    left by ``exact7_alloc``."""
+    n = np.asarray(n, np.float64)
+    extra = np.asarray(idx8, np.float64) - alloc.unit_bits(n, 7)
+    out = np.array(bits).copy()
+    size = size_of(out, n, idx8)
+    for i in np.argsort(-(np.asarray(c6) / extra), kind="stable"):
+        if out[i] == 7 and size + extra[i] <= budget_bits:
+            out[i] = 16
+            size += extra[i]
+    return out
+
+
 def size_of(bits, n, idx8) -> float:
     n = np.asarray(n, np.float64)
     return float(sum(idx8[i] if b == 16 else alloc.unit_bits(n[i], int(b)) for i, b in enumerate(bits)))
@@ -82,8 +100,23 @@ def plan(R, lin, n, idx8, man: dict, cost7: dict) -> dict:
                 "predicted_probe_kl": u7 - share,
                 "prediction": "uniform 7 minus the summed measured 7-bit costs of the exact matrices (additive)",
             }
+            c6 = sc.singles(R, lin, 6)
+            f = fill_alloc(b, lin, n, idx8, c6, S * N)
+            if (f != b).any():
+                added = sum(c6[i] for i in range(len(lin)) if f[i] == 16 and b[i] != 16)
+                out["arms"][f"f1/{t}/t16-7-fill/idx8"] = {
+                    "bits": f.tolist(),
+                    "bpw": size_of(f, n, idx8) / N,
+                    "exact": int((f == 16).sum()),
+                    "predicted_probe_kl": u7 - share - FILL_RATIO * added,
+                    "prediction": f"as t16-7, plus the filled matrices at {FILL_RATIO} x their 6-bit cost (bg16)",
+                }
+        seen = []
         for tiers in ((16, 6, 5), (16, 6, 5, 4)):
             a = alloc.allocate(sc.cost_table(R, lin, tiers), sc.size_table(n, tiers, idx8), S * N, tiers)
+            if any((a.bits == x).all() for x in seen):
+                continue  # same allocation as a smaller tier set (no matrix at the extra tier)
+            seen.append(a.bits)
             out["arms"][f"f1/{t}/t{'-'.join(map(str, tiers))}/idx8"] = {
                 "bits": a.bits.tolist(),
                 "bpw": a.size_bits / N,
