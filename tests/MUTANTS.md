@@ -120,6 +120,8 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-D1 | session D: `d2_alloc` ranks by the 6-bit cost alone, not per extra bit | test_d2_greedy_order |
 | M-D2 | session D: `d2_predicted` takes the cost share of the non-exact matrices | test_d2_prediction |
 | M-E1 | session E: `ranking` orders by the 6-bit cost alone | test_e_ranking_and_plan |
+| M-F1 | session F: `linear_bpw` keeps the F32 norms | test_f_linear_bpw |
+| M-F2 | session F: `exact7_alloc` ranks by the measured cost alone | test_f_exact7_order |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

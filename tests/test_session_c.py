@@ -139,3 +139,28 @@ def test_e_ranking_and_plan():
     p = se.plan_e(LIN, 7, "m2")
     assert p["m2"]["bits"] == 16 and all(p[m]["bits"] == 7 for m in LIN if m != "m2")
     assert p[sc.sa.EMB]["bits"] == 8
+
+
+# ---------------------------------------------------------------------------------------------- session F helpers
+# Mutants (tests/MUTANTS.md, M-F1..M-F2):
+# - M-F1: linear_bpw keeps the F32 norms in the numerator; test_f_linear_bpw fails.
+# - M-F2: exact7_alloc ranks by the measured cost alone (no division by the extra bits); test_f_exact7_order fails.
+def test_f_linear_bpw():
+    import session_f as sf
+
+    arm = {"bpw": {"bpw_nonemb": 8.5 + 64.0 / 1000, "n_nonemb": 1000, "by_type": {"F32": {"bytes": 8}}}}
+    assert sf.linear_bpw(arm, 1000) == pytest.approx(8.5)
+
+
+def test_f_exact7_order():
+    import session_f as sf
+
+    n = np.array([128 * 48, 128 * 32, 128 * 240, 128 * 240], np.float64)
+    idx8 = n * 10.83
+    cost7 = {"m0": 0.0030, "m1": 0.0025, "m2": 0.0001}  # m3 unmeasured: never exact
+    budget = sd.budget(n.sum(), "B7.5")
+    bits = sf.exact7_alloc(LIN, n, idx8, cost7, budget)
+    assert bits.tolist() == [7, 16, 7, 7]
+    assert sf.size_of(bits, n, idx8) <= budget + 1e-6
+    big = sf.exact7_alloc(LIN, n, idx8, cost7, 1e12)
+    assert big[3] == 7 and (big[:3] == 16).all()
