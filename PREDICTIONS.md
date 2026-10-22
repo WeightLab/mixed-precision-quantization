@@ -277,3 +277,23 @@ order; if the run stops early, the checks below apply to the arms that finished.
 - E2 held: ranks 0-38 sum 0.00631, 0.885 of the joint removal 0.00713 (inside ±15%; the sum is below the joint).
 - E3 held: Spearman 0.82 (≥ 0.6).
 - E4 held: the largest is layers.27.mlp.up_proj, 0.00223 (≥ 0.0015).
+
+## Session F predictions (written 2026-10-23 before the run; committed on their own; script `scripts/session_f.py`)
+
+llama.cpp b11727 Q8_0, Q6_K and Q5_K_M without imatrix (`results/desktop/session_f/llamacpp.json`), dequantized,
+with our RTN 8 g128 embedding so that only the linears differ (f0), against our arms at the same linear size
+(`f_plan.json`: 8.5, 6.5625 and 5.6417 bits per linear weight, norms excluded). Mean probe KL (C1p, C2). Estimates for
+llama.cpp are interpolated on our uniform RTN g128 curve (log-linear between uniform 5, 6, 7 and 8 of sessions B and
+C), then lowered because k-quants use 16- or 32-weight sub-blocks where our RTN uses 128-weight groups.
+
+- F1. llama.cpp KL: Q8_0 0.0015-0.0040, Q6_K 0.006-0.015, Q5_K_M 0.015-0.040.
+- F2. Our arms within 5% of the additive prediction for the MILP arms (t16-6-5: 0.00321, 0.00979, 0.02685), as in
+  sessions C and D. For the exact + 7 arms the measured KL is below the additive prediction (session E: the joint
+  removal is 1.13 times the sum of single costs): t16-7 at 7.86 bpw 0.0016-0.0024, t16-7-fill at 8.50 bpw
+  0.0009-0.0016.
+- F3. At Q8_0's size, t16-7-fill has lower KL than Q8_0 on both probe domains, and so has t16-7 at 0.64 bits per
+  weight less.
+- F4. At Q6_K's and Q5_K_M's sizes llama.cpp is lower than our MILP arm: ours / llama.cpp between 1.0 and 1.8 for
+  both. Reason: at 5-7 bits the group size (RTN g128 against 16-32-weight sub-blocks) matters more than the
+  allocation; the two are independent, and an allocation over k-quant tiers was not tested here.
+- F5. Q8_0 with its own q8_0 embedding differs from Q8_0 with our RTN 8 g128 embedding by less than 10% of KL.
