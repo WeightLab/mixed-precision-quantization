@@ -209,3 +209,17 @@ two probe domains; ratios are per domain against uniform RTN at the same budget.
   B6 idx8 arm's KL, and above uniform 6.
 - C9. For every c2 arm, measured / additive prediction in 0.85-1.00.
 - C10. Per-domain ratios to uniform (C3, C5, C7) differ between C1p and C2 by less than 0.10.
+
+### Check of the session C predictions, 2026-10-22 (`results/desktop/session_c/analysis.json`, written up in `RESULTS.md` § Session C; predictions above unchanged)
+
+- C1 held: uniform 6 CPU vs GPU 1.8e-5 / 4.1e-5 relative.
+- C2 missed: uniform 7 KL 0.00922 (predicted 0.0042-0.0065), uniform 8 0.00434 (predicted 0.0011-0.0020). Cause: the
+  4^-Δb extrapolation from 6 bits; session A's uniform 8 record (0.00434) already contradicted it and was not checked.
+- C3 held: B5 {6,5,4} KL 0.0538, ratios 0.759 / 0.718, upper ends 0.783 / 0.751.
+- C4 held: idx8 arm / {6,5,4} arm 0.996 (mean of the domains).
+- C5 held: B6 idx8 KL 0.0139, ratios 0.681 / 0.670.
+- C6 held: B6 raw KL 0.0166, idx8 / raw 0.835.
+- C7 missed: B7 is better than uniform 7 (0.719 / 0.693), not worse; same cause as C2.
+- C8 held: random control 2.42 × the B6 idx8 arm (mean), above uniform 6.
+- C9 missed: measured / additive 0.969-1.022; two arms above 1.00 (1.002, 1.022).
+- C10 held: per-domain ratios differ by 0.041 (B5), 0.011 (B6), 0.026 (B7).

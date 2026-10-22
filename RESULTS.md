@@ -288,3 +288,68 @@ sits 1.6–3.2 × above the uniform curve. Where it applies is as a post-hoc rep
 - The alternating round made the KL worse while improving the proxy (above).
 - The first evaluation stage prints "ALL DONE" at the end of each invocation, which the background watcher read as
   the end of the whole chain; harmless, but the watcher should check the chain script, not the stage.
+
+## Session C: allocations between 5 and 7 bits per weight with an exact tier (Qwen3-0.6B-Base, desktop CPU, 2026-10-22)
+
+Protocol `research/SESSION_C_PROTOCOL.md`; predictions `PREDICTIONS.md` § Session C; data
+`results/desktop/session_c/` (`evals.jsonl`, `run.log`, `c_plan.json` written before the run, `analysis.json`,
+`analysis.md` from `scripts/analyze_session_c.py`). Probe sets C1p and C2 (16 × 512 tokens each), KL per token against
+BF16, embedding RTN 8 g128 in every arm, RTN g128 asymmetric; allocations by `mpq.alloc` (exact MILP) from the
+measured bg16 single-matrix costs of sessions A and B (2-6 bits), the exact tier costing 0. The exact tier is stored
+as BF16 ("raw", 16 bits per weight) or counted at the matrix's idx8 size ("idx8", about 10.83 bits per weight,
+estimated per matrix and scaled to the measured per-layer idx8 sizes: `results/devbox/idx8_sizes/`). CPU: Ryzen 3
+1300X, 4 threads, WSL2, torch 2.14.1+cpu; 484-583 s per arm. Ratios: KL(arm) / KL(uniform RTN at the same budget),
+95% paired bootstrap over the 16 sequences (10,000 resamples).
+
+Cross-device check (c0): uniform 6 on the CPU equals session B's RTX 3090 value within 1.8e-5 (C1p) and 4.1e-5 (C2)
+relative (`c0_cross_device.json`). Uniform 8 on the CPU (0.004335 / 0.004346) reproduces session A's GPU record
+(0.00434 / 0.00435).
+
+| arm (budget, tiers, exact tier) | bpw | matrices exact / 6 / 5 / 4 | KL C1p | KL C2 | ratio C1p [95% CI] | ratio C2 [95% CI] |
+|---|---|---|---|---|---|---|
+| uniform 5 (session B, GPU) | 5.164 | | 0.06950 | 0.07642 | 1 | 1 |
+| B5, {6,5,4} | 5.164 | 0 / 41 / 128 / 27 | 0.05278 | 0.05486 | 0.759 [0.737, 0.783] | 0.718 [0.687, 0.751] |
+| B5, {exact,6,5,4}, idx8 | 5.163 | 2 / 34 / 125 / 35 | 0.05253 | 0.05464 | 0.756 [0.725, 0.788] | 0.715 [0.679, 0.755] |
+| uniform 6 (CPU) | 6.172 | | 0.02042 | 0.02063 | 1 | 1 |
+| B6, {exact,6,5}, raw 16 | 6.170 | 4 / 141 / 51 | 0.01666 | 0.01656 | 0.816 [0.769, 0.861] | 0.803 [0.770, 0.836] |
+| B6, {exact,6,5}, idx8 | 6.171 | 5 / 165 / 26 | 0.01391 | 0.01382 | 0.681 [0.647, 0.714] | 0.670 [0.651, 0.690] |
+| B6, same tiers, random placement | 6.181 | 7 / 159 / 30 | 0.03480 | 0.03241 | 1.704 [1.658, 1.749] | 1.571 [1.534, 1.610] |
+| uniform 7 (CPU) | 7.180 | | 0.00925 | 0.00920 | 1 | 1 |
+| B7, {exact,6,5}, idx8 | 7.180 | 52 / 144 / 0 | 0.00665 | 0.00637 | 0.719 [0.639, 0.797] | 0.693 [0.654, 0.735] |
+| uniform 8 (CPU) | 8.188 | | 0.00434 | 0.00435 | | |
+
+- **Allocations beat uniform RTN at the same size by 24-33% of the KL at 5, 6 and 7 bits per weight** (ratios
+  0.67-0.76; every 95% interval below 0.80). In size: the allocation reaches the KL of uniform RTN at 5.41, 6.67 and
+  7.65 bits per weight, so it saves 0.24, 0.50 and 0.47 bits per weight at the three sizes (estimated by log-linear
+  interpolation between the uniform nodes, `analysis.md`).
+- **The exact tier pays only when it is counted at its idx8 size.** At B6 the same tiers with the exact matrices
+  stored as raw BF16 give 0.80-0.82 of uniform; with idx8 accounting 0.67-0.68; idx8 / raw arm 0.835 [0.815, 0.852]
+  in both domains. At B5 the exact tier makes no difference (0.995 [0.974, 1.018]): two matrices fit, and the
+  allocator spends the budget on 6-bit matrices instead.
+- **At 7 bits per weight, keeping 52 matrices exact (21.7% of the weights) and the rest at 6 bits beats uniform 7**
+  (0.69-0.72). Uniform RTN's KL falls only by a factor 2.1-2.2 per bit above 6 bits (0.0205, 0.0092, 0.0043 at 6, 7, 8
+  bits), against the factor of about 4 per bit of the single-matrix costs at 4-6 bits; session A's uniform 8 already
+  showed this (`RESULTS.md` § Session A, the 4^-Δb rule is 3.7 × low at 8 bits).
+- **Placement matters:** the same tier sizes placed at random give 2.35-2.50 times the KL of the sensitivity-based
+  allocation and are worse than uniform 6 (1.57-1.70).
+- **The additive model predicts these allocations within 3%** (measured / predicted 0.969-1.022 for the five
+  allocations and 0.974 for the random control); it overpredicts the uniform arms (0.921 at 5 bits, 0.866 at 6).
+- C1p (the calibration language) and C2 agree: per-domain ratios differ by at most 0.04.
+
+Goal check (the author's, 2026-10-20: near-lossless reduction from idx8): at about 7.2 bits per weight, 0.66 of the
+idx8 size (10.83), the KL is 0.0065 nat per token; at 6.2 bits (0.57 of idx8) 0.014. Whether these KL values are
+"near-lossless" for a task is not measured here (no downstream evaluation); what this session establishes is that,
+at these sizes, a sensitivity allocation with idx8-stored exact matrices beats uniform RTN by about 0.5 bits per weight.
+
+Scope: one model (0.6 B parameters), RTN only (no GPTQ in this region), matrix-level allocation, probe sets only
+(16 sequences per domain, calibration language C1p included in the costs), CPU.
+
+### Failures in this session
+
+- The first launch stopped at uniform 7: `mpq.quant` had no 7-bit width (round 1 never used it); fixed in e3c080b,
+  run resumed from its records (`research/SESSION_C_PROTOCOL.md`, Run notes).
+- Predictions C2 (uniform 7 and 8) and C7 (B7 worse than uniform 7) missed for one reason: they assumed uniform
+  RTN's KL keeps falling about 4 × per bit above 6 bits. It falls 2.1-2.2 ×, which session A's uniform 8 record
+  (0.00434) already showed; the predictions were written without checking it.
+- C9 (measured / additive between 0.85 and 1.00) missed on two arms at 1.002 and 1.022: the range was copied from the
+  uniform arms' overprediction, which the allocations do not share.

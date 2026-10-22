@@ -57,3 +57,6 @@ and only same-session ratios are reported.
   with `ValueError: bits must be one of (2, 3, 4, 5, 6, 8)`: `mpq.quant.SUPPORTED_BITS` had no 7 (round 1 never used
   it). Fixed by adding 7 to the supported widths and to the quantizer tests' widths (a 7-bit-only mutant fails 5 of
   them); the session resumed from its records (c0 not re-run). The arms and predictions are unchanged.
+- 2026-10-22 17:34-18:43 local time (UTC+2), second launch (commit e3c080b): c1, c2, c3 ran, 8 arms in 4,148 s;
+  `exit 0`. Results fetched into `results/desktop/session_c/` (local path and host name replaced by placeholders in
+  `run.log` and `run_conditions.txt`).

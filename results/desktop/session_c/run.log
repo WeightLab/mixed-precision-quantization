@@ -1,0 +1,78 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:04<24:47,  4.81s/it]Loading weights:   8%|▊         | 25/310 [00:05<00:45,  6.25it/s]Loading weights:  11%|█         | 34/310 [00:05<00:30,  9.00it/s]Loading weights:  13%|█▎        | 39/310 [00:05<00:26, 10.38it/s]Loading weights:  14%|█▍        | 43/310 [00:06<00:23, 11.20it/s]Loading weights:  15%|█▌        | 48/310 [00:06<00:19, 13.39it/s]Loading weights:  17%|█▋        | 54/310 [00:06<00:15, 16.43it/s]Loading weights:  19%|█▊        | 58/310 [00:06<00:14, 17.54it/s]Loading weights:  20%|█▉        | 61/310 [00:06<00:14, 17.43it/s]Loading weights:  22%|██▏       | 67/310 [00:06<00:11, 21.48it/s]Loading weights:  24%|██▍       | 75/310 [00:07<00:08, 27.74it/s]Loading weights:  26%|██▋       | 82/310 [00:07<00:07, 28.81it/s]Loading weights:  28%|██▊       | 88/310 [00:07<00:09, 23.17it/s]Loading weights:  32%|███▏      | 100/310 [00:07<00:06, 30.17it/s]Loading weights:  36%|███▌      | 112/310 [00:08<00:06, 29.20it/s]Loading weights:  38%|███▊      | 119/310 [00:08<00:06, 31.26it/s]Loading weights:  40%|████      | 125/310 [00:08<00:05, 31.67it/s]Loading weights:  43%|████▎     | 132/310 [00:08<00:05, 34.01it/s]Loading weights:  44%|████▍     | 136/310 [00:09<00:05, 31.20it/s]Loading weights:  46%|████▌     | 143/310 [00:09<00:05, 33.20it/s]Loading weights:  48%|████▊     | 148/310 [00:09<00:05, 31.84it/s]Loading weights:  50%|█████     | 155/310 [00:09<00:04, 33.47it/s]Loading weights:  51%|█████▏    | 159/310 [00:09<00:04, 30.34it/s]Loading weights:  54%|█████▎    | 166/310 [00:10<00:05, 26.92it/s]Loading weights:  55%|█████▍    | 170/310 [00:10<00:06, 21.51it/s]Loading weights:  58%|█████▊    | 181/310 [00:10<00:04, 26.57it/s]Loading weights:  62%|██████▏   | 191/310 [00:10<00:04, 29.38it/s]Loading weights:  65%|██████▌   | 202/310 [00:11<00:03, 34.81it/s]Loading weights:  68%|██████▊   | 210/310 [00:11<00:02, 39.47it/s]Loading weights:  72%|███████▏  | 224/310 [00:11<00:01, 45.18it/s]Loading weights:  75%|███████▍  | 231/310 [00:11<00:01, 43.58it/s]Loading weights:  76%|███████▌  | 236/310 [00:11<00:01, 38.22it/s]Loading weights:  78%|███████▊  | 242/310 [00:12<00:01, 36.74it/s]Loading weights:  81%|████████  | 250/310 [00:12<00:02, 25.70it/s]Loading weights:  83%|████████▎ | 257/310 [00:12<00:02, 24.87it/s]Loading weights:  85%|████████▍ | 262/310 [00:13<00:01, 26.79it/s]Loading weights:  87%|████████▋ | 269/310 [00:13<00:01, 23.04it/s]Loading weights:  89%|████████▊ | 275/310 [00:13<00:01, 24.72it/s]Loading weights:  91%|█████████▏| 283/310 [00:13<00:00, 28.55it/s]Loading weights:  93%|█████████▎| 287/310 [00:14<00:00, 26.55it/s]Loading weights:  94%|█████████▍| 291/310 [00:14<00:00, 25.60it/s]Loading weights: 100%|██████████| 310/310 [00:14<00:00, 21.64it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:31,  2.04it/s]Loading weights:  51%|█████     | 158/310 [00:00<00:00, 349.86it/s]Loading weights:  79%|███████▊  | 244/310 [00:00<00:00, 358.29it/s]Loading weights:  99%|█████████▉| 308/310 [00:00<00:00, 374.09it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 314.47it/s]
+[17:21:38 +     49s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cpu
+[17:21:38 +     49s] === stage c0
+[17:21:53 +     64s] RTN: 197 matrices quantized in 15.2 s (cache 2.00 GiB)
+[17:31:07 +    618s] c0/uniform6@probe: C1p KL 0.0204227, C2 KL 0.0206279 (569.67 s)
+[17:31:07 +    618s] c0: {'C1p': {'cpu': 0.020422748562125698, 'gpu': 0.020422372264513114, 'relative_difference': 1.842575425170523e-05}, 'C2': {'cpu': 0.020627914612057305, 'gpu': 0.020627060919268428, 'relative_difference': 4.138702999023636e-05}}
+[17:31:07 +    618s] === stage c0 done in 570 s
+[17:31:07 +    618s] === stage c1
+Traceback (most recent call last):
+  File "<repo>/scripts/session_c.py", line 214, in <module>
+    main()
+  File "<repo>/scripts/session_c.py", line 210, in main
+    sa.run(args, {"c0": stage_c0, "c1": stage_c1, "c2": stage_c2, "c3": stage_c3}, "SESSION C DONE")
+  File "<repo>/scripts/session_a.py", line 881, in run
+    fns[st](S)
+  File "<repo>/scripts/session_c.py", line 142, in stage_c1
+    S.evaluate(f"c1/uniform{b}@probe", "c1", sa.uniform_plan(S.W.linears, b), "probe")
+  File "<repo>/scripts/session_a.py", line 348, in evaluate
+    self.q.load(plan)
+  File "<repo>/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/session_a.py", line 194, in load
+    res = self.W.resolve(plan)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/session_a.py", line 161, in resolve
+    got = self.ensure(uni)
+          ^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/session_a.py", line 127, in ensure
+    for n, w in self.quantize_many(items).items():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/session_a.py", line 102, in quantize_many
+    return dict(map(_q_worker, jobs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/session_a.py", line 81, in _q_worker
+    return name, quant.quantize_matrix(name, w, spec)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/mpq/quant.py", line 283, in quantize_matrix
+    return rtn(w, int(spec["bits"]), group)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/mpq/quant.py", line 199, in rtn
+    return quantize(w, bits, group).dequant()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/mpq/quant.py", line 164, in quantize
+    raise ValueError(f"bits must be one of {SUPPORTED_BITS[:-1]} for quantize (16 = unchanged)")
+ValueError: bits must be one of (2, 3, 4, 5, 6, 8) for quantize (16 = unchanged)
+exit 1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   7%|▋         | 22/310 [00:00<00:08, 35.40it/s]Loading weights:   9%|▊         | 27/310 [00:00<00:10, 26.32it/s]Loading weights:  10%|█         | 31/310 [00:01<00:12, 22.17it/s]Loading weights:  11%|█         | 34/310 [00:01<00:15, 18.12it/s]Loading weights:  12%|█▏        | 38/310 [00:01<00:14, 18.55it/s]Loading weights:  15%|█▍        | 45/310 [00:01<00:11, 22.38it/s]Loading weights:  15%|█▌        | 48/310 [00:02<00:11, 22.28it/s]Loading weights:  18%|█▊        | 57/310 [00:02<00:08, 29.92it/s]Loading weights:  20%|█▉        | 61/310 [00:02<00:09, 27.07it/s]Loading weights:  22%|██▏       | 67/310 [00:02<00:08, 29.65it/s]Loading weights:  23%|██▎       | 71/310 [00:02<00:08, 28.76it/s]Loading weights:  24%|██▍       | 74/310 [00:02<00:08, 28.90it/s]Loading weights:  25%|██▌       | 79/310 [00:03<00:07, 29.10it/s]Loading weights:  28%|██▊       | 88/310 [00:03<00:06, 35.50it/s]Loading weights:  30%|███       | 93/310 [00:03<00:06, 33.68it/s]Loading weights:  32%|███▏      | 99/310 [00:03<00:06, 34.31it/s]Loading weights:  36%|███▌      | 111/310 [00:03<00:04, 41.65it/s]Loading weights:  40%|███▉      | 123/310 [00:03<00:03, 49.19it/s]Loading weights:  42%|████▏     | 130/310 [00:04<00:03, 45.80it/s]Loading weights:  44%|████▎     | 135/310 [00:04<00:04, 40.63it/s]Loading weights:  45%|████▌     | 140/310 [00:04<00:04, 36.02it/s]Loading weights:  46%|████▋     | 144/310 [00:04<00:05, 32.44it/s]Loading weights:  49%|████▉     | 152/310 [00:04<00:04, 35.95it/s]Loading weights:  51%|█████     | 157/310 [00:05<00:04, 33.50it/s]Loading weights:  53%|█████▎    | 163/310 [00:05<00:04, 33.34it/s]Loading weights:  55%|█████▍    | 169/310 [00:05<00:04, 33.26it/s]Loading weights:  57%|█████▋    | 176/310 [00:05<00:03, 36.13it/s]Loading weights:  58%|█████▊    | 180/310 [00:05<00:04, 32.14it/s]Loading weights:  60%|██████    | 187/310 [00:06<00:04, 26.33it/s]Loading weights:  62%|██████▏   | 192/310 [00:06<00:05, 23.39it/s]Loading weights:  64%|██████▍   | 198/310 [00:06<00:04, 27.85it/s]Loading weights:  65%|██████▌   | 202/310 [00:06<00:05, 21.05it/s]Loading weights:  67%|██████▋   | 207/310 [00:07<00:04, 22.87it/s]Loading weights:  70%|███████   | 218/310 [00:07<00:03, 28.23it/s]Loading weights:  73%|███████▎  | 225/310 [00:07<00:02, 31.05it/s]Loading weights:  75%|███████▍  | 231/310 [00:07<00:02, 31.51it/s]Loading weights:  76%|███████▌  | 236/310 [00:07<00:02, 29.91it/s]Loading weights:  78%|███████▊  | 242/310 [00:08<00:02, 31.47it/s]Loading weights:  79%|███████▉  | 246/310 [00:08<00:02, 29.47it/s]Loading weights:  82%|████████▏ | 253/310 [00:08<00:01, 30.04it/s]Loading weights:  83%|████████▎ | 257/310 [00:08<00:01, 31.36it/s]Loading weights:  84%|████████▍ | 261/310 [00:08<00:02, 21.92it/s]Loading weights:  86%|████████▋ | 268/310 [00:09<00:02, 19.23it/s]Loading weights:  89%|████████▊ | 275/310 [00:09<00:01, 23.30it/s]Loading weights:  90%|████████▉ | 278/310 [00:09<00:01, 21.41it/s]Loading weights:  93%|█████████▎| 287/310 [00:09<00:00, 28.50it/s]Loading weights:  94%|█████████▍| 291/310 [00:10<00:00, 26.74it/s]Loading weights:  97%|█████████▋| 302/310 [00:10<00:00, 40.77it/s]Loading weights: 100%|██████████| 310/310 [00:10<00:00, 30.46it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:57,  1.74it/s]Loading weights:  50%|████▉     | 154/310 [00:00<00:00, 304.32it/s]Loading weights:  78%|███████▊  | 241/310 [00:00<00:00, 316.66it/s]Loading weights:  98%|█████████▊| 304/310 [00:01<00:00, 324.65it/s]Loading weights: 100%|██████████| 310/310 [00:01<00:00, 275.27it/s]
+[17:35:19 +     50s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cpu
+[17:35:19 +     50s] === stage c0
+[17:35:19 +     50s] c0: {'C1p': {'cpu': 0.020422748562125698, 'gpu': 0.020422372264513114, 'relative_difference': 1.842575425170523e-05}, 'C2': {'cpu': 0.020627914612057305, 'gpu': 0.020627060919268428, 'relative_difference': 4.138702999023636e-05}}
+[17:35:19 +     50s] === stage c0 done in 0 s
+[17:35:19 +     50s] === stage c1
+[17:35:34 +     65s] RTN: 197 matrices quantized in 14.9 s (cache 2.00 GiB)
+[17:45:02 +    633s] c1/uniform7@probe: C1p KL 0.00924888, C2 KL 0.00919457 (583.1 s)
+[17:45:12 +    643s] RTN: 196 matrices quantized in 10.6 s (cache 1.64 GiB)
+[17:54:07 +   1178s] c1/uniform8@probe: C1p KL 0.00433487, C2 KL 0.00434649 (545.32 s)
+[17:54:07 +   1178s] === stage c1 done in 1128 s
+[17:54:07 +   1178s] === stage c2
+[17:54:19 +   1190s] RTN: 197 matrices quantized in 11.7 s (cache 1.99 GiB)
+[18:02:41 +   1692s] c2/B5/t6-5-4/raw: C1p KL 0.0527822, C2 KL 0.0548601 (514.14 s)
+[18:02:43 +   1694s] RTN: 37 matrices quantized in 1.6 s (cache 2.00 GiB)
+[18:10:58 +   2189s] c2/B5/t16-6-5-4/idx8: C1p KL 0.052527, C2 KL 0.0546391 (496.2 s)
+[18:11:04 +   2195s] RTN: 151 matrices quantized in 6.5 s (cache 2.00 GiB)
+[18:19:18 +   2689s] c2/B6/t16-6-5/raw: C1p KL 0.016657, C2 KL 0.0165587 (500.34 s)
+[18:19:19 +   2691s] RTN: 41 matrices quantized in 1.4 s (cache 2.00 GiB)
+[18:27:28 +   3179s] c2/B6/t16-6-5/idx8: C1p KL 0.0139097, C2 KL 0.0138207 (490.38 s)
+[18:27:30 +   3181s] RTN: 33 matrices quantized in 1.4 s (cache 1.99 GiB)
+[18:35:33 +   3664s] c2/B7/t16-6-5/idx8: C1p KL 0.00665452, C2 KL 0.00636873 (484.46 s)
+[18:35:33 +   3664s] === stage c2 done in 2486 s
+[18:35:33 +   3664s] === stage c3
+[18:35:35 +   3666s] RTN: 57 matrices quantized in 2.1 s (cache 1.99 GiB)
+[18:43:37 +   4148s] c3/B6/t16-6-5/idx8/random0: C1p KL 0.034798, C2 KL 0.0324076 (483.75 s)
+[18:43:37 +   4148s] === stage c3 done in 484 s
+[18:43:37 +   4148s] SESSION C DONE
+exit 0

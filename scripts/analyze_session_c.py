@@ -8,6 +8,7 @@ Writes analysis.json and analysis.md in --dir.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -126,6 +127,21 @@ def main():
     ks = [k for k in ("c2/B5/t6-5-4/raw", "c2/B6/t16-6-5/idx8", "c2/B7/t16-6-5/idx8") if k in R]
     if ks:
         ch["C10"] = all(abs(r(k, "C1p") - r(k, "C2")) < 0.10 for k in ks)
+    # uniform-equivalent size: the bpw at which the uniform curve (log-linear between measured nodes) has the arm's KL
+    nodes = [(5 + 21 / 128, mkl(E["b1/uniform5@probe"])), (6 + 22 / 128, mkl(E["c0/uniform6@probe"]))]
+    nodes += [(b + (16 + b) / 128, mkl(E[f"c1/uniform{b}@probe"])) for b in (7, 8) if f"c1/uniform{b}@probe" in E]
+    A["uniform_equivalent_bpw"] = {}
+    for k in keys:
+        if k.startswith("c2/") and "bpw" in E[k]:
+            y = mkl(E[k])
+            for (x0, y0), (x1, y1) in itertools.pairwise(nodes):
+                if y1 <= y <= y0:
+                    x = x0 + (np.log(y0) - np.log(y)) / (np.log(y0) - np.log(y1)) * (x1 - x0)
+                    A["uniform_equivalent_bpw"][k] = {
+                        "bpw": E[k]["bpw"],
+                        "uniform_equivalent": float(x),
+                        "saved": float(x - E[k]["bpw"]),
+                    }
     (d / "analysis.json").write_text(json.dumps(A, indent=1) + "\n")
     write_md(d, A)
     print(json.dumps(ch, indent=1))
@@ -160,6 +176,13 @@ def write_md(d: Path, A: dict) -> None:
     L += ["", "| arm | additive prediction | measured / predicted |", "|---|---|---|"]
     for k, v in A["additive"].items():
         L.append(f"| {k} | {v['predicted']:.6f} | {v['measured_over_predicted']:.3f} |")
+    L += [
+        "",
+        "| arm | bpw | uniform-equivalent bpw (log-linear between uniform nodes; estimated) | saved |",
+        "|---|---|---|---|",
+    ]
+    for k, v in A.get("uniform_equivalent_bpw", {}).items():
+        L.append(f"| {k} | {v['bpw']:.4f} | {v['uniform_equivalent']:.3f} | {v['saved']:.3f} |")
     L += ["", "Prediction checks: " + ", ".join(f"{k} {'held' if v else 'missed'}" for k, v in A["checks"].items()), ""]
     (d / "analysis.md").write_text("\n".join(L))
 
