@@ -53,7 +53,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import torch
 
-SUPPORTED_BITS = (2, 3, 4, 5, 6, 8, 16)
+SUPPORTED_BITS = (2, 3, 4, 5, 6, 7, 8, 16)  # 7 added 2026-10-22 for session C (uniform RTN 7)
 UNIT_KINDS = ("row", "col", "hidden", "kvgroup")
 SCALE_SEARCH = 8  # fp16 steps tried on each side of the nearest scale
 _CHUNK = 1 << 22  # elements per float64 chunk when computing codes

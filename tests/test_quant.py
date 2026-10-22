@@ -21,7 +21,7 @@ from mpq import quant
 
 REPO = "HuggingFaceTB/SmolLM2-135M"
 REVISION = "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
-ALL_BITS = (2, 3, 4, 5, 6, 8)
+ALL_BITS = (2, 3, 4, 5, 6, 7, 8)
 
 
 def rand(shape, seed=0, sd=0.02):

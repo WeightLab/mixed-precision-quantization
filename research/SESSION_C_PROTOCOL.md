@@ -50,3 +50,10 @@ matrices are stored with idx8 (about 10.83 bits) rather than as raw BF16 (16)?
 
 If c0 differs from the GPU record by more than 1e-3 relative, the comparisons with session B's uniform 5 are dropped
 and only same-session ratios are reported.
+
+## Run notes
+
+- 2026-10-22 17:31 UTC, first launch (commit c0da95d): c0 finished (uniform 6, 569.7 s); c1 stopped at uniform 7
+  with `ValueError: bits must be one of (2, 3, 4, 5, 6, 8)`: `mpq.quant.SUPPORTED_BITS` had no 7 (round 1 never used
+  it). Fixed by adding 7 to the supported widths and to the quantizer tests' widths (a 7-bit-only mutant fails 5 of
+  them); the session resumed from its records (c0 not re-run). The arms and predictions are unchanged.
