@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import idx8_sizes as isz
 import session_c as sc
+import session_d as sd
 
 from mpq import alloc
 
@@ -93,3 +94,35 @@ def test_calibrate_sums_to_measured():
     cal = isz.calibrate(est, layer, {"L0": 440.0, "L1": 45.0})
     assert cal["a"] + cal["b"] == pytest.approx(440.0) and cal["c"] == pytest.approx(45.0)
     assert cal["b"] / cal["a"] == pytest.approx(3.0)
+
+
+# ---------------------------------------------------------------------------------------------- session D helpers
+# Mutants (tests/MUTANTS.md, M-D1..M-D2):
+# - M-D1: d2_alloc ranks by the 6-bit cost alone (no division by the extra bits); test_d2_greedy_order fails.
+# - M-D2: d2_predicted takes the share of the non-exact matrices instead of the exact ones; test_d2_prediction fails.
+
+
+def records6(c6):
+    R = {"s2/bg16": rec(0.001), "b5/bg16": rec(0.002)}
+    for m, c in zip(LIN, c6, strict=True):
+        R[f"b5/bg16/{m}/6"] = rec(0.002 + c)
+    return R
+
+
+def test_d2_greedy_order():
+    # Room for m1 or m0 but not both. m0 has the larger 6-bit cost, m1 the larger cost per extra bit: the
+    # heuristic must make m1 exact. Extra bits of exact over RTN 7: 3.6503 per weight (10.83 - 7.1797).
+    R = records6([0.0030, 0.0025, 0.0001, 0.0001])
+    n = np.array([128 * 48, 128 * 32, 128 * 240, 128 * 240], np.float64)
+    idx8 = n * 10.83
+    bits = sd.d2_alloc(R, LIN, n, idx8, "B7.5")
+    assert bits.tolist() == [7, 16, 7, 7]
+    assert sd.size_of(bits, n, idx8) <= sd.budget(n.sum(), "B7.5") + 1e-6
+
+
+def test_d2_prediction():
+    R, costs = records()
+    R = {**R, "c1/uniform7@probe": rec(0.01)}
+    bits = np.array([16, 7, 7, 7])
+    share = costs[6][0] / sum(costs[6])
+    assert sd.d2_predicted(R, LIN, bits) == pytest.approx(0.01 - (0.01 - 0.001) * share)

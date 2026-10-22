@@ -117,6 +117,8 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-C2 | session C: 5/6-bit costs taken against session A's base instead of b5/bg16 | test_singles_bases, test_plan_arms_predictions |
 | M-C3 | `idx8_sizes.calibrate` scales by estimated / measured | test_calibrate_sums_to_measured |
 | M-C4 | `idx8_sizes.estimate_bits` drops the index term | test_estimate_bits_by_hand |
+| M-D1 | session D: `d2_alloc` ranks by the 6-bit cost alone, not per extra bit | test_d2_greedy_order |
+| M-D2 | session D: `d2_predicted` takes the cost share of the non-exact matrices | test_d2_prediction |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed
