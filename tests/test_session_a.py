@@ -52,7 +52,10 @@ def tiny_pair():
 
 
 def test_kl_eval_matches_mpq_eval():
-    ref, q = tiny_pair()
+    # float64 models: the two paths then get the same logits. In float32 the per-token KL of this pair (about 1e-6)
+    # is near float32's resolution on log-probs (about 5e-7); with 4 threads and AVX2 (Ryzen 3 1300X, WSL2,
+    # 2026-10-22) the two paths differed by up to 4.2e-7, while the 2-thread dev box gave identical values.
+    ref, q = (m.double() for m in tiny_pair())
     ids = np.random.default_rng(0).integers(0, 97, size=(5, 17)).astype(np.int32)
     a = sa.kl_eval(ref, q, ids, batch=2, device=torch.device("cpu"), keep_tokens=True)
     b = mev.evaluate(ref, q, ids)
