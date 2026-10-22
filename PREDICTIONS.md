@@ -180,3 +180,32 @@ evaluated; RESULTS.md § Adapter study):**
 - A7 **held**: u4 within 2.5e-5 and u3 within 2.1e-5 (relative) of session A on both sets.
 - A8 **missed**: 30 s per matrix median (max 70 s), 95 min per weighted configuration; arms 30–31 min (held); peak
   RSS 2.99 GB in the evaluation stage (bound of 2.6 GB missed).
+
+## Session C predictions (written 2026-10-22 before the run; committed on their own; protocol `research/SESSION_C_PROTOCOL.md`)
+
+Additive-model values (KL of s2/bg16 + the summed single costs; mean of the two probe domains) are in
+`results/desktop/session_c/c_plan.json`, computed before the run by `scripts/session_c.py --plan-only`. The model
+overpredicts the uniform arms: measured / predicted is 0.921 for uniform 5 (0.0730 / 0.0792) and 0.866 for uniform 6
+(0.0205 / 0.0237), so the ranges below are the additive values times 0.85-1.00 unless stated. KL is the mean of the
+two probe domains; ratios are per domain against uniform RTN at the same budget.
+
+- C1. c0: uniform 6 on the CPU within 1e-4 relative of session B's GPU record in each domain (a check on 2026-10-22,
+  before this file, gave 1.8e-5 and 4.1e-5).
+- C2. Uniform 7: KL 0.0042-0.0065; uniform 8: 0.0011-0.0020 (from uniform 6 times the measured median single ratio
+  per bit, 0.236-0.247, plus the 0.0002 of the BF16 + RTN8-embedding base; estimated).
+- C3. B5 {6,5,4} (41 / 128 / 27 matrices at 6 / 5 / 4): KL 0.047-0.056 (additive 0.0555); ratio to uniform 5 at most
+  0.80 in both domains, upper end of the 95% interval below 0.85.
+- C4. B5 with an exact tier counted at idx8 size (2 exact, 34 / 125 / 35 at 6 / 5 / 4): at most the B5 {6,5,4} arm's
+  KL; idx8 arm / {6,5,4} arm 0.90-1.00 (additive 0.944); the difference may sit inside the intervals.
+- C5. B6 with idx8 accounting (5 exact, 165 at 6, 26 at 5): KL 0.0115-0.0140 (additive 0.0139); ratio to uniform 6
+  (CPU, c0) 0.55-0.70 in both domains.
+- C6. B6 with the exact tier at 16 bits (4 exact, 141 at 6, 51 at 5): KL 0.0140-0.0167 (additive 0.0166); idx8 arm /
+  raw arm 0.80-0.90 (additive 0.841): counting the exact matrices at their idx8 size is worth 10-20% of the KL at
+  this size.
+- C7. B7 with idx8 accounting (52 exact = 21.7% of the weights, 144 at 6): KL 0.0055-0.0067 (additive 0.0067); it is
+  **worse** than uniform 7 (ratio above 1 in both domains): with no 7- or 8-bit tier, keeping matrices exact does
+  not pay at 7 bits per weight. Main hypothesis of the session.
+- C8. Random control at B6 (same tiers, seed 0: 7 exact, 159 at 6, 30 at 5; additive 0.0345): at least 1.8 times the
+  B6 idx8 arm's KL, and above uniform 6.
+- C9. For every c2 arm, measured / additive prediction in 0.85-1.00.
+- C10. Per-domain ratios to uniform (C3, C5, C7) differ between C1p and C2 by less than 0.10.
