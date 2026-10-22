@@ -385,7 +385,7 @@ Frontier of the measured arms, mean probe KL (sessions B, C, D):
   0.34 of uniform 8. Keeping the rest at 6 bits instead needs 43% of the weights exact to beat uniform 8, and only
   in C2 (0.82; C1p 0.93 with the interval crossing 1).
 - **Uniform RTN 7's excess KL is concentrated in few matrices.** 39 matrices (13.8% of the weights) made exact remove
-  77% of it (KL 0.0092 to 0.0021, base 0.0002). The estimate that assumed 7-bit costs proportional to 6-bit costs
+  79% of it (KL 0.0092 to 0.0021, base 0.0002). The estimate that assumed 7-bit costs proportional to 6-bit costs
   predicted 66% (0.0033); the measured values are 0.64-0.65 of the estimates.
 - The d2 arms come from a heuristic ranking; an allocation with measured 7-bit (and 8-bit) single costs could only
   match or improve them under the additive model, which held within 3% for the measured-cost allocations here
