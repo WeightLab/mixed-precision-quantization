@@ -223,3 +223,24 @@ two probe domains; ratios are per domain against uniform RTN at the same budget.
 - C8 held: random control 2.42 × the B6 idx8 arm (mean), above uniform 6.
 - C9 missed: measured / additive 0.969-1.022; two arms above 1.00 (1.002, 1.022).
 - C10 held: per-domain ratios differ by 0.041 (B5), 0.011 (B6), 0.026 (B7).
+
+## Session D predictions (written 2026-10-22 before the run; committed on their own; script `scripts/session_d.py`)
+
+Same harness, CPU, probe sets and idx8 accounting as session C. Budgets B7.5 = 7.6797 and B8 = 8.1875 bits per
+non-embedding weight (B8 = the size of uniform RTN 8, measured KL 0.004341). Plan with the allocations and the values
+below: `results/desktop/session_d/d_plan.json` (`--plan-only`, before the run).
+
+- d1 arms: measured-cost allocations {exact, 6, 5}. B7.5: 75 exact (32.4% of the weights), 121 at 6, additive 0.00509.
+  B8: 95 exact (43.3%), 101 at 6, additive 0.00385.
+- d2 arms: exact + rest at RTN 7, a heuristic (no 7-bit single costs measured; exact chosen by 6-bit cost per extra
+  bit). B7.5: 39 exact (13.8%), 157 at 7; B8: 65 exact (27.6%), 131 at 7. Estimated values (uniform 7 minus its excess
+  times the exact matrices' share of the 6-bit costs): 0.00329 and 0.00232.
+
+- D1. d1 B7.5: KL 0.0048-0.0054 (additive ± 5%, as session C's allocations, 0.97-1.02); above uniform 8's 0.00434.
+- D2. d1 B8: KL 0.0037-0.0040; ratio to uniform 8 0.85-0.93 in both domains.
+- D3. d2 arms: KL within 0.7-1.5 times the estimate (0.0023-0.0049 at B7.5, 0.0016-0.0035 at B8); this is the
+  weakest prediction, because 7-bit costs are assumed proportional to 6-bit costs (session C showed uniform RTN's KL
+  falls only 2.1-2.2 × per bit above 6 bits, and which matrices cause that is not known).
+- D4. At each budget the d2 arm (rest at 7) has a lower KL than the d1 arm (rest at 6).
+- D5. d2 at B8 beats uniform 8: ratio below 0.80 in both domains.
+- D6. Both families improve from B7.5 to B8 (lower KL at B8).
