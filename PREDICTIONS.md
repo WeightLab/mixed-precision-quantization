@@ -255,3 +255,16 @@ Note: the budget B7.5 is 7.6836 in the code that ran; "7.6797" above was a typin
 - D4 held: d2 below d1 at both budgets (0.0021 vs 0.0050; 0.0015 vs 0.0038).
 - D5 held: d2 B8 / uniform 8 0.344 in both domains.
 - D6 held: both families lower at B8 than at B7.5.
+
+## Session E predictions (written 2026-10-22 before the run; committed on their own; script `scripts/session_e.py`)
+
+Uniform RTN 7 with one matrix left exact, for the first 48 matrices of session D's d2 order (`e_plan.json`); the
+matrix's 7-bit cost in this background is KL(uniform 7) - KL(arm), uniform 7 = 0.009222 (session C). Arms run in rank
+order; if the run stops early, the checks below apply to the arms that finished.
+
+- E1. The first four (layers.2 down_proj, layers.27 up/gate/down_proj; 6-bit costs 0.0112 of the 0.0235 total, 48%)
+  carry together at least 0.0045 (half of uniform 7's excess over the 0.0002 base).
+- E2. The summed 7-bit costs of ranks 0-38 are within 15% of the joint removal measured in session D (0.009222 -
+  0.002095 = 0.00713): additivity holds inside the uniform-7 background.
+- E3. Spearman between 7-bit and 6-bit costs over the measured matrices: at least 0.6.
+- E4. The largest single 7-bit cost belongs to layers.2.mlp.down_proj or layers.27.mlp.up_proj and is at least 0.0015.
