@@ -1,0 +1,338 @@
+[
+ {
+  "group": "uniform RTN g128",
+  "label": "RTN 2",
+  "bpw": 2.140625,
+  "kl": 11.4438857189006,
+  "source": "a",
+  "key": "s1/uniform2@probe"
+ },
+ {
+  "group": "uniform RTN g128",
+  "label": "RTN 3",
+  "bpw": 3.1484375,
+  "kl": 1.75028872225226,
+  "source": "a",
+  "key": "s1/uniform3@probe"
+ },
+ {
+  "group": "uniform RTN g128",
+  "label": "RTN 4",
+  "bpw": 4.15625,
+  "kl": 0.29485824706671115,
+  "source": "b",
+  "key": "b0/uniform4@probe"
+ },
+ {
+  "group": "uniform RTN g128",
+  "label": "RTN 5",
+  "bpw": 5.1640625,
+  "kl": 0.07296411801562666,
+  "source": "b",
+  "key": "b1/uniform5@probe"
+ },
+ {
+  "group": "uniform RTN g128",
+  "label": "RTN 6",
+  "bpw": 6.171875,
+  "kl": 0.0205253315870915,
+  "source": "c",
+  "key": "c0/uniform6@probe"
+ },
+ {
+  "group": "uniform RTN g128",
+  "label": "RTN 7",
+  "bpw": 7.1796875,
+  "kl": 0.009221727575460555,
+  "source": "c",
+  "key": "c1/uniform7@probe"
+ },
+ {
+  "group": "uniform RTN g128",
+  "label": "RTN 8",
+  "bpw": 8.1875,
+  "kl": 0.004340681578513368,
+  "source": "c",
+  "key": "c1/uniform8@probe"
+ },
+ {
+  "group": "uniform GPTQ g128",
+  "label": "GPTQ 2",
+  "bpw": 2.140625,
+  "kl": 12.584346934835885,
+  "source": "b",
+  "key": "b2/gptq/uniform2@probe"
+ },
+ {
+  "group": "uniform GPTQ g128",
+  "label": "GPTQ 3",
+  "bpw": 3.1484375,
+  "kl": 0.9864373325552003,
+  "source": "b",
+  "key": "b2/gptq/uniform3@probe"
+ },
+ {
+  "group": "uniform GPTQ g128",
+  "label": "GPTQ 4",
+  "bpw": 4.15625,
+  "kl": 0.18823640969917116,
+  "source": "b",
+  "key": "b2/gptq/uniform4@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "B3/t4-3-2",
+  "bpw": 3.1484375,
+  "kl": 1.653753973279093,
+  "source": "b",
+  "key": "b8/B3/t4-3-2/sens@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "B3/t5-4-3-2",
+  "bpw": 3.1484375,
+  "kl": 1.7691034477352536,
+  "source": "b",
+  "key": "b8/B3/t5-4-3-2/sens@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "B3/t16-4-3-2",
+  "bpw": 3.1484375,
+  "kl": 1.653753973279093,
+  "source": "b",
+  "key": "b8/B3/t16-4-3-2/sens@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "B4/t6-4-3",
+  "bpw": 4.15625,
+  "kl": 0.24168799319679152,
+  "source": "b",
+  "key": "b8/B4/t6-4-3/sens@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "B4/t5-4-3",
+  "bpw": 4.15625,
+  "kl": 0.23857506141256596,
+  "source": "b",
+  "key": "b8/B4/t5-4-3/sens@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "B4/t6-5-4-3",
+  "bpw": 4.15625,
+  "kl": 0.2294176947158657,
+  "source": "b",
+  "key": "b8/B4/t6-5-4-3/sens@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "Q4_K_M-imat/t6-5-4-3",
+  "bpw": 4.777734375,
+  "kl": 0.08687877640764388,
+  "source": "b",
+  "key": "b8/Q4_K_M-imat/t6-5-4-3/sens@probe"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "c2/B5/t6-5-4/raw",
+  "bpw": 5.1640625,
+  "kl": 0.053821114079114635,
+  "source": "c",
+  "key": "c2/B5/t6-5-4/raw"
+ },
+ {
+  "group": "ours: RTN tiers",
+  "label": "c2/B6/t16-6-5/raw",
+  "bpw": 6.16953125,
+  "kl": 0.0166078131523469,
+  "source": "c",
+  "key": "c2/B6/t16-6-5/raw"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "c2/B5/t16-6-5-4/idx8",
+  "bpw": 5.163064896342803,
+  "kl": 0.053583044130586795,
+  "source": "c",
+  "key": "c2/B5/t16-6-5-4/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "c2/B6/t16-6-5/idx8",
+  "bpw": 6.171057849519755,
+  "kl": 0.013865167829389064,
+  "source": "c",
+  "key": "c2/B6/t16-6-5/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "c2/B7/t16-6-5/idx8",
+  "bpw": 7.179653957257145,
+  "kl": 0.006511623027993771,
+  "source": "c",
+  "key": "c2/B7/t16-6-5/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "d1/B7.5/t16-6-5/idx8",
+  "bpw": 7.677623011930631,
+  "kl": 0.005037742564791345,
+  "source": "d",
+  "key": "d1/B7.5/t16-6-5/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "d2/B7.5/t16-7/idx8",
+  "bpw": 7.682880886843613,
+  "kl": 0.002094779317292992,
+  "source": "d",
+  "key": "d2/B7.5/t16-7/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "d1/B8/t16-6-5/idx8",
+  "bpw": 8.187479098868161,
+  "kl": 0.0037862222005273457,
+  "source": "d",
+  "key": "d1/B8/t16-6-5/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "d2/B8/t16-7/idx8",
+  "bpw": 8.18652591328708,
+  "kl": 0.0014946393141211992,
+  "source": "d",
+  "key": "d2/B8/t16-7/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "f1/Q8_0/t16-7/idx8",
+  "bpw": 7.856680532924235,
+  "kl": 0.0018410875771597435,
+  "source": "f",
+  "key": "f1/Q8_0/t16-7/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "f1/Q8_0/t16-7-fill/idx8",
+  "bpw": 8.497476394470178,
+  "kl": 0.0012506002218825212,
+  "source": "f",
+  "key": "f1/Q8_0/t16-7-fill/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "f1/Q8_0/t16-6-5/idx8",
+  "bpw": 8.497651122046795,
+  "kl": 0.0031638835918394864,
+  "source": "f",
+  "key": "f1/Q8_0/t16-6-5/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "f1/Q6_K/t16-6-5/idx8",
+  "bpw": 6.5597729851132325,
+  "kl": 0.009722381006370748,
+  "source": "f",
+  "key": "f1/Q6_K/t16-6-5/idx8"
+ },
+ {
+  "group": "ours: RTN tiers + exact (idx8)",
+  "label": "f1/Q5_K_M/t16-6-5/idx8",
+  "bpw": 5.639384045959533,
+  "kl": 0.02659555459362945,
+  "source": "f",
+  "key": "f1/Q5_K_M/t16-6-5/idx8"
+ },
+ {
+  "group": "ours: llama.cpp tiers + exact (idx8)",
+  "label": "g1/Q8_0/k-exact",
+  "bpw": 8.498938586285982,
+  "kl": 0.000988779249774177,
+  "source": "g",
+  "key": "g1/Q8_0/k-exact"
+ },
+ {
+  "group": "ours: llama.cpp tiers + exact (idx8)",
+  "label": "g1/Q6_K/k-exact",
+  "bpw": 6.56239371857858,
+  "kl": 0.005288587209867499,
+  "source": "g",
+  "key": "g1/Q6_K/k-exact"
+ },
+ {
+  "group": "ours: llama.cpp tiers only",
+  "label": "g1/Q6_K/k-only",
+  "bpw": 6.562351190476191,
+  "kl": 0.00788287970991086,
+  "source": "g",
+  "key": "g1/Q6_K/k-only"
+ },
+ {
+  "group": "ours: llama.cpp tiers + exact (idx8)",
+  "label": "g1/Q5_K_M/k-exact",
+  "bpw": 5.64150083755286,
+  "kl": 0.017623033722951223,
+  "source": "g",
+  "key": "g1/Q5_K_M/k-exact"
+ },
+ {
+  "group": "ours: llama.cpp tiers only",
+  "label": "g1/Q5_K_M/k-only",
+  "bpw": 5.641666666666667,
+  "kl": 0.018943149067545583,
+  "source": "g",
+  "key": "g1/Q5_K_M/k-only"
+ },
+ {
+  "group": "llama.cpp, no imatrix",
+  "label": "Q8_0",
+  "bpw": 8.5,
+  "kl": 0.0037563646735922474,
+  "source": "f",
+  "key": "f0/llama/Q8_0/emb-rtn8"
+ },
+ {
+  "group": "llama.cpp, no imatrix",
+  "label": "Q6_K",
+  "bpw": 6.5625,
+  "kl": 0.013352801423615786,
+  "source": "f",
+  "key": "f0/llama/Q6_K/emb-rtn8"
+ },
+ {
+  "group": "llama.cpp, no imatrix",
+  "label": "Q5_K_M",
+  "bpw": 5.641666666666667,
+  "kl": 0.04977028655099028,
+  "source": "f",
+  "key": "f0/llama/Q5_K_M/emb-rtn8"
+ },
+ {
+  "group": "llama.cpp, imatrix",
+  "label": "Q6_K-imat",
+  "bpw": 6.5625,
+  "kl": 0.010869057778980494,
+  "source": "g",
+  "key": "g0/llama/Q6_K-imat/emb-rtn8"
+ },
+ {
+  "group": "llama.cpp, imatrix",
+  "label": "Q5_K_M-imat",
+  "bpw": 5.641666666666667,
+  "kl": 0.03957613052164202,
+  "source": "g",
+  "key": "g0/llama/Q5_K_M-imat/emb-rtn8"
+ },
+ {
+  "group": "control: random allocation",
+  "label": "c3/B6 random0",
+  "bpw": 6.180881217212848,
+  "kl": 0.03360277756591341,
+  "source": "c",
+  "key": "c3/B6/t16-6-5/idx8/random0"
+ }
+]
