@@ -560,3 +560,18 @@ random placement) 1.70.
   t16-8-6-5 at most 0.70; B7 at most 0.90; B8 at most 0.95 (raw) and 0.85 (idx8). The carry-over criterion of the
   plan (B5 or B6 with the idx8 exact tier at most 0.85; Qwen3 0.78-0.81) holds.
 - SS-9. The random control's KL is at least 1.5 times the B6 t16-6-5 raw arm's.
+
+### Check of the session S predictions, 2026-10-23 (`results/desktop/session_s/analysis_phase1.json`, `analysis_phase2.json`; `RESULTS.md` § Session S; predictions above unchanged)
+
+- SS-1 missed in part: the position-0 term is 0.184 of the all-position mean at RTN 8 (predicted more than 0.30;
+  Qwen3 0.71) and 0.027 at RTN 4 (held). The wrong assumption: that position 0's share is a property of quantization
+  in general; on SmolLM2-360M position 0 diverges less (KL 0.20 at RTN 8 against 1.57 on Qwen3).
+- SS-2 held at RTN 8 (top 3 share 0.835; largest `model.layers.3.mlp.down_proj`, an early down_proj), missed in part
+  at RTN 6 (top 3 share 0.690, below 0.8; largest the same matrix).
+- SS-3 held: 0.473, 0.442, 0.534 at RTN 4, 5, 6.
+- SS-4 held: 0.968, 0.976, 1.009, 0.981 at RTN 4, 5, 6, 8.
+- SS-5 held: 4.22, 3.34, 3.81, 2.77 for b = 5, 6, 7, 8.
+- SS-6 held: 8.78-12.49 s per single-matrix evaluation (median 8.85); phase 1 2.47 h.
+- SS-7 held: 0.970-1.012 for the 11 planned arms.
+- SS-8 held for every arm (0.529-0.847); the carry-over criterion held (B5 idx8 0.646, B6 idx8 0.594).
+- SS-9 held: random control / B6 t16-6-5 raw 2.47.

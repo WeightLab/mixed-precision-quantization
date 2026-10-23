@@ -1,0 +1,24 @@
+[23:44:38 +     42s] model HuggingFaceTB/SmolLM2-360M@f8027fd0eaeea54caa13c31d31b9fdc459c38b49: 224 linears, 314572800 linear weights, device cuda
+[23:44:38 +     42s] === stage alloc
+[23:44:58 +     62s] reference log-probs for probe: 3.21 GB host RAM (20.3 s)
+[23:45:07 +     71s] RTN: 225 matrices quantized in 9.2 s (cache 1.35 GiB)
+[23:45:17 +     81s] s/B5/t6-5-4/raw: C1p KL 0.0359844, C2 KL 0.0544724 (18.99 s)
+[23:45:26 +     90s] s/B5/t16-6-5-4/raw: C1p KL 0.0360923, C2 KL 0.0540335 (9.06 s)
+[23:45:26 +     90s] RTN: 13 matrices quantized in 0.4 s (cache 1.45 GiB)
+[23:45:38 +    102s] s/B5/t16-6-5-4/idx8: C1p KL 0.0343845, C2 KL 0.0513663 (12.28 s)
+[23:45:43 +    107s] RTN: 141 matrices quantized in 5.0 s (cache 2.00 GiB)
+[23:45:53 +    116s] s/B6/t16-6-5/raw: C1p KL 0.0142301, C2 KL 0.0195803 (14.21 s)
+[23:46:02 +    125s] s/B6/t16-6-5/idx8: C1p KL 0.010444, C2 KL 0.0159317 (9.1 s)
+[23:46:02 +    126s] RTN: 59 matrices quantized in 0.7 s (cache 2.00 GiB)
+[23:46:14 +    138s] s/B6/t16-8-6-5/raw: C1p KL 0.0100213, C2 KL 0.0146563 (12.26 s)
+[23:46:23 +    147s] s/B6/t16-8-6-5/idx8: C1p KL 0.0100252, C2 KL 0.0146207 (8.93 s)
+[23:46:26 +    150s] RTN: 104 matrices quantized in 2.9 s (cache 2.00 GiB)
+[23:46:35 +    159s] s/B7/t16-8-6-5/raw: C1p KL 0.00327166, C2 KL 0.00472509 (12.04 s)
+[23:46:44 +    168s] s/B7/t16-8-6-5/idx8: C1p KL 0.00299465, C2 KL 0.00451513 (8.98 s)
+[23:46:49 +    173s] RTN: 82 matrices quantized in 5.2 s (cache 2.00 GiB)
+[23:46:58 +    182s] s/B8/t16-8-6/raw: C1p KL 0.00146855, C2 KL 0.00201657 (14.24 s)
+[23:47:07 +    191s] s/B8/t16-8-6/idx8: C1p KL 0.00124514, C2 KL 0.00174951 (9.01 s)
+[23:47:09 +    193s] RTN: 139 matrices quantized in 2.3 s (cache 2.00 GiB)
+[23:47:19 +    202s] s/B6/t16-6-5/raw/random0: C1p KL 0.0290374, C2 KL 0.04299 (11.48 s)
+[23:47:19 +    202s] === stage alloc done in 161 s
+[23:47:19 +    202s] SESSION S DONE

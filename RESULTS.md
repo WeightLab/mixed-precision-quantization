@@ -832,3 +832,73 @@ Single costs over positions 1-510 (arm − bg16 base), GPU / CPU: `layers.27.mlp
 - Peak allocated GPU memory 2.78 GB (of 4 GB; Windows held 0.73-0.79 GB).
 - Consequence (estimated from these times): a single-matrix cost table for 196 matrices at 4 tiers (784 evaluations)
   takes about 3.5-4 h on this GPU instead of about 100 h on the CPU.
+
+## Session S: a second model, SmolLM2-360M (desktop GPU, 2026-10-23)
+
+Plan `research/SESSION_S_PLAN.md`; predictions `PREDICTIONS.md` § Session S phases 1 and 2 (checked there);
+`scripts/session_s.py` (code cb042ff, plan 6bca96d); data `results/desktop/session_s/` (`evals.jsonl`, `run.log`
+phase 1, `run_alloc.log` phase 2, `conditions.txt`, `linears.json`, `s_plan.json`); analysis
+`scripts/analyze_session_s.py` → `analysis_phase1.*`, `analysis_phase2.*`. HuggingFaceTB/SmolLM2-360M at f8027fd,
+probe sets of the `smollm2-135m` tag (same tokenizer), embedding RTN 8 in every arm, harness KL over positions 1-510
+(mean of C1p and C2) unless stated. 915 evaluations, 2.5 h (phase 1) and 3 minutes (phase 2) on the GTX 1050 Ti.
+
+### Phase 1: uniform arms and single-matrix costs (measured)
+
+| uniform RTN | positions 1-510 | position 0 | all positions | position-0 term share | additive / measured |
+|---|---|---|---|---|---|
+| 4 | 0.253104 | 3.5734 | 0.259601 | 0.027 | 0.968 |
+| 5 | 0.060034 | 5.2070 | 0.070106 | 0.145 | 0.976 |
+| 6 | 0.017990 | 1.9917 | 0.021852 | 0.178 | 1.009 |
+| 7 | 0.004726 | 0.9514 | 0.006578 | 0.283 | |
+| 8 | 0.001707 | 0.1964 | 0.002089 | 0.184 | 0.981 |
+
+| single costs at RTN | summed, positions 1-510 | top-1 share | top 10% (22 of 224) share | max / median |
+|---|---|---|---|---|
+| 4 | 0.244477 | 0.215 | 0.473 | 82.4 |
+| 5 | 0.057971 | 0.121 | 0.442 | 47.0 |
+| 6 | 0.017520 | 0.199 | 0.534 | 91.6 |
+| 8 | 0.001049 | 0.197 | 0.545 | 98.2 |
+
+- **Position 0 inflates the all-position mean much less than on Qwen3**: its term is 3-28% of the uniform arms' mean
+  (Qwen3: 71% at RTN 8, KL at position 0 1.57 against SmolLM2's 0.20).
+- **The matrices that dominate are of the same kinds as on Qwen3**: the last layer's MLP (`layers.31.mlp.down_proj`,
+  `.up_proj`) and an early `down_proj` (`layers.3.mlp.down_proj`) are the top 3 over positions 1-510 at each of RTN
+  4, 5, 6 and 8 (in varying order).
+  At position 0, `layers.3.mlp.down_proj` is the largest at RTN 8 and 6, followed by layers 30-31's up/gate_proj.
+- **Concentration** is close to Qwen3's: the top 10% of matrices hold 44-55% of the summed cost (Qwen3: 42-45%).
+- **Additivity holds on uniform arms**: base + summed single costs is 0.97-1.01 of the measured uniform KL at RTN
+  4-8 (Qwen3: 0.98-1.01 at RTN 5-6).
+- Three RTN 8 single costs are negative (below the bg16 base; magnitude under 1e-6).
+
+### Phase 2: allocations against uniform RTN at the same size (measured)
+
+| arm (size, tiers, exact tier) | bpw | KL 1-510 | measured / predicted | / uniform | C1p [95% CI] | C2 [95% CI] |
+|---|---|---|---|---|---|---|
+| B5, 6-5-4 | 5.1723 | 0.041155 | 1.012 | 0.686 | 0.697 [0.674, 0.722] | 0.679 [0.664, 0.693] |
+| B5, 16-6-5-4, raw | 5.1720 | 0.040819 | 1.005 | 0.680 | 0.695 [0.671, 0.720] | 0.671 [0.657, 0.684] |
+| B5, 16-6-5-4, idx8 | 5.1714 | 0.038799 | 1.012 | 0.646 | 0.660 [0.634, 0.687] | 0.638 [0.623, 0.654] |
+| B6, 16-6-5, raw | 6.1799 | 0.012841 | 0.977 | 0.714 | 0.754 [0.731, 0.777] | 0.690 [0.671, 0.709] |
+| B6, 16-6-5, idx8 | 6.1801 | 0.010689 | 0.986 | 0.594 | 0.597 [0.577, 0.619] | 0.592 [0.575, 0.612] |
+| B6, 16-8-6-5, raw | 6.1795 | 0.009533 | 1.000 | 0.530 | 0.537 [0.514, 0.559] | 0.526 [0.512, 0.540] |
+| B6, 16-8-6-5, idx8 | 6.1801 | 0.009514 | 0.999 | 0.529 | 0.537 [0.515, 0.559] | 0.524 [0.510, 0.539] |
+| B7, 16-8-6-5, raw | 7.1884 | 0.003661 | 0.975 | 0.775 | 0.820 [0.794, 0.847] | 0.747 [0.723, 0.773] |
+| B7, 16-8-6-5, idx8 | 7.1885 | 0.003440 | 0.970 | 0.728 | 0.751 [0.726, 0.777] | 0.714 [0.692, 0.738] |
+| B8, 16-8-6, raw | 8.1961 | 0.001446 | 0.995 | 0.847 | 0.855 [0.839, 0.873] | 0.841 [0.830, 0.852] |
+| B8, 16-8-6, idx8 | 8.1958 | 0.001215 | 0.988 | 0.711 | 0.709 [0.691, 0.729] | 0.713 [0.703, 0.722] |
+| B6, 16-6-5 raw tiers, random placement | 6.1891 | 0.031763 | 1.039 | 1.766 | 1.818 [1.727, 1.912] | 1.734 [1.698, 1.773] |
+
+bpw over the linears, from the size model with exact group counts; "idx8" counts exact matrices at their estimated
+idx8 size (10.78 bits per weight on average, not measured for this model); "raw" at 16 bits per weight.
+
+- **The allocation result carries over against uniform RTN**: 0.53-0.85 of uniform at 5-8 bits per weight (Qwen3,
+  session C over positions 1-510: 0.78-0.81 at 5-6 bits per weight), with the 95% intervals of both domains below 1
+  for every arm, and a random placement of the same tiers 1.77 times uniform.
+- **With measured costs the additive model predicts allocations to 0.97-1.04** (12 arms). In step 3 on Qwen3, where
+  the k-quant costs were estimated, the optimizer's arms came out 1.33 times their prediction: the failure there was
+  the cost estimate, not the sum.
+- An RTN 8 tier is worth more than the exact tier at 6 bits per weight (0.53 with 8-6-5 against 0.71 raw / 0.59 idx8
+  with 16-6-5).
+- Scope: RTN tiers in the harness only, against uniform RTN. Uniform RTN is a weaker baseline than llama.cpp's k-quants
+  (on Qwen3, step 3's allocation was 0.98-0.99 of llama.cpp with an imatrix at the Q6_K size, while session C's was
+  0.78-0.81 of uniform RTN at 5-6 bits per weight); SmolLM2 against llama.cpp is not measured. One model of each family, 16 + 16 probe
+  sequences.
