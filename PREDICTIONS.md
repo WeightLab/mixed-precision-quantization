@@ -420,3 +420,13 @@ an allocation with one exact matrix (session G, Q5_K_M size) halves its k-only t
 - P4. The top single_on linear (RTN 8, probe32) is in layers 0-3 (hypothesis: the large first-token activations).
 - P5. The top single_on linear and the lowest leave_one_out linear are the same matrix, for both tiers, and the same
   for probe32 and all256.
+
+### Check of the position-0 sensitivity predictions, 2026-10-23 (`results/desktop/session_h/pos0_sensitivity.json`; `RESULTS.md` § Session H; predictions above unchanged)
+
+- P1 held: full-tier arms 1.566160 (RTN 8) and 1.390495 (Q8_0) on probe32, equal to position_split's values.
+- P2 missed: the lowest leave_one_out arm is 0.627 (RTN 8) and 0.671 (Q8_0) of the full-tier value, not below 0.5.
+- P3 held: top 5 hold 0.9994 (RTN 8; top 3 0.9974).
+- P4 missed: the top linear is `model.layers.27.mlp.up_proj` (layer 27 of 28).
+- P5 held: `model.layers.27.mlp.up_proj` is the top single_on and the lowest leave_one_out linear for both tiers, on
+  probe32 and all256.
+

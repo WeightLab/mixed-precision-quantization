@@ -625,7 +625,7 @@ propagated standard error of two independent means (an upper bound for these pai
      means, and 71% of uniform RTN 8's (48% of RTN 7's, 9% of RTN 5's).
 
 Harness KL by position, mean of C1p and C2, ratio to the reference at the same size (`position_split.md`,
-`position_split.json` from `scripts/analyze_position_split.py`; positions 1-510 = (511 × all − position 0) / 510):
+`position_split_summary.json` from `scripts/analyze_position_split.py`; positions 1-510 = (511 × all − position 0) / 510):
 
 | arm | vs | ratio, all positions (as reported in C-G) | ratio, positions 1-510 | ratio, positions 256-510 |
 |---|---|---|---|---|
@@ -658,6 +658,33 @@ a prompt is one token long; every later prediction has at least one token of con
 makes quantized models diverge so much (hypothesis: the large activations models keep on the first token) is not
 measured. The idx8 sizes remain an accounting (stage J). One model, CPU, 16 × 512 tokens per domain.
 
+### Which matrices make position 0 diverge (2026-10-23)
+
+`scripts/pos0_sensitivity.py` (predictions `PREDICTIONS.md` § Position-0 sensitivity, committed before the run in
+d8507b4; data `pos0_sensitivity.json`, `.log`, `_conditions.txt`; desktop CPU, 74 minutes). Position 0's logits depend
+on the first token only, so its KL is computed from 2-token inputs: the first tokens of the 16 + 16 probe sequences
+(probe32, the tokens of the tables above) and of all 128 + 128 (all256). Two tiers, RTN 8 g128 and llama.cpp's Q8_0
+tensors; single_on = one linear at the tier, the rest BF16 (cost = increase over the all-BF16-linears arm, 0.000104);
+leave_one_out = all linears at the tier but one BF16.
+
+| tier | all linears at the tier | single_on: 27.up_proj / 27.gate_proj / 2.down_proj / next | top 3 share of summed single_on cost | leave_one_out: 27.up_proj BF16 / 27.gate_proj BF16 |
+|---|---|---|---|---|
+| RTN 8 | 1.5662 | 1.4081 / 0.8633 / 0.0283 / 0.0026 | 0.997 | 0.9827 / 1.4508 |
+| Q8_0 | 1.3905 | 1.0895 / 0.7022 / 0.0444 / 0.0026 | 0.997 | 0.9327 / 1.1238 |
+
+(probe32; all256 gives the same ranking, e.g. RTN 8 full 1.9931, 27.up_proj single_on 1.6272.)
+
+- **Two matrices of the last layer cause it** (measured): `model.layers.27.mlp.up_proj` and `.gate_proj` hold 99.7%
+  of the summed single-matrix cost at both tiers; the early-layer `down_proj` that the super-weight literature points
+  to (`research/LITERATURE_POSITION0.md`) is third, at 1-3% of the top cost.
+- The two interact: their single costs sum to 2.27 (RTN 8) against 1.57 with all linears quantized, and leaving one of
+  them BF16 removes only 37% (RTN 8) or 33% (Q8_0) of the position-0 KL.
+- The earlier allocations agree (`position_split*.json`, tiers from the plan files): the 9 arms with both matrices
+  exact have position-0 KL 0.0001-0.021; the 2 with only 27.up_proj exact 0.79-0.89; those with neither 1.43-1.52.
+  The arm with both exact and everything else at the tier was not measured on its own.
+- So the gains of sessions C-G at position 0 came from keeping these two matrices exact; the optimizer found them
+  because their all-position cost was dominated by position 0.
+
 ### Failures in this session
 
 - The first launch evaluated all 128 sequences of each probe text (`data.load_set` without the 16-sequence slice the
@@ -668,3 +695,11 @@ measured. The idx8 sizes remain an accounting (stage J). One model, CPU, 16 × 5
   not, because position 0 dominates the first for quantized files without exact matrices.
 - Mutant M-H1 (the regex anchors in the tensor-type file removed) was equivalent: no linear name is a substring of
   another among the 196 linears and 310 tensor names (`tests/MUTANTS.md`).
+- `scripts/analyze_position_split.py` wrote its metrics to `<out>.json`, which for `--out position_split.md` is the
+  raw file of `position_split.py`: commit 60d1486 holds the metrics table under the raw file's name. Found
+  2026-10-23 when a later script read the raw file; the raw file was restored from the desktop copy (md5 equal on both
+  desktop copies), the metrics now go to `position_split_summary.json` (unchanged values, identical
+  `position_split.md`), and the script refuses an output that is one of its inputs (test, mutant M-P3).
+- Position-0 predictions: P1, P3, P5 held; P2 missed (one matrix left BF16 removes 33-37%, not over 50%: the two
+  matrices interact); P4 missed (the top matrix is in layer 27, not layers 0-3; the hypothesis from the first-token
+  activation literature located the wrong end of the model).

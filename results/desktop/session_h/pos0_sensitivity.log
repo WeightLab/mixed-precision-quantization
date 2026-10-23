@@ -1,0 +1,7 @@
+rtn8 full 1.566159788519144 1.9930976149626076
+rtn8 single_on top5 [('model.layers.27.mlp.up_proj', 1.4081385981907033), ('model.layers.27.mlp.gate_proj', 0.863309826577165), ('model.layers.2.mlp.down_proj', 0.028346707017476547), ('model.layers.27.mlp.down_proj', 0.0025789138452410043), ('model.layers.26.mlp.down_proj', 0.001987253005495404)]
+rtn8 leave_one_out lowest5 [('model.layers.27.mlp.up_proj', 0.9827494509518147), ('model.layers.27.mlp.gate_proj', 1.4508236926048994), ('model.layers.2.mlp.down_proj', 1.5135438106954098), ('model.layers.26.mlp.down_proj', 1.5352176912128925), ('model.layers.27.mlp.down_proj', 1.556049476377666)]
+q8_0 full 1.390495136845857 1.7598542986088432
+q8_0 single_on top5 [('model.layers.27.mlp.up_proj', 1.0894555848707341), ('model.layers.27.mlp.gate_proj', 0.7022485233527505), ('model.layers.2.mlp.down_proj', 0.044430878761772874), ('model.layers.27.mlp.down_proj', 0.002568807965758424), ('model.layers.26.mlp.down_proj', 0.0014366882768399591)]
+q8_0 leave_one_out lowest5 [('model.layers.27.mlp.up_proj', 0.932671413756907), ('model.layers.27.mlp.gate_proj', 1.123799279332161), ('model.layers.2.mlp.down_proj', 1.2484816145151854), ('model.layers.26.mlp.gate_proj', 1.3723910711705685), ('model.layers.26.self_attn.v_proj', 1.3860822692513466)]
+ALL DONE
