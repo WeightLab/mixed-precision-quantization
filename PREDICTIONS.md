@@ -430,3 +430,18 @@ an allocation with one exact matrix (session G, Q5_K_M size) halves its k-only t
 - P5 held: `model.layers.27.mlp.up_proj` is the top single_on and the lowest leave_one_out linear for both tiers, on
   probe32 and all256.
 
+
+## Step 0 predictions: position-0 costs at more tiers (written 2026-10-23 before the run; committed on their own; plan `research/REVIEW_2026-10-23.md` § 4; script `scripts/pos0_sensitivity.py --probe-only`)
+
+Single_on position-0 cost (probe32, increase over the BF16-linears arm) at RTN 4, 5, 6, 7, 8 g128, Q8_0, and the pure
+imatrix k-quant tiers Q6_K, Q5_K_S, Q4_K_S; pair = `model.layers.27.mlp.up_proj` + `.gate_proj`.
+
+- S0-1. The RTN 8 and Q8_0 single_on values equal those of the first position-0 run (same tokens, same code path)
+  within 1e-6 absolute.
+- S0-2. At every tier the two pair matrices are the top two single_on costs. Their share of the summed single_on
+  cost is at least 0.9 at 6 bits and above (RTN 6-8, Q8_0, Q6_K), and at least 0.5 at RTN 4, RTN 5, Q5_K_S, Q4_K_S.
+- S0-3. pair_bf16 (all linears at the tier but the pair BF16) has position-0 KL below 0.05 at RTN 8 and Q8_0, and below
+  0.3 at RTN 6 and Q6_K.
+- S0-4. pair_only (the pair at the tier, the rest BF16) is within 0.75-1.25 of the all-linears value at RTN 8 and Q8_0.
+- S0-5. For the bg16 single costs of sessions A and B at 4, 5 and 6 bits (all positions), the position-0 term
+  (single_on cost / 511) is below 5% of the single cost for at least 90% of the 196 matrices at each width.
