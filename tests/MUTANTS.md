@@ -113,6 +113,9 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-S4 | mapped plans skip the copy when the plan object is reused | test_testmodel_reloads |
 | M-S5 | original weights kept as a view of the state dict (no copy) | test_testmodel_reloads |
 | M-S6 | `{"file": ...}` plan entries ignored (branch disabled in `Weights.resolve`) | test_file_spec_loads_exact_tensor (KeyError) |
+| M-S7 | `kl_eval`: `kl_seq_pos1` includes position 0 (2026-10-23) | test_kl_eval_matches_mpq_eval |
+| M-S8 | `Recorder.add` writes `mean_kl_pos1` from `kl_seq` | test_recorder_writes_position_metrics |
+| M-S9 | `mpq.eval._summarize`: `kl_seq_half2` over all positions | test_kl_eval_matches_mpq_eval |
 | M-C1 | session C: `size_table` ignores `exact_bits` (exact tier stays at 16 bits per weight) | test_exact_tier_size_override |
 | M-C2 | session C: 5/6-bit costs taken against session A's base instead of b5/bg16 | test_singles_bases, test_plan_arms_predictions |
 | M-C3 | `idx8_sizes.calibrate` scales by estimated / measured | test_calibrate_sums_to_measured |
@@ -140,6 +143,7 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-P1 | position-0 sensitivity: `concentration` ranks lowest cost first | test_pos0_concentration (['a', 'c', 'b']) |
 | M-P2 | position-0 sensitivity: `concentration` top-k share sums k + 1 matrices | test_pos0_concentration ({1: 0.9, 2: 1.0}) |
 | M-P3 | position split analysis: `summary_path` returns `<out>.json` (the behaviour that overwrote the raw file) | test_position_split_summary_path |
+| M-P4 | step 2: `corrected` divides by 511 instead of 510 | test_step2_corrected_cost |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

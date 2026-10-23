@@ -445,3 +445,16 @@ imatrix k-quant tiers Q6_K, Q5_K_S, Q4_K_S; pair = `model.layers.27.mlp.up_proj`
 - S0-4. pair_only (the pair at the tier, the rest BF16) is within 0.75-1.25 of the all-linears value at RTN 8 and Q8_0.
 - S0-5. For the bg16 single costs of sessions A and B at 4, 5 and 6 bits (all positions), the position-0 term
   (single_on cost / 511) is below 5% of the single cost for at least 90% of the 196 matrices at each width.
+
+## Step 2 predictions: corrected costs (written 2026-10-23 before the run; committed on their own; script `scripts/step2_costs.py`)
+
+Corrected bg16 single costs over positions 1-510, (511 x cost_all − cost_pos0) / 510, from sessions A/B (RTX 3090)
+and step 0's position-0 costs (desktop CPU), checked against direct measurements on the desktop CPU with the harness's
+new position split: `model.layers.27.mlp.up_proj` at 6 bits, `model.layers.2.mlp.down_proj` at 5,
+`model.layers.13.self_attn.o_proj` at 4, and the bg16 base.
+
+- S2-1. For each of the three, corrected / direct is within 0.85-1.15, or the two differ by less than 2e-5 absolute
+  (the A/B base and a CPU base differ by about 5e-6; the GPU and CPU runs are not bit-identical).
+- S2-2. The direct all-position costs equal sessions A/B's within the same tolerance (same plans, other device).
+- S2-3. `model.layers.27.mlp.up_proj`'s corrected 6-bit cost is below 25% of its all-position cost (the position-0
+  term dominates it).
