@@ -173,7 +173,7 @@ def stage_h2(a, out, work, plan):
     res = json.loads(resf.read_text()) if resf.exists() else {"texts": {}, "arms": {}}
     common = ["-c", "512", "-t", str(a.threads), "-b", "512"]
     for d in PROBE:
-        ids = data.load_set(d, a.data_tag)
+        ids = data.load_set(d, a.data_tag)[: a.probe_seqs]  # the harness's probe sets: first 16 sequences
         txt = work / f"{d}.txt"
         n = lc.write_imatrix_text(ids, tok, str(txt))
         res["texts"][d] = {
@@ -247,6 +247,7 @@ def main():
     ap.add_argument("--work", required=True)
     ap.add_argument("--idx8-sizes", required=True)
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--probe-seqs", type=int, default=16)
     ap.add_argument("--machine", required=True)
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
