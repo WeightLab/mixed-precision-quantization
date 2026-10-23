@@ -404,3 +404,19 @@ The "stage I" of H2 is stage J in `research/STEP3_RUNTIME.md` since 2026-10-23 (
 
 Not run. Its plan targets the all-position harness KL, which session H found to be dominated by position 0 for
 llama.cpp's files; the plan and the predictions above stay as committed, unchecked.
+
+## Position-0 sensitivity predictions (written 2026-10-23 before the run; committed on their own; script `scripts/pos0_sensitivity.py`)
+
+Harness KL at position 0 only (2-token inputs: the first two tokens of each probe sequence), per linear, at two tiers:
+RTN 8 g128 and llama.cpp's Q8_0 tensors; single_on = one linear at the tier, the rest BF16 (cost = increase over the
+BF16-linears arm); leave_one_out = all linears at the tier but one BF16. "probe32" = the first tokens of the 16 + 16
+probe sequences of C1p and C2. Written without looking at which matrices sessions C-G left exact. Known before: the
+all-position runs give position-0 KL 1.5662 (uniform RTN 8) and 1.3905 (Q8_0) on probe32 (`position_split.md`), and
+an allocation with one exact matrix (session G, Q5_K_M size) halves its k-only twin's position-0 KL (0.788 vs 1.516).
+
+- P1. Full-tier arms on probe32 equal the position_split values within 1% (RTN 8 1.5662, Q8_0 1.3905).
+- P2. For both tiers, at least one leave_one_out arm has position-0 KL below 50% of the full-tier value (probe32).
+- P3. Single_on, RTN 8, probe32: the top 5 linears hold at least 80% of the summed single-matrix cost of the 196.
+- P4. The top single_on linear (RTN 8, probe32) is in layers 0-3 (hypothesis: the large first-token activations).
+- P5. The top single_on linear and the lowest leave_one_out linear are the same matrix, for both tiers, and the same
+  for probe32 and all256.
