@@ -575,3 +575,17 @@ random placement) 1.70.
 - SS-7 held: 0.970-1.012 for the 11 planned arms.
 - SS-8 held for every arm (0.529-0.847); the carry-over criterion held (B5 idx8 0.646, B6 idx8 0.594).
 - SS-9 held: random control / B6 t16-6-5 raw 2.47.
+
+## Session K phase 1 predictions: measured k-quant costs on Qwen3-0.6B-Base (written 2026-10-23 before the run; committed on their own; plan `research/SESSION_K_PLAN.md`)
+
+Harness KL over positions 1-510, mean of C1p and C2; cost = increase over the bg16 base.
+
+- SK-1. Pure tier arms, additive prediction (base + summed single costs) / measured: 0.90-1.10 for Q8_0 and Q6_K,
+  0.85-1.15 for Q5_K_S and Q4_K_S (RTN on Qwen3 0.98-1.01 at 5-6 bits, SmolLM2 0.97-1.01).
+- SK-2. llama.cpp's three reference files equal the GPU validation run's values within 1e-4 relative.
+- SK-3. Summed measured cost / summed step-3 estimate per tier: 0.8-1.25 at each of the four tiers; for
+  `model.layers.2.mlp.down_proj` at Q4_K the measured cost is at least 3 times the estimate (the hypothesis of
+  `RESULTS.md` § Step 3).
+- SK-4. With measured costs, measured / predicted is 0.90-1.15 for each of session G's 5 arms and step 3's 6 arms
+  (step 3's estimate: 1.33-1.34 for its Q6_K-size arms).
+- SK-5. Single-matrix evaluations take 13-25 s each; phase 1 takes 3.5-5.5 h.
