@@ -338,3 +338,24 @@ k-only 0.02286.
   as predicted; at Q8_0's size k-exact (0.000989) is below session F's exact + RTN 7 arm (0.00125), against the
   prediction.
 - G5 missed: k-exact / k-only 0.930 at Q5_K_M's size, outside 5%.
+
+## Session H predictions (written 2026-10-23 before the run; committed on their own; script `scripts/session_h.py`, plan `research/STEP3_RUNTIME.md`)
+
+Session G's five allocations built as GGUF files by llama-quantize b11727 (exact matrices as BF16, tiers with the
+C1 imatrix, token embedding q8_0) and run in stock llama.cpp on the desktop CPU (4 threads). KL is llama-perplexity's
+(`--kl-divergence` against the BF16 GGUF's logits, probe texts C1p and C2, 16 chunks of 512 tokens, second half of
+each chunk scored); it is llama.cpp's arithmetic, so it is compared with llama.cpp's own files under the same measure,
+not with the harness numbers of sessions F and G.
+
+- H1. Every file has the planned type on all 196 linears, and all 196 dequantized linears equal, bit for bit, the
+  tensors session G evaluated.
+- H2. Linear bits per weight of the files (exact matrices at 16 bits; computed from the plan in model order):
+  Q8_0 size k-exact 9.7189, Q6_K size k-exact 6.7110 and k-only 6.5624, Q5_K_M size k-exact 5.6787 and k-only 5.6417.
+  The k-only files are the size of llama.cpp's own file at their size; the k-exact files are larger until the exact
+  matrices are stored as idx8 (stage I).
+- H3. In llama.cpp's measure our files have lower mean KLD than llama.cpp's file of the same size (Q8_0; Q6_K-imat;
+  Q5_K_M-imat) on both probe texts, for all five arms.
+- H4. Each ratio ours / llama.cpp (mean of the two texts) is within 0.75-1.33 of session G's harness ratio for the
+  same pair (0.264, 0.485, 0.725, 0.446, 0.481 in the order of H2).
+- H5. Speed (llama-bench, pp512 and tg128): the k-only files within 15% of llama.cpp's file at the same size on both;
+  the Q8_0-size k-exact file (56 BF16 matrices) has lower tg128 than Q8_0.
