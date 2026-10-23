@@ -1,0 +1,37 @@
+rtn8 full 1.566159788519144 None
+rtn8 single_on top5 [('model.layers.27.mlp.up_proj', 1.4081385981907033), ('model.layers.27.mlp.gate_proj', 0.863309826577165), ('model.layers.2.mlp.down_proj', 0.028346707017476547), ('model.layers.27.mlp.down_proj', 0.0025789138452410043), ('model.layers.26.mlp.down_proj', 0.001987253005495404)]
+rtn8 pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 1.4866615608334541}}
+rtn8 pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 0.03758218977600336}}
+q8_0 full 1.390495136845857 None
+q8_0 single_on top5 [('model.layers.27.mlp.up_proj', 1.0894555848707341), ('model.layers.27.mlp.gate_proj', 0.7022485233527505), ('model.layers.2.mlp.down_proj', 0.044430878761772874), ('model.layers.27.mlp.down_proj', 0.002568807965758424), ('model.layers.26.mlp.down_proj', 0.0014366882768399591)]
+q8_0 pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 1.2661387883126736}}
+q8_0 pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 0.05201810097787529}}
+rtn7 full 2.2700334899127483 None
+rtn7 single_on top5 [('model.layers.27.mlp.up_proj', 1.6189837035407209), ('model.layers.27.mlp.gate_proj', 0.8015170701463603), ('model.layers.2.mlp.down_proj', 0.2526904386967317), ('model.layers.27.mlp.down_proj', 0.009134548693396027), ('model.layers.26.mlp.down_proj', 0.006155933914556044)]
+rtn7 pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 1.9573917277157307}}
+rtn7 pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 0.27333353983704}}
+rtn6 full 1.7815157547593117 None
+rtn6 single_on top5 [('model.layers.27.mlp.up_proj', 1.7530805346240186), ('model.layers.27.mlp.gate_proj', 0.8862852657829308), ('model.layers.2.mlp.down_proj', 0.5326912711524301), ('model.layers.27.mlp.down_proj', 0.04015810580210655), ('model.layers.26.mlp.down_proj', 0.012326844101039569)]
+rtn6 pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 2.0404911283403635}}
+rtn6 pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 0.509512169053778}}
+rtn5 full 3.3708583898842335 None
+rtn5 single_on top5 [('model.layers.27.mlp.gate_proj', 2.648544766815462), ('model.layers.2.mlp.down_proj', 2.175175518604078), ('model.layers.27.mlp.up_proj', 1.846987933727064), ('model.layers.27.mlp.down_proj', 0.20615681533570296), ('model.layers.26.mlp.down_proj', 0.05988474105004116)]
+rtn5 pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 2.6470135040581226}}
+rtn5 pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 2.3365642055869102}}
+rtn4 full 3.4584749713540077 None
+rtn4 single_on top5 [('model.layers.2.mlp.down_proj', 3.360127718063154), ('model.layers.27.mlp.up_proj', 2.625359193297186), ('model.layers.27.mlp.gate_proj', 2.2833878815789603), ('model.layers.26.mlp.down_proj', 0.9102506338302874), ('model.layers.27.mlp.down_proj', 0.6879004140999996)]
+rtn4 pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 2.8816627003252506}}
+rtn4 pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 3.555031441152096}}
+llama:Q6_K-imat-pure full 2.179078634828329 None
+llama:Q6_K-imat-pure single_on top5 [('model.layers.27.mlp.up_proj', 1.6484859016408109), ('model.layers.27.mlp.gate_proj', 0.9264550477881812), ('model.layers.2.mlp.down_proj', 0.11954919969764433), ('model.layers.26.mlp.down_proj', 0.008276650841139599), ('model.layers.27.mlp.down_proj', 0.008165921607428572)]
+llama:Q6_K-imat-pure pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 1.986780846491456}}
+llama:Q6_K-imat-pure pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 0.12328055000398308}}
+llama:Q5_K_S-imat-pure full 12.003165930509567 None
+llama:Q5_K_S-imat-pure single_on top5 [('model.layers.27.mlp.up_proj', 12.717144300105133), ('model.layers.27.mlp.gate_proj', 10.470360417725601), ('model.layers.2.mlp.down_proj', 0.07549837585872865), ('model.layers.27.mlp.down_proj', 0.01809131428933597), ('model.layers.26.mlp.gate_proj', 0.009862467638299677)]
+llama:Q5_K_S-imat-pure pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 12.053376466035843}}
+llama:Q5_K_S-imat-pure pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 0.11907561437692493}}
+llama:Q4_K_S-imat-pure full 10.92370718717575 None
+llama:Q4_K_S-imat-pure single_on top5 [('model.layers.27.mlp.gate_proj', 12.000376616479912), ('model.layers.27.mlp.up_proj', 8.888475452425041), ('model.layers.2.mlp.down_proj', 0.059541112211149994), ('model.layers.27.mlp.down_proj', 0.05051223350790224), ('model.layers.26.mlp.gate_proj', 0.04532202297457388)]
+llama:Q4_K_S-imat-pure pair_only {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 10.764037296175957}}
+llama:Q4_K_S-imat-pure pair_bf16 {'model.layers.27.mlp.up_proj,model.layers.27.mlp.gate_proj': {'probe32': 0.4206515356199816}}
+ALL DONE

@@ -703,3 +703,32 @@ leave_one_out = all linears at the tier but one BF16.
 - Position-0 predictions: P1, P3, P5 held; P2 missed (one matrix left BF16 removes 33-37%, not over 50%: the two
   matrices interact); P4 missed (the top matrix is in layer 27, not layers 0-3; the hypothesis from the first-token
   activation literature located the wrong end of the model).
+
+## Step 0: position-0 costs at nine tiers (Qwen3-0.6B-Base, desktop CPU, 2026-10-23)
+
+Plan `research/REVIEW_2026-10-23.md` § 4; predictions `PREDICTIONS.md` § Step 0 (checked there); data
+`results/desktop/step0/` (`pos0_tiers.json`, `pos0_tiers.log`, `conditions.txt`; `scripts/pos0_sensitivity.py
+--probe-only`, 32 minutes). Position-0 KL from 2-token inputs, the first tokens of the 16 + 16 probe sequences;
+single_on cost = increase over the BF16-linears arm (0.000104); pair = `model.layers.27.mlp.up_proj` + `.gate_proj`.
+
+| tier | all linears at the tier | pair share of summed single_on cost | `layers.2.mlp.down_proj` share | top 3 share | pair BF16, rest at the tier | pair at the tier, rest BF16 |
+|---|---|---|---|---|---|---|
+| RTN 8 | 1.5662 | 0.985 | 0.012 | 0.997 | 0.0376 | 1.4867 |
+| Q8_0 | 1.3905 | 0.973 | 0.024 | 0.997 | 0.0520 | 1.2661 |
+| RTN 7 | 2.2700 | 0.897 | 0.094 | 0.990 | 0.2733 | 1.9574 |
+| RTN 6 | 1.7815 | 0.815 | 0.164 | 0.979 | 0.5095 | 2.0405 |
+| RTN 5 | 3.3709 | 0.643 | 0.311 | 0.954 | 2.3366 | 2.6470 |
+| RTN 4 | 3.4585 | 0.488 | 0.334 | 0.822 | 3.5550 | 2.8817 |
+| Q6_K (imatrix, pure) | 2.1791 | 0.946 | 0.044 | 0.990 | 0.1233 | 1.9868 |
+| Q5_K_S (imatrix, pure) | 12.0032 | 0.995 | 0.003 | 0.998 | 0.1191 | 12.0534 |
+| Q4_K_S (imatrix, pure) | 10.9237 | 0.989 | 0.003 | 0.992 | 0.4207 | 10.7640 |
+
+- **Three matrices hold 82-100% of the position-0 cost at every tier** (measured): the pair, and
+  `model.layers.2.mlp.down_proj`, whose share grows as the width falls (1% at 8 bits, 31-33% at RTN 4-5).
+- With the pair BF16, position 0 falls to 0.04-0.12 at the k-quant tiers and RTN 8; at RTN 4-7 the rest stays
+  (0.27-3.56), carried by `layers.2.mlp.down_proj` and others.
+- llama.cpp's Q5_K_S and Q4_K_S tensors give position-0 KL 12.0 and 10.9, almost all from the pair (Q5_K_M-imat's 12.1
+  in § Session H has the same cause).
+- **For the cost correction:** the position-0 term (single_on cost / 511) is under 5% of the all-position bg16 cost
+  for 98% of the 196 matrices at 4, 5 and 6 bits; it is 27-92% for the pair, `layers.2.mlp.down_proj` and
+  `layers.26.mlp.down_proj`. The step 2 correction changes these few matrices and leaves the rest almost as they were.

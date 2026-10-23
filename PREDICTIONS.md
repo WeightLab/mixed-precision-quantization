@@ -458,3 +458,15 @@ new position split: `model.layers.27.mlp.up_proj` at 6 bits, `model.layers.2.mlp
 - S2-2. The direct all-position costs equal sessions A/B's within the same tolerance (same plans, other device).
 - S2-3. `model.layers.27.mlp.up_proj`'s corrected 6-bit cost is below 25% of its all-position cost (the position-0
   term dominates it).
+
+### Check of the step 0 predictions, 2026-10-23 (`results/desktop/step0/pos0_tiers.json`; `RESULTS.md` § Step 0; predictions above unchanged)
+
+- S0-1 held: RTN 8 and Q8_0 single_on values equal the first run's (maximum absolute difference 0).
+- S0-2 missed: the pair are the top two at seven tiers but not at RTN 5 and RTN 4, where `layers.2.mlp.down_proj`
+  enters; their share is 0.985, 0.973, 0.946 at RTN 8, Q8_0, Q6_K but 0.897 at RTN 7 and 0.815 at RTN 6 (predicted at
+  least 0.9); 0.643 and 0.488 at RTN 5 and 4 (predicted at least 0.5: RTN 4 misses), 0.995 and 0.989 at Q5_K_S and
+  Q4_K_S. The wrong assumption: that the pair dominates at every width; an early down_proj grows below 7 bits.
+- S0-3 missed in part: pair_bf16 0.0376 (RTN 8, held), 0.0520 (Q8_0, above 0.05), 0.5095 (RTN 6, above 0.3), 0.1233
+  (Q6_K, held).
+- S0-4 held: pair_only / all-linears 0.949 (RTN 8) and 0.911 (Q8_0).
+- S0-5 held: 0.98 of the matrices at each of 4, 5 and 6 bits.
