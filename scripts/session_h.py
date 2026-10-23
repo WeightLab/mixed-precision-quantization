@@ -72,12 +72,17 @@ def model_order(md: str) -> list[str]:
     ]
 
 
-def planned_bpw(lin, n, tiers, idx8_bits) -> float:
-    """Session G's size accounting: exact matrices at their idx8 size, the tiers at their GGUF bits per weight."""
+def planned_bpw(lin, n, tiers, idx8_bits, exact_bits: int | None = None) -> float:
+    """Session G's size accounting: exact matrices at their idx8 size (or at ``exact_bits`` per weight, session I's
+    BF16 arms), the tiers at their GGUF bits per weight."""
     bits = {80: 8.5, 60: 6.5625, 50: 5.5, 40: 4.5}
-    return sum(idx8_bits[m] if t == EXACT else n[m] * bits[t] for m, t in zip(lin, tiers, strict=True)) / sum(
-        n.values()
-    )
+
+    def size(m, t):
+        if t != EXACT:
+            return n[m] * bits[t]
+        return idx8_bits[m] if exact_bits is None else n[m] * exact_bits
+
+    return sum(size(m, t) for m, t in zip(lin, tiers, strict=True)) / sum(n.values())
 
 
 def arm_file(key: str) -> str:
@@ -104,7 +109,8 @@ def stage_h0(a, out, work, plan, lin, gguf_of):
             "file": path.name,
             "file_bytes": path.stat().st_size,
             "linear_bpw_exact_bf16": 8 * lin_bytes / n_lin,
-            "planned_bpw_exact_idx8": v["bpw"],
+            "planned_bpw": v["bpw"],
+            "planned_exact_bits": v.get("exact_bits", "idx8"),
             "types_as_planned": got == want,
             "type_mismatches": {m: [got[m], want[m]] for m in lin if got[m] != want[m]},
             "embedding_type": types["token_embd.weight"]["type"],
@@ -258,6 +264,8 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     (out / f"env_info_{time.strftime('%Y%m%dT%H%M%S')}.json").write_text(json.dumps(env_info(a), indent=1) + "\n")
     plan = json.loads(Path(a.plan).read_text())
+    # session I's plan marks infeasible arms and arms equal to another (``same_as``): nothing to build for them
+    plan["arms"] = {k: v for k, v in plan["arms"].items() if not (v.get("infeasible") or v.get("same_as"))}
     md = model_dir(a.model, None)
     keys = lc.hf_keys_from_dir(md)
     lin = model_order(md)
@@ -266,7 +274,7 @@ def main():
     idx8 = json.loads(Path(a.idx8_sizes).read_text())["matrices"]
     n = {m: idx8[m]["n"] for m in lin}
     for key, v in plan["arms"].items():  # the tier lists must reproduce the planned sizes in this order
-        got = planned_bpw(lin, n, v["tiers"], {m: idx8[m]["bits"] for m in lin})
+        got = planned_bpw(lin, n, v["tiers"], {m: idx8[m]["bits"] for m in lin}, v.get("exact_bits"))
         if abs(got - v["bpw"]) > 1e-9:
             raise SystemExit(f"{key}: tiers in model order give {got} bpw, plan says {v['bpw']}")
     import gguf

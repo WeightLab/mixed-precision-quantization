@@ -19,14 +19,19 @@ tier, with the session C1 imatrix. Checks and measurements:
    measure for llama.cpp's own Q8_0, Q6_K, Q5_K_M with and without the imatrix. This is llama.cpp's arithmetic
    (activations quantized to Q8_K for k-quant dot products), not our harness's.
 3. File size, and linear bits per weight with the exact matrices at BF16 (16 bits); the idx8 size remains an
-   accounting until stage I.
+   accounting until stage J (called stage I in the session H predictions).
 4. Speed: `llama-bench` prompt processing and generation, desktop CPU, 4 threads.
 
-**I. idx8 container for the exact matrices.** Store the BF16 tensors of an H file compressed with df11pack's idx8
+**I. Smaller files at llama.cpp's accuracy (session I, added 2026-10-23).** The smallest allocation over the same
+tiers whose predicted KL is not above llama.cpp's file (Q8_0, Q6_K-imat, Q5_K_M-imat), with exact matrices priced and
+stored as BF16 so the file runs at its true size today; measured in the harness and, through session H's script, in
+llama.cpp (KL, size, speed). The question: does the accuracy margin buy a smaller, faster file.
+
+**J. idx8 container for the exact matrices** (was stage I until 2026-10-23). Store the BF16 tensors of an H file compressed with df11pack's idx8
 and restore the GGUF bit-exactly before loading. The file size then equals the accounting; memory and speed are
 those of the H file.
 
-**J (open). Decoding inside llama.cpp.** A ggml type that keeps exact matrices compressed in memory and decodes
-per matmul. Not planned until H and I are measured.
+**K (open; was J). Decoding inside llama.cpp.** A ggml type that keeps exact matrices compressed in memory and decodes
+per matmul. Not planned until H, I and J are measured.
 
 All of this is local: llama.cpp is patched or driven from our scripts, nothing is sent upstream.

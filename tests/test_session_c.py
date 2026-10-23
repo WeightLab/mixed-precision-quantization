@@ -304,3 +304,35 @@ def test_h_planned_bpw():
 
     n = {"m0": 100, "m1": 300}
     assert sh.planned_bpw(["m0", "m1"], n, [16, 60], {"m0": 1000.0, "m1": 0.0}) == (1000 + 300 * 6.5625) / 400
+    assert sh.planned_bpw(["m0", "m1"], n, [16, 60], {"m0": 1000.0, "m1": 0.0}, 16) == (1600 + 300 * 6.5625) / 400
+
+
+# Mutants (tests/MUTANTS.md, M-I1..M-I2):
+# - M-I1: min_size passes the roles unswapped (minimises cost under a size budget); test_i_min_size fails.
+# - M-I2: mark_duplicates does not mark the all-Q8_0 arm; test_i_mark_duplicates fails.
+def test_i_min_size():
+    import session_i as si
+
+    # two units, tiers (16, 8): sizes C, costs S; cost budget 0.5 -> unit 0 must stay at 16 bits, unit 1 can drop
+    S = np.array([[0.0, 1.0], [0.0, 0.25]])
+    C = np.array([[160.0, 80.0], [160.0, 80.0]])
+    a = si.min_size(S, C, 0.5, (16, 8))
+    assert a.bits.tolist() == [16, 8] and a.size_bits == 240.0 and a.objective == 0.25
+
+
+def test_i_mark_duplicates():
+    import session_i as si
+
+    arms = {"a": {"tiers": [80, 80]}, "b": {"tiers": [16, 60]}, "c": {"tiers": [16, 60]}, "d": {"infeasible": True}}
+    si.mark_duplicates(arms)
+    assert arms["a"]["same_as"] == "llama/Q8_0" and "same_as" not in arms["b"] and arms["c"]["same_as"] == "b"
+
+
+# Mutant (tests/MUTANTS.md, M-H4): ref_of compares the Q8_0-size arm with a "Q8_0-imat" file; test_h_ref_of fails.
+def test_h_ref_of():
+    import analyze_llama_runs as al
+
+    assert al.ref_of("g1/Q8_0/k-exact") == "llama/Q8_0" and al.ref_of("g1/Q6_K/k-only") == "llama/Q6_K-imat"
+    assert al.ref_of("i1/Q5_K_M-imat/k-bf16") == "llama/Q5_K_M-imat" and al.ref_of("i1/Q8_0/k-bf16") == "llama/Q8_0"
+    r, e = al.ratio([0.002, 0.0001], [0.004, 0.0002])
+    assert r == 0.5 and abs(e - 0.5 * (2 * 0.05**2) ** 0.5) < 1e-12
