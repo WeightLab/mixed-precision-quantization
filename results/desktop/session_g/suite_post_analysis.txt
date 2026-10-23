@@ -1,0 +1,3 @@
+full suite before the analysis commit (desktop WSL2, tree = 767a1d6 + scripts/analyze_session_g.py), 2026-10-23
+pytest exit 0
+199 passed, 2 skipped in 224.53s (0:03:44)

@@ -495,3 +495,66 @@ idx8 size, the rest RTN g128), not a file format or a runtime, and no speed was 
   more than the k-quants' smaller groups.
 - The first version of the Q8_0 reference in `check_llamacpp_weights.py` differed from llama.cpp on 0.73% of the
   weights: it rounded with the fp16 scale; ggml quantizes with the fp32 scale and stores it as fp16. Fixed; 0 differ.
+
+## Session G: llama.cpp with an imatrix, and our allocation over llama.cpp's tiers (Qwen3-0.6B-Base, desktop CPU, 2026-10-23)
+
+Same harness, CPU and probe sets as sessions C-F; predictions `PREDICTIONS.md` § Session G; data
+`results/desktop/session_g/` (`llamacpp.json` and `prep.log` from `scripts/prep_baselines.py llamacpp`,
+`kquant_errors.json` from `scripts/kquant_errors.py`, `g_validation.json` and `g_plan.json` before the run,
+`g_allocations.json` (equal to the plan), `evals.jsonl`, `run.log`, `analysis.json` and `analysis.md` from
+`scripts/analyze_session_g.py`). llama.cpp b11727; the imatrix is computed on calibration set C1 (128 × 512 tokens, not
+in the probe sets). Our tiers are llama.cpp's own dequantized tensors: Q8_0, and Q6_K, Q5_K_S, Q4_K_S quantized with the
+imatrix and one type for every linear ("pure"), plus the exact tier at idx8 size in the k-exact arms; the k-only arms
+use the four llama.cpp tiers alone. Every arm uses our RTN 8 g128 embedding. Sizes and ratios as in session F
+(ours / reference, 95% paired-bootstrap intervals over the 16 sequences of each probe domain).
+
+| llama.cpp | KL C1p / C2, imatrix | KL mean, imatrix | KL mean, no imatrix (F) | imatrix / none, C1p | imatrix / none, C2 |
+|---|---|---|---|---|---|
+| Q6_K (6.5625) | 0.01040 / 0.01133 | 0.01087 | 0.01335 | 0.773 [0.755, 0.794] | 0.855 [0.837, 0.875] |
+| Q5_K_M (5.6417) | 0.03505 / 0.04410 | 0.03958 | 0.04977 | 0.705 [0.626, 0.795] | 0.886 [0.817, 0.954] |
+
+| size | arm: exact / Q8_0 / Q6_K / Q5_K / Q4_K matrices | KL C1p / C2 | / llama.cpp imatrix, C1p | / llama.cpp imatrix, C2 | / session F arm, C1p | / session F arm, C2 |
+|---|---|---|---|---|---|---|
+| 8.50 | k-exact: 56 / 90 / 50 / 0 / 0 | 0.00102 / 0.00095 | (Q8_0, no imatrix) 0.258 [0.217, 0.312] | 0.270 [0.240, 0.308] | 0.799 [0.766, 0.830] | 0.782 [0.748, 0.815] |
+| 6.5625 | k-exact: 4 / 4 / 163 / 25 / 0 | 0.00467 / 0.00591 | 0.449 [0.407, 0.490] | 0.521 [0.485, 0.562] | 0.504 [0.485, 0.524] | 0.580 [0.551, 0.610] |
+| 6.5625 | k-only: 0 / 14 / 164 / 18 / 0 | 0.00753 / 0.00824 | 0.723 [0.637, 0.803] | 0.727 [0.661, 0.792] | 0.813 [0.733, 0.903] | 0.809 [0.757, 0.862] |
+| 5.6417 | k-exact: 1 / 1 / 48 / 129 / 17 | 0.01569 / 0.01956 | 0.448 [0.391, 0.513] | 0.443 [0.409, 0.481] | 0.592 [0.569, 0.616] | 0.733 [0.678, 0.790] |
+| 5.6417 | k-only: 0 / 2 / 47 / 133 / 14 | 0.01754 / 0.02035 | 0.500 [0.426, 0.588] | 0.461 [0.426, 0.500] | 0.661 [0.622, 0.702] | 0.763 [0.711, 0.818] |
+
+Session F arms: exact + RTN 7 fill (81 exact) at 8.50, exact + RTN 6 (24 exact) at 6.5625, exact + RTN 6/5 (4 exact)
+at 5.6417. Q8_0 takes no imatrix, so the 8.50 row is against session F's Q8_0.
+
+- **The imatrix lowers llama.cpp's KL** (measured) to 0.77-0.86 of the no-imatrix KL for Q6_K and 0.71-0.89 for Q5_K_M.
+- **Our allocation over llama.cpp's tiers has lower KL than llama.cpp with the imatrix** (measured, both probe
+  domains): with the exact tier 0.45-0.52 at Q6_K's size and 0.44-0.45 at Q5_K_M's; with llama.cpp tiers only
+  0.72-0.73 and 0.46-0.50. At Q8_0's size the k-exact arm is 0.26-0.27 of Q8_0.
+- **The k-quant tiers lower our KL against session F's RTN g128 tiers** at all three sizes: 0.78-0.80 at 8.50,
+  0.50-0.58 at 6.5625, 0.59-0.73 at 5.6417 (k-exact arms).
+- The plan's predictions were high for the three k-exact arms (measured / predicted 0.62, 0.79, 0.77); for the k-only
+  arms 1.02 and 0.83; see Failures.
+
+What this does not show: the k-only arms use only llama.cpp tensor types, one type per matrix; we did not build them
+as a GGUF file or run them in llama.cpp (that a per-tensor-type GGUF reproduces these KLs is a hypothesis). The k-exact
+arms remain a size accounting, as in session F: no file format, no runtime, no speed measured. Our tiers are "pure"
+quantizations, so the matrices our plan sets to Q6_K are the same tensors llama.cpp's Q6_K file holds; Q5_K_M's own
+mixture (some matrices at Q6_K) is llama.cpp's choice, not ours. One model, probe sets of 16 × 512 tokens per domain,
+CPU.
+
+### Failures in this session
+
+- The first cost estimate (cost proportional to the imatrix-weighted error, scaled from session E's 7-bit costs)
+  failed its pre-run validation against session F (`g_validation.json`, `llama_plain_linear`): Q8_0 measured 2.89
+  times the prediction, Q5_K_M 1.66 times; the 48 session-E 7-bit costs summed to 0.00425 estimated against 0.00656
+  measured. The wrong assumption: that KL cost is proportional to weighted error at every width and tier type (Q8_0,
+  Q6_K and Q5_K_M came out at 2.89, 1.06 and 1.66 of it). Replaced before the run by the curve estimate with per-type
+  factors, which the plan and prediction G2 used.
+- G2 missed: the Q8_0-size k-exact arm measured 0.62 of its prediction (0.000989 against 0.00159), outside 0.75-1.25;
+  the other four arms 0.77-1.02. The plan overestimated four of the five arms, most of all the one with the most exact
+  and Q8_0 matrices; session F's exact + RTN 7 arms showed the same (0.69, 0.82 of the sum of single costs). Hypothesis: the per-type factors were fitted on
+  uniform arms, where every matrix is at the tier, and do not transfer to the few matrices left at a cheap tier.
+- G4 missed in its second part: we predicted that without a 7-bit tier the Q8_0-size k-exact arm would not beat
+  session F's exact + RTN 7 arm; it is 0.78-0.80 of it. The wrong assumption: that the 7-bit tier was what made the
+  fill arm good; Q6_K with the imatrix (weighted error 5.90 times RTN 8's, `kquant_errors.json`) at 6.5625 bits per
+  weight is cheaper per bit than RTN 7 g128 (4.04 times) and frees bits for 90 Q8_0 matrices.
+- G5 missed: at Q5_K_M's size k-exact / k-only is 0.930 (prediction: within 5%). The plan changes one matrix to exact
+  and moves a few between Q5_K and Q4_K; the measured gain (0.00132) is larger than the plan's estimate (0.00009).

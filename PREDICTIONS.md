@@ -327,3 +327,14 @@ k-only 0.02286.
   0.02660). At the Q8_0 size k-exact (0.00159 predicted) is not below session F's exact + RTN 7 arm (0.00125): this
   tier set has no 7-bit tier.
 - G5. At the Q5_K_M size k-exact and k-only are within 5% of each other (the plan makes one matrix exact).
+
+### Check of the session G predictions, 2026-10-23 (`results/desktop/session_g/analysis.json`, written up in `RESULTS.md` § Session G; predictions above unchanged)
+
+- G1 held: Q6_K-imat 0.01087 (0.0100-0.0125), Q5_K_M-imat 0.03958 (0.028-0.042).
+- G2 missed (one arm): measured / predicted 0.622 for Q8_0-size k-exact, outside 0.75-1.25; Q6_K k-exact 0.794,
+  k-only 1.015; Q5_K_M k-exact 0.774, k-only 0.829.
+- G3 held: k-exact / llama.cpp-imatrix 0.449 / 0.521 at Q6_K and 0.448 / 0.443 at Q5_K_M (C1p / C2).
+- G4 missed (second part): the k arms at Q6_K and Q5_K_M sizes are below session F's arms (0.50-0.81, both domains),
+  as predicted; at Q8_0's size k-exact (0.000989) is below session F's exact + RTN 7 arm (0.00125), against the
+  prediction.
+- G5 missed: k-exact / k-only 0.930 at Q5_K_M's size, outside 5%.
