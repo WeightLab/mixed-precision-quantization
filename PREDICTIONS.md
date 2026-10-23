@@ -476,3 +476,20 @@ new position split: `model.layers.27.mlp.up_proj` at 6 bits, `model.layers.2.mlp
 - S2-1 held: corrected / direct 0.99999, 0.99998, 0.99881.
 - S2-2 held: direct all-position costs equal sessions A/B's to 1.2e-3 relative (largest difference 8.5e-7 absolute).
 - S2-3 held: 0.000318 / 0.003748 = 0.085.
+
+## Step 3 predictions: allocation for positions 1-510 (written 2026-10-23 before the run; committed on their own with the plan; plan `results/desktop/step3/s3_plan.json`, script `scripts/step3.py`)
+
+The plan's cost model (session G's estimate with every input over positions 1-510, step 2's corrected costs) predicts
+session G's measured positions 1-510 KL at 0.98-1.01 of the measurement for its Q8_0 and Q6_K arms, and 1.18-1.19 for
+its Q5_K_M arms (`s3_plan.json`, `validation_session_g`). Planned arms (exact / Q8_0 / Q6_K / Q5_K / Q4_K): Q8_0 size
+k-exact 17 / 167 / 12 / 0 / 0 (predicted 0.000805), k-bf16 3 / 182 / 11 / 0 / 0 (0.000895); Q6_K size 0 / 32 / 133 /
+30 / 1 for all three sets (0.004884; k-exact and k-bf16 differ from k-only in two matrices); Q5_K_M size 0 / 2 / 46 /
+137 / 11 (0.013033). References over positions 1-510 (§ Session H): Q8_0 0.001037, Q6_K-imat 0.006618, Q5_K_M-imat
+0.015908. All harness, mean of C1p and C2.
+
+- S3-1. Measured / predicted: 0.85-1.15 for the Q8_0- and Q6_K-size arms; 1.05-1.30 for the Q5_K_M-size arm.
+- S3-2. Ours / llama.cpp at the same size: Q8_0 k-exact 0.70-0.90, Q8_0 k-bf16 0.78-0.95, Q6_K-size arms 0.68-0.82,
+  Q5_K_M-size arm 0.90-1.05 (no gain claimed there).
+- S3-3. The Q6_K-size k-only arm is 0.90-0.99 of session G's Q6_K k-only arm (0.005086 over positions 1-510).
+- S3-4. The Q6_K- and Q5_K_M-size arms have position-0 KL above 0.5 (the plan leaves the last-layer pair quantized).
+- S3-5. The three reference files re-evaluated in this run equal the position split's values within 1%.
