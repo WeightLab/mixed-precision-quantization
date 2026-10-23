@@ -125,6 +125,12 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-F1 | session F: `linear_bpw` keeps the F32 norms | test_f_linear_bpw |
 | M-F2 | session F: `exact7_alloc` ranks by the measured cost alone | test_f_exact7_order |
 | M-F3 | session F: `fill_alloc` ranks by the 6-bit cost alone | test_f_fill_order (passed with a budget that fitted only the right matrix; the budget now fits either one: [16, 7, 16, 7] instead of [16, 16, 7, 7]) |
+| M-G1 | session G: `est_costs_linear` always scales from the 6-bit cost | test_g_est_costs_linear |
+| M-G2 | session G: `est_costs_linear` scales by plain instead of imatrix-weighted errors | test_g_est_costs_linear |
+| M-G3 | `kquant_errors.errors` weights rows instead of input columns | test_g_weighted_error |
+| M-G4 | session G: `_plan_dict` maps every non-exact tier to the Q8_0 file | test_g_plan_dict |
+| M-G5 | session G: `est_costs` interpolates the cost linearly, not in log scale | test_g_est_costs_curve |
+| M-G6 | session G: `rtn_cost_curve` takes the 8-bit cost with the 7-bit ratio | test_g_est_costs_curve |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

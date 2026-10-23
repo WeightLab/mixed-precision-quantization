@@ -203,3 +203,60 @@ def test_f_fill_order():
     assert bits.tolist() == [16, 16, 7, 7]
     assert sf.size_of(bits, n, idx8) <= budget
     assert start.tolist() == [16, 7, 7, 7]  # input left unchanged
+
+
+# ---------------------------------------------------------------------------------------------- session G helpers
+# Mutants (tests/MUTANTS.md, M-G1..M-G4):
+# - M-G1: est_costs_linear always scales from the 6-bit cost; test_g_est_costs_linear fails.
+# - M-G2: est_costs_linear scales by plain instead of weighted errors; test_g_est_costs_linear fails.
+# - M-G5: est_costs interpolates the cost linearly instead of in log scale; test_g_est_costs_curve fails.
+# - M-G6: rtn_cost_curve takes the 8-bit cost as c6 * u7 / u6 (the 7-bit ratio); test_g_est_costs_curve fails.
+# - M-G3: kquant_errors.errors weights rows (sum over axis 1) instead of input columns; test_g_weighted_error fails.
+# - M-G4: _plan_dict maps every non-exact tier to the Q8_0 file; test_g_plan_dict fails.
+def errs(weighted: dict, plain: dict | None = None) -> dict:
+    return {m: {"weighted": {k: v[i] for k, v in weighted.items()}, "plain": plain or {}} for i, m in enumerate(LIN)}
+
+
+def test_g_est_costs_linear():
+    import session_g as sg
+
+    R, costs = records()
+    w = {"rtn4": [16.0] * 4, "rtn5": [4.0] * 4, "rtn6": [1.0] * 4, "t": [0.5, 3.0, 12.0, 1.0]}
+    plain = {"rtn4": 1.0, "rtn5": 1.0, "rtn6": 1.0, "t": 100.0}
+    est = sg.est_costs_linear(R, LIN, errs(w, plain), "t")
+    # m0: closest to rtn6 -> 0.5 x c6; m1: rtn5 (|log 3/4| < |log 3|) -> 0.75 x c5; m2: rtn4 -> 0.75 x c4; m3: rtn6
+    want = [0.5 * costs[6][0], 0.75 * costs[5][1], 0.75 * costs[4][2], 1.0 * costs[6][3]]
+    assert est == pytest.approx(want)
+
+
+def test_g_weighted_error():
+    import kquant_errors as ke
+
+    w = np.zeros((2, 3))
+    wq = np.array([[1.0, 0.0, 0.0], [1.0, 2.0, 0.0]])
+    a = np.array([1.0, 10.0, 100.0])
+    plain, weighted = ke.errors(wq, w, a)
+    assert plain == pytest.approx(6.0) and weighted == pytest.approx(2.0 * 1 + 4.0 * 10)
+
+
+def test_g_plan_dict(tmp_path):
+    import session_g as sg
+
+    p = sg._plan_dict(LIN, [16, 80, 60, 40], tmp_path)
+    assert p["m0"] == {"bits": 16, "group": 128}
+    assert p["m1"]["file"].endswith("Q8_0/m1.npy") and p["m2"]["file"].endswith("Q6_K-imat-pure/m2.npy")
+    assert p["m3"]["file"].endswith("Q4_K_S-imat-pure/m3.npy") and p[sc.sa.EMB]["bits"] == 8
+
+
+def test_g_est_costs_curve():
+    import session_g as sg
+
+    R, costs = records()
+    for k, x in (("c0/uniform6@probe", 0.004), ("c1/uniform7@probe", 0.002), ("c1/uniform8@probe", 0.001)):
+        R[k] = rec(0.001 + x)  # base s2/bg16 = 0.001: c7 = c6 / 2, c8 = c6 / 4
+    w = {f"rtn{b}": [4.0 ** (8 - b)] * 4 for b in (4, 5, 6, 7, 8)}
+    w["t"] = [8.0, 64.0, 0.25, 1024.0]  # equivalent widths 6.5, 5, 9 (extrapolated), 3 (extrapolated)
+    est = sg.est_costs(R, LIN, errs(w), "t")
+    c4, c5, c6 = (np.array(costs[b]) for b in (4, 5, 6))
+    want = [c6[0] / np.sqrt(2), c5[1], c6[2] / 8, c4[3] ** 2 / c5[3]]
+    assert est == pytest.approx(want, rel=1e-9)
