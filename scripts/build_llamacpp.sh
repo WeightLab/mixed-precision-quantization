@@ -40,7 +40,7 @@ cmake -S "$SRC" -B "$SRC/build" -G Ninja \
     -DGGML_VULKAN=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF \
     -DLLAMA_BUILD_SERVER=OFF -DBUILD_SHARED_LIBS=OFF
 
-TARGETS=(llama-quantize llama-imatrix llama-perplexity llama-tokenize)
+TARGETS=(llama-quantize llama-imatrix llama-perplexity llama-tokenize llama-bench)
 if [ "$JOBS" -gt 2 ]; then
     flock /tmp/mpq_heavy.lock cmake --build "$SRC/build" -j "$JOBS" --target "${TARGETS[@]}"
 else

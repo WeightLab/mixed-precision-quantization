@@ -260,3 +260,47 @@ def test_g_est_costs_curve():
     c4, c5, c6 = (np.array(costs[b]) for b in (4, 5, 6))
     want = [c6[0] / np.sqrt(2), c5[1], c6[2] / 8, c4[3] ** 2 / c5[3]]
     assert est == pytest.approx(want, rel=1e-9)
+
+
+# Mutants (tests/MUTANTS.md, M-H1..M-H2; M-H3 below):
+# - M-H1: GGML_TYPE swaps q6_k and q5_k; test_h_type_lines fails. (Dropping the ^...$ anchors is an equivalent
+#   mutant on Qwen3's names: the escaped name already matches only itself; see tests/MUTANTS.md.)
+# - M-H2: parse_kld reads the median line as the mean; test_h_parse_kld fails.
+def test_h_type_lines():
+    import re
+
+    import session_h as sh
+
+    lin = ["model.layers.2.mlp.up_proj", "model.layers.27.mlp.up_proj"]
+    gg = {lin[0]: "blk.2.ffn_up.weight", lin[1]: "blk.27.ffn_up.weight"}
+    lines = sh.type_lines(lin, [16, 60], gg)
+    assert [ln.split("=")[1] for ln in lines] == ["bf16", "q6_k"]
+    pats = [re.compile(ln.split("=")[0]) for ln in lines]
+    # llama-quantize takes the first pattern that matches (regex_search): each name must match only its own line
+    for name in gg.values():
+        assert sum(bool(p.search(name)) for p in pats) == 1
+
+
+def test_h_parse_kld():
+    import session_h as sh
+
+    text = (
+        "Mean PPL(Q)                   :  12.345678 ±   0.123456\n"
+        "Mean PPL(base)                :  12.000000 ±   0.120000\n"
+        "Mean    KLD:   0.012345 ±   0.000456\n"
+        "Maximum KLD:   3.000000\n"
+        "Median  KLD:   0.004000\n"
+        "Same top p: 95.123 ± 0.321 %\n"
+    )
+    r = sh.parse_kld(text)
+    assert r["mean_kld"] == [0.012345, 0.000456] and r["median_kld"] == 0.004
+    assert r["same_top_p"] == [95.123, 0.321] and r["ppl_q"] == [12.345678, 0.123456]
+    assert r["ppl_base"] == [12.0, 0.12]
+
+
+# Mutant (tests/MUTANTS.md, M-H3): planned_bpw counts exact matrices at 16 bits; test_h_planned_bpw fails.
+def test_h_planned_bpw():
+    import session_h as sh
+
+    n = {"m0": 100, "m1": 300}
+    assert sh.planned_bpw(["m0", "m1"], n, [16, 60], {"m0": 1000.0, "m1": 0.0}) == (1000 + 300 * 6.5625) / 400

@@ -131,6 +131,9 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-G4 | session G: `_plan_dict` maps every non-exact tier to the Q8_0 file | test_g_plan_dict |
 | M-G5 | session G: `est_costs` interpolates the cost linearly, not in log scale | test_g_est_costs_curve |
 | M-G6 | session G: `rtn_cost_curve` takes the 8-bit cost with the 7-bit ratio | test_g_est_costs_curve |
+| M-H1 | session H: `GGML_TYPE` swaps q6_k and q5_k | test_h_type_lines (['bf16', 'q5_k'] instead of ['bf16', 'q6_k']). The first M-H1, `type_lines` without the `^...$` anchors, passed: with `re.escape` the name `blk.2.ffn_up.weight` does not match `blk.27.ffn_up.weight` and none of the 196 linear names occurs inside another of the 310 Qwen3 tensor names (checked 2026-10-23 with gguf-py's name map); equivalent here, the anchors kept |
+| M-H2 | session H: `parse_kld` reads the median line as the mean | test_h_parse_kld |
+| M-H3 | session H: `planned_bpw` counts exact matrices at 16 bits | test_h_planned_bpw (8.921875 instead of 7.421875) |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed
