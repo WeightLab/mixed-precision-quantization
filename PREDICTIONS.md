@@ -505,3 +505,18 @@ k-exact 17 / 167 / 12 / 0 / 0 (predicted 0.000805), k-bf16 3 / 182 / 11 / 0 / 0 
 - S3-5 held: equal to 1e-15 relative.
 - The wrong assumption behind the misses: that the cost model's accuracy on session G's arms carries over to arms the
   MILP chose with that model (`RESULTS.md` § Step 3, Failures).
+
+## GPU validation predictions: desktop GTX 1050 Ti against the desktop CPU (written 2026-10-23 before the run; committed on their own; harness commit 4343639)
+
+Runs, both with `--device cuda --ref-cache --pos-chunk 128 --batch 1` in a separate venv with torch 2.14.1+cu126 (the
+CPU runs used torch 2.14.1+cpu, live reference, whole-sequence head, batch 4):
+G1 = `scripts/step3.py --stages eval` (the 9 evaluations of step 3, same plan `s3_plan.json`);
+G2 = `scripts/step2_costs.py --stages check` (bg16 base and the 3 bg16 singles of step 2).
+Output `results/desktop/gpu_check/`. Harness KL over positions 1-510, mean of C1p and C2.
+
+- GV-1. G1: GPU / CPU KL within 0.995-1.005 for each of the 9 evaluations.
+- GV-2. G2: the three single costs over positions 1-510 (arm − bg16 base) within 0.99-1.01 of the CPU's.
+- GV-3. The order of the 9 G1 evaluations by KL is the CPU's, except where two CPU values differ by under 1%.
+- GV-4. Time per evaluation 20-90 s (CPU: 454-492 s), so 5-24 times faster; building the probe reference takes under
+  3 minutes. Peak allocated GPU memory under 3.3 GB (the card has 4 GB; Windows used 0.77 GB on 2026-10-23); no
+  out-of-memory error.
