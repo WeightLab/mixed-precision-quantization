@@ -545,3 +545,18 @@ values for comparison are measured (`position_split_summary.json`, `step2/correc
   5, 6 and 8; 0.65-1.0 at RTN 4 (interactions larger at low width).
 - SS-5. Uniform curve: KL(b − 1) / KL(b) over positions 1-510 between 2.5 and 5 for b = 5, 6, 7, 8 (Qwen3: 3.6-3.9).
 - SS-6. Single-matrix evaluations take 5-15 s each on the desktop GPU; phase 1 (902 evaluations) takes 1.5-4 h.
+
+## Session S phase 2 predictions: allocations on SmolLM2-360M (written 2026-10-23 before the run, after phase 1, unchecked; committed on their own with the plan `results/desktop/session_s/s_plan.json`)
+
+The plan (measured phase-1 single costs over positions 1-510, additive model) predicts, as a ratio to the measured
+uniform RTN b at the same size (uniform positions 1-510 KL: RTN 5 0.060034, 6 0.017990, 7 0.004726, 8 0.001707):
+B5 t6-5-4 0.68, B5 t16-6-5-4 raw 0.68 / idx8 0.64, B6 t16-6-5 raw 0.73 / idx8 0.60, B6 t16-8-6-5 raw 0.53 / idx8
+0.53, B7 t16-8-6-5 raw 0.79 / idx8 0.75, B8 t16-8-6 raw 0.85 / idx8 0.72; random control (B6 t16-6-5 raw tiers,
+random placement) 1.70.
+
+- SS-7. Measured / predicted between 0.90 and 1.20 for every planned arm (phase 1: the additive model gives 0.97-1.01
+  of the uniform arms).
+- SS-8. Measured / uniform at the same size: B5 arms at most 0.80; B6 t16-6-5 at most 0.85 (raw) and 0.75 (idx8); B6
+  t16-8-6-5 at most 0.70; B7 at most 0.90; B8 at most 0.95 (raw) and 0.85 (idx8). The carry-over criterion of the
+  plan (B5 or B6 with the idx8 exact tier at most 0.85; Qwen3 0.78-0.81) holds.
+- SS-9. The random control's KL is at least 1.5 times the B6 t16-6-5 raw arm's.
