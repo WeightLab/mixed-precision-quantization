@@ -1,0 +1,13 @@
+[18:27:31 +     26s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cpu
+[18:27:31 +     26s] === stage eval
+[18:35:33 +    508s] s3ref/llama/Q8_0: C1p KL 0.00396941, C2 KL 0.00354332 (482.83 s)
+[18:43:27 +    983s] s3ref/llama/Q6_K-imat: C1p KL 0.0104044, C2 KL 0.0113337 (474.08 s)
+[18:51:39 +   1475s] s3ref/llama/Q5_K_M-imat: C1p KL 0.0350525, C2 KL 0.0440997 (492.02 s)
+[18:59:37 +   1952s] s3/Q8_0/k-exact: C1p KL 0.00191569, C2 KL 0.00230876 (477.49 s)
+[19:07:27 +   2423s] s3/Q8_0/k-bf16: C1p KL 0.00353829, C2 KL 0.00305602 (470.48 s)
+[19:15:28 +   2903s] s3/Q6_K/k-exact: C1p KL 0.00894123, C2 KL 0.0106373 (480.34 s)
+[19:23:16 +   3371s] s3/Q6_K/k-bf16: C1p KL 0.00893725, C2 KL 0.0106088 (467.91 s)
+[19:30:50 +   3825s] s3/Q6_K/k-only: C1p KL 0.00891262, C2 KL 0.0105828 (454.09 s)
+[19:38:41 +   4297s] s3/Q5_K_M/k-exact: C1p KL 0.0179225, C2 KL 0.021003 (471.64 s)
+[19:38:41 +   4297s] === stage eval done in 4271 s
+[19:38:41 +   4297s] STEP 3 DONE

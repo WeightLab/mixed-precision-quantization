@@ -752,3 +752,49 @@ cost(position 0)) / 510.
 - `layers.27.mlp.up_proj`'s 6-bit cost over positions 1-510 is 8.5% of its all-position cost: 91.5% of what sessions
   B-G counted for it was position 0. Over the 196 matrices the correction moves the cost by more than 5% for 4 matrices
   at each of 4, 5 and 6 bits (`corrected_costs.json`, `pos0_term_share`).
+
+## Step 3: allocation for positions 1-510, against llama.cpp with an imatrix (Qwen3-0.6B-Base, desktop CPU, 2026-10-23)
+
+Plan and predictions `PREDICTIONS.md` § Step 3 (checked there); `scripts/step3.py --stages eval` (code a9e31cc, plan
+9fd5e99); data `results/desktop/step3/` (`s3_plan.json`, `evals.jsonl`, `run.log`, `conditions.txt`, `suite.txt` before the run, `suite_analysis.txt` before
+the analysis commit;
+71 minutes for 9 evaluations); analysis `scripts/analyze_step3.py` → `analysis.json`, `analysis.md`. Harness KL over
+positions 1-510, mean of C1p and C2; ratios = ours / llama.cpp's file at the same size, both evaluated in this run,
+with 95% paired-bootstrap intervals over the 16 sequences of each domain.
+
+| size, tier set | exact / Q8_0 / Q6_K / Q5_K / Q4_K | bpw (linears) | KL 1-510 | predicted | / llama.cpp, C1p | / llama.cpp, C2 | / llama.cpp, mean |
+|---|---|---|---|---|---|---|---|
+| Q8_0, k-exact | 17 / 167 / 12 / 0 / 0 | 8.4990 | 0.000768 | 0.000805 | 0.740 [0.714, 0.776] | 0.740 [0.721, 0.760] | 0.740 |
+| Q8_0, k-bf16 | 3 / 182 / 11 / 0 / 0 | 8.4958 | 0.000842 | 0.000895 | 0.815 [0.798, 0.832] | 0.809 [0.790, 0.827] | 0.812 |
+| Q6_K, k-exact | 0 / 32 / 133 / 30 / 1 | 6.5624 | 0.006555 | 0.004884 | 0.884 [0.863, 0.903] | 1.077 [1.020, 1.146] | 0.990 |
+| Q6_K, k-bf16 | 0 / 32 / 133 / 30 / 1 | 6.5624 | 0.006527 | 0.004884 | 0.881 [0.860, 0.900] | 1.071 [1.015, 1.140] | 0.986 |
+| Q6_K, k-only | 0 / 32 / 133 / 30 / 1 | 6.5624 | 0.006508 | 0.004884 | 0.878 [0.857, 0.897] | 1.069 [1.012, 1.137] | 0.983 |
+| Q5_K_M, k-exact | 0 / 2 / 46 / 137 / 11 | 5.6415 | 0.015376 | 0.013033 | 0.957 [0.939, 0.975] | 0.974 [0.934, 1.014] | 0.967 |
+
+References over positions 1-510: Q8_0 0.001037, Q6_K-imat 0.006618, Q5_K_M-imat 0.015908 (equal to § Session H's
+position split to 1e-15 relative).
+
+- **At the Q8_0 size the gain over llama.cpp holds and grows** (measured): 0.74 of Q8_0's KL with the exact matrices
+  at their idx8 size (an accounting: llama.cpp cannot run that file), 0.81 with them in BF16 (a file llama.cpp runs).
+  Session G's Q8_0 k-exact arm, optimized for all positions, was 0.95 over positions 1-510 (0.000990).
+- **At the Q6_K size optimizing for the right metric made the allocation worse** (measured): 0.98-0.99 of Q6_K-imat,
+  and 1.28 times session G's Q6_K k-only arm (0.005086), which was optimized on the all-position costs. The two domains
+  disagree (0.88 on C1p, 1.07 on C2).
+- **At the Q5_K_M size there is no clear gain**: 0.97, interval on C2 crossing 1.
+- The cost model predicted session G's Q6_K arms to 1% (`s3_plan.json`, `validation_session_g`) but this step's Q6_K
+  arms to 1.33-1.34 of the prediction: the MILP moved bits to where the estimate is too low. 34 of 196 matrices change
+  tier from session G's Q6_K k-only arm (`analysis.json`, `q6k_konly_changes_from_g`): 18 v_proj and
+  `layers.26.mlp.up_proj`, `.down_proj` Q6_K → Q8_0, 12 matrices Q6_K → Q5_K, `layers.27.mlp.gate_proj` Q8_0 → Q6_K, and `model.layers.2.mlp.down_proj` Q8_0 → Q4_K. Hypothesis (not tested): the
+  error is mostly that last move; that matrix's measured RTN 4 cost over positions 1-510 is 0.0180 (step 2), larger
+  than the arm's whole KL, so a Q4_K estimate several times lower than RTN 4's would be needed to justify it. Test:
+  measure that matrix's Q4_K and Q8_0 single costs directly.
+
+### Failures in this step
+
+- The first launch evaluated nothing: the stage was named "s3", and `session_a.run` skips a stage of that name when
+  `--proxies` is not given. Renamed to "eval" (a9e31cc) and relaunched; the plan was not changed.
+- Commit 41c9ed8 (step 2 predictions) also carried rows of `tests/MUTANTS.md`, so it is not a predictions-only commit
+  (NORMS 3.1). The predictions in it are unaffected (the mutant rows are code documentation); noted here.
+- S3-1, S3-2 (Q6_K size) and S3-3 missed: the assumption was that a cost model validated on session G's arms predicts
+  arms the MILP chose with it. It does not: validation on arms chosen by another objective does not cover the
+  optimizer's own choices (`research/REVIEW_2026-10-23.md` § 2, rule 3, applies to the estimate as well as to the sum).

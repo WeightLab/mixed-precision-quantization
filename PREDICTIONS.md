@@ -493,3 +493,15 @@ k-exact 17 / 167 / 12 / 0 / 0 (predicted 0.000805), k-bf16 3 / 182 / 11 / 0 / 0 
 - S3-3. The Q6_K-size k-only arm is 0.90-0.99 of session G's Q6_K k-only arm (0.005086 over positions 1-510).
 - S3-4. The Q6_K- and Q5_K_M-size arms have position-0 KL above 0.5 (the plan leaves the last-layer pair quantized).
 - S3-5. The three reference files re-evaluated in this run equal the position split's values within 1%.
+
+### Check of the step 3 predictions, 2026-10-23 (`results/desktop/step3/analysis.json`; `RESULTS.md` § Step 3; predictions above unchanged)
+
+- S3-1 held for the Q8_0 arms (measured / predicted 0.954, 0.941) and the Q5_K_M arm (1.180); missed for the three Q6_K
+  arms (1.342, 1.336, 1.332; predicted 0.85-1.15).
+- S3-2 held for Q8_0 k-exact (0.740), Q8_0 k-bf16 (0.812) and Q5_K_M (0.967); missed for the Q6_K arms (0.983-0.990;
+  predicted 0.68-0.82).
+- S3-3 missed: 1.280 of session G's Q6_K k-only arm (predicted 0.90-0.99).
+- S3-4 held: position-0 KL 1.66 (Q6_K arms) and 2.10 (Q5_K_M).
+- S3-5 held: equal to 1e-15 relative.
+- The wrong assumption behind the misses: that the cost model's accuracy on session G's arms carries over to arms the
+  MILP chose with that model (`RESULTS.md` § Step 3, Failures).

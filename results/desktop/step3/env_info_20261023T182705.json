@@ -1,0 +1,18 @@
+{
+ "date": "2026-10-23T18:27:07+0200",
+ "git_commit": "",
+ "git_dirty": "",
+ "command": "scripts/step3.py --stages eval --out results/desktop/step3 --machine desktop --device cpu --workers 1 --prev results/rtx3090/session_a results/rtx3090/session_b results/desktop/session_c --f-dir results/desktop/session_f --corrected /mnt/f/wsl/dl/corrected_costs.json --summary results/desktop/session_h/position_split_summary.json --pos0 /mnt/f/wsl/dl/pos0_tiers.json --g-plan results/desktop/session_g/g_plan.json --errors results/desktop/session_g/kquant_errors.json --idx8-sizes results/devbox/idx8_sizes/qwen3-0.6b-base.json --arms-dir ~/compression/mixed-precision-quantization/work/llamacpp_f",
+ "machine": "desktop",
+ "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "cpu": "Model name:                              AMD Ryzen 3 1300X Quad-Core Processor",
+ "cpu_count": 4,
+ "python": "3.12.3",
+ "torch": "2.14.1+cpu",
+ "cuda": null,
+ "transformers": "5.17.0",
+ "numpy": "2.5.4",
+ "tf32_matmul": false,
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+}

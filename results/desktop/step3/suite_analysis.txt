@@ -1,0 +1,12 @@
+..........................s............................................. [ 33%]
+...........................................s............................ [ 67%]
+....................................................................     [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_baselines.py:199: SKIP: GPTQModel not installed. gptqmodel 7.6.0 (PyPI sdist, checked 2026-10-19) pins numpy==2.2.6 and pulls torchao/maturin/datasets; installing it would downgrade numpy 2.5.4 in the shared venv. Ground truth used instead: test_gptq_matches_naive_obs (explicit OBS equations)
+SKIPPED [1] tests/test_pack.py:193: SKIP: set MPQ_GGUF_FILES to run the cross-check on real GGUF files
+210 passed, 2 skipped in 222.07s (0:03:42)
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();

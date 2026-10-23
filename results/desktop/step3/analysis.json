@@ -1,0 +1,426 @@
+{
+ "refs": {
+  "Q8_0": {
+   "pos1": 0.001037269041881925,
+   "pos0": 1.390495136845857,
+   "all": 0.0037563646735922474,
+   "position_split_pos1": 0.001037269041881925
+  },
+  "Q6_K": {
+   "pos1": 0.006617666451432752,
+   "pos0": 2.179078634828329,
+   "all": 0.010869057778980494,
+   "position_split_pos1": 0.006617666451432753
+  },
+  "Q5_K_M": {
+   "pos1": 0.015908226522178517,
+   "pos0": 12.110207170248032,
+   "all": 0.03957613052164202,
+   "position_split_pos1": 0.015908226522178517
+  }
+ },
+ "arms": {
+  "s3/Q8_0/k-exact": {
+   "counts": {
+    "16": 17,
+    "80": 167,
+    "60": 12,
+    "50": 0,
+    "40": 0
+   },
+   "bpw": 8.498994365128924,
+   "pos1": 0.0007678087890140686,
+   "pos0": 0.68776381528005,
+   "half2": 0.0007468730682285609,
+   "all": 0.0021122236745151172,
+   "predicted_pos1": 0.0008053953165672382,
+   "measured_over_predicted": 0.9533315791885019,
+   "ratio_to_llama": {
+    "C1p": {
+     "ratio": 0.7399615546222562,
+     "ratio_ci": [
+      0.7138873119531517,
+      0.776220525814079
+     ]
+    },
+    "C2": {
+     "ratio": 0.7404679658995128,
+     "ratio_ci": [
+      0.7207040937451009,
+      0.7602807996203075
+     ]
+    },
+    "mean": 0.7402214449792384
+   }
+  },
+  "s3/Q8_0/k-bf16": {
+   "counts": {
+    "16": 3,
+    "80": 182,
+    "60": 11,
+    "50": 0,
+    "40": 0
+   },
+   "bpw": 8.495833333333334,
+   "pos1": 0.0008419296736858732,
+   "pos0": 1.2554633924737573,
+   "half2": 0.0008172006610243293,
+   "all": 0.003297157585232001,
+   "predicted_pos1": 0.0008945602172065113,
+   "measured_over_predicted": 0.9411660137480848,
+   "ratio_to_llama": {
+    "C1p": {
+     "ratio": 0.8146018657639844,
+     "ratio_ci": [
+      0.7975826755286014,
+      0.831845211075939
+     ]
+    },
+    "C2": {
+     "ratio": 0.8089068228829683,
+     "ratio_ci": [
+      0.7898153715698579,
+      0.8272689794527806
+     ]
+    },
+    "mean": 0.8116791687510059
+   }
+  },
+  "s3/Q6_K/k-exact": {
+   "counts": {
+    "16": 0,
+    "80": 32,
+    "60": 133,
+    "50": 30,
+    "40": 1
+   },
+   "bpw": 6.562351190476191,
+   "pos1": 0.006554730011192782,
+   "pos0": 1.6594153568148613,
+   "half2": 0.0061831558380557325,
+   "all": 0.009789290924702897,
+   "predicted_pos1": 0.004883720542224577,
+   "measured_over_predicted": 1.3421591089253944,
+   "ratio_to_llama": {
+    "C1p": {
+     "ratio": 0.8836761640491254,
+     "ratio_ci": [
+      0.8629853715445477,
+      0.9029485184557644
+     ]
+    },
+    "C2": {
+     "ratio": 1.0765706806757935,
+     "ratio_ci": [
+      1.0204452143915799,
+      1.1456788272443086
+     ]
+    },
+    "mean": 0.9904896324555095
+   }
+  },
+  "s3/Q6_K/k-bf16": {
+   "counts": {
+    "16": 0,
+    "80": 32,
+    "60": 133,
+    "50": 30,
+    "40": 1
+   },
+   "bpw": 6.562351190476191,
+   "pos1": 0.006527363360423586,
+   "pos0": 1.6650676485151052,
+   "half2": 0.006152629430231339,
+   "all": 0.009773039065227269,
+   "predicted_pos1": 0.004883838735824275,
+   "measured_over_predicted": 1.336523115012708,
+   "ratio_to_llama": {
+    "C1p": {
+     "ratio": 0.8808681348065618,
+     "ratio_ci": [
+      0.8601907653927541,
+      0.9004696284364697
+     ]
+    },
+    "C2": {
+     "ratio": 1.0713655645084659,
+     "ratio_ci": [
+      1.0149422599163744,
+      1.140208459085909
+     ]
+    },
+    "mean": 0.986354239568902
+   }
+  },
+  "s3/Q6_K/k-only": {
+   "counts": {
+    "80": 32,
+    "60": 133,
+    "50": 30,
+    "40": 1
+   },
+   "bpw": 6.562351190476191,
+   "pos1": 0.00650806326658724,
+   "pos0": 1.661958521232009,
+   "half2": 0.006135082097362271,
+   "all": 0.009747692342840512,
+   "predicted_pos1": 0.004883778609515104,
+   "measured_over_predicted": 1.332587692224117,
+   "ratio_to_llama": {
+    "C1p": {
+     "ratio": 0.8778228657912539,
+     "ratio_ci": [
+      0.8573123985698494,
+      0.8965666890726798
+     ]
+    },
+    "C2": {
+     "ratio": 1.0685529297019023,
+     "ratio_ci": [
+      1.0121301896508623,
+      1.1369374232454248
+     ]
+    },
+    "mean": 0.9834377894912213
+   }
+  },
+  "s3/Q5_K_M/k-exact": {
+   "counts": {
+    "16": 0,
+    "80": 2,
+    "60": 46,
+    "50": 137,
+    "40": 11
+   },
+   "bpw": 5.6415178571428575,
+   "pos1": 0.01537615918642618,
+   "pos0": 2.1036213729530573,
+   "half2": 0.014853600646759585,
+   "all": 0.01946274473195775,
+   "predicted_pos1": 0.013033364888574043,
+   "measured_over_predicted": 1.1797536029936517,
+   "ratio_to_llama": {
+    "C1p": {
+     "ratio": 0.9571308824795443,
+     "ratio_ci": [
+      0.9387140583416179,
+      0.9750897926309445
+     ]
+    },
+    "C2": {
+     "ratio": 0.9740307313951008,
+     "ratio_ci": [
+      0.9336474404488451,
+      1.0138856520185884
+     ]
+    },
+    "mean": 0.9665539502463991
+   }
+  }
+ },
+ "checks": {
+  "S3-1": {
+   "s3/Q8_0/k-exact": true,
+   "s3/Q8_0/k-bf16": true,
+   "s3/Q6_K/k-exact": false,
+   "s3/Q6_K/k-bf16": false,
+   "s3/Q6_K/k-only": false,
+   "s3/Q5_K_M/k-exact": true
+  },
+  "S3-2": {
+   "s3/Q8_0/k-exact": true,
+   "s3/Q8_0/k-bf16": true,
+   "s3/Q6_K/k-exact": false,
+   "s3/Q6_K/k-bf16": false,
+   "s3/Q6_K/k-only": false,
+   "s3/Q5_K_M/k-exact": true
+  },
+  "S3-3": {
+   "ratio": 1.2797048754847589,
+   "held": false
+  },
+  "S3-4": {
+   "s3/Q6_K/k-exact": true,
+   "s3/Q6_K/k-bf16": true,
+   "s3/Q6_K/k-only": true,
+   "s3/Q5_K_M/k-exact": true
+  },
+  "S3-5": {
+   "Q8_0": true,
+   "Q6_K": true,
+   "Q5_K_M": true
+  }
+ },
+ "q6k_konly_changes_from_g": [
+  {
+   "matrix": "model.layers.1.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.2.self_attn.k_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.2.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.2.mlp.down_proj",
+   "g": 80,
+   "s3": 40
+  },
+  {
+   "matrix": "model.layers.4.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.5.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.6.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.7.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.8.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.8.mlp.gate_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.9.mlp.gate_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.10.self_attn.q_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.10.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.11.self_attn.q_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.12.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.13.self_attn.q_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.13.mlp.down_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.14.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.14.mlp.down_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.15.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.16.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.21.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.22.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.22.self_attn.o_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.23.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.23.self_attn.o_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.24.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.24.self_attn.o_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.25.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.25.self_attn.o_proj",
+   "g": 60,
+   "s3": 50
+  },
+  {
+   "matrix": "model.layers.26.mlp.up_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.26.mlp.down_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.27.self_attn.v_proj",
+   "g": 60,
+   "s3": 80
+  },
+  {
+   "matrix": "model.layers.27.mlp.gate_proj",
+   "g": 80,
+   "s3": 60
+  }
+ ]
+}
