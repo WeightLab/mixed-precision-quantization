@@ -447,3 +447,51 @@ Scope: one model, RTN g128, probe sets (16 × 512 tokens per domain), matrix lev
 - None of the four predictions missed (check in `PREDICTIONS.md`). `suite.txt` as written by the run script held the
   log's last line (a HiGHS solver message) instead of pytest's summary; it was rewritten from the fetched pytest log
   (190 passed, 2 skipped).
+
+## Session F: against llama.cpp Q8_0, Q6_K and Q5_K_M at their sizes (Qwen3-0.6B-Base, desktop CPU, 2026-10-23)
+
+Same harness, CPU and probe sets as sessions C-E; predictions `PREDICTIONS.md` § Session F; data
+`results/desktop/session_f/` (`llamacpp.json` and `prep.log` from `scripts/prep_baselines.py llamacpp`, `f_plan.json`
+before the run, `evals.jsonl`, `run.log`, `analysis.json` and `analysis.md` from `scripts/analyze_session_f.py`,
+`weights_check.json` from `scripts/check_llamacpp_weights.py`). llama.cpp b11727, quantized from its BF16 GGUF without
+an imatrix, dequantized with gguf-py; every arm uses our RTN 8 g128 embedding (tied with the output head), so only the
+linears differ. Sizes are bits per linear weight (440,401,920 weights), llama.cpp's F32 norms excluded (0.0048 bits per
+weight); our exact matrices are counted at their idx8 size. Ratios are ours / llama.cpp, 95% intervals from a paired
+bootstrap over the 16 sequences of each probe domain.
+
+| size (bits per linear weight) | llama.cpp KL C1p / C2 | ours | our KL C1p / C2 | ours / llama.cpp, C1p | ours / llama.cpp, C2 |
+|---|---|---|---|---|---|
+| 8.50 | Q8_0 0.00397 / 0.00354 | 81 exact + rest RTN 7 (8.497) | 0.00128 / 0.00122 | 0.322 [0.275, 0.386] | 0.345 [0.305, 0.394] |
+| 8.50 | | 47 exact + rest RTN 7 (7.857) | 0.00179 / 0.00189 | 0.451 [0.384, 0.541] | 0.534 [0.472, 0.613] |
+| 8.50 | | 106 exact + rest RTN 6 (8.498) | 0.00340 / 0.00293 | 0.857 [0.730, 1.026] | 0.826 [0.740, 0.940] |
+| 6.5625 | Q6_K 0.01345 / 0.01325 | 24 exact + rest RTN 6 (6.560) | 0.00926 / 0.01018 | 0.689 [0.619, 0.754] | 0.768 [0.738, 0.800] |
+| 5.6417 | Q5_K_M 0.04975 / 0.04979 | 4 exact + RTN 6/5 (5.639) | 0.02651 / 0.02668 | 0.533 [0.496, 0.564] | 0.536 [0.513, 0.561] |
+
+- **Our allocations have lower KL than llama.cpp at all three sizes** (measured, both probe domains): 0.32-0.35 of
+  Q8_0's at its size, and 0.45-0.53 with 0.64 bits per weight less; 0.69-0.77 of Q6_K's; 0.53-0.54 of Q5_K_M's.
+- **On our uniform RTN g128 curve** (log-linear between uniform 5-8, sessions B and C), Q6_K at 6.56 bits per weight
+  equals uniform RTN at 6.71, and Q5_K_M at 5.64 equals 5.47; Q8_0 (0.00376) is below uniform 8 (0.00434 at 8.19).
+  Our arms equal uniform RTN at 7.11 (at Q6_K's size) and 5.97 (at Q5_K_M's).
+- **Weight error agrees with the KL ordering.** Pooled ||W_q − W||² / ||W||² over the 196 linears: Q8_0 3.00e-5
+  (RTN 8 g128 3.72e-5), Q6_K 3.27e-4 (RTN 6 6.09e-4, RTN 7 1.50e-4), Q5_K_M 1.22e-3 (RTN 5 2.51e-3, RTN 6 6.09e-4).
+  The dequantized Q8_0 weights equal a direct implementation of ggml's Q8_0 reference quantizer on all 440,401,920
+  weights, a ground-truth check of the dequantization path (Q6_K and Q5_K_M were not reimplemented).
+- The embedding choice moves Q8_0's KL by 0.8% (own q8_0 embedding 0.003726 against 0.003756).
+- The additive model predicted the MILP arms within 1.5% (0.985-0.993); for the exact + 7 arms the measured KL is
+  0.69 and 0.82 of the sum-of-single-costs prediction, as session E's joint removal anticipated.
+
+What this does not show: llama.cpp was run without an importance matrix, which session B found to matter at 4 bits
+(Q4_K_M with imatrix beat our RTN allocation there); our arms are a size accounting (exact matrices at their measured
+idx8 size, the rest RTN g128), not a file format or a runtime, and no speed was measured; one model, probe sets
+(16 × 512 tokens per domain), CPU.
+
+### Failures in this session
+
+- F1 missed for Q5_K_M: 0.0498, above the predicted 0.015-0.040. The assumption that was wrong: that k-quants sit
+  below our RTN g128 curve at every size; Q5_K_M sits above it (5.47 equivalent at 5.64), although its weight error is
+  on the curve.
+- F4 missed: we predicted llama.cpp lower at Q6_K's and Q5_K_M's sizes (ours / llama.cpp 1.0-1.8); measured 0.53-0.77.
+  The wrong assumption: that group size matters more than allocation at 5-7 bits; the exact tier at idx8 size gains
+  more than the k-quants' smaller groups.
+- The first version of the Q8_0 reference in `check_llamacpp_weights.py` differed from llama.cpp on 0.73% of the
+  weights: it rounded with the fp16 scale; ggml quantizes with the fp32 scale and stores it as fp16. Fixed; 0 differ.

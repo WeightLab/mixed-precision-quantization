@@ -297,3 +297,12 @@ C), then lowered because k-quants use 16- or 32-weight sub-blocks where our RTN 
   both. Reason: at 5-7 bits the group size (RTN g128 against 16-32-weight sub-blocks) matters more than the
   allocation; the two are independent, and an allocation over k-quant tiers was not tested here.
 - F5. Q8_0 with its own q8_0 embedding differs from Q8_0 with our RTN 8 g128 embedding by less than 10% of KL.
+
+### Check of the session F predictions, 2026-10-23 (`results/desktop/session_f/analysis.json`, written up in `RESULTS.md` § Session F; predictions above unchanged)
+
+- F1 missed (Q5_K_M): Q8_0 0.00376 and Q6_K 0.01335 inside their ranges; Q5_K_M 0.0498, above 0.015-0.040.
+- F2 held: MILP arms 0.985, 0.993, 0.990 of the prediction; t16-7 0.00184 (0.0016-0.0024), t16-7-fill 0.00125
+  (0.0009-0.0016).
+- F3 held: ours / Q8_0 0.322 / 0.345 (fill) and 0.451 / 0.534 (t16-7) on C1p / C2.
+- F4 missed: ours / llama.cpp 0.689 / 0.768 at Q6_K and 0.533 / 0.536 at Q5_K_M, below the predicted 1.0-1.8.
+- F5 held: own embedding / RTN 8 embedding 0.992.
