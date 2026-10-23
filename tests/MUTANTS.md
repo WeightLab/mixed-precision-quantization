@@ -218,3 +218,19 @@ within 0.5%; L3 then fails (|0.02398 − 0.02475| = 7.6e-4 > 1.3e-4). The restor
 | A3 | `damped_cholesky`: damping 1e-12 instead of 1% of mean diag | test_weighted_fit_is_optimal | residual ≠ Σ dropped S² (compared under H + damp I) |
 | A4 | `captured_fraction` uses S instead of S² | test_captured_fraction_matches_residual | fraction 0.164 vs residual-based value |
 | A5 | `adapter_bits`: 8 bits per value | test_adapter_bits | 524288 ≠ 16·16·4096 |
+
+## Session S (scripts/session_s.py, tests/test_session_s.py), 2026-10-23
+
+Each mutant applied alone, the named test run, the source restored.
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-SS1 | `singles` reads the all-position KL (`METRIC = "mean_kl"`) | test_singles_use_positions_1_510 | costs differ |
+| M-SS2 | `shapes`: whole groups only (`c // 128`) | test_budget_is_uniform_size | 7 groups per 960-column row instead of 8 |
+| M-SS3 | `_plan`: exact tier passed as RTN 16 | test_plan_leaves_exact_out | exact matrices present in the plan |
+| M-SS4 | `make_plan`: allocation against 97% of the budget | test_plan_is_brute_force_optimum | objective above the brute-force optimum |
+| M-SS5 | `size_tables` ignores `exact_bits` (idx8 accounting) | test_idx8_accounting_uses_given_exact_size | exact tier sized at 16 bits per weight |
+
+A first version of the plan test asserted that the costliest matrix goes exact at the uniform-8 size; it failed on the
+correct code, because in the test's shapes making it exact costs more bits than the other three matrices can free.
+It was replaced by the brute-force comparison above.
