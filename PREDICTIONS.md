@@ -359,3 +359,27 @@ not with the harness numbers of sessions F and G.
   same pair (0.264, 0.485, 0.725, 0.446, 0.481 in the order of H2).
 - H5. Speed (llama-bench, pp512 and tg128): the k-only files within 15% of llama.cpp's file at the same size on both;
   the Q8_0-size k-exact file (56 BF16 matrices) has lower tg128 than Q8_0.
+
+## Session I predictions (written 2026-10-23 before the run; committed on their own; plan `results/desktop/session_i/i_plan.json`, script `scripts/session_i.py`)
+
+The smallest allocation over llama.cpp's tiers whose predicted probe KL is not above llama.cpp's file at three
+accuracy targets (harness KL: Q8_0 0.003756, Q6_K-imat 0.010869, Q5_K_M-imat 0.039576), tier costs as in session G.
+Files llama.cpp runs at their true size today (exact matrices as BF16). Planned linear bits per weight (estimated):
+Q8_0 target 7.3436 (5 exact, 61 Q8_0, 130 Q6_K), Q6_K-imat target 6.2607 (5 Q8_0, 129 Q6_K, 62 Q5_K; the k-bf16 and
+k-only solutions are the same list), Q5_K_M-imat target 5.2085 (k-bf16: 1 Q8_0, 16 Q6_K, 110 Q5_K, 69 Q4_K; k-only:
+1, 18, 108, 69; no exact matrix in either). The Q8_0 target's k-only solution is llama.cpp's Q8_0 itself and is not
+run. Written after session H's first KL line was seen (llama.cpp Q8_0 on C1p, 0.0025 in llama-perplexity's measure)
+and before any other session H result.
+
+- I1. Harness KL measured / predicted: Q8_0-target arm 0.55-0.90 (session G's k-exact arm at that size was 0.62);
+  the other three arms 0.75-1.10.
+- I2. Harness, both probe domains: the Q8_0-target and both Q5_K_M-imat-target arms have lower KL than llama.cpp's
+  file (ours / llama.cpp below 1); the Q6_K-imat-target arm is within ±10% of llama.cpp's mean KL (no claim of
+  lower).
+- I3. The same relations as I2 in llama.cpp's own measure (llama-perplexity KLD, as session H).
+- I4. Files: linear bits per weight as planned; file size against llama.cpp's file at the same accuracy (computed):
+  Q8_0 target 575.8 MB vs 639.4 MB (−10.0%), Q6_K-imat target 516.2 vs 532.8 MB (−3.1%), Q5_K_M-imat target 458.2 vs
+  482.1 MB (−4.9%).
+- I5. Speed (llama-bench tg128, 4 threads): the Q6_K-imat- and Q5_K_M-imat-target files at least 0.97 of the
+  generation speed of llama.cpp's file at the same target; the Q8_0-target file within ±10% of Q8_0 (fewer bytes,
+  but Q6_K and BF16 matrices cost more compute per weight than Q8_0 on this CPU). pp512 not predicted.
