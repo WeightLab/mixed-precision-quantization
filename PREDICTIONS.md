@@ -306,3 +306,24 @@ C), then lowered because k-quants use 16- or 32-weight sub-blocks where our RTN 
 - F3 held: ours / Q8_0 0.322 / 0.345 (fill) and 0.451 / 0.534 (t16-7) on C1p / C2.
 - F4 missed: ours / llama.cpp 0.689 / 0.768 at Q6_K and 0.533 / 0.536 at Q5_K_M, below the predicted 1.0-1.8.
 - F5 held: own embedding / RTN 8 embedding 0.992.
+
+## Session G predictions (written 2026-10-23 before the run; committed on their own; script `scripts/session_g.py`)
+
+llama.cpp b11727 with an imatrix (calibration set C1, 128 × 512 tokens; the probe sets are not in it), and our MILP
+over llama.cpp's own tiers (`g_plan.json`): exact (idx8 size), Q8_0, and Q6_K / Q5_K / Q4_K quantized with the
+imatrix, at session F's sizes. Tier costs are estimated (`scripts/session_g.py` docstring) and scaled by per-type
+factors fitted on session F's llama.cpp arms without imatrix (Q8_0 0.88, Q6_K 0.82, Q5_K 1.63; Q4_K assumed equal to
+Q5_K); `g_validation.json` records the pre-run checks, including the first estimate that failed. Mean probe KL.
+Plan predictions: Q8_0 size k-exact 0.00159; Q6_K size k-exact 0.00666, k-only 0.00776; Q5_K_M size k-exact 0.02277,
+k-only 0.02286.
+
+- G1. The imatrix lowers llama.cpp's KL: Q6_K-imat 0.0100-0.0125 (plain 0.01335), Q5_K_M-imat 0.028-0.042 (plain
+  0.0498). From the weighted-error drop (0.72 for Q6_K, 0.66 for Q5_K) with KL falling slower than the error, as
+  measured for RTN.
+- G2. Each g1 arm within 0.75-1.25 of its plan prediction.
+- G3. At the Q6_K and Q5_K_M sizes our k-exact arm is below llama.cpp with the imatrix on both probe domains (ours /
+  llama.cpp below 1).
+- G4. At the Q6_K and Q5_K_M sizes the k-quant arms are below session F's RTN g128 arms at the same size (0.00972 and
+  0.02660). At the Q8_0 size k-exact (0.00159 predicted) is not below session F's exact + RTN 7 arm (0.00125): this
+  tier set has no 7-bit tier.
+- G5. At the Q5_K_M size k-exact and k-only are within 5% of each other (the plan makes one matrix exact).
