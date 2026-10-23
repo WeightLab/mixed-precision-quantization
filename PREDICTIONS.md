@@ -470,3 +470,9 @@ new position split: `model.layers.27.mlp.up_proj` at 6 bits, `model.layers.2.mlp
   (Q6_K, held).
 - S0-4 held: pair_only / all-linears 0.949 (RTN 8) and 0.911 (Q8_0).
 - S0-5 held: 0.98 of the matrices at each of 4, 5 and 6 bits.
+
+### Check of the step 2 predictions, 2026-10-23 (`results/desktop/step2/corrected_costs.json`, field `check`; predictions above unchanged)
+
+- S2-1 held: corrected / direct 0.99999, 0.99998, 0.99881.
+- S2-2 held: direct all-position costs equal sessions A/B's to 1.2e-3 relative (largest difference 8.5e-7 absolute).
+- S2-3 held: 0.000318 / 0.003748 = 0.085.

@@ -732,3 +732,23 @@ single_on cost = increase over the BF16-linears arm (0.000104); pair = `model.la
 - **For the cost correction:** the position-0 term (single_on cost / 511) is under 5% of the all-position bg16 cost
   for 98% of the 196 matrices at 4, 5 and 6 bits; it is 27-92% for the pair, `layers.2.mlp.down_proj` and
   `layers.26.mlp.down_proj`. The step 2 correction changes these few matrices and leaves the rest almost as they were.
+
+## Step 2: single-matrix costs over positions 1-510 (Qwen3-0.6B-Base, 2026-10-23)
+
+Predictions `PREDICTIONS.md` § Step 2 (checked there); `scripts/step2_costs.py`; data `results/desktop/step2/`
+(`corrected_costs.json` from the `table` stage; `evals.jsonl`, `run.log`, `conditions.txt` of the `check` stage,
+desktop CPU, 31 minutes). The bg16 single costs of sessions A (4 bits) and B (5, 6 bits), measured over all 511
+positions on the RTX 3090, are corrected with step 0's position-0 costs: cost(1-510) = (511 × cost(all) −
+cost(position 0)) / 510.
+
+| matrix, bits | all positions (A/B, GPU) | all positions (direct, CPU) | 1-510 corrected | 1-510 direct | corrected / direct |
+|---|---|---|---|---|---|
+| layers.27.mlp.up_proj, 6 | 0.0037479 | 0.0037479 | 0.00031787 | 0.00031787 | 1.000 |
+| layers.2.mlp.down_proj, 5 | 0.0103094 | 0.0103095 | 0.0060645 | 0.0060646 | 1.000 |
+| layers.13.self_attn.o_proj, 4 | 0.00070691 | 0.00070776 | 0.00070824 | 0.00070909 | 0.999 |
+
+- **The correction is exact to 0.12%** on the three matrices checked (direct measurements with the harness's new
+  position split), and the CPU reproduces the GPU's all-position costs to 0.12%.
+- `layers.27.mlp.up_proj`'s 6-bit cost over positions 1-510 is 8.5% of its all-position cost: 91.5% of what sessions
+  B-G counted for it was position 0. Over the 196 matrices the correction moves the cost by more than 5% for 4 matrices
+  at each of 4, 5 and 6 bits (`corrected_costs.json`, `pos0_term_share`).
