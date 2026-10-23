@@ -528,3 +528,20 @@ Output `results/desktop/gpu_check/`. Harness KL over positions 1-510, mean of C1
 - GV-3 held: the same order.
 - GV-4 held in part: 15.3-102.8 s per evaluation (predicted 20-90 s: two single-matrix evaluations were faster, the two
   k-quant llama.cpp files slower); reference build 29-33 s; peak allocated 2.78 GB, no out-of-memory error.
+
+## Session S phase 1 predictions: SmolLM2-360M, uniform arms and single-matrix costs (written 2026-10-23 before the run; committed on their own; plan `research/SESSION_S_PLAN.md`)
+
+Harness KL, mean of C1p and C2; "cost" = increase over the bg16 base (linears BF16, embedding RTN 8). Qwen3-0.6B-Base
+values for comparison are measured (`position_split_summary.json`, `step2/corrected_costs.json`).
+
+- SS-1. Position 0 term (KL at position 0 / 511) is more than 30% of the all-position mean for uniform RTN 8, and less
+  than 30% for uniform RTN 4 (Qwen3: 71% at RTN 8, 17% at RTN 6).
+- SS-2. At RTN 8 and at RTN 6, the 3 matrices with the largest position-0 single cost hold at least 80% of the summed
+  position-0 single cost (Qwen3: 99.7% at 8-bit tiers for 2 matrices). The largest is a `down_proj` in layers 0-3 (the
+  super-weight location the literature reports for Llama models; on Qwen3 it was the last layer's MLP instead).
+- SS-3. The top 10% of matrices (22 of 224) hold 30-60% of the summed positions 1-510 single cost at each of RTN 4, 5,
+  6 (Qwen3: 42-45%).
+- SS-4. Additive prediction (base + summed single costs) / measured uniform KL over positions 1-510: 0.85-1.15 at RTN
+  5, 6 and 8; 0.65-1.0 at RTN 4 (interactions larger at low width).
+- SS-5. Uniform curve: KL(b − 1) / KL(b) over positions 1-510 between 2.5 and 5 for b = 5, 6, 7, 8 (Qwen3: 3.6-3.9).
+- SS-6. Single-matrix evaluations take 5-15 s each on the desktop GPU; phase 1 (902 evaluations) takes 1.5-4 h.
