@@ -144,6 +144,7 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-P2 | position-0 sensitivity: `concentration` top-k share sums k + 1 matrices | test_pos0_concentration ({1: 0.9, 2: 1.0}) |
 | M-P3 | position split analysis: `summary_path` returns `<out>.json` (the behaviour that overwrote the raw file) | test_position_split_summary_path |
 | M-P4 | step 2: `corrected` divides by 511 instead of 510 | test_step2_corrected_cost |
+| M-P5 | step 3: `pos1_records` takes the 6-bit corrected costs for every width | test_step3_reproduces_session_g_without_correction (g1/Q8_0/k-exact tiers differ) |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

@@ -8,6 +8,9 @@ Mutants (tests/MUTANTS.md, M-S1..M-S6):
 - M-S4: TestModel.load skips the copy when the key is unchanged even for mapped plans; test_testmodel_reloads fails.
 - M-S5: Weights keeps a view of the state dict instead of a copy (``.copy()`` removed); on CPU the original weights
   are overwritten by the first quantized load; test_testmodel_reloads fails.
+- M-S7: kl_eval's ``kl_seq_pos1`` includes position 0 (``kd[:, 1:]`` -> ``kd``); test_kl_eval_matches_mpq_eval fails.
+- M-S8: Recorder writes ``mean_kl_pos1`` from ``kl_seq`` (all positions); test_recorder_writes_position_metrics fails.
+- M-S9: mpq.eval ``kl_seq_half2`` starts at position 0; test_kl_eval_matches_mpq_eval fails.
 - M-S6: ``{"file": ...}`` plan entries ignored (branch disabled in ``Weights.resolve``); test_file_spec_loads_exact_tensor
   fails.
 """
@@ -65,6 +68,24 @@ def test_kl_eval_matches_mpq_eval():
     np.testing.assert_allclose(a["flip_seq"], b["flip_seq"])
     np.testing.assert_allclose(a["dce_seq"], b["dce_seq"], rtol=1e-5, atol=1e-7)
     assert a["kl_seq"].min() > 0
+    t = a["tokens"].astype(np.float64)
+    np.testing.assert_allclose(a["kl_seq_pos0"], t[:, 0], rtol=1e-6)
+    np.testing.assert_allclose(a["kl_seq_pos1"], t[:, 1:].mean(1), rtol=1e-6)
+    np.testing.assert_allclose(a["kl_seq_half2"], t[:, 17 // 2 :].mean(1), rtol=1e-6)
+    np.testing.assert_allclose((a["kl_seq_pos0"] + 15 * a["kl_seq_pos1"]) / 16, a["kl_seq"], rtol=1e-6)
+    for k in ("kl_seq_pos0", "kl_seq_pos1", "kl_seq_half2"):
+        np.testing.assert_allclose(a[k], b[k], rtol=1e-5, atol=1e-8)
+
+
+def test_recorder_writes_position_metrics(tmp_path):
+    ref, q = tiny_pair()
+    ids = np.random.default_rng(2).integers(0, 97, size=(3, 9)).astype(np.int32)
+    r = sa.kl_eval(ref, q, ids, batch=3, device=torch.device("cpu"))
+    rec = sa.Recorder(tmp_path).add("k", "s", {"D": "D[:3]x9"}, {"D": r}, {})["domains"]["D"]
+    assert rec["mean_kl_pos1"] == pytest.approx(float(r["kl_seq_pos1"].mean()))
+    assert rec["mean_kl_pos0"] == pytest.approx(float(r["kl_seq_pos0"].mean()))
+    assert rec["mean_kl_half2"] == pytest.approx(float(r["kl_seq_half2"].mean()))
+    assert rec["kl_seq_pos1"] == r["kl_seq_pos1"].tolist()
 
 
 def test_kl_eval_identity_is_zero():

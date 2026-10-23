@@ -60,8 +60,10 @@ def load_records(dirs) -> dict:
     return out
 
 
-def mean_probe(r) -> float:
-    return float(np.mean([r["domains"][d]["mean_kl"] for d in PROBE]))
+def mean_probe(r, metric: str = "mean_kl") -> float:
+    """Mean of the two probe domains; ``metric`` "mean_kl" (all positions, sessions A-H) or, in records written after
+    2026-10-23, "mean_kl_pos1" (positions 1-510), "mean_kl_pos0", "mean_kl_half2"."""
+    return float(np.mean([r["domains"][d][metric] for d in PROBE]))
 
 
 def singles(R: dict, lin, b: int) -> np.ndarray:

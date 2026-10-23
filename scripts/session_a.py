@@ -236,9 +236,14 @@ def plan_summary(plan: dict, W: Weights) -> dict:
 @torch.no_grad()
 def kl_eval(ref, q, ids: np.ndarray, batch: int, device, keep_tokens: bool = False) -> dict:
     """Same definitions as mpq.eval.token_metrics (KL(P_ref || Q) per scored position, first token not scored),
-    computed on ``device``. Returns per-sequence means (float64) and optionally per-token KL (float32)."""
+    computed on ``device``. Returns per-sequence means (float64) and optionally per-token KL (float32).
+
+    Besides the mean over all T - 1 positions (``kl_seq``), per sequence: position 0 alone (``kl_seq_pos0``, the
+    prediction after one token), positions 1 .. T-2 (``kl_seq_pos1``, the primary metric since 2026-10-23, RESULTS.md
+    § Session H) and positions T//2 .. T-2 (``kl_seq_half2``, the window llama-perplexity scores)."""
     n, T = ids.shape
     kl_seq = np.empty(n)
+    kl_pos0, kl_pos1, kl_half2 = np.empty(n), np.empty(n), np.empty(n)
     flip_seq = np.empty(n)
     dce_seq = np.empty(n)
     tok = np.empty((n, T - 1), np.float32) if keep_tokens else None
@@ -250,13 +255,25 @@ def kl_eval(ref, q, ids: np.ndarray, batch: int, device, keep_tokens: bool = Fal
         flip = lp.argmax(-1) != lq.argmax(-1)
         tg = x[:, 1:, None]
         dce = (lp.gather(-1, tg) - lq.gather(-1, tg))[..., 0]
-        kl_seq[s : s + len(x)] = kl.double().mean(1).cpu().numpy()
+        kd = kl.double()
+        kl_seq[s : s + len(x)] = kd.mean(1).cpu().numpy()
+        kl_pos0[s : s + len(x)] = kd[:, 0].cpu().numpy()
+        kl_pos1[s : s + len(x)] = kd[:, 1:].mean(1).cpu().numpy()
+        kl_half2[s : s + len(x)] = kd[:, T // 2 :].mean(1).cpu().numpy()
         flip_seq[s : s + len(x)] = flip.double().mean(1).cpu().numpy()
         dce_seq[s : s + len(x)] = dce.double().mean(1).cpu().numpy()
         if tok is not None:
             tok[s : s + len(x)] = kl.cpu().numpy()
-        del lp, lq, kl
-    return {"kl_seq": kl_seq, "flip_seq": flip_seq, "dce_seq": dce_seq, "tokens": tok}
+        del lp, lq, kl, kd
+    return {
+        "kl_seq": kl_seq,
+        "kl_seq_pos0": kl_pos0,
+        "kl_seq_pos1": kl_pos1,
+        "kl_seq_half2": kl_half2,
+        "flip_seq": flip_seq,
+        "dce_seq": dce_seq,
+        "tokens": tok,
+    }
 
 
 class Recorder:
@@ -288,6 +305,10 @@ class Recorder:
                 "flip_seq": r["flip_seq"].tolist(),
                 "dce_seq": r["dce_seq"].tolist(),
             }
+            for k in ("pos0", "pos1", "half2"):  # absent in records written before 2026-10-23
+                if f"kl_seq_{k}" in r:
+                    rec["domains"][dom][f"mean_kl_{k}"] = float(r[f"kl_seq_{k}"].mean())
+                    rec["domains"][dom][f"kl_seq_{k}"] = r[f"kl_seq_{k}"].tolist()
             if r["tokens"] is not None:
                 toks[dom] = r["tokens"]
         if toks:

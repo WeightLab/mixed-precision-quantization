@@ -351,3 +351,47 @@ def test_position_split_summary_path():
     import analyze_position_split as aps
 
     assert aps.summary_path("r/position_split.md") == Path("r/position_split_summary.json")
+
+
+def test_step2_corrected_cost():
+    import step2_costs as s2
+
+    rng = np.random.default_rng(0)
+    base, arm = rng.random((2, 4, 511))  # per-sequence, per-position KL of the base and of an arm
+    arm[:, 0] += 50.0  # position 0 dominates the arm, as for 27.up_proj
+    cost_all = arm.mean() - base.mean()
+    cost_pos0 = arm[:, 0].mean() - base[:, 0].mean()
+    assert s2.corrected(cost_all, cost_pos0) == pytest.approx(arm[:, 1:].mean() - base[:, 1:].mean(), rel=1e-12)
+
+
+def test_step3_reproduces_session_g_without_correction(tmp_path):
+    # With position-0 costs set to zero and the all-position values in place of positions 1-510, step 3's cost model
+    # and MILP are session G's: its plan must come out again (ground truth: the committed g_plan.json).
+    import json
+
+    import session_c as sc_
+    import step3 as s3
+
+    root = Path(__file__).resolve().parents[1]
+    res = root / "results"
+    need = [res / "rtx3090/session_a/evals.jsonl", res / "desktop/session_g/g_plan.json"]
+    if not all(p.exists() for p in need):
+        pytest.fail(f"missing committed inputs: {need}")
+    sizes = json.loads((res / "devbox/idx8_sizes/qwen3-0.6b-base.json").read_text())["matrices"]
+    lin = list(sizes)
+    prev = sc_.load_records([res / "rtx3090/session_a", res / "rtx3090/session_b", res / "desktop/session_c"])
+    f_dir = res / "desktop/session_f"
+    corr = {"linears": lin, "bits": {str(b): {"cost_pos1": sc_.singles(prev, lin, b).tolist()} for b in (4, 5, 6)}}
+    f_evals = sc_.load_records([f_dir])
+    summ = {arm: {"pos1_510": sc_.mean_probe(prev.get(k) or f_evals[k])} for k, arm in s3.SUMMARY_KEYS.items()}
+    R = s3.pos1_records(prev, f_evals, corr, summ, {k: sc_.mean_probe(prev[k]) for k, _ in s3.BASES})
+    man_f = json.loads((f_dir / "llamacpp.json").read_text())
+    err = json.loads((res / "desktop/session_g/kquant_errors.json").read_text())["matrices"]
+    cal = s3.sg.calibration(R, lin, err, {k: R[k] for k in s3.SUMMARY_KEYS if k.startswith("f0/")}, man_f)
+    budgets = {"Q8_0": 8.5, "Q6_K": 6.5625, "Q5_K_M": 5.641666666666667}
+    P = s3.make_plan(R, lin, [sizes[m]["n"] for m in lin], [sizes[m]["bits"] for m in lin], err, budgets, cal["factors"])
+    G = json.loads((res / "desktop/session_g/g_plan.json").read_text())["arms"]
+    for k, v in G.items():
+        mine = P["arms"]["s3/" + k.split("/", 1)[1]]
+        assert mine["tiers"] == v["tiers"], k
+        assert mine["predicted_pos1_kl"] == pytest.approx(v["predicted_probe_kl"], rel=2e-3)

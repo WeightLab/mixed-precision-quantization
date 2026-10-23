@@ -173,8 +173,15 @@ def _summarize(out: dict, n: int, T: int) -> dict:
     keys = ("kl", "flip", "ce_ref", "ce_q", "dce")
     for k in keys:
         out[f"{k}_seq"] = out[k].astype(np.float64).mean(axis=1)
+    kl = out["kl"].astype(np.float64)  # position splits, as scripts/session_a.py kl_eval (RESULTS.md § Session H)
+    out["kl_seq_pos0"] = kl[:, 0]
+    out["kl_seq_pos1"] = kl[:, 1:].mean(axis=1)
+    out["kl_seq_half2"] = kl[:, T // 2 :].mean(axis=1)
     out["summary"] = {
         "mean_kl": float(out["kl"].astype(np.float64).mean()),
+        "mean_kl_pos0": float(out["kl_seq_pos0"].mean()),
+        "mean_kl_pos1": float(out["kl_seq_pos1"].mean()),
+        "mean_kl_half2": float(out["kl_seq_half2"].mean()),
         "p99_kl": float(np.percentile(out["kl"], 99)),
         "flip_rate": float(out["flip"].mean()),
         "mean_dce": float(out["dce"].astype(np.float64).mean()),
