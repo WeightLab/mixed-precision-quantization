@@ -798,3 +798,37 @@ position split to 1e-15 relative).
 - S3-1, S3-2 (Q6_K size) and S3-3 missed: the assumption was that a cost model validated on session G's arms predicts
   arms the MILP chose with it. It does not: validation on arms chosen by another objective does not cover the
   optimizer's own choices (`research/REVIEW_2026-10-23.md` § 2, rule 3, applies to the estimate as well as to the sum).
+
+## GPU validation: the desktop GTX 1050 Ti against the desktop CPU (Qwen3-0.6B-Base, 2026-10-23)
+
+Predictions `PREDICTIONS.md` § GPU validation (checked there); harness commit 4343639 (`--ref-cache`: one model on the
+device, reference log-probs computed once per set and kept in host RAM, 9.94 GB for the probe sets; `--pos-chunk
+128`: head applied to 128 positions at a time; batch 1); torch 2.14.1+cu126 in a separate venv, driver 560.94. Data
+`results/desktop/gpu_check/` (`step3/`, `step2/`: `evals.jsonl`, `run.log`, `conditions.txt`); analysis
+`scripts/analyze_gpu_check.py` → `analysis.json`, `analysis.md`. The CPU values are the step 3 and step 2 runs (live
+reference, whole-sequence head, batch 4).
+
+| evaluation | KL 1-510, CPU | GPU / CPU | largest per-sequence relative difference | CPU s | GPU s |
+|---|---|---|---|---|---|
+| llama.cpp Q8_0 | 0.00103727 | 1.000053 | 3.5e-4 | 483 | 42 |
+| llama.cpp Q6_K-imat | 0.00661767 | 0.999994 | 6.5e-5 | 474 | 82 |
+| llama.cpp Q5_K_M-imat | 0.01590823 | 0.999984 | 5.9e-5 | 492 | 103 |
+| s3/Q8_0/k-exact | 0.00076781 | 0.999972 | 2.6e-4 | 477 | 63 |
+| s3/Q8_0/k-bf16 | 0.00084193 | 1.000021 | 2.4e-4 | 470 | 50 |
+| s3/Q6_K/k-exact | 0.00655473 | 0.999959 | 1.0e-4 | 480 | 56 |
+| s3/Q6_K/k-bf16 | 0.00652736 | 0.999966 | 1.0e-4 | 468 | 32 |
+| s3/Q6_K/k-only | 0.00650806 | 0.999961 | 1.1e-4 | 454 | 21 |
+| s3/Q5_K_M/k-exact | 0.01537616 | 0.999968 | 5.7e-5 | 472 | 48 |
+
+Single costs over positions 1-510 (arm − bg16 base), GPU / CPU: `layers.27.mlp.up_proj` at 6 bits 1.000297,
+`layers.2.mlp.down_proj` at 5 bits 0.999989, `layers.13.self_attn.o_proj` at 4 bits 0.999974; 15-19 s each on the GPU.
+
+- **The GPU reproduces the CPU to 5.3e-5 relative on the arm means and 3.0e-4 on single-matrix costs** (measured, 12
+  evaluations): the device, the cached reference, the chunked head and the batch size change the KL by far less than
+  the probe sampling (step 3's bootstrap intervals are ±2-7%).
+- **Time:** the 9 evaluations took 529 s including the reference build, against 4271 s on the CPU (8.1 times); single-matrix evaluations from a BF16
+  background 15-19 s (about 25 times). Arms that load llama.cpp files or many new matrices take 42-103 s; that the
+  extra time is host-side dequantization and copying is a hypothesis (not profiled).
+- Peak allocated GPU memory 2.78 GB (of 4 GB; Windows held 0.73-0.79 GB).
+- Consequence (estimated from these times): a single-matrix cost table for 196 matrices at 4 tiers (784 evaluations)
+  takes about 3.5-4 h on this GPU instead of about 100 h on the CPU.

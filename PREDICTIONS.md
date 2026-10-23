@@ -520,3 +520,11 @@ Output `results/desktop/gpu_check/`. Harness KL over positions 1-510, mean of C1
 - GV-4. Time per evaluation 20-90 s (CPU: 454-492 s), so 5-24 times faster; building the probe reference takes under
   3 minutes. Peak allocated GPU memory under 3.3 GB (the card has 4 GB; Windows used 0.77 GB on 2026-10-23); no
   out-of-memory error.
+
+### Check of the GPU validation predictions, 2026-10-23 (`results/desktop/gpu_check/analysis.json`; `RESULTS.md` § GPU validation; predictions above unchanged)
+
+- GV-1 held: GPU / CPU 0.999959-1.000053 for the 9 evaluations.
+- GV-2 held: 0.999974-1.000297.
+- GV-3 held: the same order.
+- GV-4 held in part: 15.3-102.8 s per evaluation (predicted 20-90 s: two single-matrix evaluations were faster, the two
+  k-quant llama.cpp files slower); reference build 29-33 s; peak allocated 2.78 GB, no out-of-memory error.

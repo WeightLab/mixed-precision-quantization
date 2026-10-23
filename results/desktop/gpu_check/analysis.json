@@ -1,0 +1,119 @@
+{
+ "step3": {
+  "s3ref/llama/Q8_0": {
+   "gpu": 0.0010373244900187934,
+   "cpu": 0.001037269041881925,
+   "gpu_over_cpu": 1.0000534558871705,
+   "max_abs_rel_diff_per_sequence": 0.0003521021741490493,
+   "gpu_seconds": 42.16,
+   "cpu_seconds": 482.83,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3ref/llama/Q6_K-imat": {
+   "gpu": 0.006617627853679598,
+   "cpu": 0.006617666451432752,
+   "gpu_over_cpu": 0.9999941674677265,
+   "max_abs_rel_diff_per_sequence": 6.491592060853257e-05,
+   "gpu_seconds": 82.13,
+   "cpu_seconds": 474.08,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3ref/llama/Q5_K_M-imat": {
+   "gpu": 0.01590796455791328,
+   "cpu": 0.015908226522178517,
+   "gpu_over_cpu": 0.9999835327800449,
+   "max_abs_rel_diff_per_sequence": 5.892918232730526e-05,
+   "gpu_seconds": 102.76,
+   "cpu_seconds": 492.02,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3/Q8_0/k-exact": {
+   "gpu": 0.0007677869720438921,
+   "cpu": 0.0007678087890140686,
+   "gpu_over_cpu": 0.9999715854122945,
+   "max_abs_rel_diff_per_sequence": 0.00025684500488742934,
+   "gpu_seconds": 62.82,
+   "cpu_seconds": 477.49,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3/Q8_0/k-bf16": {
+   "gpu": 0.0008419475260956057,
+   "cpu": 0.0008419296736858732,
+   "gpu_over_cpu": 1.0000212041578893,
+   "max_abs_rel_diff_per_sequence": 0.00023827954536659313,
+   "gpu_seconds": 49.71,
+   "cpu_seconds": 470.48,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3/Q6_K/k-exact": {
+   "gpu": 0.006554462054964783,
+   "cpu": 0.006554730011192782,
+   "gpu_over_cpu": 0.9999591201731358,
+   "max_abs_rel_diff_per_sequence": 0.00010473888372786178,
+   "gpu_seconds": 55.54,
+   "cpu_seconds": 480.34,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3/Q6_K/k-bf16": {
+   "gpu": 0.006527142091664597,
+   "cpu": 0.006527363360423586,
+   "gpu_over_cpu": 0.9999661013571987,
+   "max_abs_rel_diff_per_sequence": 0.00010429502090314458,
+   "gpu_seconds": 31.74,
+   "cpu_seconds": 467.91,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3/Q6_K/k-only": {
+   "gpu": 0.006507811130330629,
+   "cpu": 0.00650806326658724,
+   "gpu_over_cpu": 0.9999612578663908,
+   "max_abs_rel_diff_per_sequence": 0.00010577618185747539,
+   "gpu_seconds": 20.92,
+   "cpu_seconds": 454.09,
+   "cuda_max_allocated_gb": 2.784310784
+  },
+  "s3/Q5_K_M/k-exact": {
+   "gpu": 0.015375672914747915,
+   "cpu": 0.01537615918642618,
+   "gpu_over_cpu": 0.9999683749581173,
+   "max_abs_rel_diff_per_sequence": 5.708164630680024e-05,
+   "gpu_seconds": 48.49,
+   "cpu_seconds": 471.64,
+   "cuda_max_allocated_gb": 2.784310784
+  }
+ },
+ "step2_costs": {
+  "s2check/bg16/model.layers.27.mlp.up_proj/6": {
+   "gpu": 0.0003179660059944383,
+   "cpu": 0.0003178716913089469,
+   "gpu_over_cpu": 1.0002967067784583,
+   "gpu_seconds": 15.54
+  },
+  "s2check/bg16/model.layers.2.mlp.down_proj/5": {
+   "gpu": 0.006064579456239858,
+   "cpu": 0.006064644629582311,
+   "gpu_over_cpu": 0.999989253559535,
+   "gpu_seconds": 15.29
+  },
+  "s2check/bg16/model.layers.13.self_attn.o_proj/4": {
+   "gpu": 0.0007090673171361762,
+   "cpu": 0.0007090859161207574,
+   "gpu_over_cpu": 0.9999737704780784,
+   "gpu_seconds": 18.81
+  }
+ },
+ "checks": {
+  "GV-1": true,
+  "GV-2": true,
+  "GV-3": true,
+  "GV-4": {
+   "seconds_min_max": [
+    15.29,
+    102.76
+   ],
+   "time_held": false,
+   "max_allocated_gb": 2.784310784,
+   "memory_held": true
+  }
+ }
+}
