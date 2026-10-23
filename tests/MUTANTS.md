@@ -234,3 +234,15 @@ Each mutant applied alone, the named test run, the source restored.
 A first version of the plan test asserted that the costliest matrix goes exact at the uniform-8 size; it failed on the
 correct code, because in the test's shapes making it exact costs more bits than the other three matrices can free.
 It was replaced by the brute-force comparison above.
+
+## Session K (scripts/session_k.py, tests/test_session_k.py), 2026-10-23
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-K1 | `costs` does not subtract the bg16 base | test_costs_and_prediction | costs off by the base |
+| M-K2 | `size_bits`: idx8 exact tier at 16 bits | test_size_bits | exact column 16 × n |
+| M-K3 | `make_plan`: k-bf16 exact tier at its idx8 size | test_plan_is_brute_force_optimum | k-bf16 makes `c` exact |
+| M-K4 | `predict`: exact tier given the Q8_0 cost | test_costs_and_prediction | prediction off by c's Q8_0 cost |
+
+M-K3 first survived: with the first synthetic costs both accountings gave the same allocations. The test data now
+make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 16 bits, and the test asserts that.

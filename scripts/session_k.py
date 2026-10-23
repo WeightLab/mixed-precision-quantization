@@ -1,0 +1,230 @@
+"""Session K (plan research/SESSION_K_PLAN.md; predictions in PREDICTIONS.md § Session K): step 3 redone with measured
+k-quant costs instead of session G's estimates (RESULTS.md § Step 3: the Q6_K-size arms came out 1.33 times their
+estimated prediction; § Session S: with measured costs the additive model predicted allocations to 0.97-1.04).
+Qwen3-0.6B-Base on the desktop GPU (``--ref-cache --pos-chunk``, RESULTS.md § GPU validation); probe sets; every cost
+and comparison over positions 1-510 (``mean_kl_pos1``). k-quant tiers are llama.cpp's dequantized tensors of session G
+(``--arms-dir``: Q8_0, and Q6_K, Q5_K_S, Q4_K_S "pure" files with the imatrix), as in step 3.
+
+  measure  bg16 base, the four pure tier arms (all linears at one tier), llama.cpp's reference files at the three
+           sizes, and the bg16 single-matrix cost of every linear at every tier (one linear at the tier, the rest BF16).
+  plan     (no model) MILP over the measured costs at the sizes of Q8_0, Q6_K and Q5_K_M with the tier sets of step 3
+           (k-exact: exact matrices at their idx8 size; k-bf16: at 16 bits; k-only: no exact tier); the same cost model
+           applied to the arms of session G and step 3, whose KL is measured; and step 3's estimated costs per matrix
+           (``--step3-inputs``) for comparison. Writes ``k_plan.json``.
+  eval     evaluate the planned arms.
+
+    python scripts/session_k.py --stages measure --out results/desktop/session_k --arms-dir work/llamacpp_f \
+        --machine desktop --device cuda --ref-cache --pos-chunk 128 --batch 1 --workers 1
+    python scripts/session_k.py --stages plan --out results/desktop/session_k --step3-inputs (see main)
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import session_a as sa
+import session_b as sb
+import session_g as sg
+import step3
+
+from mpq import alloc
+
+PROBE = ("C1p", "C2")
+METRIC = "mean_kl_pos1"
+EXACT = sg.EXACT
+TIERS = tuple(sg.TIERS)  # 80, 60, 50, 40
+BASE = "k/bg16"
+SETS = {
+    "k-exact": (EXACT, *TIERS),
+    "k-bf16": (EXACT, *TIERS),
+    "k-only": TIERS,
+}
+
+
+def mean_probe(r, metric: str = METRIC) -> float:
+    return float(np.mean([r["domains"][d][metric] for d in PROBE]))
+
+
+def single_key(m: str, t: int) -> str:
+    return f"{BASE}/{m}/{t}"
+
+
+def pure_key(t: int) -> str:
+    return f"k/pure/{t}"
+
+
+def ref_key(size: str) -> str:
+    return f"k/ref/{step3.REFS[size]}"
+
+
+def costs(R: dict, lin, t: int) -> np.ndarray:
+    """Measured increase over the bg16 base when one matrix is at tier t and the rest BF16; 0 for the exact tier."""
+    if t == EXACT:
+        return np.zeros(len(lin))
+    z = mean_probe(R[BASE])
+    return np.array([mean_probe(R[single_key(m, t)]) - z for m in lin])
+
+
+def size_bits(n, idx8, tiers, exact: str) -> np.ndarray:
+    """Bits per matrix and tier: k-quants at their llama.cpp bits per weight, exact at idx8 size or 16 bits."""
+    n = np.asarray(n, np.float64)
+    cols = []
+    for t in tiers:
+        if t == EXACT:
+            cols.append(np.asarray(idx8, np.float64) if exact == "idx8" else 16.0 * n)
+        else:
+            cols.append(n * sg.TIERS[t][1])
+    return np.stack(cols, 1)
+
+
+def predict(R: dict, lin, tiers_per_matrix) -> float:
+    """Additive prediction: bg16 base + the measured cost of each matrix at its tier."""
+    C = {t: costs(R, lin, t) for t in (EXACT, *TIERS)}
+    return mean_probe(R[BASE]) + float(sum(C[int(t)][i] for i, t in enumerate(tiers_per_matrix)))
+
+
+def make_plan(R: dict, lin, n, idx8, budgets: dict) -> dict:
+    n = np.asarray(n, np.float64)
+    base = mean_probe(R[BASE])
+    out = {"metric": "positions 1-510", "base_pos1": base, "arms": {}}
+    for s in sg.SIZES:
+        for name, tiers in SETS.items():
+            if name == "k-only" and s == "Q8_0":
+                continue  # only Q8_0 fits
+            S = np.stack([costs(R, lin, t) for t in tiers], 1)
+            C = size_bits(n, idx8, tiers, "idx8" if name == "k-exact" else "bf16")
+            a = alloc.allocate(S, C, budgets[s] * n.sum(), tiers)
+            bits = a.bits.tolist()
+            same = next((k for k, v in out["arms"].items() if k.startswith(f"k/{s}/") and v["tiers"] == bits), None)
+            out["arms"][f"k/{s}/{name}"] = {
+                "tiers": bits,
+                "counts": {str(t): bits.count(t) for t in tiers},
+                "bpw": a.size_bits / n.sum(),
+                "predicted_pos1": base + a.objective,
+                "same_as": same,
+            }
+    return out
+
+
+def stage_measure(S):
+    lin = S.W.linears
+    emb = {sa.EMB: {"bits": 8, "group": 128}}
+    S.evaluate(BASE, "measure", emb, "probe")
+    for t in TIERS:
+        S.evaluate(pure_key(t), "measure", sg._plan_dict(lin, [t] * len(lin), S.arms_dir), "probe")
+    for s, d in step3.REF_DIRS.items():
+        S.evaluate(ref_key(s), "measure", sb.file_plan(lin, S.arms_dir / d, d, None), "probe")
+    for t in TIERS:
+        a = sg.TIERS[t][0]
+        for m in lin:
+            S.evaluate(single_key(m, t), "measure", emb | {m: {"file": str(S.arms_dir / a / f"{m}.npy"), "label": a}})
+
+
+def stage_eval(S):
+    P = json.loads((S.out / "k_plan.json").read_text())
+    for k, v in P["arms"].items():
+        if v["same_as"]:
+            continue
+        ex = {"bpw": v["bpw"], "predicted_pos1": v["predicted_pos1"]}
+        S.evaluate(k, "eval", sg._plan_dict(S.W.linears, v["tiers"], S.arms_dir), "probe", extra=ex)
+
+
+def load_records(d: Path) -> dict:
+    R = {}
+    for line in (d / "evals.jsonl").read_text().splitlines():
+        if line.strip():
+            r = json.loads(line)
+            R[r["key"]] = r
+    return R
+
+
+def step3_estimates(a, lin) -> dict:
+    """Step 3's estimated cost per matrix and tier (positions 1-510), rebuilt from step 3's inputs."""
+    prev = sa_load(a.prev)
+    f_evals = sa_load([a.f_dir])
+    corr = json.loads(Path(a.corrected).read_text())
+    summary = json.loads(Path(a.summary).read_text())
+    e0 = json.loads(Path(a.pos0).read_text())["emb_only"]["probe32"]
+    err = json.loads(Path(a.errors).read_text())["matrices"]
+    factors = json.loads(Path(a.step3_plan).read_text())["factors"]
+    R = step3.pos1_records(prev, f_evals, corr, summary, step3.base_pos1(prev, e0))
+    S = step3.tier_costs(R, lin, err, factors)
+    return {"base_pos1": step3.sc.mean_probe(R["s2/bg16"]), "costs": {str(t): S[t].tolist() for t in TIERS}}
+
+
+def sa_load(dirs) -> dict:
+    return step3.sc.load_records(dirs)
+
+
+def main():
+    ap = sa.build_parser(__doc__)
+    ap.add_argument("--stages", default="measure")
+    ap.add_argument("--arms-dir")
+    ap.add_argument("--idx8-sizes", default="results/devbox/idx8_sizes/qwen3-0.6b-base.json")
+    ap.add_argument("--f-dir", default="results/desktop/session_f")
+    ap.add_argument("--g-plan", default="results/desktop/session_g/g_plan.json")
+    ap.add_argument("--step3-plan", default="results/desktop/step3/s3_plan.json")
+    ap.add_argument("--summary", default="results/desktop/session_h/position_split_summary.json")
+    ap.add_argument(
+        "--prev",
+        nargs="+",
+        default=["results/rtx3090/session_a", "results/rtx3090/session_b", "results/desktop/session_c"],
+    )
+    ap.add_argument("--corrected", default="results/desktop/step2/corrected_costs.json")
+    ap.add_argument("--pos0", default="results/desktop/step0/pos0_tiers.json")
+    ap.add_argument("--errors", default="results/desktop/session_g/kquant_errors.json")
+    args = ap.parse_args()
+    out = Path(args.out)
+    if args.stages == "plan":
+        R = load_records(out)
+        sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
+        lin = list(sizes)
+        n = [sizes[m]["n"] for m in lin]
+        fplan = json.loads((Path(args.f_dir) / "f_plan.json").read_text())
+        budgets = {t: fplan["llama"][t]["linear_bpw"] for t in sg.SIZES}
+        P = make_plan(R, lin, n, [sizes[m]["bits"] for m in lin], budgets)
+        summary = json.loads(Path(args.summary).read_text())
+        step3_dir = Path(args.step3_plan).parent
+        s3m = load_records(step3_dir)
+        P["validation"] = {}
+        for k, v in json.loads(Path(args.g_plan).read_text())["arms"].items():
+            p = predict(R, lin, v["tiers"])
+            P["validation"][k] = {"predicted": p, "measured": summary[k]["pos1_510"]}
+        for k, v in json.loads(Path(args.step3_plan).read_text())["arms"].items():
+            if v["same_as"]:
+                continue
+            P["validation"][k] = {"predicted": predict(R, lin, v["tiers"]), "measured": mean_probe(s3m[k])}
+        for v in P["validation"].values():
+            v["measured_over_predicted"] = v["measured"] / v["predicted"]
+        P["pure"] = {
+            str(t): {"measured": mean_probe(R[pure_key(t)]), "predicted": predict(R, lin, [t] * len(lin))}
+            for t in TIERS
+        }
+        P["step3_estimates"] = step3_estimates(args, lin)
+        (out / "k_plan.json").write_text(json.dumps(P, indent=1) + "\n")
+        for k, v in P["pure"].items():
+            print(f"pure {k}: measured {v['measured']:.6f} predicted {v['predicted']:.6f}")
+        for k, v in P["validation"].items():
+            print(f"validate {k:22s} measured / predicted {v['measured_over_predicted']:.3f}")
+        for k, v in P["arms"].items():
+            print(
+                f"{k:20s} bpw {v['bpw']:.4f} {v['counts']} predicted {v['predicted_pos1']:.6f} same_as {v['same_as']}"
+            )
+        return
+    orig_init = sa.Session.__init__
+
+    def init(self, a):
+        orig_init(self, a)
+        self.arms_dir = Path(a.arms_dir)
+
+    sa.Session.__init__ = init
+    sa.run(args, {"measure": stage_measure, "eval": stage_eval}, "SESSION K DONE")
+
+
+if __name__ == "__main__":
+    main()
