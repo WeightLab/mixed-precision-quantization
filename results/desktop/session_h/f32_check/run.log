@@ -1,0 +1,19 @@
+[12:10:53] base C1p done
+[12:11:54] base C2 done
+[12:13:11] Q8_0 C1p Mean    KLD:   0.000917 ±   0.000015
+[12:14:09] Q8_0 C2 Mean    KLD:   0.000973 ±   0.000019
+[12:15:31] Q6_K-imat C1p Mean    KLD:   0.005558 ±   0.000099
+[12:16:32] Q6_K-imat C2 Mean    KLD:   0.006931 ±   0.000157
+[12:17:26] f32 check Q5_K_M-imat exit 0
+[12:18:37] Q5_K_M-imat C1p Mean    KLD:   0.013273 ±   0.000259
+[12:19:36] Q5_K_M-imat C2 Mean    KLD:   0.017274 ±   0.000480
+[12:21:00] g1_Q8_0_k-exact C1p Mean    KLD:   0.000965 ±   0.000015
+[12:22:03] g1_Q8_0_k-exact C2 Mean    KLD:   0.000949 ±   0.000020
+[12:23:14] g1_Q6_K_k-exact C1p Mean    KLD:   0.004432 ±   0.000088
+[12:24:17] g1_Q6_K_k-exact C2 Mean    KLD:   0.005620 ±   0.000131
+[12:25:24] g1_Q6_K_k-only C1p Mean    KLD:   0.004195 ±   0.000078
+[12:26:24] g1_Q6_K_k-only C2 Mean    KLD:   0.005325 ±   0.000125
+[12:27:48] g1_Q5_K_M_k-exact C1p Mean    KLD:   0.013555 ±   0.000287
+[12:28:49] g1_Q5_K_M_k-exact C2 Mean    KLD:   0.017519 ±   0.000568
+[12:30:11] g1_Q5_K_M_k-only C1p Mean    KLD:   0.013503 ±   0.000299
+[12:31:13] g1_Q5_K_M_k-only C2 Mean    KLD:   0.017568 ±   0.000616

@@ -1,0 +1,63 @@
+[10:45:47 +      5s] === stage h0
+[10:46:16 +     34s] g1/Q8_0/k-exact {'file_bytes': 706547712, 'linear_bpw_exact_bf16': 9.71889880952381, 'types_as_planned': True}
+[10:46:34 +     53s] g1/Q6_K/k-exact {'file_bytes': 540962816, 'linear_bpw_exact_bf16': 6.711011904761905, 'types_as_planned': True}
+[10:46:53 +     71s] g1/Q6_K/k-only {'file_bytes': 532779008, 'linear_bpw_exact_bf16': 6.562351190476191, 'types_as_planned': True}
+[10:47:21 +    100s] g1/Q5_K_M/k-exact {'file_bytes': 484134912, 'linear_bpw_exact_bf16': 5.678720238095238, 'types_as_planned': True}
+[10:47:50 +    129s] g1/Q5_K_M/k-only {'file_bytes': 482095104, 'linear_bpw_exact_bf16': 5.641666666666667, 'types_as_planned': True}
+[10:47:50 +    129s] === stage h1
+[10:48:39 +    178s] g1/Q8_0/k-exact h1 196 / 196 linears equal
+[10:49:13 +    212s] g1/Q6_K/k-exact h1 196 / 196 linears equal
+[10:49:32 +    230s] g1/Q6_K/k-only h1 196 / 196 linears equal
+[10:50:07 +    266s] g1/Q5_K_M/k-exact h1 196 / 196 linears equal
+[10:50:25 +    284s] g1/Q5_K_M/k-only h1 196 / 196 linears equal
+[10:50:25 +    284s] === stage h2
+[11:04:22 +   1120s] h2 base C1p {'tokens': 65536, 'n_orig': 65536, 'n_llama': 65536, 'prefix_match': 65536}
+[11:21:59 +      6s] === stage h0
+[11:22:11 +     18s] g1/Q8_0/k-exact {'file_bytes': 706547712, 'linear_bpw_exact_bf16': 9.71889880952381, 'types_as_planned': True}
+[11:22:21 +     27s] g1/Q6_K/k-exact {'file_bytes': 540962816, 'linear_bpw_exact_bf16': 6.711011904761905, 'types_as_planned': True}
+[11:22:31 +     38s] g1/Q6_K/k-only {'file_bytes': 532779008, 'linear_bpw_exact_bf16': 6.562351190476191, 'types_as_planned': True}
+[11:22:43 +     50s] g1/Q5_K_M/k-exact {'file_bytes': 484134912, 'linear_bpw_exact_bf16': 5.678720238095238, 'types_as_planned': True}
+[11:22:53 +     59s] g1/Q5_K_M/k-only {'file_bytes': 482095104, 'linear_bpw_exact_bf16': 5.641666666666667, 'types_as_planned': True}
+[11:22:53 +     59s] === stage h1
+[11:23:43 +    109s] g1/Q8_0/k-exact h1 196 / 196 linears equal
+[11:24:18 +    145s] g1/Q6_K/k-exact h1 196 / 196 linears equal
+[11:24:37 +    164s] g1/Q6_K/k-only h1 196 / 196 linears equal
+[11:25:15 +    201s] g1/Q5_K_M/k-exact h1 196 / 196 linears equal
+[11:25:35 +    221s] g1/Q5_K_M/k-only h1 196 / 196 linears equal
+[11:25:35 +    221s] === stage h2
+[11:27:39 +    345s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[11:29:21 +    447s] h2 llama/Q8_0 C1p {'mean_kld': [0.0025, 4e-05], 'median_kld': 0.002066, 'same_top_p': [97.255, 0.256], 'ppl_q': [20.778539, 0.986017], 'ppl_base': [20.69845, 0.980816], 'seconds': 102.23349690437317}
+[11:30:39 +    525s] h2 llama/Q6_K C1p {'mean_kld': [0.015819, 0.00027], 'median_kld': 0.012517, 'same_top_p': [93.064, 0.398], 'ppl_q': [20.982846, 0.992948], 'ppl_base': [20.69845, 0.980816], 'seconds': 77.99903273582458}
+[11:31:58 +    605s] h2 llama/Q5_K_M C1p {'mean_kld': [0.030425, 0.000558], 'median_kld': 0.023555, 'same_top_p': [89.828, 0.473], 'ppl_q': [21.38807, 1.015765], 'ppl_base': [20.69845, 0.980816], 'seconds': 79.33929657936096}
+[11:33:20 +    686s] h2 llama/Q6_K-imat C1p {'mean_kld': [0.012692, 0.000245], 'median_kld': 0.009866, 'same_top_p': [94.216, 0.366], 'ppl_q': [20.960756, 0.993431], 'ppl_base': [20.69845, 0.980816], 'seconds': 81.26344084739685}
+[11:34:39 +    765s] h2 llama/Q5_K_M-imat C1p {'mean_kld': [0.020249, 0.000371], 'median_kld': 0.015142, 'same_top_p': [92.279, 0.418], 'ppl_q': [21.237573, 1.008488], 'ppl_base': [20.69845, 0.980816], 'seconds': 78.9780580997467}
+[11:36:09 +    856s] h2 g1/Q8_0/k-exact C1p {'mean_kld': [0.002413, 4.3e-05], 'median_kld': 0.001869, 'same_top_p': [96.936, 0.27], 'ppl_q': [20.749389, 0.983629], 'ppl_base': [20.69845, 0.980816], 'seconds': 90.46509575843811}
+[11:37:25 +    932s] h2 g1/Q6_K/k-exact C1p {'mean_kld': [0.009705, 0.000188], 'median_kld': 0.007042, 'same_top_p': [95.049, 0.34], 'ppl_q': [20.951878, 0.994995], 'ppl_base': [20.69845, 0.980816], 'seconds': 76.17085218429565}
+[11:38:39 +   1006s] h2 g1/Q6_K/k-only C1p {'mean_kld': [0.009572, 0.000187], 'median_kld': 0.00708, 'same_top_p': [94.559, 0.355], 'ppl_q': [20.93431, 0.99569], 'ppl_base': [20.69845, 0.980816], 'seconds': 73.82864117622375}
+[11:39:53 +   1079s] h2 g1/Q5_K_M/k-exact C1p {'mean_kld': [0.019242, 0.000351], 'median_kld': 0.01378, 'same_top_p': [92.574, 0.411], 'ppl_q': [21.272792, 1.014671], 'ppl_base': [20.69845, 0.980816], 'seconds': 73.65326118469238}
+[11:41:08 +   1155s] h2 g1/Q5_K_M/k-only C1p {'mean_kld': [0.019535, 0.000364], 'median_kld': 0.013948, 'same_top_p': [92.279, 0.418], 'ppl_q': [21.264772, 1.01445], 'ppl_base': [20.69845, 0.980816], 'seconds': 75.80963182449341}
+[11:42:55 +   1262s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[11:44:32 +   1358s] h2 llama/Q8_0 C2 {'mean_kld': [0.002626, 5.4e-05], 'median_kld': 0.001924, 'same_top_p': [96.422, 0.291], 'ppl_q': [14.422771, 0.644768], 'ppl_base': [14.365591, 0.639016], 'seconds': 96.29256105422974}
+[11:45:49 +   1436s] h2 llama/Q6_K C2 {'mean_kld': [0.015925, 0.000334], 'median_kld': 0.011475, 'same_top_p': [91.863, 0.428], 'ppl_q': [14.627005, 0.656065], 'ppl_base': [14.365591, 0.639016], 'seconds': 77.52003908157349}
+[11:47:06 +   1512s] h2 llama/Q5_K_M C2 {'mean_kld': [0.033109, 0.000768], 'median_kld': 0.021778, 'same_top_p': [89.51, 0.48], 'ppl_q': [14.907121, 0.666935], 'ppl_base': [14.365591, 0.639016], 'seconds': 76.73114895820618}
+[11:48:20 +   1586s] h2 llama/Q6_K-imat C2 {'mean_kld': [0.01377, 0.000335], 'median_kld': 0.009716, 'same_top_p': [92.966, 0.4], 'ppl_q': [14.610136, 0.654387], 'ppl_base': [14.365591, 0.639016], 'seconds': 73.7985098361969}
+[11:49:36 +   1663s] h2 llama/Q5_K_M-imat C2 {'mean_kld': [0.02444, 0.000675], 'median_kld': 0.015824, 'same_top_p': [91.029, 0.447], 'ppl_q': [14.62809, 0.65576], 'ppl_base': [14.365591, 0.639016], 'seconds': 76.29333019256592}
+[11:51:09 +   1756s] h2 g1/Q8_0/k-exact C2 {'mean_kld': [0.002147, 4.3e-05], 'median_kld': 0.0015, 'same_top_p': [97.132, 0.261], 'ppl_q': [14.417122, 0.644509], 'ppl_base': [14.365591, 0.639016], 'seconds': 93.39209389686584}
+[11:52:24 +   1831s] h2 g1/Q6_K/k-exact C2 {'mean_kld': [0.011417, 0.000301], 'median_kld': 0.007232, 'same_top_p': [93.995, 0.372], 'ppl_q': [14.496804, 0.647471], 'ppl_base': [14.365591, 0.639016], 'seconds': 74.72641444206238}
+[11:53:41 +   1908s] h2 g1/Q6_K/k-only C2 {'mean_kld': [0.010938, 0.000238], 'median_kld': 0.007364, 'same_top_p': [93.897, 0.375], 'ppl_q': [14.512404, 0.649224], 'ppl_base': [14.365591, 0.639016], 'seconds': 77.19051933288574}
+[11:54:56 +   1982s] h2 g1/Q5_K_M/k-exact C2 {'mean_kld': [0.024761, 0.000883], 'median_kld': 0.014851, 'same_top_p': [90.735, 0.454], 'ppl_q': [14.720457, 0.661185], 'ppl_base': [14.365591, 0.639016], 'seconds': 74.39146900177002}
+[11:56:11 +   2058s] h2 g1/Q5_K_M/k-only C2 {'mean_kld': [0.024801, 0.000836], 'median_kld': 0.014654, 'same_top_p': [90.907, 0.45], 'ppl_q': [14.708935, 0.660049], 'ppl_base': [14.365591, 0.639016], 'seconds': 75.46174192428589}
+[11:56:11 +   2058s] === stage h3
+[11:56:53 +   2099s] h3 bf16 [(512, 0, 88.97), (0, 128, 21.32)]
+[11:57:25 +   2132s] h3 llama/Q8_0 [(512, 0, 92.38), (0, 128, 39.12)]
+[11:57:50 +   2157s] h3 llama/Q6_K [(512, 0, 131.27), (0, 128, 42.39)]
+[11:58:16 +   2183s] h3 llama/Q5_K_M [(512, 0, 143.31), (0, 128, 37.15)]
+[11:58:40 +   2206s] h3 llama/Q6_K-imat [(512, 0, 143.76), (0, 128, 41.16)]
+[11:59:06 +   2233s] h3 llama/Q5_K_M-imat [(512, 0, 128.57), (0, 128, 39.26)]
+[11:59:39 +   2265s] h3 g1/Q8_0/k-exact [(512, 0, 101.11), (0, 128, 34.25)]
+[12:00:05 +   2291s] h3 g1/Q6_K/k-exact [(512, 0, 147.0), (0, 128, 35.17)]
+[12:00:31 +   2317s] h3 g1/Q6_K/k-only [(512, 0, 149.45), (0, 128, 33.42)]
+[12:00:55 +   2342s] h3 g1/Q5_K_M/k-exact [(512, 0, 147.99), (0, 128, 39.0)]
+[12:01:21 +   2368s] h3 g1/Q5_K_M/k-only [(512, 0, 116.59), (0, 128, 44.42)]
+[12:01:21 +   2368s] SESSION H DONE
+exit 0

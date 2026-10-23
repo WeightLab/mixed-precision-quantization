@@ -383,3 +383,24 @@ and before any other session H result.
 - I5. Speed (llama-bench tg128, 4 threads): the Q6_K-imat- and Q5_K_M-imat-target files at least 0.97 of the
   generation speed of llama.cpp's file at the same target; the Q8_0-target file within ±10% of Q8_0 (fewer bytes,
   but Q6_K and BF16 matrices cost more compute per weight than Q8_0 on this CPU). pp512 not predicted.
+
+### Check of the session H predictions, 2026-10-23 (`results/desktop/session_h/`, written up in `RESULTS.md` § Session H; predictions above unchanged)
+
+The "stage I" of H2 is stage J in `research/STEP3_RUNTIME.md` since 2026-10-23 (renamed when session I was added).
+
+- H1 held: all five files have the planned type on 196 / 196 linears, and 196 / 196 dequantized linears equal the
+  tensors session G evaluated (`h0_files.json`, `h1_ground_truth.json`).
+- H2 held: linear bits per weight 9.7189, 6.7110, 6.5624, 5.6787, 5.6417 as computed.
+- H3 missed (Q5_K_M size, C2): ours / llama.cpp KLD 0.965 / 0.818 (Q8_0 size, C1p / C2), 0.765 / 0.829 and 0.754 /
+  0.794 (Q6_K size), 0.950 / 1.013 and 0.965 / 1.015 (Q5_K_M size): above 1 on C2 at the Q5_K_M size.
+- H4 missed for four of five arms: ratio of means 0.890, 0.798, 0.775, 0.985, 0.992 against the harness's 0.264,
+  0.485, 0.725, 0.446, 0.481 (only Q6_K-size k-only inside 0.75-1.33 of it). Cause located: the harness averages all
+  511 positions and position 0 dominates it for llama.cpp's files (`RESULTS.md` § Session H).
+- H5 missed (Q6_K-size k-only tg128 0.81 of Q6_K-imat; Q5_K_M-size k-only pp512 0.91, tg128 1.13 inside; Q8_0-size
+  k-exact tg128 0.88 of Q8_0, lower as predicted). The llama-bench runs have standard deviations up to 25% of the mean
+  (`h3_bench.json`): the speed comparisons are not resolved by this protocol.
+
+### Session I status, 2026-10-23
+
+Not run. Its plan targets the all-position harness KL, which session H found to be dominated by position 0 for
+llama.cpp's files; the plan and the predictions above stay as committed, unchecked.

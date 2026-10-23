@@ -2,6 +2,15 @@
 
 Every number below is measured unless labelled otherwise. Tables name their source file.
 
+**Correction, 2026-10-23.** Every KL in sessions A-G is the harness's mean over all 511 logit positions of each
+sequence. Session H found that position 0 (the logits after one token of context) carries 39-72% of that mean for
+llama.cpp's files and 71% for uniform RTN 8, and that exact matrices remove most of it. Over positions 1-510 the gains
+of sessions C-G shrink or reverse: 0.78-0.82 of uniform RTN at 5-6 bits per weight and 0.77-0.81 of llama.cpp's
+Q6_K-imat remain; at 7-8 bits and against llama.cpp at its other sizes our arms are 0.95-1.36 of the reference
+(§ Session H, second table). The all-position results below stand as measurements of that metric; their headlines
+are not claims about llama.cpp's measure or about use. Sessions A and B (2-6 bits) were not re-measured by position.
+`docs/size_vs_kl.png` plots the all-position KL.
+
 ## Session A: matrix and unit allocations with RTN g128 (Qwen3-0.6B-Base, RTX 3090, 2026-10-19)
 
 Protocol `research/SESSION_A_PROTOCOL.md`; session log `results/rtx3090/session_a/SESSION.md`. Numbers from
@@ -291,6 +300,8 @@ sits 1.6–3.2 × above the uniform curve. Where it applies is as a post-hoc rep
 
 ## Session C: allocations between 5 and 7 bits per weight with an exact tier (Qwen3-0.6B-Base, desktop CPU, 2026-10-22)
 
+> Status 2026-10-23: KL over all 511 positions, dominated by position 0 for files without exact matrices; see the correction at the top and § Session H.
+
 Protocol `research/SESSION_C_PROTOCOL.md`; predictions `PREDICTIONS.md` § Session C; data
 `results/desktop/session_c/` (`evals.jsonl`, `run.log`, `c_plan.json` written before the run, `analysis.json`,
 `analysis.md` from `scripts/analyze_session_c.py`). Probe sets C1p and C2 (16 × 512 tokens each), KL per token against
@@ -356,6 +367,8 @@ Scope: one model (0.6 B parameters), RTN only (no GPTQ in this region), matrix-l
 
 ## Session D: the frontier between 7 and 8.2 bits per weight (Qwen3-0.6B-Base, desktop CPU, 2026-10-22)
 
+> Status 2026-10-23: KL over all 511 positions, dominated by position 0 for files without exact matrices; see the correction at the top and § Session H.
+
 Same harness, CPU, probe sets and idx8 accounting as session C; predictions `PREDICTIONS.md` § Session D; data
 `results/desktop/session_d/` (`d_plan.json` before the run, `evals.jsonl`, `run.log`, `analysis.json` and
 `analysis.md` from `scripts/analyze_session_d.py`). Budgets B7.5 = 7.6836 and B8 = 8.1875 bits per non-embedding
@@ -407,6 +420,8 @@ Scope: one model, RTN g128, probe sets (16 × 512 tokens per domain), matrix lev
 
 ## Session E: 7-bit costs in a uniform-7 background (Qwen3-0.6B-Base, desktop CPU, 2026-10-22)
 
+> Status 2026-10-23: KL over all 511 positions, dominated by position 0 for files without exact matrices; see the correction at the top and § Session H.
+
 Same harness, CPU and probe sets as sessions C and D; predictions `PREDICTIONS.md` § Session E; data
 `results/desktop/session_e/` (`e_plan.json` before the run, `evals.jsonl`, `e1_costs.json`, `run.log`,
 `analysis.json` and `analysis.md` from `scripts/analyze_session_e.py`). Each arm is uniform RTN 7 with one matrix left
@@ -449,6 +464,8 @@ Scope: one model, RTN g128, probe sets (16 × 512 tokens per domain), matrix lev
   (190 passed, 2 skipped).
 
 ## Session F: against llama.cpp Q8_0, Q6_K and Q5_K_M at their sizes (Qwen3-0.6B-Base, desktop CPU, 2026-10-23)
+
+> Status 2026-10-23: KL over all 511 positions, dominated by position 0 for files without exact matrices; see the correction at the top and § Session H.
 
 Same harness, CPU and probe sets as sessions C-E; predictions `PREDICTIONS.md` § Session F; data
 `results/desktop/session_f/` (`llamacpp.json` and `prep.log` from `scripts/prep_baselines.py llamacpp`, `f_plan.json`
@@ -497,6 +514,8 @@ idx8 size, the rest RTN g128), not a file format or a runtime, and no speed was 
   weights: it rounded with the fp16 scale; ggml quantizes with the fp32 scale and stores it as fp16. Fixed; 0 differ.
 
 ## Session G: llama.cpp with an imatrix, and our allocation over llama.cpp's tiers (Qwen3-0.6B-Base, desktop CPU, 2026-10-23)
+
+> Status 2026-10-23: KL over all 511 positions, dominated by position 0 for files without exact matrices; see the correction at the top and § Session H.
 
 Same harness, CPU and probe sets as sessions C-F; predictions `PREDICTIONS.md` § Session G; data
 `results/desktop/session_g/` (`llamacpp.json` and `prep.log` from `scripts/prep_baselines.py llamacpp`,
@@ -558,3 +577,94 @@ CPU.
   weight is cheaper per bit than RTN 7 g128 (4.04 times) and frees bits for 90 Q8_0 matrices.
 - G5 missed: at Q5_K_M's size k-exact / k-only is 0.930 (prediction: within 5%). The plan changes one matrix to exact
   and moves a few between Q5_K and Q4_K; the measured gain (0.00132) is larger than the plan's estimate (0.00009).
+
+## Session H: session G's allocations as GGUF files in llama.cpp, and KL by position (Qwen3-0.6B-Base, desktop CPU, 2026-10-23)
+
+Plan `research/STEP3_RUNTIME.md` stage H; predictions `PREDICTIONS.md` § Session H (checked there); data
+`results/desktop/session_h/`. llama.cpp b11727 (`scripts/build_llamacpp.sh`), driven by `scripts/session_h.py`
+(commit 6bf5e06, `run_conditions.txt`, `run.log`, `inputs.txt`, `env_info_*.json`): h0 builds each of session G's five
+allocations with one `llama-quantize` call (`--imatrix` of session G, `--pure`, `--tensor-type-file` with one anchored
+regex per linear, q8_0 token embedding and output tensor, exact matrices as BF16; `h0_files.json`); h1 dequantizes
+every linear and compares it with the tensor session G evaluated (`h1_ground_truth.json`); h2 runs
+`llama-perplexity --kl-divergence` against BF16 logits on the probe texts C1p and C2 (16 × 512 tokens each; llama.cpp
+scores positions 256-510 of each chunk; `h2_kld.json`, `kld_logs/`); h3 runs `llama-bench -p 512 -n 128 -r 3 -t 4`
+(`h3_bench.json`, `bench_commands.log`). Tables from `scripts/analyze_llama_runs.py` (`analysis.md`, `analysis.json`).
+Ratios are ours / llama.cpp's file at the same size, of the means llama-perplexity prints (6 decimals), ± the
+propagated standard error of two independent means (an upper bound for these paired texts).
+
+| arm | vs | file MB | linear bpw (exact at 16) | KLD / ref, C1p | KLD / ref, C2 | mean / ref | harness ratio (session G) |
+|---|---|---|---|---|---|---|---|
+| Q8_0 size, k-exact | Q8_0 | 706.5 | 9.7189 | 0.965 ± 0.023 | 0.818 ± 0.023 | 0.890 | 0.263 |
+| Q6_K size, k-exact | Q6_K-imat | 541.0 | 6.7110 | 0.765 ± 0.021 | 0.829 ± 0.030 | 0.798 | 0.487 |
+| Q6_K size, k-only | Q6_K-imat | 532.8 | 6.5624 | 0.754 ± 0.021 | 0.794 ± 0.026 | 0.775 | 0.725 |
+| Q5_K_M size, k-exact | Q5_K_M-imat | 484.1 | 5.6787 | 0.950 ± 0.025 | 1.013 ± 0.046 | 0.985 | 0.445 |
+| Q5_K_M size, k-only | Q5_K_M-imat | 482.1 | 5.6417 | 0.965 ± 0.025 | 1.015 ± 0.044 | 0.992 | 0.479 |
+
+- **The files hold what session G evaluated** (measured): the planned type on 196 / 196 linears in each of the five
+  files, and 196 / 196 dequantized linears equal, as uint32 bit patterns, session G's tensors.
+- **In llama.cpp's measure the gain is 0.78-0.80 of Q6_K-imat's KLD at its size, and about 1 elsewhere** (0.89 at
+  Q8_0's size, 0.99 at Q5_K_M's), against 0.26-0.73 in the harness.
+- **The difference is position 0.** Three causes were tested; two are ruled out and one accounts for it:
+  1. Dequantization (ruled out): gguf-py's `dequantize` (the harness's path) and ggml's own `to_float`
+     (`scripts/ggml_dequant.c`, `scripts/check_dequant.py`) agree bit for bit on every tensor of five files: Q8_0,
+     Q6_K, Q5_K_S and Q4_K_S pure with the imatrix, and Q5_K_M-imat; 0 weights differ (`dequant_check/`).
+  2. llama.cpp's quantized activations (ruled out): with every file requantized to F32 weights
+     (`--allow-requantize`; for Q5_K_M-imat the F32 tensors equal the dequantized source, `f32_check/`) and an F32
+     base, llama.cpp's KLD moves little (Q8_0 0.000917 / 0.000973 on C1p / C2; Q6_K size, k-only 0.004195 / 0.005325
+     against Q6_K-imat's 0.005558 / 0.006931; Q5_K_M size, k-exact 0.013555 / 0.017519 against Q5_K_M-imat's
+     0.013273 / 0.017274; all lines in `f32_check/run.log`).
+  3. Positions scored (accounts for it): the harness of sessions A-G averages the KL over all 511 logit positions of
+     each sequence; llama.cpp averages 256-510. `scripts/position_split.py` reruns arms in the harness and splits the
+     KL by position (`position_split.json` for llama.cpp's three reference files and the three k-exact arms;
+     `position_split_c_to_f.json`, with conditions, for 15 arms of sessions C-G and their references; the script's
+     md5 for the second run is that of the committed file). Over all positions it reproduces the earlier records;
+     over 256-510 it matches llama.cpp's F32 measure (Q8_0 0.000948 against 0.000917 on C1p, Q5_K_M-imat 0.013249
+     against 0.013273). At position 0 (the logits after one token of context) llama.cpp's files have KL 1.39
+     (Q8_0), 2.18 (Q6_K-imat) and 12.1 (Q5_K_M-imat), and uniform RTN 5-8 g128 1.57-3.37; arms with exact matrices
+     have 0.0001-0.89. One position of 511 then carries 72%, 39% and 60% of those files' all-position
+     means, and 71% of uniform RTN 8's (48% of RTN 7's, 9% of RTN 5's).
+
+Harness KL by position, mean of C1p and C2, ratio to the reference at the same size (`position_split.md`,
+`position_split.json` from `scripts/analyze_position_split.py`; positions 1-510 = (511 × all − position 0) / 510):
+
+| arm | vs | ratio, all positions (as reported in C-G) | ratio, positions 1-510 | ratio, positions 256-510 |
+|---|---|---|---|---|
+| c2/B5 (exact + 6/5/4) | uniform RTN 5 | 0.734 | 0.781 | 0.799 |
+| c2/B6 (exact + 6/5) | uniform RTN 6 | 0.676 | 0.812 | 0.824 |
+| c2/B7 (exact + 6/5) | uniform RTN 7 | 0.706 | 1.362 | 1.361 |
+| d2/B8 (exact + 7) | uniform RTN 8 | 0.344 | 1.171 | 1.207 |
+| f1, Q8_0 size (exact + 7 fill) | Q8_0 | 0.333 | 1.208 | 1.286 |
+| f1, Q6_K size (exact + 6/5) | Q6_K | 0.728 | 1.042 | 1.055 |
+| f1, Q5_K_M size (exact + 6/5) | Q5_K_M | 0.534 | 1.086 | 1.107 |
+| g1, Q8_0 size, k-exact | Q8_0 | 0.263 | 0.955 | 1.002 |
+| g1, Q6_K size, k-exact | Q6_K-imat | 0.487 | 0.796 | 0.808 |
+| g1, Q6_K size, k-only | Q6_K-imat | 0.725 | 0.768 | 0.768 |
+| g1, Q5_K_M size, k-exact | Q5_K_M-imat | 0.445 | 1.013 | 1.021 |
+| g1, Q5_K_M size, k-only | Q5_K_M-imat | 0.479 | 1.006 | 1.020 |
+
+- **Excluding position 0, our allocations keep a gain at three points** (measured, harness, mean of two domains):
+  0.78-0.82 of uniform RTN at 5 and 6 bits per weight, and 0.77-0.81 of llama.cpp's Q6_K-imat at its size (with and
+  without exact matrices). At 7 and 8 bits against uniform RTN, and against llama.cpp without an imatrix at all three
+  sizes, they are 1.04-1.36 (worse); against Q8_0 and Q5_K_M-imat about 1.
+- The allocations were optimized for the all-position KL, with single-matrix costs measured the same way, so the
+  optimizer spent bits on the matrices that fix position 0 (hypothesis: the arms with the most exact matrices, c2/B7,
+  d2/B8 and f1 at Q8_0's size, lose most on positions 1-510). Allocations optimized for positions 1-510 were not
+  computed.
+- Speed is not resolved: llama-bench's standard deviations reach 25% of the mean on this WSL machine (`h3_bench.json`;
+  e.g. Q8_0 pp512 92.4 ± 22.1 t/s). tg128 for llama.cpp's files 37-42 t/s, BF16 21.3 t/s; ours 33-44 t/s.
+
+What this does not show: which positions matter in use is not measured here (hypothesis: position 0 is read only when
+a prompt is one token long; every later prediction has at least one token of context); why one token of context
+makes quantized models diverge so much (hypothesis: the large activations models keep on the first token) is not
+measured. The idx8 sizes remain an accounting (stage J). One model, CPU, 16 × 512 tokens per domain.
+
+### Failures in this session
+
+- The first launch evaluated all 128 sequences of each probe text (`data.load_set` without the 16-sequence slice the
+  harness uses); seen after the C1p BF16 base took 14 minutes and 9.9 GB (`run.log`, first block). Stopped, fixed in
+  6bf5e06 (`--probe-seqs`, default 16), base file deleted, rerun.
+- H3, H4 and H5 missed (`PREDICTIONS.md`). The wrong assumption behind H4, and behind the size of every gain reported
+  in sessions C-G: that the harness's all-position KL and llama.cpp's second-half KLD rank files the same way. They do
+  not, because position 0 dominates the first for quantized files without exact matrices.
+- Mutant M-H1 (the regex anchors in the tensor-type file removed) was equivalent: no linear name is a substring of
+  another among the 196 linears and 310 tensor names (`tests/MUTANTS.md`).

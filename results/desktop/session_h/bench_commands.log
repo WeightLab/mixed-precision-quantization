@@ -1,0 +1,33 @@
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/llamacpp_f/model-bf16.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/llamacpp_f/Q8_0.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/llamacpp_f/Q6_K.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/llamacpp_f/Q5_K_M.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/llamacpp_f/Q6_K-imat.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/llamacpp_f/Q5_K_M-imat.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/session_h/g1_Q8_0_k-exact.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/session_h/g1_Q6_K_k-exact.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/session_h/g1_Q6_K_k-only.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/session_h/g1_Q5_K_M_k-exact.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+
+<repo>/work/llama.cpp/build/bin/llama-bench -m work/session_h/g1_Q5_K_M_k-only.gguf -p 512 -n 128 -r 3 -t 4 -o json
+exit 0
+

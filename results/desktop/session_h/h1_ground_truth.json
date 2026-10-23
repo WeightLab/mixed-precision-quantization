@@ -1,0 +1,27 @@
+{
+ "g1/Q8_0/k-exact": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ },
+ "g1/Q6_K/k-exact": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ },
+ "g1/Q6_K/k-only": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ },
+ "g1/Q5_K_M/k-exact": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ },
+ "g1/Q5_K_M/k-only": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ }
+}
