@@ -10,7 +10,7 @@ values under "mean_kl" (``pos1_records``) and passing them to session G's unchan
   plan  check the estimate against the five session G arms (measured over positions 1-510), then the MILP at the
         sizes of Q8_0, Q6_K and Q5_K_M over three tier sets: k-exact (exact matrices at their idx8 size, an
         accounting), k-bf16 (exact matrices at 16 bits, a file llama.cpp runs today) and k-only (llama.cpp tiers).
-  s3    evaluate the planned arms and llama.cpp's reference files in the harness (records carry the position split).
+  eval  evaluate the planned arms and llama.cpp's reference files in the harness (records carry the position split).
 
     python scripts/step3.py --stages plan --out results/desktop/step3 ...   (see main for the inputs)
 """
@@ -195,7 +195,8 @@ def main():
         self.arms_dir = Path(a.arms_dir)
 
     sa.Session.__init__ = init
-    sa.run(args, {"s3": stage_s3}, "STEP 3 DONE")
+    # stage "eval", not "s3": session_a.run skips a stage named s3 when --proxies is not given
+    sa.run(args, {"eval": stage_s3}, "STEP 3 DONE")
 
 
 if __name__ == "__main__":
