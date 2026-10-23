@@ -11,6 +11,11 @@ Mutants (tests/MUTANTS.md, M-S1..M-S6):
 - M-S7: kl_eval's ``kl_seq_pos1`` includes position 0 (``kd[:, 1:]`` -> ``kd``); test_kl_eval_matches_mpq_eval fails.
 - M-S8: Recorder writes ``mean_kl_pos1`` from ``kl_seq`` (all positions); test_recorder_writes_position_metrics fails.
 - M-S9: mpq.eval ``kl_seq_half2`` starts at position 0; test_kl_eval_matches_mpq_eval fails.
+- M-S10: kl_eval's chunked path takes the targets at chunk offset 0 (``x[:, 1 + p : ...]`` -> ``x[:, 1 : ...]``);
+  test_kl_eval_chunked_matches_full fails.
+- M-S11: ref_log_probs writes every chunk at position 0; test_cached_reference_matches_live fails.
+- M-S12: build_ref does not restore the original weights (``tm.load({})`` removed); test_build_ref_uses_original_weights
+  fails.
 - M-S6: ``{"file": ...}`` plan entries ignored (branch disabled in ``Weights.resolve``); test_file_spec_loads_exact_tensor
   fails.
 """
@@ -93,6 +98,48 @@ def test_kl_eval_identity_is_zero():
     ids = np.random.default_rng(1).integers(0, 97, size=(3, 9)).astype(np.int32)
     r = sa.kl_eval(ref, ref, ids, batch=3, device=torch.device("cpu"))
     assert np.all(r["kl_seq"] == 0) and np.all(r["flip_seq"] == 0)
+
+
+CHUNK_KEYS = ("kl_seq", "kl_seq_pos0", "kl_seq_pos1", "kl_seq_half2", "flip_seq", "dce_seq", "tokens")
+
+
+def test_kl_eval_chunked_matches_full():
+    # float64: the head applied to 5 positions at a time gives the same logits as the model's forward
+    ref, q = (m.double() for m in tiny_pair())
+    ids = np.random.default_rng(3).integers(0, 97, size=(5, 17)).astype(np.int32)
+    a = sa.kl_eval(ref, q, ids, batch=2, device=torch.device("cpu"), keep_tokens=True)
+    b = sa.kl_eval(ref, q, ids, batch=2, device=torch.device("cpu"), keep_tokens=True, chunk=5)
+    for k in CHUNK_KEYS:
+        np.testing.assert_allclose(b[k], a[k], rtol=1e-6, atol=1e-9, err_msg=k)
+    assert a["kl_seq"].min() > 0
+
+
+@pytest.mark.parametrize("chunk", [0, 4])
+def test_cached_reference_matches_live(chunk):
+    ref, q = tiny_pair()
+    ids = np.random.default_rng(4).integers(0, 97, size=(5, 13)).astype(np.int32)
+    lp = sa.ref_log_probs(ref, ids, batch=2, device=torch.device("cpu"), chunk=chunk)
+    assert lp.shape == (5, 12, 97)
+    a = sa.kl_eval(ref, q, ids, batch=2, device=torch.device("cpu"), keep_tokens=True, chunk=chunk)
+    b = sa.kl_eval(lp, q, ids, batch=2, device=torch.device("cpu"), keep_tokens=True, chunk=chunk)
+    for k in CHUNK_KEYS:
+        np.testing.assert_array_equal(b[k], a[k], err_msg=k)
+
+
+def test_build_ref_uses_original_weights():
+    ref, _ = tiny_pair()
+    import copy
+
+    untouched = copy.deepcopy(ref)
+    sd = ref.state_dict()
+    lin = [n.removesuffix(".weight") for n in sd if n.split(".")[-2] in sa.LINEAR_SUFFIXES and n.endswith(".weight")]
+    W = sa.Weights(sd, lin, workers=1)
+    tm = sa.TestModel(ref, W, torch.device("cpu"))
+    tm.load(sa.uniform_plan(lin, 2))  # the test copy holds a quantized arm when the reference is built
+    ids = np.random.default_rng(5).integers(0, 97, size=(3, 9)).astype(np.int32)
+    got = sa.build_ref(tm, {"D": ids}, batch=2, device=torch.device("cpu"), chunk=3)["D"]
+    exp = sa.ref_log_probs(untouched, ids, batch=2, device=torch.device("cpu"), chunk=3)
+    np.testing.assert_array_equal(got.numpy(), exp.numpy())
 
 
 def reference_round_mantissa(w, keep):

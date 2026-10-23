@@ -116,6 +116,9 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-S7 | `kl_eval`: `kl_seq_pos1` includes position 0 (2026-10-23) | test_kl_eval_matches_mpq_eval |
 | M-S8 | `Recorder.add` writes `mean_kl_pos1` from `kl_seq` | test_recorder_writes_position_metrics |
 | M-S9 | `mpq.eval._summarize`: `kl_seq_half2` over all positions | test_kl_eval_matches_mpq_eval |
+| M-S10 | `kl_eval` chunked path: targets taken at chunk offset 0 (2026-10-23) | test_kl_eval_chunked_matches_full (dce_seq differs) |
+| M-S11 | `ref_log_probs`: every chunk written at position 0 | test_cached_reference_matches_live[4] (kl_seq differs) |
+| M-S12 | `build_ref`: original weights not restored before the reference pass | test_build_ref_uses_original_weights (arrays differ) |
 | M-C1 | session C: `size_table` ignores `exact_bits` (exact tier stays at 16 bits per weight) | test_exact_tier_size_override |
 | M-C2 | session C: 5/6-bit costs taken against session A's base instead of b5/bg16 | test_singles_bases, test_plan_arms_predictions |
 | M-C3 | `idx8_sizes.calibrate` scales by estimated / measured | test_calibrate_sums_to_measured |

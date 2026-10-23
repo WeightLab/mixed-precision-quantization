@@ -198,7 +198,8 @@ class TestModel:
             else:
                 key, t = ("orig",), torch.from_numpy(_W[n])
             if key[0] == "map" or key != self.cur[n]:
-                p.data.copy_(t.to(p.device, p.dtype))
+                # dtype on the host, then one host-to-device copy: no second device copy of the 0.6 GB embedding
+                p.data.copy_(t.to(p.dtype))
                 self.cur[n] = key
 
 
@@ -233,10 +234,40 @@ def plan_summary(plan: dict, W: Weights) -> dict:
 # ------------------------------------------------------------------------------------------------------- evaluation
 
 
+def _lp_chunks(model, x: torch.Tensor, chunk: int):
+    """Log-probs at positions 0 .. T-2 as (first position, tensor) pieces. ``chunk`` 0: one piece from the model's own
+    forward (the harness until 2026-10-23); otherwise the decoder runs once and the head is applied to ``chunk``
+    positions at a time, so the full-vocabulary logits of a whole sequence never sit on the device at once."""
+    if not chunk:
+        yield 0, torch.log_softmax(model(input_ids=x).logits[:, :-1].float(), -1)
+        return
+    h = model.model(input_ids=x).last_hidden_state
+    head = model.get_output_embeddings()
+    n = x.shape[1] - 1
+    for p in range(0, n, chunk):
+        yield p, torch.log_softmax(head(h[:, p : min(p + chunk, n)]).float(), -1)
+
+
 @torch.no_grad()
-def kl_eval(ref, q, ids: np.ndarray, batch: int, device, keep_tokens: bool = False) -> dict:
+def ref_log_probs(ref, ids: np.ndarray, batch: int, device, chunk: int = 0) -> torch.Tensor:
+    """The reference's log-probs for ``ids`` (n, T-1, vocab) in host memory, computed exactly as ``kl_eval`` computes
+    them for a live reference (same batches, same chunks), so passing this tensor as ``ref`` gives the same KL."""
+    n, T = ids.shape
+    out = None
+    for s in range(0, n, batch):
+        x = torch.as_tensor(ids[s : s + batch], dtype=torch.long, device=device)
+        for p, lp in _lp_chunks(ref, x, chunk):
+            if out is None:
+                out = torch.empty((n, T - 1, lp.shape[-1]), dtype=lp.dtype)
+            out[s : s + len(x), p : p + lp.shape[1]] = lp.cpu()
+    return out
+
+
+@torch.no_grad()
+def kl_eval(ref, q, ids: np.ndarray, batch: int, device, keep_tokens: bool = False, chunk: int = 0) -> dict:
     """Same definitions as mpq.eval.token_metrics (KL(P_ref || Q) per scored position, first token not scored),
-    computed on ``device``. Returns per-sequence means (float64) and optionally per-token KL (float32).
+    computed on ``device``. Returns per-sequence means (float64) and optionally per-token KL (float32). ``ref`` is the
+    live reference model or its log-probs from ``ref_log_probs`` (same ``batch`` and ``chunk``).
 
     Besides the mean over all T - 1 positions (``kl_seq``), per sequence: position 0 alone (``kl_seq_pos0``, the
     prediction after one token), positions 1 .. T-2 (``kl_seq_pos1``, the primary metric since 2026-10-23, RESULTS.md
@@ -247,24 +278,32 @@ def kl_eval(ref, q, ids: np.ndarray, batch: int, device, keep_tokens: bool = Fal
     flip_seq = np.empty(n)
     dce_seq = np.empty(n)
     tok = np.empty((n, T - 1), np.float32) if keep_tokens else None
+    cached = isinstance(ref, torch.Tensor)
     for s in range(0, n, batch):
         x = torch.as_tensor(ids[s : s + batch], dtype=torch.long, device=device)
-        lp = torch.log_softmax(ref(input_ids=x).logits[:, :-1].float(), -1)
-        lq = torch.log_softmax(q(input_ids=x).logits[:, :-1].float(), -1)
-        kl = (lp.exp() * (lp - lq)).sum(-1)
-        flip = lp.argmax(-1) != lq.argmax(-1)
-        tg = x[:, 1:, None]
-        dce = (lp.gather(-1, tg) - lq.gather(-1, tg))[..., 0]
+        b = len(x)
+        kl = torch.empty((b, T - 1), device=device)
+        flip = torch.empty((b, T - 1), dtype=torch.bool, device=device)
+        dce = torch.empty((b, T - 1), device=device)
+        ref_chunks = None if cached else _lp_chunks(ref, x, chunk)
+        for p, lq in _lp_chunks(q, x, chunk):
+            L = lq.shape[1]
+            lp = ref[s : s + b, p : p + L].to(device) if cached else next(ref_chunks)[1]
+            kl[:, p : p + L] = (lp.exp() * (lp - lq)).sum(-1)
+            flip[:, p : p + L] = lp.argmax(-1) != lq.argmax(-1)
+            tg = x[:, 1 + p : 1 + p + L, None]
+            dce[:, p : p + L] = (lp.gather(-1, tg) - lq.gather(-1, tg))[..., 0]
+            del lp, lq
         kd = kl.double()
-        kl_seq[s : s + len(x)] = kd.mean(1).cpu().numpy()
-        kl_pos0[s : s + len(x)] = kd[:, 0].cpu().numpy()
-        kl_pos1[s : s + len(x)] = kd[:, 1:].mean(1).cpu().numpy()
-        kl_half2[s : s + len(x)] = kd[:, T // 2 :].mean(1).cpu().numpy()
-        flip_seq[s : s + len(x)] = flip.double().mean(1).cpu().numpy()
-        dce_seq[s : s + len(x)] = dce.double().mean(1).cpu().numpy()
+        kl_seq[s : s + b] = kd.mean(1).cpu().numpy()
+        kl_pos0[s : s + b] = kd[:, 0].cpu().numpy()
+        kl_pos1[s : s + b] = kd[:, 1:].mean(1).cpu().numpy()
+        kl_half2[s : s + b] = kd[:, T // 2 :].mean(1).cpu().numpy()
+        flip_seq[s : s + b] = flip.double().mean(1).cpu().numpy()
+        dce_seq[s : s + b] = dce.double().mean(1).cpu().numpy()
         if tok is not None:
-            tok[s : s + len(x)] = kl.cpu().numpy()
-        del lp, lq, kl, kd
+            tok[s : s + b] = kl.cpu().numpy()
+        del kl, kd
     return {
         "kl_seq": kl_seq,
         "kl_seq_pos0": kl_pos0,
@@ -274,6 +313,13 @@ def kl_eval(ref, q, ids: np.ndarray, batch: int, device, keep_tokens: bool = Fal
         "dce_seq": dce_seq,
         "tokens": tok,
     }
+
+
+def build_ref(tm: TestModel, sets: dict, batch: int, device, chunk: int) -> dict:
+    """Reference log-probs of each set from the test copy itself with every matrix restored to the original weights
+    (``--ref-cache``: one model on the device instead of two)."""
+    tm.load({})
+    return {d: ref_log_probs(tm.m, ids, batch, device, chunk) for d, ids in sets.items()}
 
 
 class Recorder:
@@ -330,9 +376,12 @@ class Session:
         rev = args.revision or KNOWN_REVISIONS.get(args.model)
         # loaded straight onto the device: a CPU staging copy of each model costs host RAM a rented container may not have
         kw = {"revision": rev, "dtype": torch.float32, "device_map": str(self.dev)}
-        self.ref = AutoModelForCausalLM.from_pretrained(args.model, **kw).eval()
+        # --ref-cache: no live reference; its log-probs are computed once per set from the test copy at the original
+        # weights and kept in host RAM (n x (T-1) x vocab fp32: 9.9 GB for the 2 x 16 x 512 probe sets of Qwen3-0.6B)
+        self.ref = None if args.ref_cache else AutoModelForCausalLM.from_pretrained(args.model, **kw).eval()
         self.qm = AutoModelForCausalLM.from_pretrained(args.model, **kw).eval()
-        sd = {k: v.detach().to("cpu", copy=True) for k, v in self.ref.state_dict().items()}
+        self.ref_lp: dict[str, dict] = {}
+        sd = {k: v.detach().to("cpu", copy=True) for k, v in self.qm.state_dict().items()}
         linears = [
             n.removesuffix(".weight") for n in sd if n.endswith(".weight") and n.split(".")[-2] in LINEAR_SUFFIXES
         ]
@@ -342,7 +391,7 @@ class Session:
         del sd
         _trim_host_memory()
         self.q = TestModel(self.qm, self.W, self.dev)
-        self.cfg = self.ref.config
+        self.cfg = self.qm.config
         self.sets = self._load_sets()
         self.n_lin = sum(self.W.n[n] for n in linears)
         log(f"model {args.model}@{rev}: {len(linears)} linears, {self.n_lin} linear weights, device {self.dev}")
@@ -365,13 +414,31 @@ class Session:
     def evaluate(self, key, stage, plan, which="probe", extra=None, tokens=None):
         if self.rec.has(key):
             return self.rec.done[key]
+        sets = self.sets[which]
+        if self.ref is None and which not in self.ref_lp:
+            t = time.time()
+            self.ref_lp[which] = build_ref(self.q, sets, self.a.batch, self.dev, self.a.pos_chunk)
+            gb = sum(v.numel() * v.element_size() for v in self.ref_lp[which].values()) / 1e9
+            log(f"reference log-probs for {which}: {gb:.2f} GB host RAM ({time.time() - t:.1f} s)")
         t = time.time()
         self.q.load(plan)
-        sets = self.sets[which]
         keep = (which != "probe") if tokens is None else tokens
-        res = {d: kl_eval(self.ref, self.qm, ids, self.a.batch, self.dev, keep) for d, ids in sets.items()}
+        res = {
+            d: kl_eval(
+                self.ref if self.ref is not None else self.ref_lp[which][d],
+                self.qm,
+                ids,
+                self.a.batch,
+                self.dev,
+                keep,
+                self.a.pos_chunk,
+            )
+            for d, ids in sets.items()
+        }
         names = {d: f"{d}[:{len(ids)}]x{ids.shape[1]}" for d, ids in sets.items()}
         ex = {"plan": plan_summary(plan, self.W), "seconds": round(time.time() - t, 2), **(extra or {})}
+        if self.dev.type == "cuda":
+            ex["cuda_max_allocated_gb"] = torch.cuda.max_memory_allocated(self.dev) / 1e9
         r = self.rec.add(key, stage, names, res, ex)
         log(
             f"{key}: "
@@ -385,6 +452,7 @@ class Session:
 
 
 def stage_s0(S: Session):
+    assert S.ref is not None, "stage s0 needs the live reference (run without --ref-cache)"
     lin = S.W.linears
     e1 = {"E1": S.sets["full"]["E1"][: S.a.probe_seqs]}
     # q == ref: exact zero
@@ -871,6 +939,10 @@ def build_parser(doc: str) -> argparse.ArgumentParser:
     ap.add_argument("--eval-seqs", type=int, default=128)
     ap.add_argument("--e3-seqs", type=int, default=64)
     ap.add_argument("--seq", type=int, default=512)
+    ap.add_argument(
+        "--ref-cache", action="store_true", help="one model on the device; reference log-probs kept in host RAM"
+    )
+    ap.add_argument("--pos-chunk", type=int, default=0, help="positions per head chunk (0: whole sequence at once)")
     ap.add_argument("--limit-matrices", type=int, default=0, help="dry runs only: use the first N linears")
     ap.add_argument("--dry-run", action="store_true", help="tiny sizes for a CPU check of every stage")
     return ap
