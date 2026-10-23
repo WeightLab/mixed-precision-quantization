@@ -4,6 +4,7 @@ mean of the probe sets C1p and C2, with each arm's ratio to a reference arm on e
 
     python scripts/analyze_position_split.py --files results/desktop/session_h/position_split.json \
         results/desktop/session_h/position_split_c_to_f.json --out results/desktop/session_h/position_split.md
+Writes the table (--out) and the metrics as <stem>_summary.json.
 """
 
 from __future__ import annotations
@@ -32,6 +33,13 @@ REFS = {
 }
 
 
+def summary_path(out: str) -> Path:
+    """The metrics JSON written next to the markdown table: <stem>_summary.json, never <stem>.json (the raw file of
+    scripts/position_split.py has that name)."""
+    o = Path(out)
+    return o.with_name(o.stem + "_summary.json")
+
+
 def metrics(v: dict) -> dict:
     out = {}
     for k in ("all", "pos0", "pos1_510", "second_half"):
@@ -56,6 +64,9 @@ def main():
     ap.add_argument("--files", nargs="+", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    jout = summary_path(a.out)
+    if jout.resolve() in {Path(f).resolve() for f in a.files}:
+        raise SystemExit(f"{jout} is an input; refusing to overwrite it")
     A = {}
     for f in a.files:
         A |= json.loads(Path(f).read_text())["arms"]
@@ -76,7 +87,7 @@ def main():
                 f"{m['second_half'] / n['second_half']:.3f} |"
             )
     Path(a.out).write_text("\n".join(L) + "\n")
-    Path(a.out).with_suffix(".json").write_text(json.dumps(M, indent=1) + "\n")
+    jout.write_text(json.dumps(M, indent=1) + "\n")
     print("\n".join(L))
 
 

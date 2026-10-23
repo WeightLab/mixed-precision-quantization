@@ -137,6 +137,9 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-H4 | session H analysis: `ref_of` compares the Q8_0-size arm with a "Q8_0-imat" file | test_h_ref_of |
 | M-I1 | session I: `min_size` passes size and cost unswapped (minimises cost under a size budget) | test_i_min_size (MILP infeasible) |
 | M-I2 | session I: `mark_duplicates` does not mark the all-Q8_0 arm | test_i_mark_duplicates (KeyError 'same_as') |
+| M-P1 | position-0 sensitivity: `concentration` ranks lowest cost first | test_pos0_concentration (['a', 'c', 'b']) |
+| M-P2 | position-0 sensitivity: `concentration` top-k share sums k + 1 matrices | test_pos0_concentration ({1: 0.9, 2: 1.0}) |
+| M-P3 | position split analysis: `summary_path` returns `<out>.json` (the behaviour that overwrote the raw file) | test_position_split_summary_path |
 
 M-S5 is a bug found in the first CPU dry run (2026-10-19): on a CPU device the state dict aliases the parameters, so
 the first quantized load overwrote the "original" weights and the bf16-compute check measured RTN4 weights. Fixed

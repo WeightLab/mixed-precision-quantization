@@ -336,3 +336,18 @@ def test_h_ref_of():
     assert al.ref_of("i1/Q5_K_M-imat/k-bf16") == "llama/Q5_K_M-imat" and al.ref_of("i1/Q8_0/k-bf16") == "llama/Q8_0"
     r, e = al.ratio([0.002, 0.0001], [0.004, 0.0002])
     assert r == 0.5 and abs(e - 0.5 * (2 * 0.05**2) ** 0.5) < 1e-12
+
+
+def test_pos0_concentration():
+    import pos0_sensitivity as p0
+
+    c = p0.concentration({"a": 1.0, "b": 6.0, "c": 3.0}, ks=(1, 2))
+    assert [m for m, _ in c["ranked"]] == ["b", "c", "a"]
+    assert c["total"] == 10.0
+    assert c["top_share"] == {1: 0.6, 2: 0.9}
+
+
+def test_position_split_summary_path():
+    import analyze_position_split as aps
+
+    assert aps.summary_path("r/position_split.md") == Path("r/position_split_summary.json")
