@@ -608,3 +608,17 @@ and k-only arms equal k-exact; the Q6_K k-bf16 and k-only arms differ in 2 matri
 - The plan's decision rule (`research/SESSION_K_PLAN.md`): if the Q6_K- and Q5_K_M-size arms come out at 0.95 or
   more of llama.cpp, the allocation does not beat llama.cpp's imatrix k-quants on this model except at the Q8_0 size.
   Predicted: it does at all three sizes, on these in-sample probe sets.
+
+### Check of the session K predictions, 2026-10-24 (`results/desktop/session_k/analysis_phase1.json`, `analysis_phase2.json`; `RESULTS.md` § Session K; predictions above unchanged)
+
+- SK-1 held: additive / measured 0.985, 1.010, 0.993, 0.968 for the pure Q8_0, Q6_K, Q5_K_S, Q4_K_S arms.
+- SK-2 held: the three references equal the GPU validation run's values (relative difference 0).
+- SK-3 held: measured / estimated 0.986, 1.057, 1.071, 1.093; `model.layers.2.mlp.down_proj` at Q4_K 9.41 times the
+  estimate.
+- SK-4 held: 0.970-1.024 for the 11 arms.
+- SK-5 held: 14.86-19.34 s per single-matrix evaluation (median 15.76); phase 1 3.78 h.
+- SK-6 held: 0.969-1.008 for the 6 arms.
+- SK-7 held: 0.725, 0.810 (Q8_0 k-exact, k-bf16), 0.738, 0.743, 0.743 (Q6_K k-exact, k-bf16, k-only), 0.878
+  (Q5_K_M).
+- SK-8 held: the upper end of every interval is below 1, in both domains for every arm (Q5_K_M: 0.940, 0.871).
+- Decision rule: not met; as predicted, the allocation is below 0.95 of llama.cpp at all three sizes, in-sample.

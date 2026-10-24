@@ -1,0 +1,11 @@
+[04:05:31 +     48s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cuda
+[04:05:31 +     48s] === stage eval
+[04:05:58 +     75s] reference log-probs for probe: 9.94 GB host RAM (27.1 s)
+[04:06:40 +    117s] k/Q8_0/k-exact: C1p KL 0.0007516, C2 KL 0.00075732 (42.11 s)
+[04:06:59 +    135s] k/Q8_0/k-bf16: C1p KL 0.00353903, C2 KL 0.00305222 (18.04 s)
+[04:07:36 +    173s] k/Q6_K/k-exact: C1p KL 0.00725612, C2 KL 0.00759646 (37.08 s)
+[04:07:53 +    190s] k/Q6_K/k-bf16: C1p KL 0.00751775, C2 KL 0.00797972 (17.55 s)
+[04:08:10 +    207s] k/Q6_K/k-only: C1p KL 0.00753347, C2 KL 0.00796449 (17.03 s)
+[04:08:45 +    242s] k/Q5_K_M/k-exact: C1p KL 0.0173952, C2 KL 0.0187319 (34.46 s)
+[04:08:45 +    242s] === stage eval done in 193 s
+[04:08:45 +    242s] SESSION K DONE

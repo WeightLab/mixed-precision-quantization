@@ -788,6 +788,8 @@ position split to 1e-15 relative).
   error is mostly that last move; that matrix's measured RTN 4 cost over positions 1-510 is 0.0180 (step 2), larger
   than the arm's whole KL, so a Q4_K estimate several times lower than RTN 4's would be needed to justify it. Test:
   measure that matrix's Q4_K and Q8_0 single costs directly.
+  *2026-10-24: tested in § Session K: the measured Q4_K cost is 9.4 times the estimate, and with measured costs the
+  additive model predicts these arms to 0.987-0.993.*
 
 ### Failures in this step
 
@@ -902,3 +904,58 @@ idx8 size (10.78 bits per weight on average, not measured for this model); "raw"
   (on Qwen3, step 3's allocation was 0.98-0.99 of llama.cpp with an imatrix at the Q6_K size, while session C's was
   0.78-0.81 of uniform RTN at 5-6 bits per weight); SmolLM2 against llama.cpp is not measured. One model of each family, 16 + 16 probe
   sequences.
+
+## Session K: step 3 with measured k-quant costs, against llama.cpp with an imatrix (Qwen3-0.6B-Base, desktop GPU, 2026-10-24)
+
+Plan `research/SESSION_K_PLAN.md`; predictions `PREDICTIONS.md` § Session K phases 1 and 2 (checked there);
+`scripts/session_k.py` (code 978ee3c, plan 24e8146, phase 2 predictions and `k_plan.json` 03d402e); data
+`results/desktop/session_k/` (`evals.jsonl`, `run.log` phase 1, `run_eval.log` phase 2, `conditions*.txt`,
+`k_plan.json`, `plan.log`); analysis `scripts/analyze_session_k.py` → `analysis_phase1.*`, `analysis_phase2.*`.
+k-quant tiers are session G's dequantized llama.cpp tensors (Q8_0; Q6_K, Q5_K_S, Q4_K_S with the imatrix). Harness KL
+over positions 1-510, mean of C1p and C2, on the probe sets; ratios = ours / llama.cpp's file at the same size, both
+evaluated in the same run, with 95% paired-bootstrap intervals over the 16 sequences of each domain. 792 evaluations
+in 3.78 h (phase 1) and 6 in 193 s (phase 2) on the GTX 1050 Ti.
+
+### Phase 1: measured single-matrix costs (measured)
+
+| tier | summed measured cost | summed step-3 estimate | measured / estimated | top 10% share | pure arm: additive / measured |
+|---|---|---|---|---|---|
+| Q8_0 | 0.000827 | 0.000839 | 0.986 | 0.491 | 0.985 |
+| Q6_K | 0.006491 | 0.006142 | 1.057 | 0.429 | 1.010 |
+| Q5_K_S | 0.019117 | 0.017848 | 1.071 | 0.360 | 0.993 |
+| Q4_K_S | 0.072868 | 0.066659 | 1.093 | 0.345 | 0.968 |
+
+- **Step 3's estimates were right in total and wrong for one matrix**: summed over the 196 linears they are within 9%
+  of the measured costs at each tier, but `model.layers.2.mlp.down_proj` costs 0.001720 at Q4_K against an estimated
+  0.000183 (9.4 times) and 0.000666 at Q5_K against 0.000178 (3.7 times). Step 3's hypothesis holds.
+- **With measured costs the additive model predicts the 11 arms of session G and step 3 to 0.970-1.024**, including
+  step 3's Q6_K-size arms (0.987-0.993; with the estimates 1.33-1.34).
+- The pure Q8_0 and Q6_K arms give the same KL as llama.cpp's Q8_0 and Q6_K-imat files (0.0010373, 0.0066176): those
+  files hold the same tensors in the linears.
+
+### Phase 2: allocations against llama.cpp at the same size (measured)
+
+| size, tier set | exact / Q8_0 / Q6_K / Q5_K / Q4_K | bpw (linears) | KL 1-510 | measured / predicted | / llama.cpp, C1p | / llama.cpp, C2 | / llama.cpp, mean |
+|---|---|---|---|---|---|---|---|
+| Q8_0, k-exact | 14 / 170 / 12 / 0 / 0 | 8.4994 | 0.000752 | 0.999 | 0.742 [0.715, 0.780] | 0.709 [0.688, 0.731] | 0.725 |
+| Q8_0, k-bf16 | 3 / 182 / 11 / 0 / 0 | 8.4958 | 0.000840 | 1.000 | 0.815 [0.794, 0.841] | 0.805 [0.787, 0.824] | 0.810 |
+| Q6_K, k-exact | 1 / 23 / 135 / 37 / 0 | 6.5624 | 0.004886 | 0.979 | 0.751 [0.733, 0.769] | 0.728 [0.708, 0.750] | 0.738 |
+| Q6_K, k-bf16 | 0 / 27 / 132 / 37 / 0 | 6.5622 | 0.004916 | 0.970 | 0.750 [0.732, 0.770] | 0.737 [0.716, 0.759] | 0.743 |
+| Q6_K, k-only | 0 / 27 / 132 / 37 / 0 | 6.5622 | 0.004916 | 0.969 | 0.753 [0.734, 0.773] | 0.735 [0.712, 0.759] | 0.743 |
+| Q5_K_M, all three sets | 0 / 3 / 31 / 154 / 8 | 5.6417 | 0.013966 | 1.008 | 0.924 [0.909, 0.940] | 0.841 [0.809, 0.871] | 0.878 |
+
+The Q6_K k-bf16 and k-only arms differ in 2 matrices; k-exact and k-bf16 count exact matrices at their estimated idx8
+size and at 16 bits per weight. References over positions 1-510: Q8_0 0.001037, Q6_K-imat 0.006618, Q5_K_M-imat
+0.015908.
+
+- **The allocation beats llama.cpp's imatrix files at all three sizes over positions 1-510**: 0.73-0.81 at the Q8_0
+  size, 0.74 at the Q6_K size, 0.88 at the Q5_K_M size, with the 95% intervals of both domains below 1 for every arm.
+  The k-only Q6_K arm uses llama.cpp's own tiers and no exact matrix, so it is a file llama.cpp can run.
+  The plan's decision rule (arms at 0.95 or more of llama.cpp at the Q6_K and Q5_K_M sizes) is not met.
+- Step 3's Q6_K arms were 0.98-0.99; the change is the measured costs (`model.layers.2.mlp.down_proj` is exact or Q8_0 in
+  every Q6_K arm here).
+- Over all positions (position 0 not in the objective; `analysis_phase2.md`): 0.20-0.88 of llama.cpp at the Q8_0 size,
+  0.68-0.71 at Q6_K, 0.46 at Q5_K_M.
+- Scope: in-sample. The costs and the scores come from the same 32 probe sequences, so the allocation is chosen on the
+  data it is scored on; llama.cpp's files are not. The bias this gives is not measured here; the held-out sets of the
+  harness (E1-E3) were not used. One model, harness KL only (no GGUF file built or run in llama.cpp in this session).
