@@ -678,3 +678,15 @@ llama.cpp's file of the size the arm targets.
 - SKI-4. The size saving that keeps the error at or below llama.cpp's on both E1 and E2 (ratio and interval upper end
   below 1): the f = 0.90 arm at each of the three sizes (1.4%, 2.4%, 0.5% smaller linears), not the f = 1.00 arms.
 - SKI-5. Stage time 30-60 minutes.
+
+### Check of the session K iso-error predictions, 2026-10-24 (`results/desktop/session_k/analysis_phase4.json`; `RESULTS.md` § Session K; predictions above unchanged)
+
+- SKI-1 held: measured / predicted 0.972-1.019; probe ratios 0.874-0.912 (f = 0.90), 0.940-0.968 (0.95),
+  0.987-1.017 (1.00).
+- SKI-2 held for every arm.
+- SKI-3 held for the Q6_K- and Q5_K_M-target arms (1.008-1.272) and for Q8_0 at f = 0.90 (1.019); missed for Q8_0 at
+  f = 0.95 (1.103) and 1.00 (1.173), above 1.10. The assumption that E3 adds at most 0.10 at the Q8_0 size held at
+  full size (0.853 against 0.810 on the probe sets) but not for the reduced arms, which trade Q8_0 matrices for Q6_K
+  ones whose cost on code the probe sets underestimate.
+- SKI-4 held: below 1 on E1 and E2 (interval upper ends included) for the f = 0.90 arms only.
+- SKI-5 held: 44.4 minutes.

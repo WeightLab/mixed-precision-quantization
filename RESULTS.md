@@ -1003,3 +1003,31 @@ llama.cpp, `llama-perplexity --kl-divergence` against the BF16 GGUF (positions 2
 - On E3 llama.cpp's tokenizer splits the text differently from the harness's token ids (first 14,792 of 16,384
   tokens equal, `h2_kld.json` field `texts`); the E3 column of the llama.cpp table scores the same text, not the same
   tokens. C1p, C2, E1, E2 match token for token.
+
+### The smallest size at llama.cpp's error (measured, 2026-10-24)
+
+Predictions `PREDICTIONS.md` § Session K iso-error (ccbb0b3, with `k_iso_plan.json`); stage `iso` (`run_iso.log`,
+`conditions_iso.txt`, 44 minutes); analysis `analysis_phase4.*`. For each llama.cpp file, the smallest linear budget
+whose allocation has a predicted probe KL (positions 1-510) of at most f times the file's (k-bf16 at the Q8_0 size,
+k-only at the others). Ratio = arm / llama.cpp's file of the size targeted [95% paired-bootstrap interval].
+
+| target, f | linear size / llama.cpp | probe | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| Q8_0, 0.90 | 0.986 | 0.909 | 0.949 [0.938, 0.959] | 0.909 [0.899, 0.918] | 1.019 [0.968, 1.070] |
+| Q8_0, 0.95 | 0.979 | 0.947 | 1.004 [0.992, 1.015] | 0.950 [0.940, 0.961] | 1.103 [1.051, 1.156] |
+| Q8_0, 1.00 | 0.973 | 1.009 | 1.069 [1.057, 1.081] | 0.998 [0.986, 1.010] | 1.173 [1.110, 1.237] |
+| Q6_K, 0.90 | 0.976 | 0.874 | 0.929 [0.912, 0.945] | 0.864 [0.851, 0.878] | 1.139 [1.091, 1.196] |
+| Q6_K, 0.95 | 0.968 | 0.940 | 0.994 [0.975, 1.013] | 0.910 [0.894, 0.925] | 1.220 [1.170, 1.274] |
+| Q6_K, 1.00 | 0.960 | 0.987 | 1.039 [1.019, 1.059] | 0.952 [0.936, 0.969] | 1.272 [1.215, 1.336] |
+| Q5_K_M, 0.90 | 0.995 | 0.912 | 0.955 [0.943, 0.967] | 0.834 [0.790, 0.864] | 1.008 [0.984, 1.032] |
+| Q5_K_M, 0.95 | 0.988 | 0.968 | 1.022 [1.009, 1.035] | 0.889 [0.842, 0.921] | 1.073 [1.046, 1.101] |
+| Q5_K_M, 1.00 | 0.981 | 1.017 | 1.065 [1.052, 1.079] | 0.942 [0.893, 0.976] | 1.118 [1.090, 1.148] |
+
+- **Matching llama.cpp's error saves little size**: 0.5-2.4% of the linears (Q8_0 0.986, Q6_K 0.976, Q5_K_M 0.995)
+  keeps the KL below llama.cpp's on E1 and E2; 2.7-4.0% matches it on the probe sets only and is 1.04-1.07 times it on
+  E1. On code (E3) every reduced arm is at or above llama.cpp's error except Q8_0 at f = 0.90 (1.019, interval
+  crossing 1).
+- The same method gives 0.72-0.88 of llama.cpp's error at equal size on the probe sets (above): the KL falls by a factor of about
+  2.5-4 per bit per weight, so a 26% lower KL is worth about 0.24 bits per weight (a 3.7% smaller Q6_K-size file).
+  The method buys error at a given size more than size at a given error.
+- Sizes are of the linears (bits per weight from the size model); harness only, no GGUF built for these arms.
