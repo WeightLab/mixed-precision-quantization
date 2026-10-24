@@ -1,0 +1,7 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 179.61it/s]
+[12:39:40 +     40s] imatrix done {'n_orig': 65536, 'n_llama': 65536, 'prefix_match': 65536}
+[12:40:52 +    112s] Q4_K_M-imat {'bpw_nonemb': 4.779761904761905, 'bpw_total': 5.830181418361737}
+exit 0
+-rw-r--r-- 1 lab lab 434384896 Oct 24 12:40 work/llamacpp_f/Q4_K_M-imat.gguf
+
+work/llamacpp_f/Q4_K_M-imat:

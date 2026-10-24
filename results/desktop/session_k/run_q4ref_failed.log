@@ -1,0 +1,11 @@
+[12:42:13 +     47s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cuda
+[12:42:13 +     47s] === stage q4-ref
+Traceback (most recent call last):
+  File "~/compression/runs/k4_code/scripts/session_k.py", line 549, in <module>
+    main()
+  File "~/compression/runs/k4_code/scripts/session_k.py", line 535, in main
+    sa.run(
+  File "~/compression/runs/k4_code/scripts/session_a.py", line 975, in run
+    fns[st](S)
+    ~~~^^^^
+KeyError: 'q4-ref'

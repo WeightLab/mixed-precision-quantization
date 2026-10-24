@@ -1,0 +1,6 @@
+Sat Oct 24 10:38:40 UTC 2026
+commit a8e84dc, prep Q4_K_M-imat and stage q4-ref
+Linux 6.18.54.1-microsoft-standard-WSL2
+4
+Mem:              23           0          22           0           0          22
+Sat Oct 24 10:42:16 UTC 2026

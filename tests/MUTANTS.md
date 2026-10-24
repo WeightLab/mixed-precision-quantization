@@ -257,6 +257,9 @@ It was replaced by the brute-force comparison above.
 | M-K16 | `ladder_plan` sizes BF16 at Q8_0's bits | test_ladder_plan | bpw too low |
 | M-K17 | `q4_gguf_keys` keeps a k-exact arm with exact matrices (2026-10-24) | test_q4_gguf_keys | extra arm |
 | M-K18 | `q4_gguf_keys` keeps arms marked same_as | test_q4_gguf_keys | extra arm |
+| M-K19 | a model stage missing from `STAGES` | test_every_model_stage_dispatched | sets differ |
+| M-K20 | `r7_plan_dict` leaves RTN 7 matrices at Q8_0 | test_r7_plan_dict | file entry instead of bits 7 |
+| M-K21 | `r7_plan`: q7k arm's 7-bit tier at R7_BITS | test_r7_plan | prediction off the optimum |
 
 M-K3 first survived: with the first synthetic costs both accountings gave the same allocations. The test data now
 make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 16 bits, and the test asserts that.
@@ -266,3 +269,8 @@ run checks the effect: `h2_kld.json` field `texts` records, per set scored, its 
 check against the harness's token ids.
 
 `scripts/session_h.py --stock` (2026-10-24) has no unit test, as `--texts`: `h2_kld.json` lists the files scored.
+
+M-K19 is the bug of commit a8e84dc, found when the run failed (2026-10-24): the q4 stages were defined but an edit
+meant to add them to the stage table did not apply (the table had been reformatted), and nothing tested the table, so
+`--stages q4-ref` stopped with `KeyError: 'q4-ref'` after the model loaded. The table is now module-level (`STAGES`)
+and the test checks it against the stages the docstring lists.

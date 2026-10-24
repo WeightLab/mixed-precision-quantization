@@ -31,6 +31,13 @@ and comparison over positions 1-510 (``mean_kl_pos1``). k-quant tiers are llama.
   q4-plan  (no model) ``k_q4_plan.json``: the plan stage at the size of that file (linear bpw from --q4-manifest),
            and ``k_q4_gguf_plan.json`` with its runnable arms.
   q4-eval  the Q4_K_M-size arms on the probe sets and on E1, E2, E3.
+  r7-measure  uniform RTN 6, 7, 8 g128 (``k/rtn{b}``, to compare the harness quantizer with llama.cpp's types at the
+           same bits) and the bg16 single-matrix cost of every linear at RTN 7 (``k/bg16/{m}/7``).
+  r7-plan  (no model) ``k_r7_plan.json``: allocations with an RTN 7 tier added to llama.cpp's (a stand-in for a 7-bit
+           type llama.cpp does not have), at the Q8_0 and Q6_K sizes, and the smallest sizes at f = 0.90 and 1.00 of
+           Q8_0's probe KL; the 7-bit tier at its real size (R7_BITS) and, for one arm, at 7.5625 bits per weight
+           (Q6_K's overhead on 7-bit codes).
+  r7-eval  the r7 arms on the probe sets and on E1, E2, E3.
   heldout  the planned arms, llama.cpp's three files and the bg16 base on the held-out sets E1, E2, E3 (128 + 128 + 64
            sequences, none used for the costs or the imatrix), in blocks of 32 sequences: one block's reference
            log-probs (9.94 GB) are built, every arm is scored on it, and the next block replaces it. Records
@@ -98,21 +105,28 @@ def costs(R: dict, lin, t: int) -> np.ndarray:
     return np.array([mean_probe(R[single_key(m, t)]) - z for m in lin])
 
 
-def size_bits(n, idx8, tiers, exact: str) -> np.ndarray:
-    """Bits per matrix and tier: k-quants at their llama.cpp bits per weight, exact at idx8 size or 16 bits."""
+R7 = 7  # RTN 7 g128 asymmetric (harness quantizer): 7 bits + fp16 scale and 7-bit zero per 128 weights
+R7_BITS = 7 + (16 + 7) / 128
+BITS = {t: sg.TIERS[t][1] for t in TIERS} | {R7: R7_BITS}
+
+
+def size_bits(n, idx8, tiers, exact: str, bits: dict | None = None) -> np.ndarray:
+    """Bits per matrix and tier: k-quants at their llama.cpp bits per weight (RTN 7 at R7_BITS), exact at idx8 size
+    or 16 bits; ``bits`` overrides the bits per weight of a tier."""
     n = np.asarray(n, np.float64)
+    b = BITS | (bits or {})
     cols = []
     for t in tiers:
         if t == EXACT:
             cols.append(np.asarray(idx8, np.float64) if exact == "idx8" else 16.0 * n)
         else:
-            cols.append(n * sg.TIERS[t][1])
+            cols.append(n * b[t])
     return np.stack(cols, 1)
 
 
 def predict(R: dict, lin, tiers_per_matrix) -> float:
     """Additive prediction: bg16 base + the measured cost of each matrix at its tier."""
-    C = {t: costs(R, lin, t) for t in (EXACT, *TIERS)}
+    C = {t: costs(R, lin, t) for t in {int(t) for t in tiers_per_matrix}}
     return mean_probe(R[BASE]) + float(sum(C[int(t)][i] for i, t in enumerate(tiers_per_matrix)))
 
 
@@ -182,12 +196,14 @@ ISO_SETS = {"Q8_0": "k-bf16", "Q6_K": "k-only", "Q5_K_M": "k-only"}  # k-only ca
 ISO_FRACTIONS = (0.90, 0.95, 1.00)
 
 
-def iso_budget(R: dict, lin, n, idx8, tiers, exact: str, target: float, lo: float, hi: float, tol: float = 1e-4):
+def iso_budget(
+    R: dict, lin, n, idx8, tiers, exact: str, target: float, lo: float, hi: float, tol: float = 1e-4, bits=None
+):
     """Smallest budget in bits per linear weight, within ``tol``, in [lo, hi] whose allocation's predicted KL
     (base + objective) is at most ``target``; None when even ``hi`` misses it. Returns (bpw budget, allocation)."""
     n = np.asarray(n, np.float64)
     S = np.stack([costs(R, lin, t) for t in tiers], 1)
-    C = size_bits(n, idx8, tiers, exact)
+    C = size_bits(n, idx8, tiers, exact, bits)
     base = mean_probe(R[BASE])
 
     def fit(b):
@@ -296,6 +312,72 @@ def stage_ladder(S):
         v = P["arms"][k]
         S.evaluate(k, "ladder", p, "probe", extra={"bpw": v["bpw"], "predicted_pos1": v["predicted_pos1"]})
     heldout(S, plans | {PROMOTE_FROM: sg._plan_dict(S.W.linears, P["from_tiers"], S.arms_dir)})
+
+
+R7_SETS = {"k-bf16+7": (EXACT, 80, R7, 60, 50, 40), "k-only+7": (80, R7, 60, 50, 40)}
+Q7K_BITS = 7.5625
+
+
+def r7_plan(R: dict, lin, n, idx8, budgets: dict, refs: dict) -> dict:
+    n = np.asarray(n, np.float64)
+    base = mean_probe(R[BASE])
+    out = {"metric": "positions 1-510", "r7_bits": R7_BITS, "arms": {}}
+
+    def put(key, a, tiers, budget, **extra):
+        bits = a.bits.tolist()
+        out["arms"][key] = {
+            "tiers": bits,
+            "counts": {str(t): bits.count(t) for t in tiers},
+            "budget_bpw": budget,
+            "bpw": a.size_bits / n.sum(),
+            "predicted_pos1": base + a.objective,
+            "same_as": next((k for k, v in out["arms"].items() if v["tiers"] == bits), None),
+        } | extra
+
+    for s, sets in (("Q8_0", R7_SETS), ("Q6_K", {"k-only+7": R7_SETS["k-only+7"]})):
+        for name, tiers in sets.items():
+            S = np.stack([costs(R, lin, t) for t in tiers], 1)
+            C = size_bits(n, idx8, tiers, "bf16")
+            put(f"k7/{s}/{name}", alloc.allocate(S, C, budgets[s] * n.sum(), tiers), tiers, budgets[s])
+    tiers = R7_SETS["k-only+7"]
+    S = np.stack([costs(R, lin, t) for t in tiers], 1)
+    # the 7-bit tier counted at Q7K_BITS: bpw is the size with that accounting
+    C = size_bits(n, idx8, tiers, "bf16", {R7: Q7K_BITS})
+    put("k7/Q8_0/k-only+7/q7k", alloc.allocate(S, C, budgets["Q8_0"] * n.sum(), tiers), tiers, budgets["Q8_0"])
+    out["arms"]["k7/Q8_0/k-only+7/q7k"]["r7_bits"] = Q7K_BITS
+    for f in (0.90, 1.00):
+        r = iso_budget(R, lin, n, idx8, tiers, "bf16", f * refs["Q8_0"], min(BITS[t] for t in tiers), budgets["Q8_0"])
+        if r is not None:
+            k = f"k7i/Q8_0/k-only+7/{f:.2f}"
+            put(k, r[1], tiers, r[0], target=f * refs["Q8_0"])
+            out["arms"][k]["bpw_over_llama"] = out["arms"][k]["bpw"] / budgets["Q8_0"]
+    return out
+
+
+def r7_plan_dict(lin, tiers, arms_dir: Path) -> dict:
+    p = sg._plan_dict(lin, [80 if t == R7 else t for t in tiers], arms_dir)
+    for m, t in zip(lin, tiers, strict=True):
+        if t == R7:
+            p[m] = {"bits": R7, "group": 128}
+    return p
+
+
+def stage_r7_measure(S):
+    for b in (6, R7, 8):
+        S.evaluate(f"k/rtn{b}", "r7-measure", sa.uniform_plan(S.W.linears, b), "probe")
+    for m in S.W.linears:
+        S.evaluate(single_key(m, R7), "r7-measure", {sa.EMB: {"bits": 8, "group": 128}, m: {"bits": R7, "group": 128}})
+
+
+def stage_r7_eval(S):
+    P = json.loads((S.out / "k_r7_plan.json").read_text())
+    plans = {}
+    for k, v in P["arms"].items():
+        if v["same_as"]:
+            continue
+        plans[k] = r7_plan_dict(S.W.linears, v["tiers"], S.arms_dir)
+        S.evaluate(k, "r7-eval", plans[k], "probe", extra={"bpw": v["bpw"], "predicted_pos1": v["predicted_pos1"]})
+    heldout(S, plans)
 
 
 HELDOUT_BLOCK = 32
@@ -414,6 +496,20 @@ def sa_load(dirs) -> dict:
     return step3.sc.load_records(dirs)
 
 
+# the stages that load the model (the others run inside main without it)
+STAGES = {
+    "measure": stage_measure,
+    "eval": stage_eval,
+    "heldout": stage_heldout,
+    "iso": stage_iso,
+    "ladder": stage_ladder,
+    "q4-ref": stage_q4_ref,
+    "q4-eval": stage_q4_eval,
+    "r7-measure": stage_r7_measure,
+    "r7-eval": stage_r7_eval,
+}
+
+
 def main():
     ap = sa.build_parser(__doc__)
     ap.add_argument("--stages", default="measure")
@@ -446,6 +542,18 @@ def main():
         (out / "k_iso_plan.json").write_text(json.dumps(I, indent=1) + "\n")
         for k, v in I["arms"].items():
             print(k, {x: v[x] for x in ("counts", "bpw", "bpw_over_llama", "predicted_pos1", "target") if x in v})
+        return
+    if args.stages == "r7-plan":
+        sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
+        lin = list(sizes)
+        R = load_records(out)
+        fplan = json.loads((Path(args.f_dir) / "f_plan.json").read_text())
+        budgets = {t: fplan["llama"][t]["linear_bpw"] for t in sg.SIZES}
+        refs = {s: mean_probe(R[ref_key(s)]) for s in step3.REFS}
+        P = r7_plan(R, lin, [sizes[m]["n"] for m in lin], [sizes[m]["bits"] for m in lin], budgets, refs)
+        (out / "k_r7_plan.json").write_text(json.dumps(P, indent=1) + "\n")
+        for k, v in P["arms"].items():
+            print(k, v["counts"], v["bpw"], v["predicted_pos1"], v["same_as"], v.get("bpw_over_llama", ""))
         return
     if args.stages == "q4-plan":
         sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
@@ -532,17 +640,7 @@ def main():
         self.arms_dir = Path(a.arms_dir)
 
     sa.Session.__init__ = init
-    sa.run(
-        args,
-        {
-            "measure": stage_measure,
-            "eval": stage_eval,
-            "heldout": stage_heldout,
-            "iso": stage_iso,
-            "ladder": stage_ladder,
-        },
-        "SESSION K DONE",
-    )
+    sa.run(args, STAGES, "SESSION K DONE")
 
 
 if __name__ == "__main__":

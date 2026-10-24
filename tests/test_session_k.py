@@ -19,6 +19,9 @@ Mutants (tests/MUTANTS.md, M-K1..M-K4):
 - M-K16: ``ladder_plan`` sizes BF16 at the matrix's old tier; test_ladder_plan fails.
 - M-K17: ``q4_gguf_keys`` keeps a k-exact arm with exact matrices; test_q4_gguf_keys fails.
 - M-K18: ``q4_gguf_keys`` keeps arms marked same_as; test_q4_gguf_keys fails.
+- M-K20: ``r7_plan_dict`` leaves the RTN 7 matrices at Q8_0; test_r7_plan_dict fails.
+- M-K21: ``r7_plan`` counts the q7k arm's 7-bit tier at R7_BITS; test_r7_plan fails.
+- M-K19: a model stage missing from ``STAGES`` (q4-ref, the bug of a8e84dc); test_every_model_stage_dispatched fails.
 """
 
 from __future__ import annotations
@@ -227,3 +230,40 @@ def test_q4_gguf_keys():
     P["arms"][f"k/{q}/k-exact"]["tiers"] = [80, 60, 40]
     assert sk.q4_gguf_keys(P) == [f"k/{q}/k-exact", f"k/{q}/k-bf16"]
     assert sk.ref_key(q) == "k/ref/llama/Q4_K_M-imat"
+
+
+def test_every_model_stage_dispatched():
+    import re
+
+    # every stage the docstring lists, minus the plan stages that main runs without the model
+    named = set(re.findall(r"^  ([a-z0-9-]+) ", sk.__doc__, re.MULTILINE))
+    no_model = {"plan", "gguf-plan", "iso-plan", "ladder-plan", "q4-plan", "r7-plan"}
+    assert named - no_model == set(sk.STAGES), named
+    assert all(callable(f) for f in sk.STAGES.values())
+
+
+def test_r7_plan_dict():
+    p = sk.r7_plan_dict(LIN, [sk.R7, 80, 16], Path("arms"))
+    assert p["a"] == {"bits": 7, "group": 128}
+    assert p["b"]["file"] == str(Path("arms") / sk.sg.TIERS[80][0] / "b.npy")
+    assert p["c"] == {"bits": 16, "group": 128}
+
+
+def test_r7_plan():
+    R = records()
+    for m, x in zip(LIN, [3e-5, 8e-5, 7e-3], strict=True):
+        R[sk.single_key(m, sk.R7)] = rec(0.001 + x)
+    budgets = {"Q8_0": 8.0, "Q6_K": 6.5625}
+    P = sk.r7_plan(R, LIN, N, IDX8, budgets, {"Q8_0": 0.0062})["arms"]
+    n = np.asarray(N, np.float64)
+    tiers = sk.R7_SETS["k-only+7"]
+    S = np.stack([sk.costs(R, LIN, t) for t in tiers], 1)
+    for key, b7 in (("k7/Q8_0/k-only+7", sk.R7_BITS), ("k7/Q8_0/k-only+7/q7k", sk.Q7K_BITS)):
+        C = sk.size_bits(N, IDX8, tiers, "bf16", {sk.R7: b7})
+        best = min(
+            sum(S[i, j] for i, j in enumerate(c))
+            for c in itertools.product(range(len(tiers)), repeat=len(LIN))
+            if sum(C[i, j] for i, j in enumerate(c)) <= budgets["Q8_0"] * n.sum()
+        )
+        assert abs(P[key]["predicted_pos1"] - (0.001 + best)) < 1e-12, key
+    assert P["k7/Q8_0/k-only+7"]["tiers"] != P["k7/Q8_0/k-only+7/q7k"]["tiers"]
