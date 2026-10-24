@@ -127,6 +127,7 @@ def stage_prep(a):
 
     out, work, arms = Path(a.out), Path(a.work), Path(a.arms_dir)
     out.mkdir(parents=True, exist_ok=True)
+    work.mkdir(parents=True, exist_ok=True)
     md = model_dir(a.model, None)
     lin = model_order(md)
     keys = lc.hf_keys_from_dir(md)
