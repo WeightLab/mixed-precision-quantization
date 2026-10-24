@@ -294,3 +294,25 @@ tests were changed until both failed.
 | M-L5 | `session_l.gguf_plan` moves the first linear instead of layer 2's down_proj | test_gguf_plan | recipe tiers wrong |
 | M-L6 | `session_l.recipe_plan` gives the stock file the RTN 8 embedding | test_recipe_plan | embedding entry wrong |
 | M-L7 | `session_h.embedding_type` ignores `embedding_tier` | test_session_h_embedding_type | q8_0 for every arm |
+| M-L8 | `session_l.make_plan` budgets the "-def" sizes with a Q8_0 embedding | test_make_plan_is_brute_force_optimum | budget off |
+| M-L9 | `session_l.find_same` ignores the embedding tier | test_find_same | arms with other embeddings marked equal |
+| M-L10 | `session_l.find_same` matches a size by prefix | test_find_same | "Q6_K" matched "Q6_K-def" (survived the first test; a case was added) |
+| M-L11 | `analyze_session_l.run_minutes` divides seconds by 3600 | test_run_minutes | hours reported as minutes |
+
+## Q4_K format and fake-quantizer (mpq/kquant.py, tests/test_kquant.py), 2026-10-24
+
+Each mutant applied alone; `tests/test_kquant.py` run on it. A first M-Q3 (d * (sc * q) instead of (d * sc) * q)
+survived and is an equivalent mutant: d (fp16, 11 significant bits) times sc (6 bits) times q (4 bits) is exact in
+float32 in either order, so only the final subtraction rounds; it was replaced by the mutant below.
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-Q1 | `unpack_q4k` swaps the nibbles of the codes | test_unpack_matches_gguf | dequantization differs from gguf-py |
+| M-Q2 | `pack_q4k` drops the high bits of scales 4..7 | test_pack_roundtrip | bytes differ |
+| M-Q3 | `dequant_torch` computes dd * (q - dm / dd) | test_dequant_bit_exact | bit patterns differ |
+| M-Q4 | `codes` floors instead of rounding | test_fake_init_codes | codes differ from the blocks' |
+| M-Q5 | `ste_round` blocks the gradient | test_gradients_flow | no gradient |
+| M-Q6 | `qat_check.check_matrix` compares the exported codes with themselves | test_check_matrix | moved code not counted |
+| M-Q7 | `qat_blockwise.param_groups` uses the relative rate of d, dmin as an absolute one | test_qat_blockwise_helpers | wrong learning rate |
+| M-Q8 | `qat_blockwise.parse_blocks` accepts blocks not starting at 0 | test_qat_blockwise_helpers | "1-3" accepted |
+| M-Q9 | `qat_eval.qat_plan` leaves the embedding BF16 | test_qat_eval_plan | embedding entry missing |

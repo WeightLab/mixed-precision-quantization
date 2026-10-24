@@ -807,3 +807,17 @@ the pure linear arms Q6_K / Q8_0 6.4, Q5_K / Q6_K 2.9, Q4_K / Q5_K 3.9.
   Q8_0 0.85-0.93 (additive estimate 0.888), at Q5_K 0.93-0.99 (0.964); Q4_K_M-imat with down_proj at Q8_0
   0.97-1.00 (0.987), at Q5_K 0.98-1.01 (0.996). Held-out E1-E3 for Q6_K-imat with down_proj at Q8_0: 0.80-0.97.
 - SL-9. prep takes at most 20 minutes; measure (probe and held-out) at most 75 minutes.
+
+### Check of the session L run 1 predictions, 2026-10-24 (`results/desktop/session_l/analysis_phase1.json`; `RESULTS.md` § Session L run 1)
+
+- SL-1 held: 0 on both probe sets.
+- SL-2 held: 0.83 (1.61e-4 against 1.945e-4).
+- SL-3 held: 10.9, 4.38, 3.57.
+- SL-4 held: 0.970, 0.996, 1.000.
+- SL-5 held: 1.68e-3.
+- SL-6 missed on two of three parts: `q6i_mag_0.001` 9.02e-4 (not below 6.66e-4), `q6i_mag_0.01` 8.94e-4 (not below
+  3.3e-4); `q6i_err_0.001` 8.55e-4, below the magnitude variant as predicted. The assumption that a few weights carry
+  this matrix's Q6_K cost was wrong.
+- SL-7 held: 0.473 against 0.345.
+- SL-8 held: 0.872, 0.966, 0.990, 0.996; held-out 0.867, 0.875, 0.906.
+- SL-9 held: 3.2 and 46.6 minutes.

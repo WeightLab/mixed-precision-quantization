@@ -1,0 +1,79 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 534.38it/s]
+{
+ "embedding": {
+  "60": {
+   "gguf": "emb_q6_k.gguf",
+   "type": "Q6_K",
+   "n_bytes": 127626240,
+   "file": "~/compression/mixed-precision-quantization/work/session_l/emb/60/model.embed_tokens.npy"
+  },
+  "50": {
+   "gguf": "emb_q5_k.gguf",
+   "type": "Q5_K",
+   "n_bytes": 106962944,
+   "file": "~/compression/mixed-precision-quantization/work/session_l/emb/50/model.embed_tokens.npy"
+  },
+  "40": {
+   "gguf": "emb_q4_k.gguf",
+   "type": "Q4_K",
+   "n_bytes": 87515136,
+   "file": "~/compression/mixed-precision-quantization/work/session_l/emb/40/model.embed_tokens.npy"
+  }
+ },
+ "down2": {
+  "q6i_mag_0.0001": {
+   "tier": 60,
+   "frac": 0.0001,
+   "by": "mag",
+   "restored": 315,
+   "mse": 3.764181712995196e-07
+  },
+  "q6i_mag_0.001": {
+   "tier": 60,
+   "frac": 0.001,
+   "by": "mag",
+   "restored": 3146,
+   "mse": 3.732853599558439e-07
+  },
+  "q6i_mag_0.01": {
+   "tier": 60,
+   "frac": 0.01,
+   "by": "mag",
+   "restored": 31457,
+   "mse": 3.4574176766000164e-07
+  },
+  "q6i_err_0.001": {
+   "tier": 60,
+   "frac": 0.001,
+   "by": "err",
+   "restored": 3146,
+   "mse": 1.9862621059019148e-07
+  },
+  "q5i_mag_0.001": {
+   "tier": 50,
+   "frac": 0.001,
+   "by": "mag",
+   "restored": 3146,
+   "mse": 1.2641817193070892e-06
+  },
+  "q6i": {
+   "mse": 3.7665836316591594e-07,
+   "share_of_sq_error_top_1e-3": 0.47264307737350464
+  },
+  "q5i": {
+   "mse": 1.2690587709585088e-06,
+   "share_of_sq_error_top_1e-3": 0.3451631963253021
+  },
+  "q8": {
+   "mse": 1.8334555207388803e-08,
+   "share_of_sq_error_top_1e-3": 0.028615564107894897
+  },
+  "weight": {
+   "absmax": 0.578125,
+   "std": 0.023961413651704788,
+   "kurtosis": 4.8086066246032715
+  }
+ },
+ "n_emb": 155582464
+}
+prep exit 0

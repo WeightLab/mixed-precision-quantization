@@ -1,0 +1,13 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  4.81it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 43.67it/s]
+Traceback (most recent call last):
+  File "~/compression/runs/l1_code/scripts/session_l.py", line 359, in <module>
+    main()
+  File "~/compression/runs/l1_code/scripts/session_l.py", line 323, in main
+    stage_prep(args)
+  File "~/compression/runs/l1_code/scripts/session_l.py", line 141, in stage_prep
+    lc._run(cmd, str(out / "llamacpp_commands.log"))
+  File "~/compression/runs/l1_code/mpq/baselines/llamacpp.py", line 76, in _run
+    raise RuntimeError(f"command failed ({r.returncode}): {' '.join(cmd)}\n{tail}")
+RuntimeError: command failed (1): ~/compression/runs/l1_code/work/llama.cpp/build/bin/llama-quantize --pure --token-embedding-type q6_k --output-tensor-type q6_k ~/compression/mixed-precision-quantization/work/llamacpp_f/model-bf16.gguf ~/compression/mixed-precision-quantization/work/session_l/emb_q6_k.gguf Q8_0 4
+
+prep exit 1

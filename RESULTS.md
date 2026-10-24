@@ -1156,3 +1156,34 @@ With the RTN 7 g128 tier added (`k_r7_plan.json`), ratio = arm / the same size w
   predicted (0.965-1.018 of the predictions). At the Q8_0 size with llama.cpp's tiers only the allocator does not use
   it (the arm's per-sequence KLs are identical to Q8_0's). Whether a better 7-bit quantizer would pay is the estimate of § Q4_K_M reference
   above and `research/LLAMACPP_PORT_DESIGN.md`.
+
+## Session L run 1: the embedding's costs, layer 2's down_proj, and one-tensor recipes (Qwen3-0.6B-Base, desktop GPU, 2026-10-24)
+
+Plan `research/SESSION_L_PLAN.md`; predictions `PREDICTIONS.md` § Session L run 1 (SL-1 to SL-9); data
+`results/desktop/session_l/` (`evals.jsonl`, `prep.json`, `run_prep.log`, `run_measure.log`,
+`conditions_run1.txt`), tables from `scripts/analyze_session_l.py` (`analysis_phase1.{json,md}`). Harness KL over
+positions 1-510, probe sets C1p and C2 (16 × 512 tokens each) unless stated; held-out E1-E3 in blocks of 32 as session
+K. Measured. The first launch failed (the work directory did not exist, `failed1_*.log`); fixed in d2906a5.
+
+- **The embedding is sensitive.** Alone, with every linear BF16: cost 1.61e-4 at Q8_0 (0.83 of the RTN 8 g128
+  embedding of the earlier sessions), 1.76e-3 at Q6_K, 7.69e-3 at Q5_K, 2.74e-2 at Q4_K. Q6_K / Q8_0 is 10.9 for the
+  embedding against 6.4 for the pure linear arms.
+- **llama.cpp's files with their own Q8_0 embedding** score 0.970 (Q8_0), 0.996 (Q6_K-imat), 1.000 (Q4_K_M-imat) of
+  session K's scoring of them with the RTN 8 embedding.
+- **llama.cpp's default embedding is not Q8_0.** For a tied embedding (this model) llama.cpp b11727 uses the output
+  tensor's type, Q6_K for every type below Q8_0 (`src/llama-quant.cpp`, read 2026-10-24). Every llama.cpp file of
+  sessions F-L was made with `--token-embedding-type q8_0 --output-tensor-type q8_0` (`scripts/prep_baselines.py`), and
+  our arms carried the same embedding: the comparisons are like for like, but "llama.cpp's Q6_K / Q5_K_M / Q4_K_M
+  file" in this file means that variant, 155,582,464 × 1.9375 bits (37.7 MB, estimate from the type sizes) larger than
+  llama.cpp's default file. Run 2 measures the default files.
+- **layers.2.mlp.down_proj** (cheaper at Q5_K than at Q6_K, review 2026-10-24 finding 5): it is not a few weights.
+  Setting the largest 0.01%, 0.1% or 1% of |w| back to BF16 leaves the Q6_K-imat cost at 9.03e-4, 9.02e-4, 8.94e-4
+  (9.05e-4 without); the 0.1% with the largest error, which hold 47% of the squared error, give 8.55e-4. The weight
+  error is not what this cost tracks (the matrix's Q6_K-imat mean squared error is 0.30 of its Q5_K-imat one). Without
+  the imatrix every type is much worse: 1.68e-3 (Q6_K), 7.34e-3 (Q5_K), 2.80e-2 (Q4_K). Cause not found.
+- **One-tensor recipe, harness**: llama.cpp's Q6_K-imat file with only this matrix at Q8_0 has 0.872 of the file's KL
+  on the probe sets (C1p 0.863 [0.853, 0.873], C2 0.879), and 0.867 / 0.875 / 0.906 on E1 / E2 / E3 (95% CIs within
+  ±0.012). At Q5_K: 0.966 (C2 1.009). In the Q4_K_M-imat file the matrix moved to Q8_0 gives 0.990, to Q5_K 0.996.
+  Not yet run in llama.cpp (run 2).
+- Predictions: SL-1 to SL-5 and SL-7 to SL-9 held; SL-6 missed (the outlier hypothesis of the review is refuted, see
+  above). Times: prep 3.2 min, measure 46.6 min (the archive check of `ARCHIVE_INDEX.md` ran on the same CPU).

@@ -1,0 +1,215 @@
+"""QAT plan step 3 (research/QAT_PLAN.md): block-wise tuning of llama.cpp's Q4_K tensors against the BF16 model, in
+the format (Block-AP style, EfficientQAT Sec. 3.2). For each decoder block in order: the student block (its seven
+linears as Q4KFake, initialised from llama.cpp's Q4_K file and the BF16 weights; norms frozen) takes the outputs of the
+already tuned student blocks; the target is the BF16 block's output on the BF16 model's own input; loss the mean
+squared error of the block output; Adam over the latent weights, d/dmin and the 6-bit scales and minimums.
+
+Calibration: the first ``--train-seqs`` sequences of C1 (llama.cpp's imatrix used all 128); block MSE reported on the
+last ``--val-seqs`` (not trained on). The tied embedding stays BF16 for the student's input here (the harness then
+evaluates the tuned tensors with its usual embedding). Writes per linear the dequantized tensor
+``<save-dir>/<name>.npy`` (for the harness, as a tier directory) and the packed blocks ``<name>.q4k.npy``; per block
+a record in ``<out>/blocks.jsonl``.
+
+    python scripts/qat_blockwise.py --gguf work/llamacpp_f/Q4_K_S-imat-pure.gguf --save-dir work/qat/q4k \
+        --out results/desktop/qat/run1 --blocks 0-27 --epochs 2 --device cuda
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from prep_baselines import KNOWN_REVISIONS, LINEAR_SUFFIXES
+
+from mpq import data
+from mpq import kquant as kq
+
+
+class FakeLinear(torch.nn.Module):
+    def __init__(self, fake: kq.Q4KFake):
+        super().__init__()
+        self.fake = fake
+
+    def forward(self, x):
+        return torch.nn.functional.linear(x, self.fake())
+
+
+def parse_blocks(s: str, n: int) -> list[int]:
+    out = []
+    for part in s.split(","):
+        a, _, b = part.partition("-")
+        out += list(range(int(a), int(b or a) + 1))
+    if out != list(range(out[-1] + 1)) or out[-1] >= n:
+        raise ValueError(f"blocks {s!r}: must be 0..k with k < {n} (each block takes the tuned blocks before it)")
+    return out
+
+
+def param_groups(fakes: dict, lr_w: float, lr_d_rel: float, lr_s: float) -> list[dict]:
+    """Adam groups: latent weights at lr_w; d and dmin at lr_d_rel times their mean magnitude (they are about 1e-4 to
+    1e-3, so a fixed rate would be either inert or too large); the 6-bit scales and minimums (integer units) at
+    lr_s."""
+    groups = []
+    for f in fakes.values():
+        groups.append({"params": [f.w], "lr": lr_w})
+        for p in (f.d, f.dmin):
+            groups.append({"params": [p], "lr": lr_d_rel * float(p.detach().abs().mean().clamp_min(1e-8))})
+        groups.append({"params": [f.sc, f.m], "lr": lr_s})
+    return groups
+
+
+def forward(layer, x, pos) -> torch.Tensor:
+    o = layer(x, position_embeddings=pos)
+    return o[0] if isinstance(o, tuple) else o
+
+
+def block_mse(layer, X, Y, pos, batch, dev) -> float:
+    tot, n = 0.0, 0
+    with torch.no_grad():
+        for s in range(0, X.shape[0], batch):
+            y = Y[s : s + batch].to(dev)
+            tot += float((forward(layer, X[s : s + batch].to(dev), pos) - y).pow(2).sum())
+            n += y.numel()
+    return tot / n
+
+
+def run_layer(layer, X, pos, batch, dev) -> torch.Tensor:
+    out = torch.empty_like(X)
+    with torch.no_grad():
+        for s in range(0, X.shape[0], batch):
+            out[s : s + batch] = forward(layer, X[s : s + batch].to(dev), pos).cpu()
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--gguf", required=True)
+    ap.add_argument("--save-dir", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--blocks", default="0-27")
+    ap.add_argument("--epochs", type=int, default=2)
+    ap.add_argument("--batch", type=int, default=2)
+    ap.add_argument("--train-seqs", type=int, default=112)
+    ap.add_argument("--val-seqs", type=int, default=16)
+    ap.add_argument("--lr-w", type=float, default=1e-5)
+    ap.add_argument("--lr-d-rel", type=float, default=1e-3)
+    ap.add_argument("--lr-s", type=float, default=1e-2)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
+    ap.add_argument("--data-tag", default="qwen3-0.6b-base")
+    a = ap.parse_args()
+    import copy
+
+    import gguf
+    from transformers import AutoModelForCausalLM
+
+    torch.manual_seed(0)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    dev = torch.device(a.device)
+    out, save = Path(a.out), Path(a.save_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    save.mkdir(parents=True, exist_ok=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        a.model, revision=KNOWN_REVISIONS.get(a.model), dtype=torch.float32
+    ).eval()
+    layers = model.model.layers
+    blocks_todo = parse_blocks(a.blocks, len(layers))
+    tmap = gguf.get_tensor_name_map(gguf.MODEL_ARCH.QWEN3, len(layers))
+    tensors = {t.name: t for t in gguf.GGUFReader(a.gguf).tensors}
+    ids = data.load_set("C1", a.data_tag)
+    if a.train_seqs + a.val_seqs > ids.shape[0]:
+        raise SystemExit("train + val sequences exceed C1")
+    va = slice(ids.shape[0] - a.val_seqs, ids.shape[0])  # training uses sequences 0..train_seqs-1
+    with torch.no_grad():
+        X_t = model.model.embed_tokens(torch.from_numpy(ids.astype(np.int64)))
+    X_s = X_t.clone()
+    T = ids.shape[1]
+    pos_ids = torch.arange(T)[None]
+    rot = model.model.rotary_emb.to(dev)
+    with torch.no_grad():
+        pos = rot(X_t[:1].to(dev), pos_ids.to(dev))
+    conds = {
+        "date": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "command": " ".join(sys.argv),
+        "torch": torch.__version__,
+        "device": torch.cuda.get_device_name(dev) if dev.type == "cuda" else "cpu",
+        "args": vars(a),
+    }
+    (out / "conditions.json").write_text(json.dumps(conds, indent=1) + "\n")
+    for i in range(len(layers)):
+        t0 = time.time()
+        teacher = layers[i].to(dev)
+        Y = run_layer(teacher, X_t, pos, a.batch, dev)
+        student = copy.deepcopy(teacher)
+        teacher.to("cpu")
+        for p in student.parameters():
+            p.requires_grad_(False)
+        fakes = {}
+        for name, mod in list(student.named_modules()):
+            if name.split(".")[-1] in LINEAR_SUFFIXES:
+                hf = f"model.layers.{i}.{name}"
+                t = tensors[tmap.get_name(hf + ".weight", try_suffixes=(".weight",))]
+                if t.tensor_type != gguf.GGMLQuantizationType.Q4_K:
+                    raise SystemExit(f"{hf}: {t.tensor_type.name}, not Q4_K")
+                blocks = np.asarray(t.data, np.uint8).reshape(-1, kq.Q4K_BYTES)
+                f = kq.Q4KFake(mod.weight.detach().cpu(), blocks).to(dev)
+                fakes[hf] = f
+                parent = student.get_submodule(name.rsplit(".", 1)[0])
+                setattr(parent, name.rsplit(".", 1)[1], FakeLinear(f))
+        init_q = {k: f.export()["q"] for k, f in fakes.items()}
+        val_before = block_mse(student, X_s[va], Y[va], pos, a.batch, dev)
+        opt = torch.optim.Adam(param_groups(fakes, a.lr_w, a.lr_d_rel, a.lr_s))
+        losses = []
+        n_tr = a.train_seqs
+        for ep in range(a.epochs):
+            perm = torch.randperm(n_tr)
+            for s in range(0, n_tr, a.batch):
+                idx = perm[s : s + a.batch]
+                x, y = X_s[idx].to(dev), Y[idx].to(dev)
+                loss = (forward(student, x, pos) - y).pow(2).mean()
+                opt.zero_grad(set_to_none=True)
+                loss.backward()
+                opt.step()
+                losses.append(float(loss))
+        val_after = block_mse(student, X_s[va], Y[va], pos, a.batch, dev)
+        changed = 0
+        total = 0
+        for hf, f in fakes.items():
+            e = f.export()
+            changed += int((e["q"] != init_q[hf]).sum())
+            total += e["q"].size
+            np.save(save / f"{hf}.q4k.npy", kq.pack_q4k(**e))
+            np.save(save / f"{hf}.npy", f().detach().cpu().numpy().astype(np.float32))
+        X_s = run_layer(student, X_s, pos, a.batch, dev)
+        X_t = run_layer(teacher.to(dev), X_t, pos, a.batch, dev)
+        teacher.to("cpu")
+        del student, fakes, opt
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        rec = {
+            "block": i,
+            "seconds": round(time.time() - t0, 1),
+            "val_mse_before": val_before,
+            "val_mse_after": val_after,
+            "train_loss_first": losses[0],
+            "train_loss_last_epoch_mean": float(np.mean(losses[-max(1, n_tr // a.batch) :])),
+            "codes_changed": changed,
+            "codes_total": total,
+        }
+        with open(out / "blocks.jsonl", "a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        print(json.dumps(rec), flush=True)
+        if i == blocks_todo[-1]:
+            break
+    print("QAT DONE", flush=True)
+
+
+if __name__ == "__main__":
+    main()

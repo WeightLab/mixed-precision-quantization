@@ -13,11 +13,15 @@ harness KL over positions 1-510; the single-matrix costs of the linears are sess
            session K scored them with the harness's RTN 8 embedding); the down_proj variants as bg16 single-matrix
            costs (``l/down2/<variant>``, embedding RTN 8 as session K's base); the stock files with down_proj moved to
            Q8_0 or Q5_K (``l/recipe/<file>/down2-<tier>``). Refs and recipes also on E1, E2, E3.
+  prep-stock (CPU, llama.cpp) llama.cpp's Q6_K and Q4_K_M files with the imatrix and llama.cpp's default type for
+           the tied embedding (Q6_K; session F's files forced q8_0), dequantized into ``<arms-dir>/<file>-defemb/``.
   plan     (no model) ``l_plan.json``: MILP over 197 units (196 linears + the embedding) at the total size of
-           llama.cpp's files (linear bits + the Q8_0 embedding) and at 9 bits per linear weight (target T1); each arm
-           also with the embedding fixed at Q8_0 as a control. ``l_gguf_plan.json``: the planned arms and the recipes
-           for scripts/session_h.py (``embedding_tier``).
-  eval     the planned arms on the probe sets and on E1, E2, E3.
+           llama.cpp's files (linear bits + the embedding at the file's type: q8_0, or Q6_K for the "-def" sizes) and
+           at 9 bits per linear weight (target T1); each arm also with the embedding fixed at the file's type as a
+           control. ``l_gguf_plan.json``: the planned arms (not the q8_0-embedding controls, equal in tiers to session
+           K's arms) and the Q6_K-imat recipes for scripts/session_h.py (``embedding_tier``).
+  eval     the default-embedding files (``l/ref/<file>-defemb``) and the planned arms on the probe sets and on E1, E2,
+           E3.
 
     python scripts/session_l.py --stages prep --out results/desktop/session_l --arms-dir work/llamacpp_f \
         --work work/session_l
@@ -53,6 +57,7 @@ OUTLIER_FRACS = (1e-4, 1e-3, 1e-2)
 STOCK = ("Q8_0", "Q6_K-imat", "Q4_K_M-imat")
 RECIPE_FILES = ("Q6_K-imat", "Q4_K_M-imat")
 RECIPE_TIERS = (80, 50)
+RECIPE_GGUF = ("Q6_K-imat",)  # in the harness the Q4_K_M-imat recipes moved the KL by under 1% (run 1)
 ALL_BF16 = "l/bf16"
 BIG = 1.0  # cost of a tier a unit may not take (1 nat per token: never chosen while any allowed choice fits)
 T1_BPW = 9.0
@@ -178,6 +183,47 @@ def stage_prep(a):
     print(json.dumps({k: v for k, v in rec.items() if k not in ("stock_types", "lin_order")}, indent=1))
 
 
+def stage_prep_stock(a):
+    """llama.cpp's Q6_K and Q4_K_M files with the imatrix and its default (tied) embedding type, dequantized for the
+    harness into ``<arms-dir>/<file>/`` like scripts/prep_baselines.py; ``prep_stock.json`` with the types."""
+    import gguf
+    from prep_baselines import model_dir, save_arm
+    from session_h import model_order
+
+    from mpq.baselines import llamacpp as lc
+
+    out, arms = Path(a.out), Path(a.arms_dir)
+    md = model_dir(a.model, None)
+    lin = model_order(md)
+    keys = lc.hf_keys_from_dir(md)
+    tmap = gguf.get_tensor_name_map(gguf.MODEL_ARCH.QWEN3, 1 + max(int(m.split(".")[2]) for m in lin))
+    gguf_of = {m: tmap.get_name(m + ".weight", try_suffixes=(".weight",)) for m in lin}
+    prep = json.loads((out / "prep.json").read_text())
+    rec = {}
+    for f, ftype in DEF_STOCK.items():
+        g = arms / f"{f}.gguf"
+        if not g.exists():
+            cmd = [lc.bin_path("llama-quantize"), "--imatrix", str(arms / "imatrix-C1.gguf")]
+            cmd += [str(arms / "model-bf16.gguf"), str(g), ftype, str(a.threads)]
+            lc._run(cmd, str(out / "llamacpp_commands.log"))
+        types = lc.tensor_types(str(g))
+        tiers = stock_tiers(types, lin, gguf_of)
+        same = f.replace("-defemb", "")
+        rec[f] = {
+            "file_bytes": g.stat().st_size,
+            "embedding_type": types["token_embd.weight"]["type"],
+            "embedding_bytes": types["token_embd.weight"]["n_bytes"],
+            "linears_as_q8_0_embedding_file": tiers == prep["stock_types"][same],
+            "tiers": tiers,
+        }
+        if not (arms / f / f"{EMB}.npy").exists():
+            sd = lc.load_state_dict(str(g), keys)
+            save_arm(arms / f, sd, [*lin, EMB])
+            del sd
+    (out / "prep_stock.json").write_text(json.dumps(rec, indent=1) + "\n")
+    print(json.dumps({f: {x: v[x] for x in v if x != "tiers"} for f, v in rec.items()}, indent=1))
+
+
 # --------------------------------------------------------------------------------------------------------- measure
 def recipe_plan(lin, arms_dir: Path, f: str, t: int) -> dict:
     """llama.cpp's stock file ``f`` (its own Q8_0 embedding) with down_proj of layer 2 at tier t (session G's tier
@@ -239,23 +285,45 @@ def predict(R, L, lin, tiers, emb_tier) -> float:
     return k.mean_probe(L[ALL_BF16]) + emb_costs(L)[emb_tier] + float(sum(C[int(t)][i] for i, t in enumerate(tiers)))
 
 
+def find_same(arms: dict, size: str, tiers: list, et: int) -> str | None:
+    """The first arm of ``size`` with the same linear tiers and the same embedding tier, or None."""
+    for k_, v in arms.items():
+        if k_.startswith(f"l/{size}/") and v["tiers"] == tiers and v["embedding_tier"] == et:
+            return k_
+    return None
+
+
 LIN_SETS = {"k-only": TIERS, "k-bf16": (EXACT, *TIERS)}
-PLAN_SIZES = (("Q8_0", "k-bf16"), ("Q6_K", "k-only"), ("Q4_K_M", "k-only"), ("T1", "k-bf16"))
+# (size, linear tier set, embedding tier of the reference file, size whose linear bits the budget takes); the "-def"
+# sizes are llama.cpp's own files with its default embedding type for a tied embedding (Q6_K below Q8_0;
+# src/llama-quant.cpp, b11727), 1.9375 bits per embedding weight smaller than the q8_0-embedding files of session F
+PLAN_SIZES = (
+    ("Q8_0", "k-bf16", 80, "Q8_0"),
+    ("Q6_K", "k-only", 80, "Q6_K"),
+    ("Q4_K_M", "k-only", 80, "Q4_K_M"),
+    ("T1", "k-bf16", 80, "T1"),
+    ("Q6_K-def", "k-only", 60, "Q6_K"),
+    ("Q4_K_M-def", "k-only", 60, "Q4_K_M"),
+)
+DEF_STOCK = {"Q6_K-imat-defemb": "Q6_K", "Q4_K_M-imat-defemb": "Q4_K_M"}  # file -> llama-quantize type
 
 
 def make_plan(R, L, lin, n, n_emb, linear_bpw: dict) -> dict:
     """``linear_bpw``: size -> bits per linear weight of llama.cpp's file (T1: T1_BPW). The budget is those linear
-    bits plus the embedding at Q8_0; arms ``l/<size>/<set>/emb`` (embedding allocated) and ``.../emb80`` (fixed)."""
+    bits plus the embedding at the reference file's type; arms ``l/<size>/<set>/emb`` (embedding allocated) and
+    ``.../emb<tier>`` (fixed at the reference's type, the control). An arm equal to an earlier one of the same size is
+    marked ``same_as``."""
     n = np.asarray(n, np.float64)
     out = {"metric": "positions 1-510", "all_bf16_pos1": k.mean_probe(L[ALL_BF16]), "emb_costs": {}, "arms": {}}
     out["emb_costs"] = {str(t): c for t, c in emb_costs(L).items()}
-    for size, name in PLAN_SIZES:
-        B = linear_bpw[size] * n.sum() + EMB_BITS[80] * n_emb
-        for tag, allowed in (("emb", EMB_TIERS), ("emb80", (80,))):
+    for size, name, ref_emb, lin_size in PLAN_SIZES:
+        B = linear_bpw[lin_size] * n.sum() + EMB_BITS[ref_emb] * n_emb
+        for tag, allowed in (("emb", EMB_TIERS), (f"emb{ref_emb}", (ref_emb,))):
             S, C = unit_matrices(R, L, lin, n, n_emb, LIN_SETS[name], allowed)
             a = alloc.allocate(S, C, B, EMB_TIERS)
             bits = a.bits.tolist()
             tiers, et = bits[: len(lin)], bits[len(lin)]
+            same = find_same(out["arms"], size, tiers, et)
             out["arms"][f"l/{size}/{name}/{tag}"] = {
                 "tiers": tiers,
                 "embedding_tier": et,
@@ -265,6 +333,7 @@ def make_plan(R, L, lin, n, n_emb, linear_bpw: dict) -> dict:
                 "budget_bits": B,
                 "predicted_pos1": predict(R, L, lin, tiers, et),
                 "exact_bits": 16,
+                "same_as": same,
             }
     return out
 
@@ -273,9 +342,9 @@ def gguf_plan(P: dict, stock_types: dict, lin, n, work: Path, arms_dir: Path) ->
     """session_h plan: the allocated arms, and the recipes (stock types with down_proj of layer 2 moved); each with
     the embedding tensor its h1 check compares with (``embedding_file``, null for BF16)."""
     n = np.asarray(n, np.float64)
-    arms = {k_: dict(v) for k_, v in P["arms"].items()}
+    arms = {k_: dict(v) for k_, v in P["arms"].items() if not v["same_as"] and not k_.endswith("/emb80")}
     i = lin.index(DOWN2)
-    for f in RECIPE_FILES:
+    for f in RECIPE_GGUF:
         for t in RECIPE_TIERS:
             tiers = list(stock_types[f])
             tiers[i] = t
@@ -299,7 +368,12 @@ def arm_plan(lin, v: dict, work: Path, arms_dir: Path) -> dict:
 def stage_eval(S):
     P = json.loads((S.out / "l_plan.json").read_text())
     plans = {}
+    for f in DEF_STOCK:
+        plans[ref_key(f)] = sb.file_plan(S.W.linears, S.arms_dir / f, f, S.arms_dir / f / f"{EMB}.npy")
+        S.evaluate(ref_key(f), "eval", plans[ref_key(f)], "probe")
     for key, v in P["arms"].items():
+        if v["same_as"]:
+            continue
         plans[key] = arm_plan(S.W.linears, v, S.work, S.arms_dir)
         ex = {"bpw": v["bpw"], "embedding_tier": v["embedding_tier"], "predicted_pos1": v["predicted_pos1"]}
         S.evaluate(key, "eval", plans[key], "probe", extra=ex)
@@ -323,6 +397,9 @@ def main():
     if args.stages == "prep":
         stage_prep(args)
         return
+    if args.stages == "prep-stock":
+        stage_prep_stock(args)
+        return
     if args.stages == "plan":
         sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
         lin = list(sizes)
@@ -343,7 +420,7 @@ def main():
         (out / "l_gguf_plan.json").write_text(json.dumps(G, indent=1) + "\n")
         print("emb costs", P["emb_costs"])
         for key, v in P["arms"].items():
-            print(key, v["counts"], "emb", v["embedding_tier"], round(v["bpw"], 4), v["predicted_pos1"])
+            print(key, v["counts"], "emb", v["embedding_tier"], round(v["bpw"], 4), v["predicted_pos1"], v["same_as"])
         return
     orig_init = sa.Session.__init__
 

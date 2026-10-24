@@ -1,0 +1,169 @@
+"""Tests of mpq/kquant.py against gguf-py (ground truth for the Q4_K layout and dequantization).
+
+Mutants (tests/MUTANTS.md, M-Q1..M-Q5):
+- M-Q1: ``unpack_q4k`` swaps the nibbles of the codes; test_unpack_matches_gguf fails.
+- M-Q2: ``pack_q4k`` drops the high bits of scales 4..7; test_pack_roundtrip fails.
+- M-Q3: ``dequant_torch`` computes dd * (q - dm / dd) instead of dd * q - dm; test_dequant_bit_exact fails.
+- M-Q4: ``codes`` floors instead of rounding; test_fake_init_codes fails.
+- M-Q5: ``ste_round`` blocks the gradient; test_gradients_flow fails.
+- M-Q6: ``qat_check.check_matrix`` counts codes against the exported codes themselves; test_check_matrix fails.
+- M-Q7: ``qat_blockwise.param_groups`` gives d and dmin the relative rate as an absolute one; test_qat_blockwise_helpers fails.
+- M-Q8: ``qat_blockwise.parse_blocks`` accepts blocks that do not start at 0; test_qat_blockwise_helpers fails.
+- M-Q9: ``qat_eval.qat_plan`` leaves the embedding BF16 (unlike k/pure/40); test_qat_eval_plan fails.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import torch
+from gguf.quants import Q4_K, quantize
+
+from mpq import kquant as kq
+
+
+def blocks(nb: int = 6, seed: int = 0) -> np.ndarray:
+    """Real Q4_K blocks: gguf-py's own Q4_K quantizer when it has one, else random valid blocks."""
+    rng = np.random.default_rng(seed)
+    w = (rng.standard_normal((nb, 256)) * 0.02).astype(np.float32)
+    w[0, 5] = 0.3  # an outlier
+    try:
+        b = quantize(w, Q4_K.qtype if hasattr(Q4_K, "qtype") else 12)
+        return np.asarray(b, np.uint8).reshape(nb, kq.Q4K_BYTES)
+    except NotImplementedError:
+        b = rng.integers(0, 256, (nb, kq.Q4K_BYTES), dtype=np.uint8)
+        b[:, 0:2] = np.float16(0.001).reshape(1, 1).view(np.uint8)
+        b[:, 2:4] = np.float16(0.0005).reshape(1, 1).view(np.uint8)
+        return b
+
+
+def gguf_dequant(b: np.ndarray) -> np.ndarray:
+    return Q4_K.dequantize_blocks(b.copy()).astype(np.float32)
+
+
+def test_unpack_matches_gguf():
+    b = blocks()
+    p = kq.unpack_q4k(b)
+    sc, m = Q4_K.get_scale_min(b[:, 4:16].copy())
+    assert np.array_equal(p["sc"], sc) and np.array_equal(p["m"], m)
+    assert p["q"].shape == (6, 8, 32) and p["q"].max() <= 15
+    assert np.array_equal(kq.dequant_np(p).view(np.uint32), gguf_dequant(b).view(np.uint32))
+
+
+def test_pack_roundtrip():
+    rng = np.random.default_rng(1)
+    b = rng.integers(0, 256, (5, kq.Q4K_BYTES), dtype=np.uint8)
+    b[:, 0:4] = np.float16(0.01).reshape(1, 1).view(np.uint8).repeat(2, 1)  # finite d, dmin
+    assert np.array_equal(kq.pack_q4k(**kq.unpack_q4k(b)), b)
+    p = kq.unpack_q4k(b)
+    p["sc"] = p["sc"].copy()
+    p["sc"][0, 0] = 64
+    try:
+        kq.pack_q4k(**p)
+        raise AssertionError("out-of-range scale accepted")
+    except ValueError:
+        pass
+
+
+def test_dequant_bit_exact():
+    rng = np.random.default_rng(2)
+    b = rng.integers(0, 256, (64, kq.Q4K_BYTES), dtype=np.uint8)
+    b[:, 0:2] = (rng.random((64, 1)) * 0.01).astype(np.float16).view(np.uint8)
+    b[:, 2:4] = (rng.random((64, 1)) * 0.01).astype(np.float16).view(np.uint8)
+    p = kq.unpack_q4k(b)
+    t = {k: torch.from_numpy(v.astype(np.float32)) for k, v in p.items()}
+    got = kq.dequant_torch(t["d"], t["dmin"], t["sc"], t["m"], t["q"]).numpy()
+    assert np.array_equal(got.view(np.uint32), gguf_dequant(b).view(np.uint32))
+
+
+def test_fake_init_codes():
+    # weights placed exactly between nothing: w = dequantized blocks + a small offset below half a step
+    b = blocks(4, 3)
+    p = kq.unpack_q4k(b)
+    w = kq.dequant_np(p)
+    step = (p["d"].astype(np.float32)[:, None] * p["sc"].astype(np.float32)).repeat(32, 1)
+    w2 = w + 0.3 * step * np.where(np.arange(256) % 2, 1, -1)
+    f = kq.Q4KFake(torch.from_numpy(w2), b)
+    e = f.export()
+    live = step > 0
+    assert np.array_equal(e["q"].reshape(4, 256)[live], p["q"].reshape(4, 256)[live])
+    assert np.array_equal(e["sc"], p["sc"]) and np.array_equal(e["m"], p["m"])
+    assert np.array_equal(e["d"].view(np.uint16), p["d"].view(np.uint16))
+    out = f().detach().numpy().reshape(4, 256)
+    assert np.array_equal(out[live].view(np.uint32), w[live].view(np.uint32))
+    assert np.array_equal(kq.pack_q4k(**e)[:, :16], b[:, :16])
+
+
+def test_gradients_flow():
+    b = blocks(2, 4)
+    w = torch.from_numpy(kq.dequant_np(kq.unpack_q4k(b))) + 1e-4
+    w[:, ::7] -= 10.0  # below every sub-block's range: clamped to code 0, the only path to dmin and m
+    f = kq.Q4KFake(w, b)
+    target = torch.full((2, 256), 0.01)
+    ((f().reshape(2, 256) - target) ** 2).sum().backward()
+    for name in ("w", "d", "dmin", "sc", "m"):
+        g = getattr(f, name).grad
+        assert g is not None and torch.count_nonzero(g) > 0, name
+
+
+def test_check_matrix():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_check
+
+    b = blocks(4, 5)
+    p = kq.unpack_q4k(b)
+    p["sc"][:, :] = np.maximum(p["sc"], 1)  # every sub-block live, so every code is determined by w
+    b = kq.pack_q4k(**p)
+    w = kq.dequant_np(p).reshape(4, 256)
+    r = qat_check.check_matrix(w, b, w.copy())
+    assert r["dequant_equal_npy"] and r["scales_equal"] and r["d_equal"]
+    assert r["codes_equal"] == r["codes_total"] == 1024
+    w2 = w.copy()
+    step = p["d"].astype(np.float32)[0] * p["sc"].astype(np.float32)[0, 0]
+    w2[0, 0] += 0.6 * step if p["q"][0, 0, 0] < 15 else -0.6 * step  # moves one code
+    r = qat_check.check_matrix(w2, b, w.copy())
+    assert r["codes_equal"] == 1023
+    r = qat_check.check_matrix(w, b, w + 1e-3)
+    assert not r["dequant_equal_npy"]
+
+
+def test_qat_blockwise_helpers():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_blockwise as qb
+
+    assert qb.parse_blocks("0-3", 28) == [0, 1, 2, 3]
+    assert qb.parse_blocks("0", 28) == [0]
+    for bad in ("1-3", "0-28", "0,2"):
+        try:
+            qb.parse_blocks(bad, 28)
+            raise AssertionError(bad)
+        except ValueError:
+            pass
+    b = blocks(2, 6)
+    w = torch.from_numpy(kq.dequant_np(kq.unpack_q4k(b)).reshape(2, 256))
+    f = kq.Q4KFake(w, b)
+    with torch.no_grad():
+        f.d.mul_(0).add_(torch.tensor([1e-3, 3e-3]))
+    g = qb.param_groups({"x": f}, 1e-5, 1e-3, 1e-2)
+    assert g[0]["lr"] == 1e-5 and g[3]["lr"] == 1e-2
+    assert abs(g[1]["lr"] - 1e-3 * 2e-3) < 1e-12
+    assert g[1]["params"][0] is f.d and g[2]["params"][0] is f.dmin and g[3]["params"] == [f.sc, f.m]
+    x = torch.randn(3, 256)
+    assert torch.equal(qb.FakeLinear(f)(x), torch.nn.functional.linear(x, f()))
+
+
+def test_qat_eval_plan(tmp_path):
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_eval
+
+    p = qat_eval.qat_plan(["a", "b"], tmp_path)
+    assert p["a"]["file"] == str(tmp_path / "a.npy") and p["b"]["file"] == str(tmp_path / "b.npy")
+    assert p[qat_eval.sa.EMB] == {"bits": 8, "group": 128}  # as session K's k/pure/40

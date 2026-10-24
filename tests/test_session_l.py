@@ -1,6 +1,6 @@
 """Tests of scripts/session_l.py (plan logic, synthetic records, no model) and of session_h's embedding type.
 
-Mutants (tests/MUTANTS.md, M-L1..M-L7):
+Mutants (tests/MUTANTS.md, M-L1..M-L11):
 - M-L1: ``restore`` ranks by |q| instead of |w|; test_restore fails.
 - M-L2: ``emb_costs`` does not subtract the everything-BF16 arm; test_emb_costs_and_predict fails.
 - M-L3: ``make_plan`` leaves the embedding's Q8_0 bits out of the budget; test_make_plan_is_brute_force_optimum fails.
@@ -8,6 +8,10 @@ Mutants (tests/MUTANTS.md, M-L1..M-L7):
 - M-L5: ``gguf_plan`` moves the first linear instead of layer 2's down_proj; test_gguf_plan fails.
 - M-L6: ``recipe_plan`` gives the stock file the RTN 8 embedding; test_recipe_plan fails.
 - M-L7: ``session_h.embedding_type`` ignores ``embedding_tier``; test_session_h_embedding_type fails.
+- M-L8: ``make_plan`` budgets the "-def" sizes with a Q8_0 embedding; test_make_plan_is_brute_force_optimum fails.
+- M-L9: ``find_same`` ignores the embedding tier; test_find_same fails.
+- M-L10: ``find_same`` matches a size by prefix ("Q6_K" in "Q6_K-def"); test_find_same fails.
+- M-L11: ``analyze_session_l.run_minutes`` divides by 3600; test_run_minutes fails.
 """
 
 from __future__ import annotations
@@ -93,19 +97,28 @@ def test_make_plan_is_brute_force_optimum():
     n = np.asarray(N, np.float64)
     bpw = {"Q8_0": 8.5, "Q6_K": 6.5625, "Q4_K_M": 5.0, "T1": 9.0}
     P = sl.make_plan(R, L, LIN, N, N_EMB, bpw)
-    assert set(P["arms"]) == {f"l/{s}/{name}/{t}" for s, name in sl.PLAN_SIZES for t in ("emb", "emb80")}
-    for s, name in sl.PLAN_SIZES:
-        B = bpw[s] * n.sum() + 8.5 * N_EMB
-        for tag, allowed in (("emb", sl.EMB_TIERS), ("emb80", (80,))):
+    want = {f"l/{s}/{name}/{t}" for s, name, e, _ in sl.PLAN_SIZES for t in ("emb", f"emb{e}")}
+    assert set(P["arms"]) == want
+    for s, name, e, ls in sl.PLAN_SIZES:
+        B = bpw[ls] * n.sum() + sl.EMB_BITS[e] * N_EMB
+        for tag, allowed in (("emb", sl.EMB_TIERS), (f"emb{e}", (e,))):
             v = P["arms"][f"l/{s}/{name}/{tag}"]
             best = brute(R, L, sl.LIN_SETS[name], allowed, B)
             assert abs(v["predicted_pos1"] - best[0]) < 1e-12, (s, name, tag)
             assert v["total_bits"] <= B + 1e-6 and v["budget_bits"] == B
-            if tag == "emb80":
-                assert v["embedding_tier"] == 80
+            if tag != "emb":
+                assert v["embedding_tier"] == e
             assert set(v["tiers"]) <= set(sl.LIN_SETS[name])
     # the embedding is demoted when that frees bits worth more for the linears
     assert P["arms"]["l/Q4_K_M/k-only/emb"]["embedding_tier"] != 80
+    # same_as: an arm equal to an earlier one of its size points at it, others are None
+    for k_, v in P["arms"].items():
+        if v["same_as"]:
+            w = P["arms"][v["same_as"]]
+            assert w["tiers"] == v["tiers"] and w["embedding_tier"] == v["embedding_tier"]
+            assert v["same_as"].split("/")[1] == k_.split("/")[1]
+    assert P["arms"]["l/Q8_0/k-bf16/emb"]["same_as"] is None
+    assert any(v["same_as"] for v in P["arms"].values())
 
 
 def test_unit_matrices():
@@ -119,17 +132,33 @@ def test_unit_matrices():
     assert C[3, j[60]] == N_EMB * 6.5625 and C[1, j[sl.EXACT]] == 2048 * 16
 
 
+def test_find_same():
+    arms = {
+        "l/Q6_K/k-only/emb": {"tiers": [60, 80], "embedding_tier": 60},
+        "l/Q8_0/x/emb": {"tiers": [80, 80], "embedding_tier": 80},
+    }
+    assert sl.find_same(arms, "Q6_K", [60, 80], 60) == "l/Q6_K/k-only/emb"
+    assert sl.find_same(arms, "Q6_K", [60, 80], 80) is None  # same linears, other embedding
+    assert sl.find_same(arms, "Q6_K", [80, 80], 80) is None  # other size
+    arms["l/Q6_K-def/k-only/emb"] = {"tiers": [50, 80], "embedding_tier": 50}
+    assert sl.find_same(arms, "Q6_K", [50, 80], 50) is None  # "Q6_K" is a prefix of "Q6_K-def"
+
+
 def test_gguf_plan(tmp_path):
     R, L = k_records(), l_records()
     P = sl.make_plan(R, L, LIN, N, N_EMB, {"Q8_0": 8.5, "Q6_K": 6.5625, "Q4_K_M": 5.0, "T1": 9.0})
     stock = {"Q8_0": [80, 80, 80], "Q6_K-imat": [60, 60, 60], "Q4_K_M-imat": [40, 60, 40]}
     G = sl.gguf_plan(P, stock, LIN, N, tmp_path, tmp_path / "arms")
-    assert set(G["arms"]) == set(P["arms"]) | {sl.recipe_key(f, t) for f in sl.RECIPE_FILES for t in sl.RECIPE_TIERS}
-    v = G["arms"][sl.recipe_key("Q4_K_M-imat", 80)]
-    assert v["tiers"] == [40, 80, 40] and v["embedding_tier"] == 80
-    assert abs(v["bpw"] - (4096 * 4.5 + 2048 * 8.5 + 8192 * 4.5) / 14336) < 1e-12
+    planned = {k_ for k_, v in P["arms"].items() if not v["same_as"] and not k_.endswith("/emb80")}
+    assert set(G["arms"]) == planned | {sl.recipe_key(f, t) for f in sl.RECIPE_GGUF for t in sl.RECIPE_TIERS}
+    assert any(k_.endswith("/emb60") for k_ in G["arms"]) or all(
+        P["arms"][k_]["same_as"] for k_ in P["arms"] if k_.endswith("/emb60")
+    )
+    v = G["arms"][sl.recipe_key("Q6_K-imat", 80)]
+    assert v["tiers"] == [60, 80, 60] and v["embedding_tier"] == 80
+    assert abs(v["bpw"] - (4096 * 6.5625 + 2048 * 8.5 + 8192 * 6.5625) / 14336) < 1e-12
     assert G["arms"][sl.recipe_key("Q6_K-imat", 50)]["tiers"] == [60, 50, 60]
-    assert stock["Q4_K_M-imat"] == [40, 60, 40]  # not modified in place
+    assert stock["Q6_K-imat"] == [60, 60, 60]  # not modified in place
     for v in G["arms"].values():
         t = v["embedding_tier"]
         assert v["embedding_file"] == (None if t == sl.EXACT else str(sl.emb_file(tmp_path, tmp_path / "arms", t)))
@@ -163,3 +192,14 @@ def test_session_h_embedding_type():
     assert sh.embedding_type({}) == "q8_0"
     assert sh.embedding_type({"embedding_tier": 60}) == "q6_k"
     assert sh.embedding_type({"embedding_tier": 16}) == "bf16"
+
+
+def test_run_minutes(tmp_path):
+    import analyze_session_l as al
+
+    c = tmp_path / "c.txt"
+    c.write_text("Sat Oct 24 19:10:00 UTC 2026\ncommit x\nGPU, 1\nSat Oct 24 19:14:30 UTC 2026\nmore\n")
+    log = tmp_path / "m.log"
+    log.write_text("[x] === stage measure done in 1800 s\n")
+    assert al.run_minutes(c, log) == {"prep": 4.5, "measure": 30.0}
+    assert al.run_minutes(c, tmp_path / "none.log")["measure"] is None
