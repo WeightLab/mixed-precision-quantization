@@ -1,0 +1,51 @@
+# Targets (author, 2026-10-24)
+
+Set by the author on 2026-10-24 in answer to the review's first decision (`research/REVIEW_2026-10-24.md`, Direction).
+In the author's words, translated: the largest acceptable error is close to llama.cpp's Q8_0; staying at about 9
+bits per weight with less error than Q8_0 is fine; the Q6_K size should come as close to Q8_0's error as possible; at
+the Q4_K_M size, coming close to llama.cpp's Q6_K would be very good.
+
+Our reading, for the author to confirm: error is llama.cpp's mean KLD against BF16 (`llama-perplexity`, positions
+256-510, sets C1p, C2, E1-E3, the session K protocol); sizes are bits per linear weight, the embedding at Q8_0 in every
+file; "Q6_K" in T3 is the imatrix file (stricter), the plain file reported too.
+
+| target | size | error |
+|---|---|---|
+| T1 | up to about 9 bits per linear weight | at most llama.cpp Q8_0's, on every set |
+| T2 | the Q6_K size (6.5625) | as close to llama.cpp Q8_0's as possible (ratio reported, no pass mark) |
+| T3 | the Q4_K_M size (our file: 4.7749) | near llama.cpp Q6_K's |
+
+## Where session K stands
+
+`scripts/target_gap.py` → `results/desktop/session_k/target_gap.{json,log}`. Measured: llama.cpp KLD of our GGUF
+files over llama.cpp's, positions 256-510, range over the five sets (per set in the JSON).
+
+| target | our file | / reference | ratio, measured |
+|---|---|---|---|
+| T1 | k/Q8_0/k-bf16 (8.4958 bpw) | Q8_0 | 0.873-0.940: met |
+| T2 | k/Q6_K/k-only (6.5622 bpw) | Q8_0 | 3.53-4.77 |
+| T2 | k/Q6_K/k-bf16 (6.5622 bpw) | Q8_0 | 3.54-4.83 |
+| T3 | k/Q4_K_M/k-exact (4.7749 bpw) | Q6_K-imat | 3.50-4.77 |
+| T3 | k/Q4_K_M/k-exact | Q6_K | 2.81-4.25 |
+
+Estimated (additive model over harness KL, positions 1-510; not measured, and harness ratios differ from llama.cpp's
+by up to 0.15, review finding 3): the linear budget at which allocation over llama.cpp's tiers plus BF16 (runs in
+llama.cpp) reaches the harness KL of llama.cpp's Q8_0 file is 8.27 bits per weight, and of its Q6_K-imat file 6.30.
+With RTN 7 or idx8 as extra tiers (neither a ggml type): 8.18-8.22 and 6.28-6.29. At 9 bits per weight the
+prediction is 0.64 of Q8_0's KL with BF16 as the exact tier, 0.48 with idx8.
+
+## Consequences
+
+- T1 holds now at 8.50 bits per weight; spending up to 9 bits lowers the error further (estimate above; no file
+  above 8.50 bpw was built or measured).
+- T2 and T3 are out of reach for allocation over the existing tiers: each is about 1.5-1.7 bits per weight short
+  (estimated: 8.27 - 6.56 for T2, 6.30 - 4.77 for T3). The gap has to come from tiers with less error at the same size,
+  not from where the bits go. Candidates in this repo and what is known of each:
+  - ECSQ (track B): 0.47-0.51 bits per weight smaller than RTN 3-5 at equal weighted error, 0.28 than Q4_K (measured on
+    weighted error, not KL; `RESULTS.md` § Track B); against the k-quants (0.28) about a sixth of the gap if it
+    carried over to KL (hypothesis); variable-length codes, not a ggml type.
+  - QAT (`research/QAT_PLAN.md`, not run; needs the author's go-ahead).
+  - GPTQ in the 5-7 bpw region (not run).
+  - The embedding (26% of the weights, fixed at Q8_0): demoting it at the Q4_K_M size frees about 9% of the file
+    for the linears (review estimate); its own cost is 18.8% of Q8_0's harness KL.
+  These are listed, not ranked; none has been measured against T2 or T3.

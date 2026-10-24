@@ -1,0 +1,8 @@
+T1 k/Q8_0/k-bf16 / llama/Q8_0 {'C1p': 0.921, 'C2': 0.891, 'E1': 0.876, 'E2': 0.873, 'E3': 0.94}
+T2 k/Q6_K/k-bf16 / llama/Q8_0 {'C1p': 3.565, 'C2': 3.742, 'E1': 3.92, 'E2': 3.537, 'E3': 4.833}
+T2 k/Q6_K/k-only / llama/Q8_0 {'C1p': 3.658, 'C2': 3.668, 'E1': 3.882, 'E2': 3.526, 'E3': 4.774}
+T3 k/Q4_K_M/k-exact / llama/Q6_K-imat {'C1p': 3.5, 'C2': 4.092, 'E1': 3.884, 'E2': 3.67, 'E3': 4.769}
+T3 k/Q4_K_M/k-exact / llama/Q6_K {'C1p': 2.808, 'C2': 3.538, 'E1': 3.199, 'E2': 3.225, 'E3': 4.246}
+{'tiers': 'k-bf16', 'runs_in_llamacpp': True, 'bpw_to_reach': {'Q8_0': 8.269840240478516, 'Q6_K-imat': 6.301700592041016}, 'at_bpw': 9.0, 'predicted_pos1_at_bpw': 0.0006610361286333459, 'over_Q8_0_at_bpw': 0.637251057883893}
+{'tiers': 'k-bf16+7', 'runs_in_llamacpp': False, 'bpw_to_reach': {'Q8_0': 8.219478607177734, 'Q6_K-imat': 6.284767150878906}, 'at_bpw': 9.0, 'predicted_pos1_at_bpw': 0.0006610361286333459, 'over_Q8_0_at_bpw': 0.637251057883893}
+{'tiers': 'k-exact', 'runs_in_llamacpp': False, 'bpw_to_reach': {'Q8_0': 8.17938232421875, 'Q6_K-imat': 6.293540954589844}, 'at_bpw': 9.0, 'predicted_pos1_at_bpw': 0.000500479720092262, 'over_Q8_0_at_bpw': 0.4824717095835603}

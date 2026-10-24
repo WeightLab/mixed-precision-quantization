@@ -8,6 +8,7 @@ models. Private.
 ~~Status (2026-10-19): literature review, four independent reviews of it, and a round-1 plan waiting for the author's
 decisions; no experiment has run.~~ Superseded 2026-10-24: sessions A-H, K and S, steps 0-3 and the adapter study have run (2026-10-19 to
 2026-10-24); session I was planned and not run.
+Targets (author, 2026-10-24) and where the work stands against them: `research/TARGETS.md`.
 `INVENTORY.md` lists every session, its data and its status in date order; results are in `RESULTS.md`, predictions
 and their checks in `PREDICTIONS.md`.
 

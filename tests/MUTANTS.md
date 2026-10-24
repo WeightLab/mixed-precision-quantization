@@ -262,6 +262,8 @@ It was replaced by the brute-force comparison above.
 | M-K21 | `r7_plan`: q7k arm's 7-bit tier at R7_BITS | test_r7_plan | prediction off the optimum |
 | M-K22 | `r7_sensitivity.sensitivity` ignores the cost scale | test_r7_sensitivity | prediction off the optimum |
 | M-K23 | `r7_sensitivity.sensitivity` counts the 7-bit tier at R7_BITS whatever `r7_bits` | test_r7_sensitivity | prediction off the optimum |
+| M-K24 | `target_gap.measured` divides the reference by our arm | test_target_gap | ratio 1/0.9 instead of 0.9 |
+| M-K25 | `target_gap.estimated` sizes the exact tier at 16 bits for every set | test_target_gap | k-exact prediction off the optimum |
 
 M-K3 first survived: with the first synthetic costs both accountings gave the same allocations. The test data now
 make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 16 bits, and the test asserts that.

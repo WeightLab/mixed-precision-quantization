@@ -21,6 +21,8 @@ Mutants (tests/MUTANTS.md, M-K1..M-K4):
 - M-K18: ``q4_gguf_keys`` keeps arms marked same_as; test_q4_gguf_keys fails.
 - M-K20: ``r7_plan_dict`` leaves the RTN 7 matrices at Q8_0; test_r7_plan_dict fails.
 - M-K21: ``r7_plan`` counts the q7k arm's 7-bit tier at R7_BITS; test_r7_plan fails.
+- M-K24: ``target_gap.measured`` divides the reference by our arm; test_target_gap fails.
+- M-K25: ``target_gap.estimated`` sizes the exact tier at 16 bits for every set; test_target_gap fails.
 - M-K19: a model stage missing from ``STAGES`` (q4-ref, the bug of a8e84dc); test_every_model_stage_dispatched fails.
 """
 
@@ -293,3 +295,42 @@ def test_r7_sensitivity():
     r = get[("Q6_K", sk.Q7K_BITS, 0.1)]
     assert abs(r["predicted_pos1"] - (0.001 + best)) < 1e-12
     assert r["ratio"] == r["predicted_pos1"] / r["predicted_pos1_without_7"]
+
+
+def test_target_gap():
+    import target_gap as tg
+
+    arms = {a: {s: {"mean_kld": [v, 0.0]} for s in tg.SETS} for a, v in (("llama/Q8_0", 0.002), ("llama/Q6_K", 0.016))}
+    arms |= {"llama/Q6_K-imat": {s: {"mean_kld": [0.012 + 0.001 * i, 0.0]} for i, s in enumerate(tg.SETS)}}
+    for a, v in (("k/Q8_0/k-bf16", 0.0018), ("k/Q6_K/k-bf16", 0.008), ("k/Q6_K/k-only", 0.009)):
+        arms[a] = {s: {"mean_kld": [v, 0.0]} for s in tg.SETS}
+    arms["k/Q4_K_M/k-exact"] = {s: {"mean_kld": [0.048, 0.0]} for s in tg.SETS}
+    rows = tg.measured(arms)
+    assert [(r["target"], r["arm"], r["ref"]) for r in rows] == list(tg.MEASURED)
+    assert abs(rows[0]["ratio"]["E1"] - 0.9) < 1e-12
+    assert abs(rows[1]["ratio"]["C2"] - 4.0) < 1e-12
+    t3 = rows[3]["ratio"]
+    assert abs(t3["C1p"] - 4.0) < 1e-12 and abs(t3["E3"] - 0.048 / 0.016) < 1e-12
+    assert rows[3]["min"] == min(t3.values()) and rows[3]["max"] == t3["C1p"]
+
+    R = records()
+    for m, x in zip(LIN, [3e-5, 8e-5, 7e-3], strict=True):
+        R[sk.single_key(m, sk.R7)] = rec(0.001 + x)
+    R[sk.ref_key("Q8_0")] = rec(0.0062)
+    R[sk.ref_key("Q6_K")] = rec(0.0115)
+    n = np.asarray(N, np.float64)
+    est = {r["tiers"]: r for r in tg.estimated(R, LIN, N, IDX8, at_bpw=8.5)}
+    for name, tiers, exact, _ in tg.EST_SETS:
+        S = np.stack([sk.costs(R, LIN, t) for t in tiers], 1)
+        C = sk.size_bits(N, IDX8, tiers, exact)
+        best = min(
+            sum(S[i, j] for i, j in enumerate(c))
+            for c in itertools.product(range(len(tiers)), repeat=len(LIN))
+            if sum(C[i, j] for i, j in enumerate(c)) <= 8.5 * n.sum()
+        )
+        assert abs(est[name]["predicted_pos1_at_bpw"] - (0.001 + best)) < 1e-12
+        assert abs(est[name]["over_Q8_0_at_bpw"] - (0.001 + best) / 0.0062) < 1e-9
+        for ref, target in (("Q8_0", 0.0062), ("Q6_K-imat", 0.0115)):
+            b = sk.iso_budget(R, LIN, N, IDX8, tiers, exact, target, sk.BITS[40], 16.0)
+            assert est[name]["bpw_to_reach"][ref] == (None if b is None else b[0])
+    assert est["k-exact"]["predicted_pos1_at_bpw"] < est["k-bf16"]["predicted_pos1_at_bpw"]
