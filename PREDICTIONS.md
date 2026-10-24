@@ -881,3 +881,14 @@ held-out block MSE ended 7.9 times its initial value; every other block finished
 - QD-1. The table above (hypothesis: a step of 1e-2 per Adam update on the integer-valued 6-bit scales flips scale
   roundings of block 2, whose down_proj input has the largest activations).
 - QD-2. In A, block 0 and block 1 ratios equal the pilot's to 3 significant digits (same seed, same data).
+
+### Check of the QAT diagnostic predictions, 2026-10-24 (`results/desktop/qat/diag/<config>/blocks.jsonl`)
+
+Block 2 held-out MSE after / before: A 7.897, B 8.191, C 3.065, D 0.877, E 7.264 (blocks 0 / 1: A, B, E 0.909 /
+0.866; C, D 0.543 / 0.744).
+
+- QD-1 held for A, C and D, missed for B and E. The hypothesis (the 6-bit scales' learning rate) was wrong: freezing
+  them (B) changes nothing; the divergence comes mainly from training d and dmin (with them frozen, C, block 2 falls
+  from 7.90 to 3.07, and blocks 0 and 1 improve from 0.909 / 0.866 to 0.543 / 0.744), and the 6-bit scales add the rest
+  (D, weights only, has none). Gradient clipping at norm 1 (E) does not prevent it.
+- QD-2 held: A reproduces the pilot's blocks 0, 1, 2 (0.909, 0.866, 7.897) to 4 digits.

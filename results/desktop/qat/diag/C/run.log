@@ -1,0 +1,7 @@
+~/compression/runs/qd_code/scripts/qat_blockwise.py:202: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append(float(loss))
+{"block": 0, "seconds": 25.5, "val_mse_before": 0.0005327783728716895, "val_mse_after": 0.0002894258032029029, "val_mse_epochs": [], "kept_epoch": 2, "train_loss_first": 0.0005516256205737591, "train_loss_last_epoch_mean": 0.0002841135971851015, "codes_changed": 335921, "codes_total": 15728640}
+{"block": 1, "seconds": 28.1, "val_mse_before": 0.0006631247451878153, "val_mse_after": 0.000493988292873837, "val_mse_epochs": [], "kept_epoch": 2, "train_loss_first": 0.0005889100721105933, "train_loss_last_epoch_mean": 0.0004431831553769631, "codes_changed": 317246, "codes_total": 15728640}
+{"block": 2, "seconds": 28.3, "val_mse_before": 0.005973591993097216, "val_mse_after": 0.018308826838620007, "val_mse_epochs": [], "kept_epoch": 2, "train_loss_first": 0.005075773224234581, "train_loss_last_epoch_mean": 0.013386683438771538, "codes_changed": 319250, "codes_total": 15728640}
+QAT DONE
