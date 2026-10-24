@@ -821,3 +821,44 @@ the pure linear arms Q6_K / Q8_0 6.4, Q5_K / Q6_K 2.9, Q4_K / Q5_K 3.9.
 - SL-7 held: 0.473 against 0.345.
 - SL-8 held: 0.872, 0.966, 0.990, 0.996; held-out 0.867, 0.875, 0.906.
 - SL-9 held: 3.2 and 46.6 minutes.
+
+## Session L run 2 predictions: allocated embedding, default-embedding files, recipes in llama.cpp (written 2026-10-24 before the run; committed on their own with `results/desktop/session_l/l_plan.json`, code f413408)
+
+Harness KL over positions 1-510 (probe = mean of C1p and C2); llama.cpp KLD as session K (`llama-perplexity`,
+positions 256-510). Predicted values below are `l_plan.json`'s additive predictions. "-defemb" files: llama.cpp's
+Q6_K and Q4_K_M with the imatrix and llama.cpp's default tied-embedding type (Q6_K).
+
+- SL2-1. The default-embedding files have the same linear types as the q8_0-embedding ones, an embedding of type
+  Q6_K, and are 37.6-37.8 MB smaller. Harness probe KL, default / q8_0 embedding: Q6_K-imat 1.15-1.35 (additive 1.24),
+  Q4_K_M-imat 1.01-1.06 (1.03).
+- SL2-2. Every allocated arm: measured / predicted 0.90-1.15 on the probe sets.
+- SL2-3. Probe KL / the reference file at the same total size: `l/Q8_0/k-bf16/emb` / Q8_0 0.75-0.85;
+  `l/Q6_K/k-only/emb` / Q6_K-imat 0.58-0.72 (additive 0.64); `l/Q4_K_M/k-only/emb` / Q4_K_M-imat 0.28-0.40 (0.33);
+  `l/Q6_K-def/k-only/emb` / Q6_K-imat-defemb 0.74-0.88 (0.81); `l/Q4_K_M-def/k-only/emb` / Q4_K_M-imat-defemb 0.50-0.66
+  (0.58); `l/T1/k-bf16/emb` (9 bits per linear weight) / Q8_0 0.55-0.70 (0.62).
+- SL2-4. Held-out: each allocated arm's ratio on E1 and E2 within 0.10 of its probe ratio; on E3 at most 0.15 above.
+- SL2-5. h1: every linear and the embedding of every built file equal the evaluated tensors bit for bit.
+- SL2-6. llama.cpp KLD, our file / the reference at the same size, on each of C1p, C2, E1, E2, E3: below 1.0 for every
+  allocated arm; the Q6_K-imat recipe with down_proj at Q8_0 0.80-0.95.
+- SL2-7. Targets (research/TARGETS.md), llama.cpp KLD on every set: T1 arm at most 0.75 of Q8_0's; T2, the
+  `l/Q6_K-def/k-only/emb` file still at least 2.5 times Q8_0's; T3, `l/Q4_K_M/k-only/emb` 1.5-2.8 times
+  Q6_K-imat-defemb's and `l/Q4_K_M-def/k-only/emb` 3.0-5.0 times.
+- SL2-8. Times: prep-stock at most 15 minutes, eval at most 90 minutes, session_h (h0-h2, probe and held-out) at most
+  4 hours.
+
+## QAT pilot predictions: block-wise tuning of Q4_K (written 2026-10-24 before the run; committed on their own; code f413408)
+
+Plan `research/QAT_PLAN.md` (approved 2026-10-24); code `mpq/kquant.py`, `scripts/qat_check.py`,
+`scripts/qat_blockwise.py` (defaults: C1 sequences 0-111 for training, 112-127 for block MSE, 2 epochs, batch 2,
+Adam: latent weights 1e-5, d/dmin 1e-3 of their mean magnitude, 6-bit scales and minimums 1e-2), `scripts/qat_eval.py`.
+Every linear at Q4_K (the Q4_K_S-imat-pure file of session G), embedding RTN 8; harness KL over positions 1-510.
+
+- QP-1. `qat_check.py` on Q4_K_S-imat-pure: 196 of 196 matrices dequantize to their `.npy` bit for bit; the codes
+  Q4KFake derives from the BF16 weights and the file's scales equal the file's codes for at least 99.9% of the
+  weights (hypothesis: llama.cpp's last step sets each code to the nearest for the quantized scales).
+- QP-2. Tuning lowers the held-out block MSE (C1 112-127) in at least 26 of 28 blocks; median after / before at most
+  0.8.
+- QP-3. Probe KL, tuned / Q4_K_S-imat-pure: 0.70-0.95 (hypothesis: tuning against the model's own block outputs
+  recovers part of the error that a per-block weight fit leaves).
+- QP-4. Held-out: tuned / Q4_K_S-imat-pure below 1.0 on E1, E2 and E3; the ratio on E3 (code) above the one on E1.
+- QP-5. Tuning of the 28 blocks takes at most 60 minutes on the GTX 1050 Ti; the check at most 15 minutes on the CPU.
