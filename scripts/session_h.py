@@ -164,7 +164,7 @@ def _perplexity(args: list[str], logpath: Path) -> str:
 
 
 def files(a, work, plan) -> dict[str, Path]:
-    f = {f"llama/{t}": Path(a.llama_dir) / f"{t}.gguf" for t in STOCK}
+    f = {f"llama/{t}": Path(a.llama_dir) / f"{t}.gguf" for t in a.stock}
     return f | {k: work / arm_file(k) for k in plan["arms"]}
 
 
@@ -258,6 +258,7 @@ def main():
     ap.add_argument("--machine", required=True)
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
+    ap.add_argument("--stock", nargs="+", default=list(STOCK), help="llama.cpp's own files to score in h2 and h3")
     ap.add_argument("--texts", nargs="+", default=list(PROBE), help="h2: the sets to score (default the probe sets)")
     ap.add_argument("--text-seqs", type=int, help="h2: sequences per set (default --probe-seqs)")
     ap.add_argument("--stages", nargs="+", default=["h0", "h1", "h2", "h3"])

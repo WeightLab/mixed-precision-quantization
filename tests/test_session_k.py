@@ -17,6 +17,8 @@ Mutants (tests/MUTANTS.md, M-K1..M-K4):
 - M-K14: ``ladder_plan`` moves the costliest matrices first; test_ladder_plan fails.
 - M-K15: ``ladder_plan`` lets a Q8_0 matrix be promoted; test_ladder_plan fails.
 - M-K16: ``ladder_plan`` sizes BF16 at the matrix's old tier; test_ladder_plan fails.
+- M-K17: ``q4_gguf_keys`` keeps a k-exact arm with exact matrices; test_q4_gguf_keys fails.
+- M-K18: ``q4_gguf_keys`` keeps arms marked same_as; test_q4_gguf_keys fails.
 """
 
 from __future__ import annotations
@@ -209,3 +211,19 @@ def test_ladder_plan(monkeypatch):
     n = np.asarray(N, np.float64)
     assert abs(L["kp/low/a"]["bpw"] - (N[0] * 16 + N[1] * 5.5 + N[2] * 8.5) / n.sum()) < 1e-12
     assert abs(L["kp/low/a"]["predicted_pos1"] - (0.001 + 1e-3 + 5e-3)) < 1e-12
+
+
+def test_q4_gguf_keys():
+    q = sk.Q4
+    P = {
+        "arms": {
+            f"k/{q}/k-exact": {"tiers": [16, 60, 40], "same_as": None},
+            f"k/{q}/k-bf16": {"tiers": [60, 60, 40], "same_as": None},
+            f"k/{q}/k-only": {"tiers": [60, 60, 40], "same_as": f"k/{q}/k-bf16"},
+            "k/Q6_K/k-only": {"tiers": [60, 60, 60], "same_as": None},
+        }
+    }
+    assert sk.q4_gguf_keys(P) == [f"k/{q}/k-bf16"]
+    P["arms"][f"k/{q}/k-exact"]["tiers"] = [80, 60, 40]
+    assert sk.q4_gguf_keys(P) == [f"k/{q}/k-exact", f"k/{q}/k-bf16"]
+    assert sk.ref_key(q) == "k/ref/llama/Q4_K_M-imat"

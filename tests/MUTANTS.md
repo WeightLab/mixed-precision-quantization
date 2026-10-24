@@ -255,6 +255,8 @@ It was replaced by the brute-force comparison above.
 | M-K14 | `ladder_plan` moves the costliest matrices first (2026-10-24) | test_ladder_plan | wrong matrices moved |
 | M-K15 | `ladder_plan` lets a Q8_0 matrix be promoted | test_ladder_plan | control is the Q8_0 matrix |
 | M-K16 | `ladder_plan` sizes BF16 at Q8_0's bits | test_ladder_plan | bpw too low |
+| M-K17 | `q4_gguf_keys` keeps a k-exact arm with exact matrices (2026-10-24) | test_q4_gguf_keys | extra arm |
+| M-K18 | `q4_gguf_keys` keeps arms marked same_as | test_q4_gguf_keys | extra arm |
 
 M-K3 first survived: with the first synthetic costs both accountings gave the same allocations. The test data now
 make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 16 bits, and the test asserts that.
@@ -262,3 +264,5 @@ make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 
 `scripts/session_h.py --texts/--text-seqs` (2026-10-24) has no unit test: stage h2 needs the llama.cpp binaries. The
 run checks the effect: `h2_kld.json` field `texts` records, per set scored, its token count and the retokenization
 check against the harness's token ids.
+
+`scripts/session_h.py --stock` (2026-10-24) has no unit test, as `--texts`: `h2_kld.json` lists the files scored.

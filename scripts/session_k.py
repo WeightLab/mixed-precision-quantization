@@ -26,6 +26,11 @@ and comparison over positions 1-510 (``mean_kl_pos1``). k-quant tiers are llama.
            the PROMOTE_LOW matrices with the lowest measured cost at their tier, and as a control the one with the
            highest among those not at Q8_0. Predictions from the additive model.
   ladder   evaluate the ladder arms on the probe sets and on E1, E2, E3.
+  q4-ref   llama.cpp's Q4_K_M file with the imatrix (``Q4_K_M-imat`` in --arms-dir, scripts/prep_baselines.py
+           llamacpp --types Q4_K_M) on the probe sets and on E1, E2, E3.
+  q4-plan  (no model) ``k_q4_plan.json``: the plan stage at the size of that file (linear bpw from --q4-manifest),
+           and ``k_q4_gguf_plan.json`` with its runnable arms.
+  q4-eval  the Q4_K_M-size arms on the probe sets and on E1, E2, E3.
   heldout  the planned arms, llama.cpp's three files and the bg16 base on the held-out sets E1, E2, E3 (128 + 128 + 64
            sequences, none used for the costs or the imatrix), in blocks of 32 sequences: one block's reference
            log-probs (9.94 GB) are built, every arm is scored on it, and the next block replaces it. Records
@@ -76,8 +81,13 @@ def pure_key(t: int) -> str:
     return f"k/pure/{t}"
 
 
+Q4 = "Q4_K_M"
+REFS = step3.REFS | {Q4: "llama/Q4_K_M-imat"}
+REF_DIRS = step3.REF_DIRS | {Q4: "Q4_K_M-imat"}
+
+
 def ref_key(size: str) -> str:
-    return f"k/ref/{step3.REFS[size]}"
+    return f"k/ref/{REFS[size]}"
 
 
 def costs(R: dict, lin, t: int) -> np.ndarray:
@@ -106,11 +116,11 @@ def predict(R: dict, lin, tiers_per_matrix) -> float:
     return mean_probe(R[BASE]) + float(sum(C[int(t)][i] for i, t in enumerate(tiers_per_matrix)))
 
 
-def make_plan(R: dict, lin, n, idx8, budgets: dict) -> dict:
+def make_plan(R: dict, lin, n, idx8, budgets: dict, sizes=sg.SIZES) -> dict:
     n = np.asarray(n, np.float64)
     base = mean_probe(R[BASE])
     out = {"metric": "positions 1-510", "base_pos1": base, "arms": {}}
-    for s in sg.SIZES:
+    for s in sizes:
         for name, tiers in SETS.items():
             if name == "k-only" and s == "Q8_0":
                 continue  # only Q8_0 fits
@@ -155,9 +165,9 @@ def stage_eval(S):
 GGUF_ARMS = ("k/Q8_0/k-bf16", "k/Q6_K/k-bf16", "k/Q6_K/k-only", "k/Q5_K_M/k-exact")
 
 
-def gguf_plan(P: dict) -> dict:
+def gguf_plan(P: dict, keys=GGUF_ARMS) -> dict:
     arms = {}
-    for k in GGUF_ARMS:
+    for k in keys:
         v = dict(P["arms"][k])
         assert not v["same_as"], k
         if k.endswith("/k-bf16"):
@@ -306,6 +316,37 @@ def heldout_plans(P: dict, lin, arms_dir: Path) -> dict:
     return plans
 
 
+def stage_q4_ref(S):
+    lin = S.W.linears
+    p = sb.file_plan(lin, S.arms_dir / REF_DIRS[Q4], REF_DIRS[Q4], None)
+    S.evaluate(ref_key(Q4), "q4-ref", p, "probe")
+    heldout(S, {ref_key(Q4): p})
+
+
+def q4_gguf_keys(P: dict) -> list[str]:
+    """The Q4_K_M-size arms llama.cpp runs at their planned size: k-bf16 and k-only, and k-exact when it has no exact
+    matrix; arms equal to another are left out."""
+    keys = []
+    for k, v in P["arms"].items():
+        if v["same_as"] or not k.startswith(f"k/{Q4}/"):
+            continue
+        if k.endswith("/k-exact") and EXACT in v["tiers"]:
+            continue
+        keys.append(k)
+    return keys
+
+
+def stage_q4_eval(S):
+    P = json.loads((S.out / "k_q4_plan.json").read_text())
+    plans = {}
+    for k, v in P["arms"].items():
+        if v["same_as"]:
+            continue
+        plans[k] = sg._plan_dict(S.W.linears, v["tiers"], S.arms_dir)
+        S.evaluate(k, "q4-eval", plans[k], "probe", extra={"bpw": v["bpw"], "predicted_pos1": v["predicted_pos1"]})
+    heldout(S, plans)
+
+
 def stage_heldout(S):
     heldout(S, heldout_plans(json.loads((S.out / "k_plan.json").read_text()), S.W.linears, S.arms_dir))
 
@@ -389,6 +430,7 @@ def main():
     )
     ap.add_argument("--corrected", default="results/desktop/step2/corrected_costs.json")
     ap.add_argument("--pos0", default="results/desktop/step0/pos0_tiers.json")
+    ap.add_argument("--q4-manifest", default="results/desktop/session_k/q4_prep/llamacpp.json")
     ap.add_argument("--errors", default="results/desktop/session_g/kquant_errors.json")
     args = ap.parse_args()
     out = Path(args.out)
@@ -404,6 +446,33 @@ def main():
         (out / "k_iso_plan.json").write_text(json.dumps(I, indent=1) + "\n")
         for k, v in I["arms"].items():
             print(k, {x: v[x] for x in ("counts", "bpw", "bpw_over_llama", "predicted_pos1", "target") if x in v})
+        return
+    if args.stages == "q4-plan":
+        sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
+        lin = list(sizes)
+        n = [sizes[m]["n"] for m in lin]
+        man = json.loads(Path(args.q4_manifest).read_text())["arms"][REF_DIRS[Q4]]
+        b = man["bpw"]
+        f32 = b["by_type"].get("F32", {}).get("bytes", 0) * 8
+        budget = (b["bpw_nonemb"] * b["n_nonemb"] - f32) / sum(n)  # as session_f.linear_bpw
+        R = load_records(out)
+        P = make_plan(R, lin, n, [sizes[m]["bits"] for m in lin], {Q4: budget}, sizes=(Q4,))
+        P["llama_linear_bpw"] = budget
+        P["llama_pos1"] = mean_probe(R[ref_key(Q4)])
+        (out / "k_q4_plan.json").write_text(json.dumps(P, indent=1) + "\n")
+        G = gguf_plan(P, q4_gguf_keys(P))
+        (out / "k_q4_gguf_plan.json").write_text(json.dumps(G, indent=1) + "\n")
+        print("budget", budget, "llama pos1", P["llama_pos1"])
+        for k, v in P["arms"].items():
+            print(
+                k,
+                v["counts"],
+                round(v["bpw"], 4),
+                v["predicted_pos1"],
+                v["predicted_pos1"] / P["llama_pos1"],
+                v["same_as"],
+            )
+        print("gguf", list(G["arms"]))
         return
     if args.stages == "ladder-plan":
         sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
