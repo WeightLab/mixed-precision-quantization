@@ -690,3 +690,23 @@ llama.cpp's file of the size the arm targets.
   ones whose cost on code the probe sets underestimate.
 - SKI-4 held: below 1 on E1 and E2 (interval upper ends included) for the f = 0.90 arms only.
 - SKI-5 held: 44.4 minutes.
+
+## Session K ladder predictions: demoting the least sensitive matrices, promoting one to BF16 (written 2026-10-24 before the run; committed on their own with `results/desktop/session_k/k_ladder_plan.json`, code b8ee7f0)
+
+Stage `ladder` of `scripts/session_k.py`, probe sets and E1-E3, KL over positions 1-510. (1) From every linear at
+Q8_0 (probe KL 0.0010373, `k/pure/80`), the k matrices with the lowest measured increase per weight from Q8_0 to
+Q6_K moved to Q6_K, k = 20, 49, 98 (linears 8.2693, 7.9741, 7.4574 bpw), and 49 drawn at random (8.0064 bpw).
+Additive predictions / all-Q8_0: 1.133, 1.414, 2.128; random 2.231. (2) The Q6_K-size k-only arm (probe KL
+0.0049160) with one matrix set to BF16: the three with the lowest measured cost at their tier
+(`layers.2`, `.1`, `.8.self_attn.k_proj`, Q6_K, own costs 4.8e-6 to 7.0e-6; +0.022 bpw each) and, as a control, the
+highest among those not at Q8_0 (`layers.25.mlp.up_proj`, Q6_K, 7.2e-5; +0.067 bpw). Additive prediction: the arm
+loses the matrix's own cost, 0.10-0.14% of its KL for the three, 1.4% for the control.
+
+- SKL-1. Probe sets, measured / predicted 0.95-1.10 for k = 20, 49, 98, 0.95-1.15 for the random arm; the random arm's
+  KL is at least 1.4 times the k = 49 arm's.
+- SKL-2. E1 and E2: each ladder arm's ratio to all-Q8_0 (llama.cpp's Q8_0 file, same tensors) within 0.85-1.20
+  times its probe ratio.
+- SKP-1. Each of the three low-cost promotions changes the probe KL of the arm by -1.0% to +0.5% (no gain of a few
+  per cent); on E1, E2 and E3 by -1.5% to +1.0%.
+- SKP-2. The control promotion lowers the probe KL by 0.5-3.0%.
+- SKP-3. Stage time 35-70 minutes.
