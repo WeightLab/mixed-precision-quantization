@@ -892,3 +892,14 @@ Block 2 held-out MSE after / before: A 7.897, B 8.191, C 3.065, D 0.877, E 7.264
   from 7.90 to 3.07, and blocks 0 and 1 improve from 0.909 / 0.866 to 0.543 / 0.744), and the 6-bit scales add the rest
   (D, weights only, has none). Gradient clipping at norm 1 (E) does not prevent it.
 - QD-2 held: A reproduces the pilot's blocks 0, 1, 2 (0.909, 0.866, 7.897) to 4 digits.
+
+## QAT run 2 predictions: weights only, keep-best (written 2026-10-24 before the run, after the diagnostic; committed on their own; code 99eebb8)
+
+`scripts/qat_blockwise.py --blocks 0-27 --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best` (configuration D of the
+diagnostic, every block), from llama.cpp's Q4_K_S-imat-pure tensors; evaluated by `scripts/qat_eval.py` as the pilot.
+
+- QR-1. Held-out block MSE after / before at most 1 in all 28 blocks (keep-best) and below 1 in at least 26; median
+  at most 0.85.
+- QR-2. Probe KL (positions 1-510), tuned / Q4_K_S-imat-pure: 0.60-0.90.
+- QR-3. Held-out: tuned / Q4_K_S-imat-pure below 1.0 on E1, E2 and E3; the ratio on E3 above the one on E1.
+- QR-4. Tuning takes at most 30 minutes.
