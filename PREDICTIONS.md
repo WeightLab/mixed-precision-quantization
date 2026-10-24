@@ -649,3 +649,15 @@ C1p and C2 (16 sequences) and on the first 32 sequences of E1, E2, E3. Probe-set
   0.11, was at the Q8_0 size).
 - SKG-3. llama.cpp on E1, E2, E3 (32 sequences): the Q8_0 k-bf16 and the two Q6_K arms below 1 on every set; Q5_K_M
   below 1 on E1 and E2.
+
+### Check of the session K held-out and llama.cpp predictions, 2026-10-24 (`results/desktop/session_k/analysis_phase3.json`; `RESULTS.md` § Session K; predictions above unchanged)
+
+- SKH-1 held on E1 and E3 for every arm and on E2 for the Q8_0 arms; missed on E2 for the Q6_K arms (0.710, 0.718,
+  0.715, below the predicted 0.72) and for Q5_K_M (0.812, below 0.85): better than predicted. The assumption that
+  held-out ratios are higher than the probe ones on the probe domains was wrong for E2.
+- SKH-2 held: every upper end below 1 on E1 and E2 for the Q8_0- and Q6_K-size arms.
+- SKH-3 missed: 44.2 minutes (predicted 50-90); the per-block arm loads were faster than the 38-61 s of the first
+  block.
+- SKG-1 held: 196 of 196 linears equal in each file, types as planned, linear bpw equal to the plan.
+- SKG-2 held: largest gap 0.088 (Q8_0 k-bf16 on C1p, within 0.15); 0.022-0.060 for the others.
+- SKG-3 held: every ratio below 1 (E3 0.83-0.98).

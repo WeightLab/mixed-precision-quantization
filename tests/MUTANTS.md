@@ -249,6 +249,9 @@ It was replaced by the brute-force comparison above.
 | M-K8 | `heldout_plans` keeps arms marked same_as | test_heldout_plans | extra arm |
 | M-K9 | `gguf_plan` does not set exact_bits on k-bf16 arms (2026-10-24) | test_gguf_plan | KeyError exact_bits |
 | M-K10 | `gguf_plan` accepts idx8-counted exact matrices (2026-10-24) | test_gguf_plan | no ValueError |
+| M-K11 | `iso_budget` keeps the upper end without bisecting (2026-10-24) | test_iso_budget_is_minimal | budget above the minimum |
+| M-K12 | `iso_budget` moves the wrong end when the target is met | test_iso_budget_is_minimal | budget off the minimum |
+| M-K13 | `iso_budget` tests the objective without the base | test_iso_budget_is_minimal | target missed |
 
 M-K3 first survived: with the first synthetic costs both accountings gave the same allocations. The test data now
 make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 16 bits, and the test asserts that.

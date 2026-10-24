@@ -959,3 +959,47 @@ size and at 16 bits per weight. References over positions 1-510: Q8_0 0.001037, 
 - Scope: in-sample. The costs and the scores come from the same 32 probe sequences, so the allocation is chosen on the
   data it is scored on; llama.cpp's files are not. The bias this gives is not measured here; the held-out sets of the
   harness (E1-E3) were not used. One model, harness KL only (no GGUF file built or run in llama.cpp in this session).
+  *2026-10-24: both tested below (held-out sets; GGUF files in llama.cpp).*
+
+### Held-out sets and GGUF files in llama.cpp (measured, 2026-10-24)
+
+Predictions `PREDICTIONS.md` § Session K held-out and llama.cpp (b4f990d; code 41a8fe1). Harness: stage `heldout`
+(`run_heldout.log`, `conditions_heldout.txt`, records `kh/...` in `evals.jsonl`; 44 minutes), E1 = WikiText-2 test
+(128 sequences), E2 = Catalan, articles disjoint from C2 (128), E3 = code (64); none was used for the costs or for the
+imatrix (C1). llama.cpp b11727 on the desktop CPU: `scripts/session_h.py --plan results/desktop/session_k/k_gguf_plan.json`,
+data `results/desktop/session_k_gguf/` (`h0_files.json`, `h1_ground_truth.json`, `h2_kld.json`, `kld_logs/`,
+`run.log`, `run_conditions.txt`). Analysis `analysis_phase3.*`.
+
+Harness, KL over positions 1-510, arm / llama.cpp's file at the same size [95% paired-bootstrap interval]:
+
+| arm | E1 | E2 | E3 | probe sets (above) |
+|---|---|---|---|---|
+| Q8_0, k-exact | 0.743 [0.735, 0.751] | 0.717 [0.706, 0.727] | 0.793 [0.761, 0.822] | 0.725 |
+| Q8_0, k-bf16 | 0.821 [0.814, 0.828] | 0.815 [0.808, 0.823] | 0.853 [0.813, 0.887] | 0.810 |
+| Q6_K, k-exact | 0.774 [0.761, 0.788] | 0.710 [0.688, 0.727] | 0.942 [0.907, 0.979] | 0.738 |
+| Q6_K, k-bf16 | 0.784 [0.770, 0.796] | 0.718 [0.696, 0.736] | 0.949 [0.914, 0.989] | 0.743 |
+| Q6_K, k-only | 0.783 [0.769, 0.796] | 0.715 [0.693, 0.732] | 0.956 [0.917, 1.002] | 0.743 |
+| Q5_K_M | 0.922 [0.911, 0.933] | 0.812 [0.769, 0.841] | 0.960 [0.942, 0.980] | 0.878 |
+
+llama.cpp, `llama-perplexity --kl-divergence` against the BF16 GGUF (positions 256-510 of each 512-token chunk; C1p, C2
+16 sequences, E1-E3 the first 32), mean KLD / llama.cpp's file at the same size:
+
+| arm | file bytes (llama.cpp's) | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|---|
+| Q8_0, k-bf16 | 639,217,664 (639,446,816) | 0.921 | 0.891 | 0.876 | 0.873 | 0.940 |
+| Q6_K, k-bf16 | 532,770,816 (532,787,200) | 0.702 | 0.714 | 0.762 | 0.674 | 0.839 |
+| Q6_K, k-only | 532,770,816 (532,787,200) | 0.720 | 0.699 | 0.755 | 0.672 | 0.829 |
+| Q5_K_M | 482,095,104 (482,095,104) | 0.931 | 0.868 | 0.923 | 0.818 | 0.980 |
+
+- **The gain holds out of sample on the domains of the probe sets**: on E1 and E2 the ratios are within 0.04 of the
+  probe ratios (E2 lower than the probe sets for every arm), all intervals below 1.
+- **On code (E3), unseen by the costs and the imatrix, it shrinks at the Q6_K and Q5_K_M sizes**: 0.94-0.96, the
+  k-only Q6_K interval reaching 1.002; at the Q8_0 size 0.79-0.85.
+- **In llama.cpp itself the files reproduce it**: every linear of the 4 files equals the harness's tensor bit for bit
+  (196 of 196, `h1_ground_truth.json`), the files are no larger than llama.cpp's at the same size, and their KLD is
+  0.67-0.76 of Q6_K-imat's at the Q6_K size on C1p, C2, E1, E2 (0.83 on E3), 0.87-0.94 of Q8_0's, 0.82-0.98 of
+  Q5_K_M-imat's. Ratios of two independent means, without intervals (llama-perplexity prints means and standard
+  errors only).
+- On E3 llama.cpp's tokenizer splits the text differently from the harness's token ids (first 14,792 of 16,384
+  tokens equal, `h2_kld.json` field `texts`); the E3 column of the llama.cpp table scores the same text, not the same
+  tokens. C1p, C2, E1, E2 match token for token.

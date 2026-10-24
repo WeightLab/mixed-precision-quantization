@@ -11,6 +11,9 @@ Mutants (tests/MUTANTS.md, M-K1..M-K4):
 - M-K8: ``heldout_plans`` keeps arms marked same_as; test_heldout_plans fails.
 - M-K9: ``gguf_plan`` does not set exact_bits on k-bf16 arms; test_gguf_plan fails.
 - M-K10: ``gguf_plan`` accepts an arm with idx8-counted exact matrices; test_gguf_plan fails.
+- M-K11: ``iso_budget`` keeps the upper end without bisecting; test_iso_budget_is_minimal fails.
+- M-K12: ``iso_budget`` moves the wrong end when the target is met; test_iso_budget_is_minimal fails.
+- M-K13: ``iso_budget`` compares the objective without the base with the target; test_iso_budget_is_minimal fails.
 """
 
 from __future__ import annotations
@@ -167,3 +170,22 @@ def test_gguf_plan():
     P["arms"]["k/Q5_K_M/k-exact"]["tiers"] = [16, 60, 60]
     with pytest.raises(ValueError):
         sk.gguf_plan(P)
+
+
+def test_iso_budget_is_minimal():
+    R = records()
+    n = np.asarray(N, np.float64)
+    tiers = sk.SETS["k-only"]
+    S = np.stack([sk.costs(R, LIN, t) for t in tiers], 1)
+    C = sk.size_bits(N, IDX8, tiers, "bf16")
+    combos = [
+        (sum(C[i, j] for i, j in enumerate(c)) / n.sum(), 0.001 + sum(S[i, j] for i, j in enumerate(c)))
+        for c in itertools.product(range(len(tiers)), repeat=len(LIN))
+    ]
+    for target in (0.0061, 0.007, 0.012, 0.03, 0.09):  # 0.09: all Q4_K meets it (the lower end)
+        need = min(b for b, kl in combos if kl <= target)  # smallest size that meets the target
+        b, a = sk.iso_budget(R, LIN, N, IDX8, tiers, "bf16", target, 4.5, 8.5, tol=1e-4)
+        assert need <= b <= need + 1e-4, (target, need, b)
+        assert 0.001 + a.objective <= target
+        assert a.size_bits <= b * n.sum() + 1e-6
+    assert sk.iso_budget(R, LIN, N, IDX8, tiers, "bf16", 0.006, 4.5, 8.5) is None  # below all-Q8_0 (0.00603)

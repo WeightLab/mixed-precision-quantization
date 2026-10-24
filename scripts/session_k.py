@@ -15,6 +15,11 @@ and comparison over positions 1-510 (``mean_kl_pos1``). k-quant tiers are llama.
   gguf-plan (no model) ``k_gguf_plan.json``: the planned arms llama.cpp can run at their planned size (GGUF_ARMS: no
            exact matrix, or exact matrices counted at 16 bits), for scripts/session_h.py (``exact_bits`` 16 on the
            k-bf16 arms, as session I's BF16 arms).
+  iso-plan (no model) ``k_iso_plan.json``: the reverse question, the smallest size at which the allocation matches
+           llama.cpp's error. For each llama.cpp file and a tier set llama.cpp runs (ISO_SETS), the smallest budget
+           (bisection, 1e-4 bits per weight) whose MILP allocation has a predicted KL over positions 1-510 at most
+           ISO_FRACTIONS times the file's measured probe KL.
+  iso      evaluate the iso arms on the probe sets and, as stage heldout does, on E1, E2, E3.
   heldout  the planned arms, llama.cpp's three files and the bg16 base on the held-out sets E1, E2, E3 (128 + 128 + 64
            sequences, none used for the costs or the imatrix), in blocks of 32 sequences: one block's reference
            log-probs (9.94 GB) are built, every arm is scored on it, and the next block replaces it. Records
@@ -157,6 +162,72 @@ def gguf_plan(P: dict) -> dict:
     return {"source": "k_plan.json", "arms": arms}
 
 
+ISO_SETS = {"Q8_0": "k-bf16", "Q6_K": "k-only", "Q5_K_M": "k-only"}  # k-only cannot go below Q8_0's KL under 8.5 bits
+ISO_FRACTIONS = (0.90, 0.95, 1.00)
+
+
+def iso_budget(R: dict, lin, n, idx8, tiers, exact: str, target: float, lo: float, hi: float, tol: float = 1e-4):
+    """Smallest budget in bits per linear weight, within ``tol``, in [lo, hi] whose allocation's predicted KL
+    (base + objective) is at most ``target``; None when even ``hi`` misses it. Returns (bpw budget, allocation)."""
+    n = np.asarray(n, np.float64)
+    S = np.stack([costs(R, lin, t) for t in tiers], 1)
+    C = size_bits(n, idx8, tiers, exact)
+    base = mean_probe(R[BASE])
+
+    def fit(b):
+        a = alloc.allocate(S, C, b * n.sum(), tiers)
+        return a, base + a.objective <= target
+
+    best = fit(hi)
+    if not best[1]:
+        return None
+    best = (hi, best[0])
+    a, ok = fit(lo)
+    if ok:
+        return lo, a
+    while hi - lo > tol:
+        mid = (lo + hi) / 2
+        a, ok = fit(mid)
+        if ok:
+            hi, best = mid, (mid, a)
+        else:
+            lo = mid
+    return best
+
+
+def iso_plan(R: dict, lin, n, idx8, budgets: dict, refs: dict) -> dict:
+    """``refs``: measured probe KL (positions 1-510) of llama.cpp's file at each size."""
+    n = np.asarray(n, np.float64)
+    base = mean_probe(R[BASE])
+    out = {"metric": "positions 1-510", "fractions": list(ISO_FRACTIONS), "arms": {}}
+    for s, name in ISO_SETS.items():
+        tiers = SETS[name]
+        lo = min(sg.TIERS[t][1] for t in TIERS)
+        for f in ISO_FRACTIONS:
+            r = iso_budget(R, lin, n, idx8, tiers, "idx8" if name == "k-exact" else "bf16", f * refs[s], lo, budgets[s])
+            key = f"ki/{s}/{name}/{f:.2f}"
+            if r is None:
+                out["arms"][key] = {"infeasible": True, "target": f * refs[s]}
+                continue
+            b, a = r
+            bits = a.bits.tolist()
+            out["arms"][key] = {
+                "tiers": bits,
+                "counts": {str(t): bits.count(t) for t in tiers},
+                "budget_bpw": b,
+                "bpw": a.size_bits / n.sum(),
+                "llama_bpw": budgets[s],
+                "bpw_over_llama": a.size_bits / n.sum() / budgets[s],
+                "target": f * refs[s],
+                "llama_pos1": refs[s],
+                "predicted_pos1": base + a.objective,
+                "same_as": None,
+            }
+            if name == "k-bf16":
+                out["arms"][key]["exact_bits"] = 16
+    return out
+
+
 HELDOUT_BLOCK = 32
 
 
@@ -176,7 +247,23 @@ def heldout_plans(P: dict, lin, arms_dir: Path) -> dict:
 
 
 def stage_heldout(S):
-    plans = heldout_plans(json.loads((S.out / "k_plan.json").read_text()), S.W.linears, S.arms_dir)
+    heldout(S, heldout_plans(json.loads((S.out / "k_plan.json").read_text()), S.W.linears, S.arms_dir))
+
+
+def iso_plans(P: dict, lin, arms_dir: Path) -> dict:
+    return {k: sg._plan_dict(lin, v["tiers"], arms_dir) for k, v in P["arms"].items() if not v.get("infeasible")}
+
+
+def stage_iso(S):
+    P = json.loads((S.out / "k_iso_plan.json").read_text())
+    plans = iso_plans(P, S.W.linears, S.arms_dir)
+    for k, p in plans.items():
+        v = P["arms"][k]
+        S.evaluate(k, "iso", p, "probe", extra={"bpw": v["bpw"], "predicted_pos1": v["predicted_pos1"]})
+    heldout(S, plans)
+
+
+def heldout(S, plans: dict):
     for dom, ids in S.sets["full"].items():
         for i, s in enumerate(range(0, len(ids), HELDOUT_BLOCK)):
             todo = [k for k in plans if not S.rec.has(heldout_key(k, dom, i))]
@@ -245,6 +332,19 @@ def main():
     ap.add_argument("--errors", default="results/desktop/session_g/kquant_errors.json")
     args = ap.parse_args()
     out = Path(args.out)
+    if args.stages == "iso-plan":
+        sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
+        lin = list(sizes)
+        R = load_records(out)
+        fplan = json.loads((Path(args.f_dir) / "f_plan.json").read_text())
+        budgets = {t: fplan["llama"][t]["linear_bpw"] for t in sg.SIZES}
+        refs = {s: mean_probe(R[ref_key(s)]) for s in step3.REFS}
+        n = [sizes[m]["n"] for m in lin]
+        I = iso_plan(R, lin, n, [sizes[m]["bits"] for m in lin], budgets, refs)
+        (out / "k_iso_plan.json").write_text(json.dumps(I, indent=1) + "\n")
+        for k, v in I["arms"].items():
+            print(k, {x: v[x] for x in ("counts", "bpw", "bpw_over_llama", "predicted_pos1", "target") if x in v})
+        return
     if args.stages == "gguf-plan":
         G = gguf_plan(json.loads((out / "k_plan.json").read_text()))
         (out / "k_gguf_plan.json").write_text(json.dumps(G, indent=1) + "\n")
@@ -293,7 +393,11 @@ def main():
         self.arms_dir = Path(a.arms_dir)
 
     sa.Session.__init__ = init
-    sa.run(args, {"measure": stage_measure, "eval": stage_eval, "heldout": stage_heldout}, "SESSION K DONE")
+    sa.run(
+        args,
+        {"measure": stage_measure, "eval": stage_eval, "heldout": stage_heldout, "iso": stage_iso},
+        "SESSION K DONE",
+    )
 
 
 if __name__ == "__main__":

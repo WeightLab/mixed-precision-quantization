@@ -1,0 +1,22 @@
+{
+ "k/Q8_0/k-bf16": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ },
+ "k/Q6_K/k-bf16": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ },
+ "k/Q6_K/k-only": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ },
+ "k/Q5_K_M/k-exact": {
+  "linears": 196,
+  "equal": 196,
+  "differ": []
+ }
+}
