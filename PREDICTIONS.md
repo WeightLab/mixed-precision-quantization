@@ -782,3 +782,28 @@ the same data: the additive model predicted all-Q4_K to 0.968 of its measured KL
 - SKR-9 held: equal to the reference to better than 5e-6 relative on every set.
 - SKQ-6 missed: 55.7 minutes (stages 701 s + 2642 s), above 50; the held-out stage of four r7 arms took longer than
   estimated from the single-arm q4 stage.
+
+## Session L run 1 predictions: embedding costs, layer 2's down_proj, recipes (written 2026-10-24 before the run; committed on their own; code 1df7d4b)
+
+Plan `research/SESSION_L_PLAN.md`. Harness KL over positions 1-510, probe sets (mean of C1p and C2) unless stated.
+Session K's values used below: bg16 base (RTN 8 g128 embedding, linears BF16) 1.945e-4; costs of
+`layers.2.mlp.down_proj` 1.65e-4 (Q8_0), 9.05e-4 (Q6_K-imat), 6.66e-4 (Q5_K-imat), 1.72e-3 (Q4_K-imat); ratios of
+the pure linear arms Q6_K / Q8_0 6.4, Q5_K / Q6_K 2.9, Q4_K / Q5_K 3.9.
+
+- SL-1. Everything BF16 (`l/bf16`): KL below 1e-6 (the test copy holds the reference's own weights).
+- SL-2. Embedding alone at Q8_0 (linears BF16): cost 0.6-1.6 times the RTN 8 embedding's (1.945e-4).
+- SL-3. Embedding cost ratios, each within a factor of 2 of the pure linear arms' ratio: Q6_K / Q8_0 3.2-12.8,
+  Q5_K / Q6_K 1.5-5.8, Q4_K / Q5_K 2.0-7.8.
+- SL-4. llama.cpp's files with their own Q8_0 embedding (`l/ref/*`) against session K's scoring of the same files
+  with the RTN 8 embedding: Q8_0 within ±15%, Q6_K-imat and Q4_K_M-imat within ±3%.
+- SL-5. Hypothesis of the review (an outlier the Q6_K quantizer handles badly, not the imatrix): Q6_K without the
+  imatrix (`q6pure`) still costs more than Q5_K-imat (above 6.66e-4).
+- SL-6. Restoring the largest 0.1% of |w| to BF16 brings Q6_K-imat below Q5_K-imat (`q6i_mag_0.001` < 6.66e-4);
+  restoring 1% brings it below 3.3e-4 (twice Q8_0's); restoring the 0.1% with the largest error does at least as
+  well as the 0.1% by magnitude.
+- SL-7. Weight space: the 0.1% largest squared errors hold a larger share of the Q6_K-imat error of this matrix than
+  of its Q5_K-imat error.
+- SL-8. Recipes, KL / the same stock file with its own embedding (`l/ref/*`), probe: Q6_K-imat with down_proj at
+  Q8_0 0.85-0.93 (additive estimate 0.888), at Q5_K 0.93-0.99 (0.964); Q4_K_M-imat with down_proj at Q8_0
+  0.97-1.00 (0.987), at Q5_K 0.98-1.01 (0.996). Held-out E1-E3 for Q6_K-imat with down_proj at Q8_0: 0.80-0.97.
+- SL-9. prep takes at most 20 minutes; measure (probe and held-out) at most 75 minutes.
