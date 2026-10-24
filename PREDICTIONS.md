@@ -862,3 +862,22 @@ Every linear at Q4_K (the Q4_K_S-imat-pure file of session G), embedding RTN 8; 
   recovers part of the error that a per-block weight fit leaves).
 - QP-4. Held-out: tuned / Q4_K_S-imat-pure below 1.0 on E1, E2 and E3; the ratio on E3 (code) above the one on E1.
 - QP-5. Tuning of the 28 blocks takes at most 60 minutes on the GTX 1050 Ti; the check at most 15 minutes on the CPU.
+
+## QAT pilot diagnostic predictions: why block 2 diverged (written 2026-10-24 before the runs; committed on their own; code 99eebb8)
+
+In the pilot (`results/desktop/qat/run1/blocks.jsonl`) block 2's training loss rose from 0.0050 to 0.074 and its
+held-out block MSE ended 7.9 times its initial value; every other block finished below its initial value (blocks
+0-13 seen when this was written). Diagnostic: blocks 0-2 only, each configuration from llama.cpp's Q4_K tensors,
+2 epochs, seed 0, `scripts/qat_blockwise.py` without `--keep-best`; ratio = block 2's held-out MSE after / before.
+
+| config | flags | predicted block 2 ratio |
+|---|---|---|
+| A | defaults (as the pilot) | above 1 (the divergence reproduces) |
+| B | `--lr-s 0` (6-bit scales and minimums frozen) | below 1 |
+| C | `--lr-d-rel 0` (d, dmin frozen) | above 1 |
+| D | `--lr-s 0 --lr-d-rel 0` (latent weights only) | below 1 |
+| E | defaults with `--grad-clip 1.0` | below 1 |
+
+- QD-1. The table above (hypothesis: a step of 1e-2 per Adam update on the integer-valued 6-bit scales flips scale
+  roundings of block 2, whose down_proj input has the largest activations).
+- QD-2. In A, block 0 and block 1 ratios equal the pilot's to 3 significant digits (same seed, same data).
