@@ -622,3 +622,30 @@ and k-only arms equal k-exact; the Q6_K k-bf16 and k-only arms differ in 2 matri
   (Q5_K_M).
 - SK-8 held: the upper end of every interval is below 1, in both domains for every arm (Q5_K_M: 0.940, 0.871).
 - Decision rule: not met; as predicted, the allocation is below 0.95 of llama.cpp at all three sizes, in-sample.
+
+## Session K held-out and llama.cpp predictions (written 2026-10-24 before the runs; committed on their own; code 41a8fe1)
+
+Two runs on the desktop, one after the other. (a) Harness, GPU: stage `heldout` of `scripts/session_k.py` scores the
+6 distinct planned arms, llama.cpp's three files and the bg16 base on the held-out sets E1 (WikiText-2 test, 128
+sequences), E2 (Catalan, articles disjoint from C2, 128) and E3 (code, 64), none used for the costs or for the
+imatrix (C1); KL over positions 1-510, ratio = arm / llama.cpp's file at the same size, per set, paired bootstrap
+over the sequences. (b) llama.cpp b11727, CPU: `scripts/session_h.py --plan k_gguf_plan.json` builds the 4 arms
+llama.cpp can run at their planned size (Q8_0 k-bf16, Q6_K k-bf16, Q6_K k-only, Q5_K_M), checks them, and scores
+them and llama.cpp's files with `llama-perplexity --kl-divergence` (positions 256-510 of each 512-token chunk) on
+C1p and C2 (16 sequences) and on the first 32 sequences of E1, E2, E3. Probe-set ratios over positions 1-510 from
+`RESULTS.md` § Session K: Q8_0 k-exact 0.725, k-bf16 0.810; Q6_K 0.738-0.743; Q5_K_M 0.878.
+
+- SKH-1. Harness, arm / llama.cpp over positions 1-510, on each of E1 and E2: Q8_0 k-exact 0.70-0.85, Q8_0 k-bf16
+  0.78-0.92, the three Q6_K arms 0.72-0.88, Q5_K_M 0.85-1.00. On E3: Q8_0 k-exact 0.70-0.95, k-bf16 0.78-1.00, Q6_K
+  0.72-0.98, Q5_K_M 0.85-1.08. (The in-sample selection makes held-out ratios higher than the probe ratios, by at
+  most 0.10 on the domains of the probe sets.)
+- SKH-2. Harness: the upper end of the 95% interval is below 1 on E1 and E2 for every Q8_0- and Q6_K-size arm.
+- SKH-3. Harness stage time 50-90 minutes (10 blocks of 32 sequences, 10 arms each).
+- SKG-1. Every linear of the 4 GGUF files equals the harness's tensor bit for bit (196 of 196 per file), and the
+  files' linear bits per weight (exact at 16) equal the planned bpw within 1e-6.
+- SKG-2. llama.cpp KLD / llama.cpp's file at the same size, on C1p and on C2: within 0.06 of the harness's ratio over
+  positions 256-510 (`mean_kl_half2`, phase 2 records: Q6_K k-bf16 0.762 / 0.744, k-only 0.764 / 0.743, Q5_K_M
+  0.948 / 0.846) for the Q6_K and Q5_K_M arms, within 0.15 for Q8_0 k-bf16 (0.833 / 0.823; session H's largest gap,
+  0.11, was at the Q8_0 size).
+- SKG-3. llama.cpp on E1, E2, E3 (32 sequences): the Q8_0 k-bf16 and the two Q6_K arms below 1 on every set; Q5_K_M
+  below 1 on E1 and E2.
