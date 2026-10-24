@@ -1,0 +1,23 @@
+pure 80: measured 0.001037 predicted 0.001021
+pure 60: measured 0.006618 predicted 0.006685
+pure 50: measured 0.019453 predicted 0.019312
+pure 40: measured 0.075467 predicted 0.073062
+validate g1/Q8_0/k-exact        measured / predicted 1.015
+validate g1/Q6_K/k-exact        measured / predicted 0.983
+validate g1/Q6_K/k-only         measured / predicted 0.970
+validate g1/Q5_K_M/k-exact      measured / predicted 1.009
+validate g1/Q5_K_M/k-only       measured / predicted 1.024
+validate s3/Q8_0/k-exact        measured / predicted 0.994
+validate s3/Q8_0/k-bf16         measured / predicted 0.992
+validate s3/Q6_K/k-exact        measured / predicted 0.993
+validate s3/Q6_K/k-bf16         measured / predicted 0.989
+validate s3/Q6_K/k-only         measured / predicted 0.987
+validate s3/Q5_K_M/k-exact      measured / predicted 1.018
+k/Q8_0/k-exact       bpw 8.4994 {'16': 14, '80': 170, '60': 12, '50': 0, '40': 0} predicted 0.000753 same_as None
+k/Q8_0/k-bf16        bpw 8.4958 {'16': 3, '80': 182, '60': 11, '50': 0, '40': 0} predicted 0.000840 same_as None
+k/Q6_K/k-exact       bpw 6.5624 {'16': 1, '80': 23, '60': 135, '50': 37, '40': 0} predicted 0.004991 same_as None
+k/Q6_K/k-bf16        bpw 6.5622 {'16': 0, '80': 27, '60': 132, '50': 37, '40': 0} predicted 0.005071 same_as None
+k/Q6_K/k-only        bpw 6.5622 {'80': 27, '60': 132, '50': 37, '40': 0} predicted 0.005071 same_as None
+k/Q5_K_M/k-exact     bpw 5.6417 {'16': 0, '80': 3, '60': 31, '50': 154, '40': 8} predicted 0.013849 same_as None
+k/Q5_K_M/k-bf16      bpw 5.6417 {'16': 0, '80': 3, '60': 31, '50': 154, '40': 8} predicted 0.013849 same_as k/Q5_K_M/k-exact
+k/Q5_K_M/k-only      bpw 5.6417 {'80': 3, '60': 31, '50': 154, '40': 8} predicted 0.013849 same_as k/Q5_K_M/k-exact

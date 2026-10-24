@@ -589,3 +589,22 @@ Harness KL over positions 1-510, mean of C1p and C2; cost = increase over the bg
 - SK-4. With measured costs, measured / predicted is 0.90-1.15 for each of session G's 5 arms and step 3's 6 arms
   (step 3's estimate: 1.33-1.34 for its Q6_K-size arms).
 - SK-5. Single-matrix evaluations take 13-25 s each; phase 1 takes 3.5-5.5 h.
+
+## Session K phase 2 predictions: the planned arms (written 2026-10-24 after the plan, before the arms run; committed on their own with `results/desktop/session_k/k_plan.json`)
+
+Harness KL over positions 1-510, mean of C1p and C2, on the probe sets that also gave the costs (in-sample: the
+allocation is chosen on the same 32 sequences it is scored on, llama.cpp's files are not, so the ratios below favour
+the allocation by an amount this session does not measure). llama.cpp's files at the same sizes measured
+0.0010373 (Q8_0), 0.0066176 (Q6_K), 0.0159080 (Q5_K_M) in phase 1. 6 distinct arms (k_plan.json: the Q5_K_M k-bf16
+and k-only arms equal k-exact; the Q6_K k-bf16 and k-only arms differ in 2 matrices).
+
+- SK-6. Measured / predicted is 0.95-1.10 for each arm (phase 1: 0.970-1.024 on 11 arms not chosen on these costs;
+  an arm chosen on the costs can come out above its prediction, as on SmolLM2: 0.970-1.039).
+- SK-7. Arm / llama.cpp at the same size (prediction / llama.cpp from k_plan.json in brackets): Q8_0 k-exact
+  0.68-0.80 (0.726), Q8_0 k-bf16 0.76-0.88 (0.810), Q6_K k-exact 0.70-0.84 (0.754), Q6_K k-bf16 and k-only
+  0.72-0.85 (0.766), Q5_K_M 0.83-0.95 (0.871).
+- SK-8. Per domain, the upper end of the 95% bootstrap interval of arm / llama.cpp is below 1 for every arm at the
+  Q8_0 and Q6_K sizes; at Q5_K_M below 1 in at least one domain.
+- The plan's decision rule (`research/SESSION_K_PLAN.md`): if the Q6_K- and Q5_K_M-size arms come out at 0.95 or
+  more of llama.cpp, the allocation does not beat llama.cpp's imatrix k-quants on this model except at the Q8_0 size.
+  Predicted: it does at all three sizes, on these in-sample probe sets.
