@@ -743,3 +743,24 @@ Probe means over positions 1-510. The premise's "all-Q6_K 0.006618" is llama.cpp
   than predicted: the harness's RTN is weaker against llama.cpp's imatrix k-quants than assumed.
 - SKR-3 held: 0.993.
 - SKR-4 held: 69.0 minutes (stages 652 s + 3437 s).
+
+## Session K Q4_K_M-size and 7-bit evaluation predictions (written 2026-10-24 before the run; committed on their own with the plans of 7729c18)
+
+One GPU run: stage `q4-eval` (the one distinct arm of `k_q4_plan.json`, `k/Q4_K_M/k-exact`: 4 matrices at Q6_K, 53
+at Q5_K, 139 at Q4_K, 4.7749 linear bpw, predicted 0.042627, 0.760 of Q4_K_M-imat's 0.056078), then `r7-eval` (the
+four distinct arms of `k_r7_plan.json`), each on the probe sets and E1-E3. Then the Q4 arm as a GGUF file
+(`scripts/session_h.py`, `k_q4_gguf_plan.json`, stock file Q4_K_M-imat). Harness KL over positions 1-510. Known from
+the same data: the additive model predicted all-Q4_K to 0.968 of its measured KL, the session K arms to 0.97-1.01.
+
+- SKQ-2. Probe sets, measured / predicted 0.95-1.10.
+- SKQ-3. Probe sets, arm / Q4_K_M-imat 0.70-0.86, the 95% interval below 1.
+- SKQ-4. Arm / Q4_K_M-imat on E1 0.74-0.88, E2 0.68-0.84, E3 0.78-1.00.
+- SKQ-5. GGUF: 196 of 196 linears bit-exact with the harness tensors; the file no larger than Q4_K_M-imat's; mean KLD
+  in `llama-perplexity` (positions 256-510) / Q4_K_M-imat's 0.68-0.90 on the probe texts and E1-E2, 0.75-1.05 on E3.
+- SKR-5. Each r7 arm, probe sets, measured / predicted 0.95-1.05.
+- SKR-6. `k7/Q6_K/k-only+7` / `k/Q6_K/k-only` (both measured): probe 0.95-1.01; E1, E2, E3 each 0.93-1.03.
+- SKR-7. `k7/Q8_0/k-bf16+7` / `k/Q8_0/k-bf16`: probe 0.97-1.02.
+- SKR-8. `k7i/Q8_0/k-only+7/1.00` (0.9962 of Q8_0's size) / llama.cpp Q8_0: probe 0.97-1.06; E1-E3 0.95-1.10.
+- SKR-9. `k7/Q8_0/k-only+7` (every linear at Q8_0) equals llama.cpp's Q8_0 file in the harness to 6 significant
+  digits on every set.
+- SKQ-6. The two stages together take 25-50 minutes.
