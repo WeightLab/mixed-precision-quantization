@@ -6,9 +6,23 @@ machines that hold it. Packing copied the files; no original was moved or delete
 - File: `mpq_raw_2026-10-24.tar.xz`, on the desktop's F: drive under `wsl/archive/` (not in git, not uploaded anywhere).
 - Format: tar, compressed with `xz -9e -T4` (LZMA2, preset 9 extreme, 4 threads; the threaded mode splits the input
   into blocks, which costs a little ratio against one thread).
-- Size, checksum, build time and the result of the checks: `results/archive/archive_conditions.txt`.
-- Checks: `xz -t`, then `tar -d` (content comparison) of every archived file against its source; the dev box files were
-  first copied to the desktop and checked there against their sha256 (`results/archive/verify_devbox.txt`: `sha256sum -c` exit 0, 1,700 of 1,700 equal).
+- Size: 20,825,322,436 bytes (20.83 GB), 0.537 of the 38.758 GB packed; sha256
+  `4abb434c575f1ce418a7175922bffd744ca6340d645a6aa3fbd22f3f5684221f`; packing took 11,794 s (3.3 h) on the desktop's
+  4 cores (`results/archive/archive_conditions.txt`; build script `results/archive/arch_make.sh`, paths replaced).
+- **Paths inside the archive**: every member carries a `desktop/work/` prefix, the dev box files too
+  (`desktop/work/devbox/...`) and the two index files (`desktop/work/devbox_index.tsv`, `desktop/work/desktop_index.tsv`):
+  the build applied `tar --transform 's,^,desktop/work/,S'` to all members, not only to the desktop's. The table below
+  gives the intended paths; prefix them with `desktop/work/` when extracting. The archive was not rebuilt.
+- Checks: the dev box files were first copied to the desktop and checked there against their sha256
+  (`results/archive/verify_devbox.txt`: `sha256sum -c` exit 0, 1,700 of 1,700 equal). `xz -t` passed. The planned
+  `tar -d` comparisons checked nothing (2026-10-24, kept as `compare_devbox_failed.txt` and
+  `compare_desktop_failed_head.txt`): the prefix above made the dev box pattern match no member, and the desktop
+  comparison went through symlinks on the Windows drive, where every stat failed ("Invalid cross-device link").
+  Replacement check, `results/archive/verify_archive.py`: every member read from the xz stream, its size and sha256
+  compared with the two index files. First run: the 53 desktop files equal, the 1,700 dev box files unmatched because
+  the desktop copy of the dev box index has no `devbox/` prefix (`verify_archive_run1_mapping_error.txt`). Second run,
+  mapping fixed (`verify_archive.txt`, 2026-10-24 19:52-20:49 UTC): **1,753 of 1,753 files equal** in size and sha256,
+  none missing; the only members not in an index are the two index files.
 
 ## Contents
 

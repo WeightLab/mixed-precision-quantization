@@ -1,0 +1,11 @@
+Sat Oct 24 13:49:34 UTC 2026
+xz (XZ Utils) 5.4.5
+tar (GNU tar) 1.35
+4
+pack exit 0 0 seconds 11794
+xz -t ok
+compare devbox exit 2
+compare desktop exit 2
+-rwxrwxrwx 1 <user> <group> 20825322436 Oct 24 19:06 <archive dir>/mpq_raw_2026-10-24.tar.xz
+4abb434c575f1ce418a7175922bffd744ca6340d645a6aa3fbd22f3f5684221f  <archive dir>/mpq_raw_2026-10-24.tar.xz
+Sat Oct 24 18:56:39 UTC 2026

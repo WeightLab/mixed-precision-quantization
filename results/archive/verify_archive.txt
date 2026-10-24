@@ -1,0 +1,8 @@
+Sat Oct 24 19:52:14 UTC 2026
+indexed 1753 matched 1753 by index {'devbox_index.tsv': 1700, 'desktop_index.tsv': 53}
+mismatched 0 []
+missing 0 []
+not in an index 2 ['desktop/work/devbox_index.tsv', 'desktop/work/desktop_index.tsv']
+exit 0
+Sat Oct 24 20:49:33 UTC 2026
+

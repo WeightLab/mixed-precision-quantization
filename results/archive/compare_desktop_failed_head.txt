@@ -1,0 +1,20 @@
+tar: desktop/work/devbox_index.tsv: Cannot stat: Invalid cross-device link
+tar: desktop/work/desktop_index.tsv: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/data: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/data/raw: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/data/raw/cawiki_0_200.json: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/data/raw/cawiki_20000_200.json: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_alt16: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_alt16/model.layers.0.self_attn.k_proj.npz: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_alt16/model.layers.0.self_attn.q_proj.npz: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_plain: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_plain/model.layers.0.self_attn.k_proj.npz: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_plain/model.layers.0.self_attn.q_proj.npz: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_w: Cannot stat: Invalid cross-device link
+tar: desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_w/model.layers.0.self_attn.k_proj.npz: C... (1802 lines, every one a path error)

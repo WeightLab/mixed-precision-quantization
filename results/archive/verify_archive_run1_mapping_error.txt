@@ -1,0 +1,7 @@
+Sat Oct 24 18:57:55 UTC 2026
+indexed 1753 matched 53 by index {'desktop_index.tsv': 53}
+mismatched 0 []
+missing 1700 ['data/raw/cawiki_0_200.json', 'data/raw/cawiki_20000_200.json', 'results/devbox/adapter/dry_run/fits/b3_alt16/model.layers.0.self_attn.k_proj.npz', 'results/devbox/adapter/dry_run/fits/b3_alt16/model.layers.0.self_attn.q_proj.npz', 'results/devbox/adapter/dry_run/fits/b3_plain/model.layers.0.self_attn.k_proj.npz', 'results/devbox/adapter/dry_run/fits/b3_plain/model.layers.0.self_attn.q_proj.npz', 'results/devbox/adapter/dry_run/fits/b3_w/model.layers.0.self_attn.k_proj.npz', 'results/devbox/adapter/dry_run/fits/b3_w/model.layers.0.self_attn.q_proj.npz', 'results/devbox/adapter/dr
+not in an index 1702 ['desktop/work/devbox_index.tsv', 'desktop/work/desktop_index.tsv', 'desktop/work/devbox/data/raw/cawiki_0_200.json', 'desktop/work/devbox/data/raw/cawiki_20000_200.json', 'desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_alt16/model.layers.0.self_attn.k_proj.npz', 'desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_alt16/model.layers.0.self_attn.q_proj.npz', 'desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_plain/model.layers.0.self_attn.k_proj.npz', 'desktop/work/devbox/results/devbox/adapter/dry_run/fits/b3_plain/model.layers.0.self_attn.q_pr
+exit 1
+Sat Oct 24 19:51:36 UTC 2026
