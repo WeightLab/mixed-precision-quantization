@@ -718,3 +718,16 @@ loses the matrix's own cost, 0.10-0.14% of its KL for the three, 1.4% for the co
 - SKP-1 held: probe -0.07% to -0.12%; E1-E3 -0.16% to 0.00%.
 - SKP-2 held: -1.32% on the probe sets.
 - SKP-3 held: 42.8 minutes.
+
+## Session K Q4_K_M reference and 7-bit costs predictions (written 2026-10-24 before the run; committed on their own; code 59fc3ea)
+
+One GPU run: stage `q4-ref` (llama.cpp's Q4_K_M file with the imatrix, linear 4.775 bpw, `q4_prep/`, on the probe
+sets and E1-E3), then stage `r7-measure` (uniform RTN 6, 7, 8 g128 and the bg16 single-matrix cost of every linear
+at RTN 7). Harness KL over positions 1-510, mean of C1p and C2. Known: Q5_K_M-imat 0.015908 at 5.642 bpw, all-Q4_K
+0.075467 at 4.5, all-Q6_K 0.006618 at 6.5625, all-Q8_0 0.0010373 at 8.5.
+
+- SKQ-1. Q4_K_M-imat on the probe sets: 0.035-0.060.
+- SKR-1. Uniform RTN 8 g128 (8.19 bpw) / all-Q8_0: 0.8-1.6. Uniform RTN 6 g128 (6.18 bpw) / all-Q6_K: 1.3-2.5.
+- SKR-2. Uniform RTN 7 g128 (7.18 bpw) / all-Q8_0: 2-4; all-Q6_K / uniform RTN 7: 1.5-3.5.
+- SKR-3. bg16 base + summed RTN 7 single costs / uniform RTN 7: 0.90-1.10.
+- SKR-4. The run takes 60-100 minutes.
