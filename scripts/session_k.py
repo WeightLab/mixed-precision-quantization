@@ -12,6 +12,13 @@ and comparison over positions 1-510 (``mean_kl_pos1``). k-quant tiers are llama.
            applied to the arms of session G and step 3, whose KL is measured; and step 3's estimated costs per matrix
            (``--step3-inputs``) for comparison. Writes ``k_plan.json``.
   eval     evaluate the planned arms.
+  gguf-plan (no model) ``k_gguf_plan.json``: the planned arms llama.cpp can run at their planned size (GGUF_ARMS: no
+           exact matrix, or exact matrices counted at 16 bits), for scripts/session_h.py (``exact_bits`` 16 on the
+           k-bf16 arms, as session I's BF16 arms).
+  heldout  the planned arms, llama.cpp's three files and the bg16 base on the held-out sets E1, E2, E3 (128 + 128 + 64
+           sequences, none used for the costs or the imatrix), in blocks of 32 sequences: one block's reference
+           log-probs (9.94 GB) are built, every arm is scored on it, and the next block replaces it. Records
+           ``kh/{arm}/{set}/{block}``; ``merge_heldout`` joins the blocks.
 
     python scripts/session_k.py --stages measure --out results/desktop/session_k --arms-dir work/llamacpp_f \
         --machine desktop --device cuda --ref-cache --pos-chunk 128 --batch 1 --workers 1
@@ -134,6 +141,64 @@ def stage_eval(S):
         S.evaluate(k, "eval", sg._plan_dict(S.W.linears, v["tiers"], S.arms_dir), "probe", extra=ex)
 
 
+GGUF_ARMS = ("k/Q8_0/k-bf16", "k/Q6_K/k-bf16", "k/Q6_K/k-only", "k/Q5_K_M/k-exact")
+
+
+def gguf_plan(P: dict) -> dict:
+    arms = {}
+    for k in GGUF_ARMS:
+        v = dict(P["arms"][k])
+        assert not v["same_as"], k
+        if k.endswith("/k-bf16"):
+            v["exact_bits"] = 16
+        elif EXACT in v["tiers"]:
+            raise ValueError(f"{k}: exact matrices counted at their idx8 size; the GGUF would be larger than planned")
+        arms[k] = v
+    return {"source": "k_plan.json", "arms": arms}
+
+
+HELDOUT_BLOCK = 32
+
+
+def heldout_key(arm: str, dom: str, i: int) -> str:
+    return f"kh/{arm}/{dom}/{i}"
+
+
+def heldout_plans(P: dict, lin, arms_dir: Path) -> dict:
+    """Arm key -> plan: the bg16 base, llama.cpp's files at the three sizes, the distinct planned arms."""
+    plans = {BASE: {sa.EMB: {"bits": 8, "group": 128}}}
+    for s, d in step3.REF_DIRS.items():
+        plans[ref_key(s)] = sb.file_plan(lin, arms_dir / d, d, None)
+    for k, v in P["arms"].items():
+        if not v["same_as"]:
+            plans[k] = sg._plan_dict(lin, v["tiers"], arms_dir)
+    return plans
+
+
+def stage_heldout(S):
+    plans = heldout_plans(json.loads((S.out / "k_plan.json").read_text()), S.W.linears, S.arms_dir)
+    for dom, ids in S.sets["full"].items():
+        for i, s in enumerate(range(0, len(ids), HELDOUT_BLOCK)):
+            todo = [k for k in plans if not S.rec.has(heldout_key(k, dom, i))]
+            if not todo:
+                continue
+            S.ref_lp.pop("heldout", None)  # the previous block's reference; evaluate builds this block's
+            S.sets["heldout"] = {dom: ids[s : s + HELDOUT_BLOCK]}
+            for k in todo:
+                S.evaluate(heldout_key(k, dom, i), "heldout", plans[k], "heldout", extra={"first_seq": s}, tokens=False)
+    S.ref_lp.pop("heldout", None)
+
+
+def merge_heldout(R: dict, arm: str, sets=("E1", "E2", "E3"), metric: str = "kl_seq_pos1") -> dict:
+    """Per set: the per-sequence values of ``metric`` over all blocks in sequence order, and their mean."""
+    out = {}
+    for dom in sets:
+        blocks = sorted((r for k, r in R.items() if k.startswith(f"kh/{arm}/{dom}/")), key=lambda r: r["first_seq"])
+        x = np.concatenate([r["domains"][dom][metric] for r in blocks])
+        out[dom] = {"n_seq": len(x), metric: x, "mean": float(x.mean())}
+    return out
+
+
 def load_records(d: Path) -> dict:
     R = {}
     for line in (d / "evals.jsonl").read_text().splitlines():
@@ -180,6 +245,11 @@ def main():
     ap.add_argument("--errors", default="results/desktop/session_g/kquant_errors.json")
     args = ap.parse_args()
     out = Path(args.out)
+    if args.stages == "gguf-plan":
+        G = gguf_plan(json.loads((out / "k_plan.json").read_text()))
+        (out / "k_gguf_plan.json").write_text(json.dumps(G, indent=1) + "\n")
+        print({k: (v["counts"], v["bpw"]) for k, v in G["arms"].items()})
+        return
     if args.stages == "plan":
         R = load_records(out)
         sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
@@ -223,7 +293,7 @@ def main():
         self.arms_dir = Path(a.arms_dir)
 
     sa.Session.__init__ = init
-    sa.run(args, {"measure": stage_measure, "eval": stage_eval}, "SESSION K DONE")
+    sa.run(args, {"measure": stage_measure, "eval": stage_eval, "heldout": stage_heldout}, "SESSION K DONE")
 
 
 if __name__ == "__main__":

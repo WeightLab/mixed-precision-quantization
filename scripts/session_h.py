@@ -7,8 +7,9 @@ GGUF files and run in stock llama.cpp b11727.
   h1  ground truth: every linear of each file, dequantized with gguf-py, equals the tensor session G evaluated (the
       tier's ``.npy``, or the BF16 weight for exact matrices), compared as float32 bit patterns.
   h2  KL inside llama.cpp: ``llama-perplexity --kl-divergence-base`` on the BF16 GGUF, then ``--kl-divergence`` for each
-      file, on the probe texts C1p and C2 (16 x 512 tokens; scored on the second half of each chunk). Our files and
-      llama.cpp's Q8_0, Q6_K, Q5_K_M with and without the imatrix.
+      file, on the probe texts C1p and C2 (16 x 512 tokens; scored on the second half of each chunk), or on the first
+      ``--text-seqs`` sequences of the sets ``--texts``. Our files and llama.cpp's Q8_0, Q6_K, Q5_K_M with and without
+      the imatrix.
   h3  speed: ``llama-bench -p 512 -n 128 -r 3 -t <threads> -o json`` for every file and the BF16 GGUF.
 
     python scripts/session_h.py --plan results/desktop/session_g/g_plan.json --llama-dir work/llamacpp_f \
@@ -178,8 +179,8 @@ def stage_h2(a, out, work, plan):
     resf = out / "h2_kld.json"
     res = json.loads(resf.read_text()) if resf.exists() else {"texts": {}, "arms": {}}
     common = ["-c", "512", "-t", str(a.threads), "-b", "512"]
-    for d in PROBE:
-        ids = data.load_set(d, a.data_tag)[: a.probe_seqs]  # the harness's probe sets: first 16 sequences
+    for d in a.texts:
+        ids = data.load_set(d, a.data_tag)[: a.text_seqs or a.probe_seqs]  # the first sequences of each set
         txt = work / f"{d}.txt"
         n = lc.write_imatrix_text(ids, tok, str(txt))
         res["texts"][d] = {
@@ -257,6 +258,8 @@ def main():
     ap.add_argument("--machine", required=True)
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
+    ap.add_argument("--texts", nargs="+", default=list(PROBE), help="h2: the sets to score (default the probe sets)")
+    ap.add_argument("--text-seqs", type=int, help="h2: sequences per set (default --probe-seqs)")
     ap.add_argument("--stages", nargs="+", default=["h0", "h1", "h2", "h3"])
     a = ap.parse_args()
     out, work = Path(a.out), Path(a.work)

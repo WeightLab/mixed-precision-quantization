@@ -243,6 +243,16 @@ It was replaced by the brute-force comparison above.
 | M-K2 | `size_bits`: idx8 exact tier at 16 bits | test_size_bits | exact column 16 × n |
 | M-K3 | `make_plan`: k-bf16 exact tier at its idx8 size | test_plan_is_brute_force_optimum | k-bf16 makes `c` exact |
 | M-K4 | `predict`: exact tier given the Q8_0 cost | test_costs_and_prediction | prediction off by c's Q8_0 cost |
+| M-K5 | `stage_heldout` keeps the previous block's reference (M-K5 to M-K8 2026-10-24) | test_stage_heldout_blocks | stale reference |
+| M-K6 | `stage_heldout` steps by one block too many | test_stage_heldout_blocks | sequences skipped |
+| M-K7 | `merge_heldout` averages block means | test_merge_heldout | 2 values instead of 5 |
+| M-K8 | `heldout_plans` keeps arms marked same_as | test_heldout_plans | extra arm |
+| M-K9 | `gguf_plan` does not set exact_bits on k-bf16 arms (2026-10-24) | test_gguf_plan | KeyError exact_bits |
+| M-K10 | `gguf_plan` accepts idx8-counted exact matrices (2026-10-24) | test_gguf_plan | no ValueError |
 
 M-K3 first survived: with the first synthetic costs both accountings gave the same allocations. The test data now
 make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 16 bits, and the test asserts that.
+
+`scripts/session_h.py --texts/--text-seqs` (2026-10-24) has no unit test: stage h2 needs the llama.cpp binaries. The
+run checks the effect: `h2_kld.json` field `texts` records, per set scored, its token count and the retokenization
+check against the harness's token ids.

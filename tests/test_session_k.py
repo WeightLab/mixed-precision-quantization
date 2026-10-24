@@ -5,6 +5,12 @@ Mutants (tests/MUTANTS.md, M-K1..M-K4):
 - M-K2: ``size_bits`` sizes the idx8 exact tier at 16 bits; test_size_bits fails.
 - M-K3: ``make_plan`` sizes the k-bf16 exact tier at its idx8 size; test_plan_is_brute_force_optimum fails.
 - M-K4: ``predict`` gives the exact tier the Q8_0 cost; test_costs_and_prediction fails.
+- M-K5: ``stage_heldout`` keeps the previous block's reference; test_stage_heldout_blocks fails.
+- M-K6: ``stage_heldout`` steps by one block too many (skips sequences); test_stage_heldout_blocks fails.
+- M-K7: ``merge_heldout`` averages block means; test_merge_heldout fails.
+- M-K8: ``heldout_plans`` keeps arms marked same_as; test_heldout_plans fails.
+- M-K9: ``gguf_plan`` does not set exact_bits on k-bf16 arms; test_gguf_plan fails.
+- M-K10: ``gguf_plan`` accepts an arm with idx8-counted exact matrices; test_gguf_plan fails.
 """
 
 from __future__ import annotations
@@ -75,3 +81,89 @@ def test_plan_is_brute_force_optimum():
     # c (8192 weights, costly at Q8_0) fits exact at its idx8 size (10.7 bits) but not at 16 bits
     assert P["arms"]["k/Q8_0/k-exact"]["tiers"][2] == 16
     assert P["arms"]["k/Q8_0/k-bf16"]["tiers"][2] != 16
+
+
+class FakeSession:
+    """Stands in for session_a.Session: evaluate builds the reference of the current set when it is missing (as
+    Session.evaluate does) and records which reference and sequences each evaluation used."""
+
+    def __init__(self, out: Path, sets: dict):
+        self.out, self.sets, self.ref_lp, self.calls = out, {"full": sets}, {}, []
+        self.W = type("W", (), {"linears": LIN})()
+        self.arms_dir = Path("arms")
+        self.rec = type("Rec", (), {"done": set(), "has": lambda self, k: k in self.done})()
+
+    def evaluate(self, key, stage, plan, which, extra=None, tokens=None):
+        if which not in self.ref_lp:
+            self.ref_lp[which] = self.sets[which]
+        (dom,) = self.sets[which]
+        assert self.ref_lp[which] is self.sets[which], "stale reference"
+        self.calls.append((key, dom, self.sets[which][dom][:, 0].tolist(), extra["first_seq"], tokens))
+        self.rec.done.add(key)
+
+
+def k_plan() -> dict:
+    return {
+        "arms": {
+            "k/Q8_0/k-exact": {"tiers": [16, 80, 60], "same_as": None},
+            "k/Q8_0/k-bf16": {"tiers": [16, 80, 60], "same_as": "k/Q8_0/k-exact"},
+        }
+    }
+
+
+def test_heldout_plans():
+    P = sk.heldout_plans(k_plan(), LIN, Path("arms"))
+    assert set(P) == {sk.BASE, *(sk.ref_key(s) for s in sk.step3.REFS), "k/Q8_0/k-exact"}
+    assert P["k/Q8_0/k-exact"]["a"] == {"bits": 16, "group": 128}
+    assert P["k/Q8_0/k-exact"]["b"]["file"] == str(Path("arms") / sk.sg.TIERS[80][0] / "b.npy")
+
+
+def test_stage_heldout_blocks(tmp_path, monkeypatch):
+    import json
+
+    (tmp_path / "k_plan.json").write_text(json.dumps(k_plan()))
+    monkeypatch.setattr(sk, "HELDOUT_BLOCK", 4)
+    sets = {
+        "E1": np.arange(10)[:, None] * np.ones((1, 3), int),
+        "E3": 100 + np.arange(5)[:, None] * np.ones((1, 3), int),
+    }
+    S = FakeSession(tmp_path, sets)
+    S.rec.done.add(sk.heldout_key(sk.BASE, "E1", 1))  # resumed run: this one is not repeated
+    sk.stage_heldout(S)
+    arms = sk.heldout_plans(k_plan(), LIN, S.arms_dir)
+    for arm in arms:
+        for dom, ids in sets.items():
+            seen = [x for k, d, xs, _, _ in S.calls if k.startswith(f"kh/{arm}/{dom}/") for x in xs]
+            if arm == sk.BASE and dom == "E1":
+                assert seen == [0, 1, 2, 3, 8, 9]
+            else:
+                assert seen == ids[:, 0].tolist(), (arm, dom)
+    assert all(tok is False for *_, tok in S.calls)
+    assert "heldout" not in S.ref_lp
+
+
+def test_merge_heldout():
+    def r(dom, first, xs):
+        return {"first_seq": first, "domains": {dom: {"kl_seq_pos1": xs}}}
+
+    R = {"kh/a/E1/1": r("E1", 4, [5.0]), "kh/a/E1/0": r("E1", 0, [1.0, 1.0, 1.0, 1.0]), "kh/b/E1/0": r("E1", 0, [9.0])}
+    m = sk.merge_heldout(R, "a", sets=("E1",))["E1"]
+    assert m["n_seq"] == 5
+    np.testing.assert_array_equal(m["kl_seq_pos1"], [1, 1, 1, 1, 5])
+    assert abs(m["mean"] - 9 / 5) < 1e-12
+
+
+def test_gguf_plan():
+    import pytest
+
+    arm = {"tiers": [80, 60, 60], "same_as": None, "bpw": 7.0}
+    P = {"arms": {k: dict(arm) for k in sk.GGUF_ARMS}}
+    P["arms"]["k/Q8_0/k-bf16"]["tiers"] = [16, 80, 60]
+    G = sk.gguf_plan(P)
+    assert set(G["arms"]) == set(sk.GGUF_ARMS)
+    assert G["arms"]["k/Q8_0/k-bf16"]["exact_bits"] == 16
+    assert "exact_bits" not in G["arms"]["k/Q6_K/k-only"]
+    assert "exact_bits" not in P["arms"]["k/Q8_0/k-bf16"]  # the input plan is not changed
+    P["arms"]["k/Q5_K_M/k-exact"]["tiers"] = [16, 60, 60]
+    with pytest.raises(ValueError):
+        sk.gguf_plan(P)
