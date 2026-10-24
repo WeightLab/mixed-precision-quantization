@@ -3,9 +3,11 @@ GGUF files and run in stock llama.cpp b11727.
 
   h0  one llama-quantize call per allocation of g_plan.json: ``--tensor-type-file`` gives each linear its type (exact
       -> bf16, the tiers -> q8_0 / q6_k / q5_k / q4_k), ``--imatrix`` the session C1 imatrix, ``--pure`` keeps any
-      tensor not named at the base type, token embedding q8_0 as in llama.cpp's own files.
+      tensor not named at the base type, token embedding q8_0 as in llama.cpp's own files, or the arm's
+      ``embedding_tier`` (session L).
   h1  ground truth: every linear of each file, dequantized with gguf-py, equals the tensor session G evaluated (the
-      tier's ``.npy``, or the BF16 weight for exact matrices), compared as float32 bit patterns.
+      tier's ``.npy``, or the BF16 weight for exact matrices), compared as float32 bit patterns; with an
+      ``embedding_tier`` in the plan, the embedding too (``embedding_file``, or the BF16 weight when it is null).
   h2  KL inside llama.cpp: ``llama-perplexity --kl-divergence-base`` on the BF16 GGUF, then ``--kl-divergence`` for each
       file, on the probe texts C1p and C2 (16 x 512 tokens; scored on the second half of each chunk), or on the first
       ``--text-seqs`` sequences of the sets ``--texts``. Our files and llama.cpp's Q8_0, Q6_K, Q5_K_M with and without
@@ -41,6 +43,7 @@ from mpq.baselines import llamacpp as lc
 
 EXACT = 16
 GGML_TYPE = {EXACT: "bf16", 80: "q8_0", 60: "q6_k", 50: "q5_k", 40: "q4_k"}
+EMB = "model.embed_tokens"
 TIER_ARM = {80: "Q8_0", 60: "Q6_K-imat-pure", 50: "Q5_K_S-imat-pure", 40: "Q4_K_S-imat-pure"}  # as session G
 STOCK = ("Q8_0", "Q6_K", "Q5_K_M", "Q6_K-imat", "Q5_K_M-imat")
 PROBE = ("C1p", "C2")
@@ -57,6 +60,11 @@ def log(out: Path, *a):
 def type_lines(lin: list[str], tiers: list[int], gguf_of: dict[str, str]) -> list[str]:
     """``--tensor-type-file`` lines: an anchored regex on the GGUF name of each linear, ``=`` its ggml type."""
     return [f"^{re.escape(gguf_of[m])}$={GGML_TYPE[t]}" for m, t in zip(lin, tiers, strict=True)]
+
+
+def embedding_type(v: dict) -> str:
+    """ggml type of the token embedding of a plan arm: its ``embedding_tier`` (session L), q8_0 by default."""
+    return GGML_TYPE[v.get("embedding_tier", 80)]
 
 
 def model_order(md: str) -> list[str]:
@@ -98,7 +106,8 @@ def stage_h0(a, out, work, plan, lin, gguf_of):
         tf.write_text("\n".join(type_lines(lin, v["tiers"], gguf_of)) + "\n")
         if not path.exists():
             cmd = [lc.bin_path("llama-quantize"), "--imatrix", str(Path(a.llama_dir) / "imatrix-C1.gguf"), "--pure"]
-            cmd += ["--token-embedding-type", "q8_0", "--output-tensor-type", "q8_0", "--tensor-type-file", str(tf)]
+            et = embedding_type(v)
+            cmd += ["--token-embedding-type", et, "--output-tensor-type", et, "--tensor-type-file", str(tf)]
             cmd += [str(Path(a.llama_dir) / "model-bf16.gguf"), str(path), "Q6_K", str(a.threads)]
             lc._run(cmd, str(out / "llamacpp_commands.log"))
         types = lc.tensor_types(str(path))
@@ -112,7 +121,7 @@ def stage_h0(a, out, work, plan, lin, gguf_of):
             "linear_bpw_exact_bf16": 8 * lin_bytes / n_lin,
             "planned_bpw": v["bpw"],
             "planned_exact_bits": v.get("exact_bits", "idx8"),
-            "types_as_planned": got == want,
+            "types_as_planned": got == want and types["token_embd.weight"]["type"] == embedding_type(v).upper(),
             "type_mismatches": {m: [got[m], want[m]] for m in lin if got[m] != want[m]},
             "embedding_type": types["token_embd.weight"]["type"],
         }
@@ -130,7 +139,15 @@ def stage_h1(a, out, work, plan, lin, keys, W):
             ref = W[m] if t == EXACT else np.load(Path(a.llama_dir) / TIER_ARM[t] / f"{m}.npy").astype(np.float32)
             if got.shape != ref.shape or not np.array_equal(got.view(np.uint32), ref.view(np.uint32)):
                 bad.append(m)
-        res[key] = {"linears": len(lin), "equal": len(lin) - len(bad), "differ": bad}
+        if "embedding_tier" in v:
+            got = sd[EMB + ".weight"].to(torch.float32).numpy()
+            f = v.get("embedding_file")
+            ref = W[EMB] if f is None else np.load(f).astype(np.float32)
+            if got.shape != ref.shape or not np.array_equal(got.view(np.uint32), ref.view(np.uint32)):
+                bad.append(EMB)
+        res[key] = {"linears": len(lin), "equal": len(lin) - len([m for m in bad if m != EMB]), "differ": bad}
+        if "embedding_tier" in v:
+            res[key]["embedding_equal"] = EMB not in bad
         log(out, key, "h1", res[key]["equal"], "/", len(lin), "linears equal")
         del sd
     (out / "h1_ground_truth.json").write_text(json.dumps(res, indent=1) + "\n")
@@ -296,7 +313,7 @@ def main():
             W = {}
             for f in sorted(Path(md).glob("*.safetensors")):
                 with safe_open(str(f), "pt") as h:
-                    for m in lin:
+                    for m in [*lin, EMB]:
                         if m + ".weight" in h.keys():  # noqa: SIM118 (safe_open has no iterator)
                             W[m] = h.get_tensor(m + ".weight").to(torch.float32).numpy()
             stage_h1(a, out, work, plan, lin, keys, W)

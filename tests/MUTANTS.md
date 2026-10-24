@@ -278,3 +278,19 @@ M-K19 is the bug of commit a8e84dc, found when the run failed (2026-10-24): the 
 meant to add them to the stage table did not apply (the table had been reformatted), and nothing tested the table, so
 `--stages q4-ref` stopped with `KeyError: 'q4-ref'` after the model loaded. The table is now module-level (`STAGES`)
 and the test checks it against the stages the docstring lists.
+
+## Session L (scripts/session_l.py, tests/test_session_l.py), 2026-10-24
+
+Each mutant applied alone; the suite of `tests/test_session_l.py` run on it; every one observed failing. M-L1 and M-L4
+survived the first version of the tests (the test data ranked |q| like |w|; no budget made a BF16 linear fit); the
+tests were changed until both failed.
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-L1 | `session_l.restore` ranks by \|q\| instead of \|w\| | test_restore | other weights restored |
+| M-L2 | `session_l.emb_costs` does not subtract the everything-BF16 arm | test_emb_costs_and_predict | costs off by the base |
+| M-L3 | `session_l.make_plan` leaves the embedding's Q8_0 bits out of the budget | test_make_plan_is_brute_force_optimum | budget and prediction off |
+| M-L4 | `session_l.unit_matrices` lets a linear take a tier outside its set | test_unit_matrices | BF16 cost for a k-only linear |
+| M-L5 | `session_l.gguf_plan` moves the first linear instead of layer 2's down_proj | test_gguf_plan | recipe tiers wrong |
+| M-L6 | `session_l.recipe_plan` gives the stock file the RTN 8 embedding | test_recipe_plan | embedding entry wrong |
+| M-L7 | `session_h.embedding_type` ignores `embedding_tier` | test_session_h_embedding_type | q8_0 for every arm |
