@@ -267,3 +267,29 @@ def test_r7_plan():
         )
         assert abs(P[key]["predicted_pos1"] - (0.001 + best)) < 1e-12, key
     assert P["k7/Q8_0/k-only+7"]["tiers"] != P["k7/Q8_0/k-only+7/q7k"]["tiers"]
+
+
+def test_r7_sensitivity():
+    import r7_sensitivity as rs
+
+    R = records()
+    for m, x in zip(LIN, [3e-5, 8e-5, 7e-3], strict=True):
+        R[sk.single_key(m, sk.R7)] = rec(0.001 + x)
+    budgets = {"Q8_0": 8.0, "Q6_K": 6.5625}
+    P = sk.r7_plan(R, LIN, N, IDX8, budgets, {"Q8_0": 0.0062})["arms"]
+    rows = rs.sensitivity(R, LIN, N, IDX8, budgets, scales=(1.0, 0.1))["rows"]
+    get = {(r["size"], r["r7_bits"], r["scale"]): r for r in rows}
+    assert get[("Q8_0", sk.R7_BITS, 1.0)]["predicted_pos1"] == P["k7/Q8_0/k-only+7"]["predicted_pos1"]
+    assert get[("Q6_K", sk.R7_BITS, 1.0)]["predicted_pos1"] == P["k7/Q6_K/k-only+7"]["predicted_pos1"]
+    n = np.asarray(N, np.float64)
+    tiers = sk.R7_SETS["k-only+7"]
+    S = np.stack([sk.costs(R, LIN, t) * (0.1 if t == sk.R7 else 1.0) for t in tiers], 1)
+    C = sk.size_bits(N, IDX8, tiers, "bf16", {sk.R7: sk.Q7K_BITS})
+    best = min(
+        sum(S[i, j] for i, j in enumerate(c))
+        for c in itertools.product(range(len(tiers)), repeat=len(LIN))
+        if sum(C[i, j] for i, j in enumerate(c)) <= budgets["Q6_K"] * n.sum()
+    )
+    r = get[("Q6_K", sk.Q7K_BITS, 0.1)]
+    assert abs(r["predicted_pos1"] - (0.001 + best)) < 1e-12
+    assert r["ratio"] == r["predicted_pos1"] / r["predicted_pos1_without_7"]

@@ -1063,3 +1063,33 @@ The Q6_K-size k-only arm with one matrix set to BF16 (ratio = arm / the arm with
   prediction 0.10-0.14%), intervals at or near 1. The costly control gives 0.6-2.1% for 3 times the extra size.
   No interaction effect of a few per cent was found for these three matrices.
 - The additive model predicted all 8 arms to 0.99-1.03 on the probe sets.
+
+### Q4_K_M reference and 7-bit single costs (measured, 2026-10-24)
+
+Predictions `PREDICTIONS.md` § Session K Q4_K_M reference and 7-bit costs (39b43b6); stages `q4-ref`, `r7-measure`
+(`run_q4ref_r7.log`, `conditions_q4ref_r7.txt`, 69 minutes; the first attempt failed, `run_q4ref_failed.log`, 59fc3ea).
+Harness KL over positions 1-510, mean of C1p and C2, from `evals.jsonl`.
+
+| arm | linear bpw | probe KL | / llama.cpp Q8_0 |
+|---|---|---|---|
+| llama.cpp Q8_0 | 8.5 | 0.001037 | 1 |
+| uniform RTN 8 g128 | 8.1797 | 0.001278 | 1.232 |
+| uniform RTN 7 g128 | 7.1797 | 0.004789 | 4.616 |
+| llama.cpp Q6_K-imat | 6.5625 | 0.006618 | 6.380 |
+| uniform RTN 6 g128 | 6.1797 | 0.017072 | 16.46 |
+| llama.cpp Q4_K_M-imat | 4.775 | 0.056078 | 54.06 |
+
+Held-out Q4_K_M-imat (`kh/k/ref/llama/Q4_K_M-imat/*`) is in `evals.jsonl`; it enters the Q4_K_M-size comparison.
+
+- RTN 6 g128 has 2.58 times Q6_K-imat's KL at 0.38 fewer bits per weight; RTN 7 sits between Q6_K and Q8_0
+  (Q6_K-imat has 1.38 times its KL, Q8_0 0.22 times).
+- The bg16 base (0.000195) plus the 196 single RTN 7 costs predicts 0.004753 for uniform RTN 7: 0.993 of the measured
+  value. One matrix, `layers.2.mlp.down_proj`, carries 22% of the summed 7-bit cost; `layers.27.mlp.down_proj` 8%.
+- Planned (`k_r7_plan.json`, `r7_plan.log`, additive prediction, not measured): with the RTN 7 tier added to llama.cpp's,
+  the Q6_K-size allocation uses it for 19 matrices and is predicted 0.976 of the arm without it; at the Q8_0 size the
+  k-only allocation does not use it, the k-bf16 one uses it for 10 (0.989 of k/Q8_0/k-bf16's prediction), and the
+  smallest size at Q8_0's error is 0.996 of Q8_0's.
+- Estimate (`scripts/r7_sensitivity.py`, `r7_sensitivity.json`; hypothesis, not measured): a 7-bit type whose
+  per-matrix cost were 0.5 or 0.25 of RTN 7's would give 0.84 / 0.73 of the Q6_K-size arm's predicted KL at 7.18
+  bits per weight, 0.95 / 0.87 at 7.5625; at the Q8_0 size 1.00 / 0.994. A 7-bit type would pay at the Q6_K size and
+  not at the Q8_0 size, by this model.

@@ -731,3 +731,15 @@ at RTN 7). Harness KL over positions 1-510, mean of C1p and C2. Known: Q5_K_M-im
 - SKR-2. Uniform RTN 7 g128 (7.18 bpw) / all-Q8_0: 2-4; all-Q6_K / uniform RTN 7: 1.5-3.5.
 - SKR-3. bg16 base + summed RTN 7 single costs / uniform RTN 7: 0.90-1.10.
 - SKR-4. The run takes 60-100 minutes.
+
+### Check of the Q4_K_M reference and 7-bit cost predictions, 2026-10-24 (`results/desktop/session_k/run_q4ref_r7.log`, `evals.jsonl`; `RESULTS.md` § Session K; predictions above unchanged)
+
+Probe means over positions 1-510. The premise's "all-Q6_K 0.006618" is llama.cpp's Q6_K-imat file (`k/ref/llama/Q6_K-imat`).
+
+- SKQ-1 held: 0.056078 (C1p 0.046256, C2 0.065899). The log line prints the all-position KL (0.0701 / 0.0842); a
+  first reading of it as positions 1-510 was corrected before any use.
+- SKR-1 half held: RTN 8 / Q8_0 1.232 (held); RTN 6 / Q6_K-imat 2.580 (missed, above 2.5).
+- SKR-2 missed: RTN 7 / Q8_0 4.616 (above 4); Q6_K-imat / RTN 7 1.382 (below 1.5). RTN 7 g128 is closer to Q6_K
+  than predicted: the harness's RTN is weaker against llama.cpp's imatrix k-quants than assumed.
+- SKR-3 held: 0.993.
+- SKR-4 held: 69.0 minutes (stages 652 s + 3437 s).

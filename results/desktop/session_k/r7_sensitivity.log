@@ -1,0 +1,12 @@
+{'size': 'Q8_0', 'r7_bits': 7.1796875, 'scale': 1.0, 'n_at_7': 0, 'predicted_pos1': 0.001021394715244608, 'predicted_pos1_without_7': 0.001021394715244608, 'ratio': 1.0}
+{'size': 'Q8_0', 'r7_bits': 7.1796875, 'scale': 0.5, 'n_at_7': 0, 'predicted_pos1': 0.001021394715244608, 'predicted_pos1_without_7': 0.001021394715244608, 'ratio': 1.0}
+{'size': 'Q8_0', 'r7_bits': 7.1796875, 'scale': 0.25, 'n_at_7': 23, 'predicted_pos1': 0.0010157151343575977, 'predicted_pos1_without_7': 0.001021394715244608, 'ratio': 0.994439386847963}
+{'size': 'Q8_0', 'r7_bits': 7.5625, 'scale': 1.0, 'n_at_7': 0, 'predicted_pos1': 0.001021394715244608, 'predicted_pos1_without_7': 0.001021394715244608, 'ratio': 1.0}
+{'size': 'Q8_0', 'r7_bits': 7.5625, 'scale': 0.5, 'n_at_7': 0, 'predicted_pos1': 0.001021394715244608, 'predicted_pos1_without_7': 0.001021394715244608, 'ratio': 1.0}
+{'size': 'Q8_0', 'r7_bits': 7.5625, 'scale': 0.25, 'n_at_7': 23, 'predicted_pos1': 0.0010157151343575977, 'predicted_pos1_without_7': 0.001021394715244608, 'ratio': 0.994439386847963}
+{'size': 'Q6_K', 'r7_bits': 7.1796875, 'scale': 1.0, 'n_at_7': 19, 'predicted_pos1': 0.004949543917204039, 'predicted_pos1_without_7': 0.005071272023810129, 'ratio': 0.9759965338016646}
+{'size': 'Q6_K', 'r7_bits': 7.1796875, 'scale': 0.5, 'n_at_7': 81, 'predicted_pos1': 0.004272763285779467, 'predicted_pos1_without_7': 0.005071272023810129, 'ratio': 0.8425427123053971}
+{'size': 'Q6_K', 'r7_bits': 7.1796875, 'scale': 0.25, 'n_at_7': 90, 'predicted_pos1': 0.003700967308649459, 'predicted_pos1_without_7': 0.005071272023810129, 'ratio': 0.7297907292831163}
+{'size': 'Q6_K', 'r7_bits': 7.5625, 'scale': 1.0, 'n_at_7': 3, 'predicted_pos1': 0.005066507105317147, 'predicted_pos1_without_7': 0.005071272023810129, 'ratio': 0.9990604096032296}
+{'size': 'Q6_K', 'r7_bits': 7.5625, 'scale': 0.5, 'n_at_7': 44, 'predicted_pos1': 0.004796765556897023, 'predicted_pos1_without_7': 0.005071272023810129, 'ratio': 0.9458702933653981}
+{'size': 'Q6_K', 'r7_bits': 7.5625, 'scale': 0.25, 'n_at_7': 55, 'predicted_pos1': 0.004406214776347521, 'predicted_pos1_without_7': 0.005071272023810129, 'ratio': 0.8688579030389028}
