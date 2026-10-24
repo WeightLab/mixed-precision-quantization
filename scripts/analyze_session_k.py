@@ -10,7 +10,9 @@ Phase 3 (held-out and llama.cpp runs): the same ratios on E1, E2, E3 (stage held
 Writes analysis_phase1.{json,md}, then analysis_phase2.{json,md} and analysis_phase3.{json,md} when their records
 exist, in --dir; phase 4 (stage iso, k_iso_plan.json): the iso-error arms on the probe and held-out sets against
 llama.cpp's file of the size each targets, checks SKI-1 to SKI-5, analysis_phase4.{json,md}; phase 5 (stage ladder, k_ladder_plan.json): demotions from all-Q8_0 and single BF16
-promotions, checks SKL-1, SKL-2, SKP-1 to SKP-3, analysis_phase5.{json,md}.
+promotions, checks SKL-1, SKL-2, SKP-1 to SKP-3, analysis_phase5.{json,md}; phase 6 (stages q4-ref, r7-measure,
+q4-eval, r7-eval; with --q4-gguf-dir the Q4_K_M-size GGUF file): checks SKQ-1 to SKQ-6, SKR-1 to SKR-9,
+analysis_phase6.{json,md}.
 """
 
 from __future__ import annotations
@@ -39,6 +41,7 @@ def main():
     ap.add_argument("--dir", required=True)
     ap.add_argument("--gpu-check", required=True)
     ap.add_argument("--gguf-dir")
+    ap.add_argument("--q4-gguf-dir")
     a = ap.parse_args()
     d = Path(a.dir)
     R = sk.load_records(d)
@@ -130,6 +133,8 @@ def main():
         phase4(d, R)
     if any(k.startswith("kp/") for k in R):
         phase5(d, R)
+    if (d / "k_q4_plan.json").exists() and (d / "k_r7_plan.json").exists() and "k/rtn7" in R:
+        phase6(d, R, Path(a.q4_gguf_dir) if a.q4_gguf_dir else None)
 
 
 # SK-7 ranges of arm / llama.cpp (PREDICTIONS.md § Session K phase 2)
@@ -490,6 +495,167 @@ def phase5(d: Path, R: dict):
         )
     L += ["", "Checks: " + json.dumps(ch)]
     (d / "analysis_phase5.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+def _minutes(log: Path, stages) -> float | None:
+    t = log.read_text() if log.exists() else ""
+    m = [re.search(rf"=== stage {x} done in (\d+) s", t) for x in stages]
+    return sum(int(x.group(1)) for x in m) / 60 if all(m) else None
+
+
+def phase6(d: Path, R: dict, gguf: Path | None):
+    """Q4_K_M size (k_q4_plan.json) and the 7-bit tier (k_r7_plan.json): checks SKQ-1 to SKQ-6, SKR-1 to SKR-9."""
+    Q = json.loads((d / "k_q4_plan.json").read_text())
+    S7 = json.loads((d / "k_r7_plan.json").read_text())
+    ref4 = sk.ref_key(sk.Q4)
+    A: dict = {"q4": {}, "r7": {}, "uniform": {}, "checks": {}}
+    ch = A["checks"]
+    A["q4_ref_pos1"] = sk.mean_probe(R[ref4])
+    ch["SKQ-1"] = 0.035 <= A["q4_ref_pos1"] <= 0.060
+    for k, v in Q["arms"].items():
+        if v["same_as"] or k not in R:
+            continue
+        m = sk.mean_probe(R[k])
+        A["q4"][k] = {
+            "counts": v["counts"],
+            "bpw": v["bpw"],
+            "pos1": m,
+            "measured_over_predicted": m / v["predicted_pos1"],
+            "over_llama": _ratios(R, k, ref4, R[ref4]),
+        }
+    q = A["q4"]
+    ch["SKQ-2"] = {k: 0.95 <= v["measured_over_predicted"] <= 1.10 for k, v in q.items()}
+    ch["SKQ-3"] = {
+        k: 0.70 <= v["over_llama"]["probe"] <= 0.86 and all(v["over_llama"][x][2] < 1 for x in sk.PROBE)
+        for k, v in q.items()
+    }
+    rng = {"E1": (0.74, 0.88), "E2": (0.68, 0.84), "E3": (0.78, 1.00)}
+    ch["SKQ-4"] = {k: {x: rng[x][0] <= v["over_llama"][x][0] <= rng[x][1] for x in HELDOUT} for k, v in q.items()}
+    if gguf is not None and (gguf / "h2_kld.json").exists():
+        h0 = json.loads((gguf / "h0_files.json").read_text())
+        h1 = json.loads((gguf / "h1_ground_truth.json").read_text())
+        h2 = json.loads((gguf / "h2_kld.json").read_text())
+        stock = json.loads((d / "q4_prep" / "llamacpp.json").read_text())["arms"][sk.REF_DIRS[sk.Q4]]["bpw"]["bytes"]
+        G = {}
+        for k in h0:
+            ref = h2["arms"][sk.REFS[sk.Q4]]
+            texts = [x for x in h2["arms"][k] if x in ref]
+            G[k] = {
+                "file_bytes": h0[k]["file_bytes"],
+                "stock_bytes": stock,
+                "linear_bpw": h0[k]["linear_bpw_exact_bf16"],
+                "types_as_planned": h0[k]["types_as_planned"],
+                "h1_equal": h1[k]["equal"],
+                "ratio": {x: h2["arms"][k][x]["mean_kld"][0] / ref[x]["mean_kld"][0] for x in texts},
+                "kld": {x: h2["arms"][k][x]["mean_kld"] for x in texts},
+                "llama_kld": {x: ref[x]["mean_kld"] for x in texts},
+            }
+        A["gguf"] = G
+        ch["SKQ-5"] = {
+            k: v["h1_equal"] == 196
+            and v["types_as_planned"]
+            and v["file_bytes"] <= v["stock_bytes"]
+            and all((0.75 <= r <= 1.05) if x == "E3" else (0.68 <= r <= 0.90) for x, r in v["ratio"].items())
+            for k, v in G.items()
+        }
+    for b in (6, sk.R7, 8):
+        A["uniform"][f"rtn{b}"] = sk.mean_probe(R[f"k/rtn{b}"])
+    u, q8, q6 = A["uniform"], sk.mean_probe(R[sk.ref_key("Q8_0")]), sk.mean_probe(R[sk.ref_key("Q6_K")])
+    base = sk.mean_probe(R[sk.BASE])
+    lin = list(json.loads(Path("results/devbox/idx8_sizes/qwen3-0.6b-base.json").read_text())["matrices"])
+    add7 = base + float(sk.costs(R, lin, sk.R7).sum())
+    A["r7_ratios"] = {
+        "rtn8_over_q8": u["rtn8"] / q8,
+        "rtn6_over_q6": u["rtn6"] / q6,
+        "rtn7_over_q8": u["rtn7"] / q8,
+        "q6_over_rtn7": q6 / u["rtn7"],
+        "additive7_over_rtn7": add7 / u["rtn7"],
+    }
+    r = A["r7_ratios"]
+    ch["SKR-1"] = {"rtn8": 0.8 <= r["rtn8_over_q8"] <= 1.6, "rtn6": 1.3 <= r["rtn6_over_q6"] <= 2.5}
+    ch["SKR-2"] = {"rtn7_over_q8": 2 <= r["rtn7_over_q8"] <= 4, "q6_over_rtn7": 1.5 <= r["q6_over_rtn7"] <= 3.5}
+    ch["SKR-3"] = 0.90 <= r["additive7_over_rtn7"] <= 1.10
+    mt = _minutes(d / "run_q4ref_r7.log", ("q4-ref", "r7-measure"))
+    ch["SKR-4"] = {"minutes": mt, "held": mt is not None and 60 <= mt <= 100}
+    for k, v in S7["arms"].items():
+        if v["same_as"] or k not in R:
+            continue
+        m = sk.mean_probe(R[k])
+        A["r7"][k] = {
+            "counts": v["counts"],
+            "bpw": v["bpw"],
+            "pos1": m,
+            "measured_over_predicted": m / v["predicted_pos1"],
+        }
+    s7 = A["r7"]
+    ch["SKR-5"] = {k: 0.95 <= v["measured_over_predicted"] <= 1.05 for k, v in s7.items()}
+    pairs = {
+        "SKR-6": ("k7/Q6_K/k-only+7", "k/Q6_K/k-only"),
+        "SKR-7": ("k7/Q8_0/k-bf16+7", "k/Q8_0/k-bf16"),
+        "SKR-8": ("k7i/Q8_0/k-only+7/1.00", sk.ref_key("Q8_0")),
+    }
+    A["r7_pairs"] = {c: {"arms": [a, b], "ratio": _ratios(R, a, b, R[b])} for c, (a, b) in pairs.items() if a in R}
+    rp = A["r7_pairs"]
+    if "SKR-6" in rp:
+        x6 = rp["SKR-6"]["ratio"]
+        ch["SKR-6"] = 0.95 <= x6["probe"] <= 1.01 and all(0.93 <= x6[x][0] <= 1.03 for x in HELDOUT)
+    if "SKR-7" in rp:
+        ch["SKR-7"] = 0.97 <= rp["SKR-7"]["ratio"]["probe"] <= 1.02
+    if "SKR-8" in rp:
+        x8 = rp["SKR-8"]["ratio"]
+        ch["SKR-8"] = 0.97 <= x8["probe"] <= 1.06 and all(0.95 <= x8[x][0] <= 1.10 for x in HELDOUT)
+    k9 = "k7/Q8_0/k-only+7"
+    if k9 in R:
+        a9, b9 = sk.merge_heldout(R, k9), sk.merge_heldout(R, sk.ref_key("Q8_0"))
+        rel = [
+            abs(R[k9]["domains"][x]["mean_kl_pos1"] / R[sk.ref_key("Q8_0")]["domains"][x]["mean_kl_pos1"] - 1)
+            for x in sk.PROBE
+        ]
+        rel += [abs(a9[x]["mean"] / b9[x]["mean"] - 1) for x in HELDOUT]
+        A["skr9_max_rel_diff"] = max(rel)
+        ch["SKR-9"] = max(rel) < 5e-6
+    mt = _minutes(d / "run_q4_r7_eval.log", ("q4-eval", "r7-eval"))
+    ch["SKQ-6"] = {"minutes": mt, "held": mt is not None and 25 <= mt <= 50}
+    (d / "analysis_phase6.json").write_text(json.dumps(A, indent=1) + "\n")
+
+    def cells(x):
+        return " | ".join(f"{x[y][0]:.3f} [{x[y][1]:.3f}, {x[y][2]:.3f}]" for y in (*sk.PROBE, *HELDOUT))
+
+    cols = " | ".join(f"{x} [95% CI]" for x in (*sk.PROBE, *HELDOUT))
+    L = ["# Session K phase 6 analysis (generated by scripts/analyze_session_k.py)", ""]
+    L += [f"Harness KL over positions 1-510. Q4_K_M-imat probe {A['q4_ref_pos1']:.6f}.", ""]
+    L += [
+        f"| Q4_K_M-size arm | bpw | measured / predicted | / Q4_K_M-imat, probe | {cols} |",
+        "|---|---|---|---|" + "---|" * 5,
+    ]
+    for k, v in q.items():
+        L.append(
+            f"| {k} | {v['bpw']:.4f} | {v['measured_over_predicted']:.3f} | {v['over_llama']['probe']:.3f} | "
+            f"{cells(v['over_llama'])} |"
+        )
+    if "gguf" in A:
+        L += [
+            "",
+            "| GGUF arm | file bytes / stock | linear bpw | h1 equal | "
+            + " | ".join(next(iter(A["gguf"].values()))["ratio"])
+            + " |",
+        ]
+        L += ["|---|---|---|---|" + "---|" * len(next(iter(A["gguf"].values()))["ratio"])]
+        for k, v in A["gguf"].items():
+            L.append(
+                f"| {k} | {v['file_bytes'] / v['stock_bytes']:.4f} | {v['linear_bpw']:.4f} | {v['h1_equal']} | "
+                + " | ".join(f"{x:.3f}" for x in v["ratio"].values())
+                + " |"
+            )
+    L += ["", "| uniform / reference | ratio |", "|---|---|"] + [f"| {k} | {x:.4f} |" for k, x in r.items()]
+    L += ["", "| 7-bit arm | bpw | measured / predicted |", "|---|---|---|"]
+    L += [f"| {k} | {v['bpw']:.4f} | {v['measured_over_predicted']:.3f} |" for k, v in s7.items()]
+    L += ["", f"| check | arm / other | probe | {cols} |", "|---|---|---|" + "---|" * 5]
+    for c, v in rp.items():
+        L.append(f"| {c} | {v['arms'][0]} / {v['arms'][1]} | {v['ratio']['probe']:.4f} | {cells(v['ratio'])} |")
+    L += ["", "Checks: " + json.dumps(ch)]
+    (d / "analysis_phase6.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

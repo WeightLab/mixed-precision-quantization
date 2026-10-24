@@ -764,3 +764,19 @@ the same data: the additive model predicted all-Q4_K to 0.968 of its measured KL
 - SKR-9. `k7/Q8_0/k-only+7` (every linear at Q8_0) equals llama.cpp's Q8_0 file in the harness to 6 significant
   digits on every set.
 - SKQ-6. The two stages together take 25-50 minutes.
+
+### Check of the session K Q4_K_M-size and 7-bit evaluation predictions, 2026-10-24 (`results/desktop/session_k/analysis_phase6.json`; `RESULTS.md` § Session K; predictions above unchanged)
+
+- SKQ-2 held: measured / predicted 1.042.
+- SKQ-3 held: 0.792 of Q4_K_M-imat (C1p 0.841 [0.819, 0.865], C2 0.758 [0.726, 0.788]).
+- SKQ-4 held: E1 0.803, E2 0.737, E3 0.841.
+- SKQ-5 held: 196 of 196 linears bit-exact; file 434,376,704 bytes against 434,384,896; llama-perplexity KLD ratios
+  0.856 / 0.784 (C1p / C2), 0.826 / 0.758 / 0.872 (E1 / E2 / E3).
+- SKR-5 held: measured / predicted 0.965-1.018.
+- SKR-6 held: 0.971 on the probe sets; E1 0.999, E2 0.969, E3 0.948.
+- SKR-7 held: 0.990.
+- SKR-8 held: 1.018 on the probe sets (the arm was planned to equal Q8_0's error at 0.9962 of its size), E1-E3
+  1.014-1.026.
+- SKR-9 held: equal to the reference to better than 5e-6 relative on every set.
+- SKQ-6 missed: 55.7 minutes (stages 701 s + 2642 s), above 50; the held-out stage of four r7 arms took longer than
+  estimated from the single-arm q4 stage.

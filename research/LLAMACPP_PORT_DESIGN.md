@@ -9,7 +9,7 @@ llama.cpp (b11727, the build sessions H and K used); nothing goes to the upstrea
 |---|---|---|
 | idx8 exact matrices inside a k-quant file | the runnable session K arms hold 3 BF16 matrices at the Q8_0 size and none at the Q6_K and Q5_K_M sizes; idx8 would save 4.77 MB of the 467.9 MB of linears at 8.5 bpw (estimated idx8 size, 10.80 bpw for those 3). With the saving reinvested (arm k-exact, 14 exact matrices), probe KL 0.725 of llama.cpp Q8_0 instead of 0.810 | `results/desktop/session_k/k_plan.json`, `results/devbox/idx8_sizes/`; `RESULTS.md` § Session K phase 2 |
 | lossless BF16 model in llama.cpp | all 196 linears of Qwen3-0.6B-Base at 10.83 bpw (estimated), 67.7% of BF16; the embedding at its own idx8 size | `results/devbox/idx8_sizes/qwen3-0.6b-base.json` |
-| a 7-bit type at the harness's RTN 7 g128 quality | predicted 0.976 of the Q6_K-size allocation's KL, 1.00 at the Q8_0 size; being measured (SKR-5 to SKR-9) | `k_r7_plan.json`; `RESULTS.md` § Q4_K_M reference and 7-bit single costs |
+| a 7-bit type at the harness's RTN 7 g128 quality | predicted 0.976 of the Q6_K-size allocation's KL, 1.00 at the Q8_0 size; measured 0.971 (probe) and 0.95-1.00 (held-out) at the Q6_K size, 0.97-0.99 for the Q8_0-size k-bf16 arm | `k_r7_plan.json`, `analysis_phase6.json`; `RESULTS.md` § At the Q4_K_M size, and the 7-bit tier measured |
 | a 7-bit type with half or a quarter of RTN 7's cost per matrix | estimated 0.84 / 0.73 at the Q6_K size (7.18 bpw), 0.95 / 0.87 at 7.5625 bpw; 1.00 / 0.994 at the Q8_0 size | `r7_sensitivity.json` (hypothesis: no such quantizer exists yet) |
 
 For scale: llama.cpp's Q6_K-imat has 0.39 of RTN 6 g128's KL at 0.38 more bits per weight (`RESULTS.md`, same

@@ -1,0 +1,14 @@
+-rw-r--r-- 1 lab lab  434384896 Oct 24 12:40 work/llamacpp_f/Q4_K_M-imat.gguf
+-rw-r--r-- 1 lab lab  419246080 Oct 23 08:08 work/llamacpp_f/Q4_K_S-imat-pure.gguf
+-rw-r--r-- 1 lab lab  419245856 Oct 23 08:05 work/llamacpp_f/Q4_K_S-pure.gguf
+-rw-r--r-- 1 lab lab  482095104 Oct 23 07:59 work/llamacpp_f/Q5_K_M-imat.gguf
+-rw-r--r-- 1 lab lab  482094880 Oct 23 01:27 work/llamacpp_f/Q5_K_M.gguf
+-rw-r--r-- 1 lab lab  474296320 Oct 23 08:03 work/llamacpp_f/Q5_K_S-imat-pure.gguf
+-rw-r--r-- 1 lab lab  474296096 Oct 23 08:02 work/llamacpp_f/Q5_K_S-pure.gguf
+-rw-r--r-- 1 lab lab  532787200 Oct 23 08:01 work/llamacpp_f/Q6_K-imat-pure.gguf
+-rw-r--r-- 1 lab lab  532787200 Oct 23 07:58 work/llamacpp_f/Q6_K-imat.gguf
+-rw-r--r-- 1 lab lab  532786976 Oct 23 08:00 work/llamacpp_f/Q6_K-pure.gguf
+-rw-r--r-- 1 lab lab  532786976 Oct 23 01:26 work/llamacpp_f/Q6_K.gguf
+-rw-r--r-- 1 lab lab  639446816 Oct 23 01:25 work/llamacpp_f/Q8_0.gguf
+-rw-r--r-- 1 lab lab    2360000 Oct 23 07:58 work/llamacpp_f/imatrix-C1.gguf
+-rw-r--r-- 1 lab lab 1198182176 Oct 23 01:25 work/llamacpp_f/model-bf16.gguf

@@ -1,0 +1,12 @@
+{
+ "k/Q4_K_M/k-exact": {
+  "file": "k_Q4_K_M_k-exact.gguf",
+  "file_bytes": 434376704,
+  "linear_bpw_exact_bf16": 4.77485119047619,
+  "planned_bpw": 4.77485119047619,
+  "planned_exact_bits": "idx8",
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q8_0"
+ }
+}
