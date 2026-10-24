@@ -2,8 +2,13 @@
 
 phase 1  run 1: embedding costs, the down_proj variants, llama.cpp's files with their own embedding, the recipes;
          checks SL-1 to SL-9 of PREDICTIONS.md. Writes ``analysis_phase1.{json,md}``.
+phase 2  run 2 in the harness: the default-embedding files and the allocated arms against the reference file at the
+         same size; checks SL2-1 to SL2-4 and SL2-8. ``analysis_phase2.{json,md}``.
+phase 3  run 2 in llama.cpp (``--gguf-dir``, scripts/session_h.py on l_gguf_plan.json; the q8_0-embedding stock files
+         from session K's GGUF directories): checks SL2-5 to SL2-7. ``analysis_phase3.{json,md}``.
 
-  python scripts/analyze_session_l.py --dir results/desktop/session_l --k-dir results/desktop/session_k
+  python scripts/analyze_session_l.py --dir results/desktop/session_l --k-dir results/desktop/session_k \
+      [--phases 1 2 3] [--gguf-dir results/desktop/session_l_gguf]
 """
 
 from __future__ import annotations
@@ -125,12 +130,197 @@ def write_phase1(d: Path, A: dict):
     print("\n".join(L))
 
 
+# size of an allocated arm -> the reference file at that size (harness key suffix; llama.cpp h2 key)
+REF_OF = {
+    "Q8_0": "Q8_0",
+    "T1": "Q8_0",
+    "Q6_K": "Q6_K-imat",
+    "Q4_K_M": "Q4_K_M-imat",
+    "Q6_K-def": "Q6_K-imat-defemb",
+    "Q4_K_M-def": "Q4_K_M-imat-defemb",
+}
+SL2_3 = {
+    "l/Q8_0/k-bf16/emb": (0.75, 0.85),
+    "l/Q6_K/k-only/emb": (0.58, 0.72),
+    "l/Q4_K_M/k-only/emb": (0.28, 0.40),
+    "l/Q6_K-def/k-only/emb": (0.74, 0.88),
+    "l/Q4_K_M-def/k-only/emb": (0.50, 0.66),
+    "l/T1/k-bf16/emb": (0.55, 0.70),
+}
+UTC = "%a %b %d %H:%M:%S UTC %Y"
+
+
+def chain_minutes(d: Path) -> dict:
+    """prep-stock: run 2 start (conditions_run2.txt) to 'prep-stock done' (run2_chain.log); eval: its 'done in'."""
+    start = None
+    for line in (d / "conditions_run2.txt").read_text().splitlines():
+        try:
+            start = datetime.strptime(line.strip(), UTC)
+            break
+        except ValueError:
+            continue
+    prep = None
+    log = d / "run2_chain.log"
+    for line in log.read_text().splitlines() if log.exists() else []:
+        if line.startswith("prep-stock done ") and start:
+            prep = (datetime.strptime(line.removeprefix("prep-stock done ").strip(), UTC) - start).total_seconds() / 60
+    return {"prep_stock": prep, "eval": ak._minutes(d / "run_eval.log", ["eval"])}
+
+
+def phase2(d: Path) -> dict:
+    L = k.load_records(d)
+    P = json.loads((d / "l_plan.json").read_text())
+    st = json.loads((d / "prep_stock.json").read_text())
+    mp = k.mean_probe
+    A: dict = {"checks": {}, "stock": {}, "arms": {}}
+    ch = A["checks"]
+    rng = {"Q6_K-imat-defemb": (1.15, 1.35), "Q4_K_M-imat-defemb": (1.01, 1.06)}
+    ch["SL2-1"] = {}
+    for f, v in st.items():
+        r = mp(L[sl.ref_key(f)]) / mp(L[sl.ref_key(f.replace("-defemb", ""))])
+        A["stock"][f] = {x: v[x] for x in v if x != "tiers"} | {"probe_over_q8_0_embedding": r}
+        ok = v["linears_as_q8_0_embedding_file"] and v["embedding_type"] == "Q6_K"
+        ch["SL2-1"][f] = ok and rng[f][0] <= r <= rng[f][1]
+    ch["SL2-2"], ch["SL2-3"], ch["SL2-4"] = {}, {}, {}
+    for key, v in P["arms"].items():
+        if v["same_as"] or key not in L:
+            continue
+        ref = sl.ref_key(REF_OF[key.split("/")[1]])
+        m = mp(L[key])
+        rr = ak._ratios(L, key, ref, L[ref])
+        A["arms"][key] = {
+            "embedding_tier": v["embedding_tier"],
+            "bpw": v["bpw"],
+            "pos1": m,
+            "measured_over_predicted": m / v["predicted_pos1"],
+            "ref": ref,
+            "ratios": rr,
+        }
+        ch["SL2-2"][key] = 0.90 <= m / v["predicted_pos1"] <= 1.15
+        if key in SL2_3:
+            lo, hi = SL2_3[key]
+            ch["SL2-3"][key] = lo <= rr["probe"] <= hi
+            ch["SL2-4"][key] = (
+                abs(rr["E1"][0] - rr["probe"]) <= 0.10
+                and abs(rr["E2"][0] - rr["probe"]) <= 0.10
+                and rr["E3"][0] <= rr["probe"] + 0.15
+            )
+    A["minutes"] = mn = chain_minutes(d)
+    ch["SL2-8"] = {
+        "prep_stock": mn["prep_stock"] is not None and mn["prep_stock"] <= 15,
+        "eval": mn["eval"] is not None and mn["eval"] <= 90,
+    }
+    return A
+
+
+def write_phase2(d: Path, A: dict):
+    (d / "analysis_phase2.json").write_text(json.dumps(A, indent=1) + "\n")
+    L = ["# Session L run 2, harness (positions 1-510)", ""]
+    L += ["| default-embedding file | bytes | embedding | probe / q8_0-embedding file |", "|---|---|---|---|"]
+    for f, v in A["stock"].items():
+        L.append(f"| {f} | {v['file_bytes']} | {v['embedding_type']} | {v['probe_over_q8_0_embedding']:.3f} |")
+    L += ["", "| arm | embedding | linear bpw | measured / predicted | reference | probe | C1p | C2 | E1 | E2 | E3 |"]
+    L += ["|---|---|---|---|---|---|---|---|---|---|---|"]
+    for key, v in A["arms"].items():
+        r = v["ratios"]
+        cells = " | ".join(f"{r[x][0]:.3f} [{r[x][1]:.3f}, {r[x][2]:.3f}]" for x in (*k.PROBE, *ak.HELDOUT))
+        L.append(
+            f"| {key} | {v['embedding_tier']} | {v['bpw']:.4f} | {v['measured_over_predicted']:.3f} | "
+            f"{v['ref'].removeprefix('l/ref/')} | {r['probe']:.3f} | {cells} |"
+        )
+    L += ["", f"Minutes: {json.dumps(A['minutes'])}", "", "Checks: " + json.dumps(A["checks"])]
+    (d / "analysis_phase2.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+SETS = ("C1p", "C2", "E1", "E2", "E3")
+
+
+def ratios_over(arms: dict, a: str, b: str) -> dict:
+    """llama.cpp mean KLD a / b on each set both have."""
+    return {
+        s: arms[a][s]["mean_kld"][0] / arms[b][s]["mean_kld"][0]
+        for s in SETS
+        if s in arms.get(a, {}) and s in arms.get(b, {})
+    }
+
+
+def phase3(d: Path, g: Path, k_gguf: list[Path]) -> dict:
+    """llama.cpp KLD ratios, our file / the reference at the same size, per set."""
+    arms = {}
+    for x in k_gguf:
+        arms |= json.loads((x / "h2_kld.json").read_text())["arms"]
+    arms |= json.loads((g / "h2_kld.json").read_text())["arms"]
+    h1 = json.loads((g / "h1_ground_truth.json").read_text())
+    h0 = json.loads((g / "h0_files.json").read_text())
+    G = json.loads((d / "l_gguf_plan.json").read_text())
+    A: dict = {"checks": {}, "ratios": {}, "files": h0, "h1": h1}
+    ch = A["checks"]
+    ch["SL2-5"] = all(not v["differ"] and v.get("embedding_equal", True) for v in h1.values()) and set(h1) == set(
+        G["arms"]
+    )
+    ch["SL2-6"] = {}
+    for key in G["arms"]:
+        ref = "llama/" + (key.split("/")[2] if key.startswith("l/recipe/") else REF_OF[key.split("/")[1]])
+        r = ratios_over(arms, key, ref)
+        A["ratios"][key] = {"ref": ref, **r}
+        if key.startswith("l/recipe/") and key.endswith("down2-80"):
+            ch["SL2-6"][key] = len(r) == 5 and all(0.80 <= x <= 0.95 for x in r.values())
+        elif key.endswith("/emb"):
+            ch["SL2-6"][key] = len(r) == 5 and all(x < 1.0 for x in r.values())
+    t = {
+        "T1": ratios_over(arms, "l/T1/k-bf16/emb", "llama/Q8_0"),
+        "T2": ratios_over(arms, "l/Q6_K-def/k-only/emb", "llama/Q8_0"),
+        "T3_q8_0_embedding_size": ratios_over(arms, "l/Q4_K_M/k-only/emb", "llama/Q6_K-imat-defemb"),
+        "T3_default_size": ratios_over(arms, "l/Q4_K_M-def/k-only/emb", "llama/Q6_K-imat-defemb"),
+    }
+    A["targets"] = t
+    bounds = {"T1": (0, 0.75), "T2": (2.5, 1e9), "T3_q8_0_embedding_size": (1.5, 2.8), "T3_default_size": (3.0, 5.0)}
+    ch["SL2-7"] = {x: len(t[x]) == 5 and all(lo <= v <= hi for v in t[x].values()) for x, (lo, hi) in bounds.items()}
+    return A
+
+
+def write_phase3(d: Path, A: dict):
+    (d / "analysis_phase3.json").write_text(json.dumps(A, indent=1) + "\n")
+    L = ["# Session L run 2, llama.cpp (llama-perplexity KLD, positions 256-510)", ""]
+    L += ["| file | bytes | linear bpw | h1 linears equal | embedding equal |", "|---|---|---|---|---|"]
+    for key, v in A["files"].items():
+        h = A["h1"].get(key, {})
+        L.append(
+            f"| {key} | {v['file_bytes']} | {v['linear_bpw_exact_bf16']:.4f} | {h.get('equal')} / {h.get('linears')} "
+            f"| {h.get('embedding_equal')} |"
+        )
+    head = "| " + " | ".join(SETS) + " |"
+    L += ["", "| file / reference " + head, "|---|" + "---|" * len(SETS)]
+    for key, r in A["ratios"].items():
+        L.append(f"| {key} / {r['ref']} | " + " | ".join(f"{r[s]:.3f}" if s in r else "" for s in SETS) + " |")
+    L += ["", "Targets (research/TARGETS.md):", "", "| target " + head, "|---|" + "---|" * len(SETS)]
+    for x, r in A["targets"].items():
+        L.append(f"| {x} | " + " | ".join(f"{r[s]:.3f}" if s in r else "" for s in SETS) + " |")
+    L += ["", "Checks: " + json.dumps(A["checks"])]
+    (d / "analysis_phase3.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dir", type=Path, required=True)
     ap.add_argument("--k-dir", type=Path, default=Path("results/desktop/session_k"))
+    ap.add_argument("--gguf-dir", type=Path, default=Path("results/desktop/session_l_gguf"))
+    ap.add_argument(
+        "--k-gguf-dirs",
+        type=Path,
+        nargs="+",
+        default=[Path("results/desktop/session_k_gguf"), Path("results/desktop/session_k_gguf_q4")],
+    )
+    ap.add_argument("--phases", nargs="+", type=int, default=[1])
     a = ap.parse_args()
-    write_phase1(a.dir, phase1(a.dir, a.k_dir))
+    if 1 in a.phases:
+        write_phase1(a.dir, phase1(a.dir, a.k_dir))
+    if 2 in a.phases:
+        write_phase2(a.dir, phase2(a.dir))
+    if 3 in a.phases:
+        write_phase3(a.dir, phase3(a.dir, a.gguf_dir, a.k_gguf_dirs))
 
 
 if __name__ == "__main__":

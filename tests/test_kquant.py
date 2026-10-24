@@ -10,6 +10,7 @@ Mutants (tests/MUTANTS.md, M-Q1..M-Q5):
 - M-Q7: ``qat_blockwise.param_groups`` gives d and dmin the relative rate as an absolute one; test_qat_blockwise_helpers fails.
 - M-Q8: ``qat_blockwise.parse_blocks`` accepts blocks that do not start at 0; test_qat_blockwise_helpers fails.
 - M-Q9: ``qat_eval.qat_plan`` leaves the embedding BF16 (unlike k/pure/40); test_qat_eval_plan fails.
+- M-Q10: ``qat_blockwise.snapshot`` keeps references instead of copies; test_qat_snapshot_restore fails.
 """
 
 from __future__ import annotations
@@ -167,3 +168,23 @@ def test_qat_eval_plan(tmp_path):
     p = qat_eval.qat_plan(["a", "b"], tmp_path)
     assert p["a"]["file"] == str(tmp_path / "a.npy") and p["b"]["file"] == str(tmp_path / "b.npy")
     assert p[qat_eval.sa.EMB] == {"bits": 8, "group": 128}  # as session K's k/pure/40
+
+
+def test_qat_snapshot_restore():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_blockwise as qb
+
+    b = blocks(2, 7)
+    w = torch.from_numpy(kq.dequant_np(kq.unpack_q4k(b)).reshape(2, 256))
+    fakes = {"x": kq.Q4KFake(w, b)}
+    before = fakes["x"]().detach().clone()
+    snap = qb.snapshot(fakes)
+    with torch.no_grad():
+        for p in fakes["x"].parameters():
+            p.add_(0.5)
+    assert not torch.equal(fakes["x"](), before)
+    qb.restore(fakes, snap)
+    assert torch.equal(fakes["x"](), before)

@@ -1,6 +1,6 @@
 """Tests of scripts/session_l.py (plan logic, synthetic records, no model) and of session_h's embedding type.
 
-Mutants (tests/MUTANTS.md, M-L1..M-L11):
+Mutants (tests/MUTANTS.md, M-L1..M-L12):
 - M-L1: ``restore`` ranks by |q| instead of |w|; test_restore fails.
 - M-L2: ``emb_costs`` does not subtract the everything-BF16 arm; test_emb_costs_and_predict fails.
 - M-L3: ``make_plan`` leaves the embedding's Q8_0 bits out of the budget; test_make_plan_is_brute_force_optimum fails.
@@ -12,6 +12,7 @@ Mutants (tests/MUTANTS.md, M-L1..M-L11):
 - M-L9: ``find_same`` ignores the embedding tier; test_find_same fails.
 - M-L10: ``find_same`` matches a size by prefix ("Q6_K" in "Q6_K-def"); test_find_same fails.
 - M-L11: ``analyze_session_l.run_minutes`` divides by 3600; test_run_minutes fails.
+- M-L12: ``analyze_session_l.ratios_over`` divides the reference by the arm; test_ratios_over_and_chain_minutes fails.
 """
 
 from __future__ import annotations
@@ -203,3 +204,19 @@ def test_run_minutes(tmp_path):
     log.write_text("[x] === stage measure done in 1800 s\n")
     assert al.run_minutes(c, log) == {"prep": 4.5, "measure": 30.0}
     assert al.run_minutes(c, tmp_path / "none.log")["measure"] is None
+
+
+def test_ratios_over_and_chain_minutes(tmp_path):
+    import analyze_session_l as al
+
+    arms = {
+        "a": {s: {"mean_kld": [0.02, 0.0]} for s in al.SETS},
+        "b": {s: {"mean_kld": [0.04, 0.0]} for s in al.SETS if s != "E3"},
+    }
+    r = al.ratios_over(arms, "a", "b")
+    assert set(r) == set(al.SETS) - {"E3"} and all(abs(v - 0.5) < 1e-15 for v in r.values())
+    assert al.ratios_over(arms, "a", "missing") == {}
+    (tmp_path / "conditions_run2.txt").write_text("Sat Oct 24 20:10:00 UTC 2026\ncommit x\n")
+    (tmp_path / "run2_chain.log").write_text("prep-stock done Sat Oct 24 20:16:00 UTC 2026\neval done ...\n")
+    (tmp_path / "run_eval.log").write_text("[x] === stage eval done in 3000 s\n")
+    assert al.chain_minutes(tmp_path) == {"prep_stock": 6.0, "eval": 50.0}

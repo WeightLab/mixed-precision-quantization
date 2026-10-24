@@ -1,0 +1,5 @@
+Sat Oct 24 20:14:23 UTC 2026
+commit e630b77 (code f413408), run 2: prep-stock, eval, session_h, QAT pilot
+NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB, 633 MiB
+Mem:              23           0          13           0           9          22
+4

@@ -298,6 +298,7 @@ tests were changed until both failed.
 | M-L9 | `session_l.find_same` ignores the embedding tier | test_find_same | arms with other embeddings marked equal |
 | M-L10 | `session_l.find_same` matches a size by prefix | test_find_same | "Q6_K" matched "Q6_K-def" (survived the first test; a case was added) |
 | M-L11 | `analyze_session_l.run_minutes` divides seconds by 3600 | test_run_minutes | hours reported as minutes |
+| M-L12 | `analyze_session_l.ratios_over` divides the reference by the arm | test_ratios_over_and_chain_minutes | 2.0 instead of 0.5 |
 
 ## Q4_K format and fake-quantizer (mpq/kquant.py, tests/test_kquant.py), 2026-10-24
 
@@ -316,3 +317,4 @@ float32 in either order, so only the final subtraction rounds; it was replaced b
 | M-Q7 | `qat_blockwise.param_groups` uses the relative rate of d, dmin as an absolute one | test_qat_blockwise_helpers | wrong learning rate |
 | M-Q8 | `qat_blockwise.parse_blocks` accepts blocks not starting at 0 | test_qat_blockwise_helpers | "1-3" accepted |
 | M-Q9 | `qat_eval.qat_plan` leaves the embedding BF16 | test_qat_eval_plan | embedding entry missing |
+| M-Q10 | `qat_blockwise.snapshot` keeps references instead of copies | test_qat_snapshot_restore | restore leaves the changed values |

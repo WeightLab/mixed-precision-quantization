@@ -65,6 +65,17 @@ def param_groups(fakes: dict, lr_w: float, lr_d_rel: float, lr_s: float) -> list
     return groups
 
 
+def snapshot(fakes: dict) -> dict:
+    return {k: [p.detach().clone() for p in f.parameters()] for k, f in fakes.items()}
+
+
+@torch.no_grad()
+def restore(fakes: dict, snap: dict) -> None:
+    for k, f in fakes.items():
+        for p, v in zip(f.parameters(), snap[k], strict=True):
+            p.copy_(v)
+
+
 def forward(layer, x, pos) -> torch.Tensor:
     o = layer(x, position_embeddings=pos)
     return o[0] if isinstance(o, tuple) else o
@@ -101,6 +112,12 @@ def main():
     ap.add_argument("--lr-w", type=float, default=1e-5)
     ap.add_argument("--lr-d-rel", type=float, default=1e-3)
     ap.add_argument("--lr-s", type=float, default=1e-2)
+    ap.add_argument("--grad-clip", type=float, default=0.0, help="max gradient norm per step (0: none)")
+    ap.add_argument(
+        "--keep-best",
+        action="store_true",
+        help="after each epoch, keep the parameters with the lowest held-out block MSE, the initial ones included",
+    )
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
@@ -168,6 +185,9 @@ def main():
         opt = torch.optim.Adam(param_groups(fakes, a.lr_w, a.lr_d_rel, a.lr_s))
         losses = []
         n_tr = a.train_seqs
+        params = [p for f in fakes.values() for p in f.parameters()]
+        best = (val_before, snapshot(fakes), 0)
+        val_epochs = []
         for ep in range(a.epochs):
             perm = torch.randperm(n_tr)
             for s in range(0, n_tr, a.batch):
@@ -176,8 +196,17 @@ def main():
                 loss = (forward(student, x, pos) - y).pow(2).mean()
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
+                if a.grad_clip > 0:
+                    torch.nn.utils.clip_grad_norm_(params, a.grad_clip)
                 opt.step()
                 losses.append(float(loss))
+            if a.keep_best:
+                v = block_mse(student, X_s[va], Y[va], pos, a.batch, dev)
+                val_epochs.append(v)
+                if v < best[0]:
+                    best = (v, snapshot(fakes), ep + 1)
+        if a.keep_best:
+            restore(fakes, best[1])
         val_after = block_mse(student, X_s[va], Y[va], pos, a.batch, dev)
         changed = 0
         total = 0
@@ -198,6 +227,8 @@ def main():
             "seconds": round(time.time() - t0, 1),
             "val_mse_before": val_before,
             "val_mse_after": val_after,
+            "val_mse_epochs": val_epochs,
+            "kept_epoch": best[2] if a.keep_best else a.epochs,
             "train_loss_first": losses[0],
             "train_loss_last_epoch_mean": float(np.mean(losses[-max(1, n_tr // a.batch) :])),
             "codes_changed": changed,

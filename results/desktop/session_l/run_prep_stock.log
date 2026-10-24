@@ -1,0 +1,15 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 827.26it/s]
+{
+ "Q6_K-imat-defemb": {
+  "file_bytes": 495107136,
+  "embedding_type": "Q6_K",
+  "embedding_bytes": 127626240,
+  "linears_as_q8_0_embedding_file": true
+ },
+ "Q4_K_M-imat-defemb": {
+  "file_bytes": 396704832,
+  "embedding_type": "Q6_K",
+  "embedding_bytes": 127626240,
+  "linears_as_q8_0_embedding_file": true
+ }
+}
