@@ -661,3 +661,20 @@ C1p and C2 (16 sequences) and on the first 32 sequences of E1, E2, E3. Probe-set
 - SKG-1 held: 196 of 196 linears equal in each file, types as planned, linear bpw equal to the plan.
 - SKG-2 held: largest gap 0.088 (Q8_0 k-bf16 on C1p, within 0.15); 0.022-0.060 for the others.
 - SKG-3 held: every ratio below 1 (E3 0.83-0.98).
+
+## Session K iso-error predictions: the smallest size at llama.cpp's error (written 2026-10-24 before the run, after the held-out results above; committed on their own with `results/desktop/session_k/k_iso_plan.json`, code 00c73ec)
+
+Stage `iso-plan` of `scripts/session_k.py`: for each llama.cpp file, the smallest linear budget whose allocation
+(Q8_0 size: k-bf16, exact matrices at 16 bits; Q6_K and Q5_K_M sizes: k-only, llama.cpp's tiers) has a predicted
+probe KL over positions 1-510 of at most f = 0.90, 0.95, 1.00 times the file's measured probe KL. Planned linear
+size / llama.cpp's: Q8_0 0.986, 0.979, 0.973; Q6_K 0.976, 0.968, 0.960; Q5_K_M 0.995, 0.988, 0.981 (f = 0.90, 0.95,
+1.00). Stage `iso` scores the 9 arms on the probe sets and on E1, E2, E3 as stage `heldout`; ratios = arm /
+llama.cpp's file of the size the arm targets.
+
+- SKI-1. Probe sets: measured / predicted 0.95-1.10 for each arm, so arm / llama.cpp 0.86-0.99 (f = 0.90), 0.90-1.05
+  (0.95), 0.95-1.10 (1.00).
+- SKI-2. E2: each arm's ratio at most its probe ratio + 0.02. E1: its probe ratio + 0.00 to + 0.07.
+- SKI-3. E3: above 1 for every Q6_K- and Q5_K_M-target arm; for the Q8_0-target arms 0.90-1.10.
+- SKI-4. The size saving that keeps the error at or below llama.cpp's on both E1 and E2 (ratio and interval upper end
+  below 1): the f = 0.90 arm at each of the three sizes (1.4%, 2.4%, 0.5% smaller linears), not the f = 1.00 arms.
+- SKI-5. Stage time 30-60 minutes.
