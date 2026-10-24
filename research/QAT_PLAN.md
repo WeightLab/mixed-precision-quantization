@@ -1,0 +1,81 @@
+# Plan: tuning k-quant tensors against the BF16 model (Qwen3-0.6B-Base, desktop GPU)
+
+Written 2026-10-24. This is a plan only; nothing runs until the author agrees. Predictions are written after the code
+and before the run, in their own commit (NORMS 3.1).
+
+## Question
+
+The author asked (2026-10-24) whether a model quantized more aggressively could be fine-tuned so that the quantized
+weights recover part of the error. Here the question is narrower and measurable: **at the same format and the same
+file size, does tuning the Q4_K (and Q5_K) codes and scales against the BF16 model lower the KL below llama.cpp's
+imatrix k-quants?** If it does, the tuned tensors become better tiers for the allocation of session K, and the file
+still runs in stock llama.cpp, because the format does not change.
+
+What is out of scope: training on task answers (that changes the model; the project measures fidelity to the BF16
+model, so the target is the BF16 model's outputs: distillation); adapters (the adapter study of 2026-10-20/21,
+`RESULTS.md` § Adapter study, found them not worth their bits at 5-7 bpw).
+
+## What was read (2026-10-24)
+
+- EfficientQAT (Chen et al., arXiv 2407.11062 v3, ACL 2025), read on arxiv.org/html/2407.11062v3. Sec. 3.2 Block-AP:
+  block by block with a reconstruction loss, it trains all parameters of the block (weights, step sizes, zero
+  points) through the quantizer, with a straight-through estimator for the rounding (App. B). Sec. 3.3 E2E-QP: then
+  only the step sizes, end to end, with the quantized weights fixed. Sec. 4.1: 4096 RedPajama samples of 2048
+  tokens, 2 epochs, batch 2, learning rates 1e-4 (quantization parameters) and 1e-5 (weights, 3-4 bits). Table 7:
+  Block-AP on Llama-2-7B took 3.3 h and 8.5 GB on one A100-80GB. The output is ordinary group-wise uniform
+  quantization (Sec. 3.2, 4.4). The page gives no results for models under 7B and its perplexity tables cover 2 and
+  3 bits only; the loss formula is not written out in the parts read.
+- OmniQuant (Shao et al., arXiv 2308.13137 v3, ICLR 2024), abstract page only: learnable weight clipping and a
+  learnable equivalent transformation, fitted block by block; 128 calibration samples. Not read in full; the
+  transformation part targets activation quantization, which this project does not do.
+- Google's Gemma 3 QAT release (developers.googleblog.com, read 2026-10-24 through a search summary, page not opened):
+  QAT checkpoints published as Q4_0 GGUF files that stock llama.cpp runs. It shows that trained tensors can live in
+  an existing GGUF type.
+- llama.cpp's own Q4_K encoder (`ggml/src/ggml-quants.c`, `quantize_row_q4_K_impl`, b11727, read 2026-10-24): for
+  each 32-weight sub-block, `make_qkx3_quants` searches a scale and minimum for 4-bit codes, weighted by the imatrix
+  (`quant_weights`) and by the block's own magnitudes; then `make_qp_quants` quantizes the 8 scales and 8 minimums
+  to 6 bits. It fits each block's weights; it does not look at the model's outputs, which is the gap tuning would
+  fill.
+
+## Method
+
+1. **Exact Q4_K fake-quantizer in PyTorch.** Q4_K stores super-blocks of 256 weights: 8 sub-blocks of 32, each with
+   a 6-bit scale and a 6-bit minimum, times an fp16 super-scale `d` and `dmin`; weights are 4-bit codes. The forward
+   pass dequantizes exactly as ggml does; rounding of the codes and of the 6-bit scales uses a straight-through
+   estimator. Q5_K the same with 5-bit codes. Tested against llama.cpp: initialised from a llama.cpp Q4_K tensor
+   (the Q4_K_S-imat-pure files of session G), the fake-quantizer reproduces its dequantization bit for bit.
+2. **Writer.** Pack the tuned codes and scales into Q4_K blocks and write a GGUF with gguf-py; dequantize the file
+   and check every linear equals the tuned tensor bit for bit (as session H's h1).
+3. **Block-wise tuning (Block-AP style).** For each of the 28 decoder blocks: inputs and BF16 outputs on the
+   calibration set C1 (128 × 512 tokens, the imatrix's own data, so the comparison with llama.cpp's imatrix files is
+   on equal data); the student block takes the outputs of the already tuned blocks before it as input; loss = MSE of
+   the block output; trainable: the full-precision latent weights and the scales; Adam, the paper's learning rates,
+   2 epochs. Memory per block (about 15 M parameters, fp32, Adam) is a few hundred MB: it fits the GTX 1050 Ti.
+4. **Optional end-to-end step (E2E-QP style).** Codes fixed, only `d`/`dmin` per super-block trained on the KL of
+   the logits against BF16 (whole model, batch 1, 512 tokens). Run only if step 3 gives a gain.
+
+## Arms and comparison
+
+Harness KL over positions 1-510 on the probe sets and on E1, E2, E3 (none used for tuning), paired bootstrap:
+
+| arm | compared with (same format, same size) |
+|---|---|
+| all linears tuned Q4_K | llama.cpp Q4_K_S-imat-pure (session G) |
+| all linears tuned Q5_K | llama.cpp Q5_K_S-imat-pure |
+| session K allocation at the Q4_K_M size with tuned tiers | the same allocation with llama.cpp's tiers, and Q4_K_M-imat |
+
+Then the best tuned file run in llama.cpp (`llama-perplexity --kl-divergence`, as session H).
+
+## Threats
+
+- Overfitting to the calibration domain: C1 is English WikiText; E2 (Catalan) and E3 (code) are out of domain, and
+  session K already showed gains shrinking on code.
+- The tied embedding/head stays RTN 8 in the harness (q8_0 in llama.cpp) and is not tuned.
+- Block-wise MSE is a proxy for the KL; the adapter study saw a proxy fail to track the KL (alternating fit).
+- 0.6B parameters, one model; EfficientQAT's results start at 7B.
+
+## Cost (estimate)
+
+Code and tests: the fake-quantizer and writer are the bulk. Tuning: 28 blocks × 2 epochs over 64 k tokens, minutes
+per block on the GTX 1050 Ti (to be measured on one block first). Evaluation: about 1 h per three arms with the
+held-out sets, as session K.
