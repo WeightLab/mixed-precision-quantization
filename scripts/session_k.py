@@ -20,6 +20,12 @@ and comparison over positions 1-510 (``mean_kl_pos1``). k-quant tiers are llama.
            (bisection, 1e-4 bits per weight) whose MILP allocation has a predicted KL over positions 1-510 at most
            ISO_FRACTIONS times the file's measured probe KL.
   iso      evaluate the iso arms on the probe sets and, as stage heldout does, on E1, E2, E3.
+  ladder-plan (no model) ``k_ladder_plan.json``: (1) from every linear at Q8_0, the k matrices with the lowest
+           measured cost increase per weight from Q8_0 to Q6_K moved to Q6_K (LADDER_K), and LADDER_RANDOM matrices
+           drawn at random (seed 0) as a control; (2) in the Q6_K-size k-only arm, one matrix at a time set to BF16:
+           the PROMOTE_LOW matrices with the lowest measured cost at their tier, and as a control the one with the
+           highest among those not at Q8_0. Predictions from the additive model.
+  ladder   evaluate the ladder arms on the probe sets and on E1, E2, E3.
   heldout  the planned arms, llama.cpp's three files and the bg16 base on the held-out sets E1, E2, E3 (128 + 128 + 64
            sequences, none used for the costs or the imatrix), in blocks of 32 sequences: one block's reference
            log-probs (9.94 GB) are built, every arm is scored on it, and the next block replaces it. Records
@@ -228,6 +234,60 @@ def iso_plan(R: dict, lin, n, idx8, budgets: dict, refs: dict) -> dict:
     return out
 
 
+LADDER_K = (20, 49, 98)
+LADDER_RANDOM = 49
+PROMOTE_FROM = "k/Q6_K/k-only"
+PROMOTE_LOW = 3
+
+
+def ladder_plan(R: dict, lin, n, P: dict) -> dict:
+    n = np.asarray(n, np.float64)
+    c = {t: costs(R, lin, t) for t in (EXACT, *TIERS)}
+    d = (c[60] - c[80]) / n
+    order = np.argsort(d, kind="stable")
+    arms = {}
+
+    def arm(key, tiers, **extra):
+        size = sum(n[i] * (16.0 if t == EXACT else sg.TIERS[t][1]) for i, t in enumerate(tiers))
+        arms[key] = {"tiers": list(map(int, tiers)), "bpw": size / n.sum(), "predicted_pos1": predict(R, lin, tiers)}
+        arms[key] |= extra
+
+    for k in LADDER_K:
+        t = [80] * len(lin)
+        for i in order[:k]:
+            t[i] = 60
+        arm(f"kl/q8to6/{k}", t, moved=[lin[i] for i in order[:k]])
+    rnd = np.random.default_rng(0).choice(len(lin), LADDER_RANDOM, replace=False)
+    t = [80] * len(lin)
+    for i in rnd:
+        t[i] = 60
+    arm(f"kl/q8to6/{LADDER_RANDOM}/random0", t, moved=[lin[i] for i in sorted(rnd)])
+    base = P["arms"][PROMOTE_FROM]["tiers"]
+    own = np.array([c[t][i] for i, t in enumerate(base)])
+    cand = [i for i, t in enumerate(base) if t not in (EXACT, 80)]
+    low = sorted(cand, key=lambda i: own[i])[:PROMOTE_LOW]
+    high = max(cand, key=lambda i: own[i])
+    for role, i in [*(("low", i) for i in low), ("high", high)]:
+        t = list(base)
+        t[i] = EXACT
+        arm(f"kp/{role}/{lin[i]}", t, matrix=lin[i], from_tier=int(base[i]), own_cost=float(own[i]))
+    return {
+        "from_arm": PROMOTE_FROM,
+        "from_tiers": list(base),
+        "from_predicted_pos1": predict(R, lin, base),
+        "arms": arms,
+    }
+
+
+def stage_ladder(S):
+    P = json.loads((S.out / "k_ladder_plan.json").read_text())
+    plans = {k: sg._plan_dict(S.W.linears, v["tiers"], S.arms_dir) for k, v in P["arms"].items()}
+    for k, p in plans.items():
+        v = P["arms"][k]
+        S.evaluate(k, "ladder", p, "probe", extra={"bpw": v["bpw"], "predicted_pos1": v["predicted_pos1"]})
+    heldout(S, plans | {PROMOTE_FROM: sg._plan_dict(S.W.linears, P["from_tiers"], S.arms_dir)})
+
+
 HELDOUT_BLOCK = 32
 
 
@@ -345,6 +405,16 @@ def main():
         for k, v in I["arms"].items():
             print(k, {x: v[x] for x in ("counts", "bpw", "bpw_over_llama", "predicted_pos1", "target") if x in v})
         return
+    if args.stages == "ladder-plan":
+        sizes = json.loads(Path(args.idx8_sizes).read_text())["matrices"]
+        lin = list(sizes)
+        L = ladder_plan(
+            load_records(out), lin, [sizes[m]["n"] for m in lin], json.loads((out / "k_plan.json").read_text())
+        )
+        (out / "k_ladder_plan.json").write_text(json.dumps(L, indent=1) + "\n")
+        for k, v in L["arms"].items():
+            print(k, round(v["bpw"], 4), v["predicted_pos1"], v.get("from_tier", ""), v.get("own_cost", ""))
+        return
     if args.stages == "gguf-plan":
         G = gguf_plan(json.loads((out / "k_plan.json").read_text()))
         (out / "k_gguf_plan.json").write_text(json.dumps(G, indent=1) + "\n")
@@ -395,7 +465,13 @@ def main():
     sa.Session.__init__ = init
     sa.run(
         args,
-        {"measure": stage_measure, "eval": stage_eval, "heldout": stage_heldout, "iso": stage_iso},
+        {
+            "measure": stage_measure,
+            "eval": stage_eval,
+            "heldout": stage_heldout,
+            "iso": stage_iso,
+            "ladder": stage_ladder,
+        },
         "SESSION K DONE",
     )
 

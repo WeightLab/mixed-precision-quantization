@@ -252,6 +252,9 @@ It was replaced by the brute-force comparison above.
 | M-K11 | `iso_budget` keeps the upper end without bisecting (2026-10-24) | test_iso_budget_is_minimal | budget above the minimum |
 | M-K12 | `iso_budget` moves the wrong end when the target is met | test_iso_budget_is_minimal | budget off the minimum |
 | M-K13 | `iso_budget` tests the objective without the base | test_iso_budget_is_minimal | target missed |
+| M-K14 | `ladder_plan` moves the costliest matrices first (2026-10-24) | test_ladder_plan | wrong matrices moved |
+| M-K15 | `ladder_plan` lets a Q8_0 matrix be promoted | test_ladder_plan | control is the Q8_0 matrix |
+| M-K16 | `ladder_plan` sizes BF16 at Q8_0's bits | test_ladder_plan | bpw too low |
 
 M-K3 first survived: with the first synthetic costs both accountings gave the same allocations. The test data now
 make one matrix costly at Q8_0, so it goes exact at its idx8 size but cannot at 16 bits, and the test asserts that.

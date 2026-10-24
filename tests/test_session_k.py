@@ -14,6 +14,9 @@ Mutants (tests/MUTANTS.md, M-K1..M-K4):
 - M-K11: ``iso_budget`` keeps the upper end without bisecting; test_iso_budget_is_minimal fails.
 - M-K12: ``iso_budget`` moves the wrong end when the target is met; test_iso_budget_is_minimal fails.
 - M-K13: ``iso_budget`` compares the objective without the base with the target; test_iso_budget_is_minimal fails.
+- M-K14: ``ladder_plan`` moves the costliest matrices first; test_ladder_plan fails.
+- M-K15: ``ladder_plan`` lets a Q8_0 matrix be promoted; test_ladder_plan fails.
+- M-K16: ``ladder_plan`` sizes BF16 at the matrix's old tier; test_ladder_plan fails.
 """
 
 from __future__ import annotations
@@ -189,3 +192,20 @@ def test_iso_budget_is_minimal():
         assert 0.001 + a.objective <= target
         assert a.size_bits <= b * n.sum() + 1e-6
     assert sk.iso_budget(R, LIN, N, IDX8, tiers, "bf16", 0.006, 4.5, 8.5) is None  # below all-Q8_0 (0.00603)
+
+
+def test_ladder_plan(monkeypatch):
+    monkeypatch.setattr(sk, "LADDER_K", (1, 2))
+    monkeypatch.setattr(sk, "LADDER_RANDOM", 2)
+    monkeypatch.setattr(sk, "PROMOTE_LOW", 1)
+    R = records()  # Q6_K - Q8_0 per weight: a 2.2e-8, b 1.4e-7, c 6.1e-7
+    P = {"arms": {sk.PROMOTE_FROM: {"tiers": [60, 50, 80]}}}
+    L = sk.ladder_plan(R, LIN, N, P)["arms"]
+    assert L["kl/q8to6/1"]["tiers"] == [60, 80, 80]
+    assert L["kl/q8to6/2"]["tiers"] == [60, 60, 80]
+    assert sorted(L["kl/q8to6/2/random0"]["tiers"]).count(60) == 2
+    # own costs in the Q6_K arm: a 1e-4 (Q6_K), b 1e-3 (Q5_K); c is at Q8_0 and is not a candidate
+    assert L["kp/low/a"]["tiers"] == [16, 50, 80] and L["kp/high/b"]["tiers"] == [60, 16, 80]
+    n = np.asarray(N, np.float64)
+    assert abs(L["kp/low/a"]["bpw"] - (N[0] * 16 + N[1] * 5.5 + N[2] * 8.5) / n.sum()) < 1e-12
+    assert abs(L["kp/low/a"]["predicted_pos1"] - (0.001 + 1e-3 + 5e-3)) < 1e-12
