@@ -1031,3 +1031,35 @@ k-only at the others). Ratio = arm / llama.cpp's file of the size targeted [95% 
   2.5-4 per bit per weight, so a 26% lower KL is worth about 0.24 bits per weight (a 3.7% smaller Q6_K-size file).
   The method buys error at a given size more than size at a given error.
 - Sizes are of the linears (bits per weight from the size model); harness only, no GGUF built for these arms.
+
+### Demoting the least sensitive matrices, promoting one to BF16 (measured, 2026-10-24)
+
+Predictions `PREDICTIONS.md` § Session K ladder (21da701, with `k_ladder_plan.json`); stage `ladder`
+(`run_ladder.log`, `conditions_ladder.txt`, 43 minutes); analysis `analysis_phase5.*`. Harness KL over positions
+1-510; ratios with 95% paired-bootstrap intervals in `analysis_phase5.md`.
+
+From every linear at Q8_0, the k matrices with the lowest measured cost per weight of going to Q6_K moved there
+(ratio = arm / all-Q8_0, which equals llama.cpp's Q8_0 file):
+
+| arm | linear bpw | size / Q8_0 | predicted | probe | E1 | E2 | E3 |
+|---|---|---|---|---|---|---|---|
+| 20 to Q6_K | 8.2693 | 0.973 | 1.133 | 1.162 | 1.199 | 1.151 | 1.255 |
+| 49 to Q6_K | 7.9741 | 0.938 | 1.414 | 1.454 | 1.542 | 1.409 | 1.702 |
+| 98 to Q6_K | 7.4574 | 0.877 | 2.128 | 2.111 | 2.189 | 2.050 | 2.741 |
+| 49 at random to Q6_K | 8.0064 | 0.942 | 2.231 | 2.273 | 2.082 | 2.484 | 2.251 |
+
+The Q6_K-size k-only arm with one matrix set to BF16 (ratio = arm / the arm without the change):
+
+| matrix (tier in the arm) | own cost | linear bpw | probe | E1 | E2 | E3 |
+|---|---|---|---|---|---|---|
+| `layers.2.self_attn.k_proj` (Q6_K) | 4.8e-6 | 6.5847 | 0.9993 | 0.9989 | 0.9984 | 0.9986 |
+| `layers.1.self_attn.k_proj` (Q6_K) | 4.9e-6 | 6.5847 | 0.9988 | 1.0000 | 0.9995 | 0.9998 |
+| `layers.8.self_attn.k_proj` (Q6_K) | 7.0e-6 | 6.5847 | 0.9991 | 0.9994 | 0.9984 | 0.9994 |
+| `layers.25.mlp.up_proj` (Q6_K, control) | 7.2e-5 | 6.6296 | 0.9868 | 0.9900 | 0.9787 | 0.9940 |
+
+- **No matrix is free to demote**: the 20 cheapest moved from Q8_0 to Q6_K save 2.7% of the linears and raise the
+  KL by 15-26%; 49 (6.2%) by 41-70%. Chosen by measured cost, 49 matrices raise the probe KL by 45%; 49 chosen at random by 127%.
+- **Setting a low-cost matrix to BF16 gives back its own cost and nothing more**: 0.00-0.16% lower KL (additive
+  prediction 0.10-0.14%), intervals at or near 1. The costly control gives 0.6-2.1% for 3 times the extra size.
+  No interaction effect of a few per cent was found for these three matrices.
+- The additive model predicted all 8 arms to 0.99-1.03 on the probe sets.

@@ -710,3 +710,11 @@ loses the matrix's own cost, 0.10-0.14% of its KL for the three, 1.4% for the co
   per cent); on E1, E2 and E3 by -1.5% to +1.0%.
 - SKP-2. The control promotion lowers the probe KL by 0.5-3.0%.
 - SKP-3. Stage time 35-70 minutes.
+
+### Check of the session K ladder predictions, 2026-10-24 (`results/desktop/session_k/analysis_phase5.json`; `RESULTS.md` § Session K; predictions above unchanged)
+
+- SKL-1 held: measured / predicted 1.026, 1.028, 0.992 (k = 20, 49, 98), 1.019 (random); random / k = 49 1.56.
+- SKL-2 held: E1 and E2 ratios 0.96-1.06 times the probe ratios.
+- SKP-1 held: probe -0.07% to -0.12%; E1-E3 -0.16% to 0.00%.
+- SKP-2 held: -1.32% on the probe sets.
+- SKP-3 held: 42.8 minutes.
