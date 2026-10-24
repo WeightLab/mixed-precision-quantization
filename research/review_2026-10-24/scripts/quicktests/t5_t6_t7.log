@@ -1,0 +1,41 @@
+T5 single-matrix costs: positions 1-510 vs position 0, vs flip rate (mean of C1p, C2)
+Q8_0 {'spearman_pos1_pos0': 0.44168731818141815, 'spearman_pos1_flip': 0.1616754513908532, 'top2_pos0_share': 0.9727799675382991, 'top2_pos0': ['L27.up_proj', 'L27.gate_proj'], 'flip_nonpositive': 137, 'pos0_nonpositive': 89}
+Q6_K {'spearman_pos1_pos0': 0.37918962178456955, 'spearman_pos1_flip': 0.6323288478889489, 'top2_pos0_share': 0.9462379793307444, 'top2_pos0': ['L27.up_proj', 'L27.gate_proj'], 'flip_nonpositive': 60, 'pos0_nonpositive': 85}
+Q5_K {'spearman_pos1_pos0': 0.43604859197376006, 'spearman_pos1_flip': 0.8058583056493842, 'top2_pos0_share': 0.9947032380945847, 'top2_pos0': ['L27.up_proj', 'L27.gate_proj'], 'flip_nonpositive': 6, 'pos0_nonpositive': 84}
+Q4_K {'spearman_pos1_pos0': 0.4675844967330204, 'spearman_pos1_flip': 0.920703369223239, 'top2_pos0_share': 0.9889447340422147, 'top2_pos0': ['L27.gate_proj', 'L27.up_proj'], 'flip_nonpositive': 0, 'pos0_nonpositive': 79}
+RTN7 {'spearman_pos1_pos0': 0.3736541069246278, 'spearman_pos1_flip': 0.4208115946823328, 'top2_pos0_share': 0.8965137493759272, 'top2_pos0': ['L27.up_proj', 'L27.gate_proj'], 'flip_nonpositive': 97, 'pos0_nonpositive': 92}
+
+Arm level: ours / llama.cpp, KL (pos 1-510) and flip rate (all positions), probe mean
+  k/Q8_0/k-bf16      KL 0.810  flip 0.953  flip above bg16 base 0.913
+  k/Q6_K/k-only      KL 0.743  flip 0.805  flip above bg16 base 0.756
+  k/Q5_K_M/k-exact   KL 0.878  flip 0.969  flip above bg16 base 0.964
+  k/Q4_K_M/k-exact   KL 0.792  flip 0.900  flip above bg16 base 0.891
+
+T6 predictors of the measured cost (log cost, mean of C1p, C2)
+Q8_0 {'log_n': np.float64(0.066), 'type': np.float64(0.404), 'type+layer(additive)': np.float64(0.571), 'from Q6_K + type': np.float64(0.904), 'from Q5_K + type': np.float64(0.835), 'from Q4_K + type': np.float64(0.816), 'from RTN7 + type': np.float64(0.914)}
+Q6_K {'log_n': np.float64(0.063), 'type': np.float64(0.424), 'type+layer(additive)': np.float64(0.656), 'from Q8_0 + type': np.float64(0.908), 'from Q5_K + type': np.float64(0.929), 'from Q4_K + type': np.float64(0.907), 'from RTN7 + type': np.float64(0.94)}
+Q5_K {'log_n': np.float64(0.13), 'type': np.float64(0.464), 'type+layer(additive)': np.float64(0.756), 'from Q8_0 + type': np.float64(0.852), 'from Q6_K + type': np.float64(0.934), 'from Q4_K + type': np.float64(0.985), 'from RTN7 + type': np.float64(0.878)}
+Q4_K {'log_n': np.float64(0.159), 'type': np.float64(0.454), 'type+layer(additive)': np.float64(0.763), 'from Q8_0 + type': np.float64(0.831), 'from Q6_K + type': np.float64(0.912), 'from Q5_K + type': np.float64(0.985), 'from RTN7 + type': np.float64(0.853)}
+RTN7 {'log_n': np.float64(0.033), 'type': np.float64(0.455), 'type+layer(additive)': np.float64(0.619), 'from Q8_0 + type': np.float64(0.921), 'from Q6_K + type': np.float64(0.943), 'from Q5_K + type': np.float64(0.876), 'from Q4_K + type': np.float64(0.853)}
+
+per-matrix cost ratios between tiers (mean cost): median [p10, p90]; uniform-noise theory 4x per bit
+  Q6_K/Q8_0: median 8.70 p10 6.59 p90 11.82 min 4.25 (L6.k_proj) max 40.67 (L1.q_proj)
+  Q5_K/Q6_K: median 3.52 p10 2.48 p90 4.11 min 0.74 (L2.down_proj) max 4.73 (L8.q_proj)
+  Q4_K/Q5_K: median 3.93 p10 3.49 p90 4.38 min 2.58 (L2.down_proj) max 5.48 (L24.q_proj)
+  RTN7/Q8_0: median 5.42 p10 3.96 p90 7.05 min 3.21 (L6.o_proj) max 23.09 (L1.q_proj)
+  Q6_K/RTN7: median 1.70 p10 1.19 p90 2.11 min 0.84 (L24.v_proj) max 2.79 (L6.q_proj)
+
+Cheap scheme: measure one tier only, others = that tier x median per-type ratio; MILP; score with real costs
+  from Q6_K only, Q6_K: 1.0095 of the full-measurement plan (22 tiers differ), 0.7736 of llama.cpp
+  from Q6_K only, Q5_K_M: 1.0211 of the full-measurement plan (20 tiers differ), 0.8889 of llama.cpp
+  from Q6_K only, Q4_K_M: 1.0280 of the full-measurement plan (21 tiers differ), 0.7814 of llama.cpp
+  from Q5_K only, Q6_K: 1.0055 of the full-measurement plan (12 tiers differ), 0.7705 of llama.cpp
+  from Q5_K only, Q5_K_M: 1.0369 of the full-measurement plan (11 tiers differ), 0.9028 of llama.cpp
+  from Q5_K only, Q4_K_M: 1.0236 of the full-measurement plan (21 tiers differ), 0.7781 of llama.cpp
+
+T7 RTN 7 g128 (7.1797 bpw) cost vs Q6_K (6.5625) and Q8_0 (8.5)
+{'median_c7_over_c6': 0.5887448694895905, 'median_c7_over_c8': 5.424271226727859, 'n_c7_ge_c6': 4, 'median_c7_over_loglinear_interp': 1.2193366489614534, 'p10_p90': [0.9676656438666441, 1.5963168049966148], 'n_below_interp': 32, 'median_over_interp_by_type': {'down_proj': 1.103757527605217, 'gate_proj': 1.2997450799872192, 'k_proj': 1.2389426242286692, 'o_proj': 1.0198517491152823, 'q_proj': 1.2838190044316882, 'up_proj': 1.2348356874583681, 'v_proj': 1.5110255626445515}} 
+  dominated by Q6_K: ['L2.down_proj', 'L8.k_proj', 'L15.v_proj', 'L24.v_proj']
+  k7/Q8_0/k-bf16+7: 10 at RTN7; types ['down_proj', 'gate_proj', 'o_proj', 'q_proj']; median c7/interp 1.008; median c7/c6 0.517
+  k7/Q6_K/k-only+7: 19 at RTN7; types ['down_proj', 'gate_proj', 'k_proj', 'up_proj', 'v_proj']; median c7/interp 1.044; median c7/c6 0.501
+  k7i/Q8_0/k-only+7/1.00: 3 at RTN7; types ['o_proj', 'q_proj']; median c7/interp 1.298; median c7/c6 0.553

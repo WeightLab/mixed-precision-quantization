@@ -659,7 +659,7 @@ C1p and C2 (16 sequences) and on the first 32 sequences of E1, E2, E3. Probe-set
 - SKH-3 missed: 44.2 minutes (predicted 50-90); the per-block arm loads were faster than the 38-61 s of the first
   block.
 - SKG-1 held: 196 of 196 linears equal in each file, types as planned, linear bpw equal to the plan.
-- SKG-2 held: largest gap 0.088 (Q8_0 k-bf16 on C1p, within 0.15); 0.022-0.060 for the others.
+- SKG-2 held: largest gap 0.088 (Q8_0 k-bf16 on C1p, within 0.15); 0.022-0.060 for the others. *Note 2026-10-24 (review): 0.017-0.060; verdict unchanged.*
 - SKG-3 held: every ratio below 1 (E3 0.83-0.98).
 
 ## Session K iso-error predictions: the smallest size at llama.cpp's error (written 2026-10-24 before the run, after the held-out results above; committed on their own with `results/desktop/session_k/k_iso_plan.json`, code 00c73ec)
@@ -731,6 +731,8 @@ at RTN 7). Harness KL over positions 1-510, mean of C1p and C2. Known: Q5_K_M-im
 - SKR-2. Uniform RTN 7 g128 (7.18 bpw) / all-Q8_0: 2-4; all-Q6_K / uniform RTN 7: 1.5-3.5.
 - SKR-3. bg16 base + summed RTN 7 single costs / uniform RTN 7: 0.90-1.10.
 - SKR-4. The run takes 60-100 minutes.
+
+*Note 2026-10-24 (review): uniform RTN 6 g128 is 6.1719 bits per weight, not 6.18; predictions unchanged.*
 
 ### Check of the Q4_K_M reference and 7-bit cost predictions, 2026-10-24 (`results/desktop/session_k/run_q4ref_r7.log`, `evals.jsonl`; `RESULTS.md` § Session K; predictions above unchanged)
 

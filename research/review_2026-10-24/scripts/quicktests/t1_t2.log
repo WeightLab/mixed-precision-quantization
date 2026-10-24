@@ -1,0 +1,27 @@
+reproduce k/Q6_K/k-only: 196/196 equal tiers, predicted 0.0050713 vs plan 0.0050713  (3.36s)
+reproduce k/Q5_K_M/k-only: 196/196 equal tiers, predicted 0.0138493 vs plan 0.0138493  (1.60s)
+reproduce k/Q6_K/k-exact: 196/196 equal tiers, predicted 0.0049915 vs plan 0.0049915  (0.49s)
+
+T1 cost agreement C1p vs C2 per tier
+Q8_0 {'spearman': np.float64(0.7243), 'pearson_log': np.float64(0.7872), 'nonpositive_costs': 0, 'sum_C1p': np.float64(0.0008), 'sum_C2': np.float64(0.0009), 'median_C2_over_C1p': 0.9236, 'p10_p90_C2_over_C1p': [0.5000184774820093, 2.3177969228292308], 'top20_per_weight_overlap': 13, 'median_rel_stderr_within_domain': 0.1319}
+Q6_K {'spearman': np.float64(0.8527), 'pearson_log': np.float64(0.8518), 'nonpositive_costs': 0, 'sum_C1p': np.float64(0.0057), 'sum_C2': np.float64(0.0072), 'median_C2_over_C1p': 1.0109, 'p10_p90_C2_over_C1p': [0.6647624343967182, 2.162075280319417], 'top20_per_weight_overlap': 11, 'median_rel_stderr_within_domain': 0.0623}
+Q5_K {'spearman': np.float64(0.8803), 'pearson_log': np.float64(0.8707), 'nonpositive_costs': 0, 'sum_C1p': np.float64(0.0159), 'sum_C2': np.float64(0.0223), 'median_C2_over_C1p': 1.042, 'p10_p90_C2_over_C1p': [0.7027056739135489, 2.1071500425560434], 'top20_per_weight_overlap': 9, 'median_rel_stderr_within_domain': 0.0532}
+Q4_K {'spearman': np.float64(0.8757), 'pearson_log': np.float64(0.8603), 'nonpositive_costs': 0, 'sum_C1p': np.float64(0.0591), 'sum_C2': np.float64(0.0867), 'median_C2_over_C1p': 1.0402, 'p10_p90_C2_over_C1p': [0.7362697767234696, 2.185666693354899], 'top20_per_weight_overlap': 9, 'median_rel_stderr_within_domain': 0.0478}
+RTN7 {'spearman': np.float64(0.8363), 'pearson_log': np.float64(0.8628), 'nonpositive_costs': 0, 'sum_C1p': np.float64(0.0044), 'sum_C2': np.float64(0.0047), 'median_C2_over_C1p': 0.9355, 'p10_p90_C2_over_C1p': [0.6263019044800961, 1.9395645954060394], 'top20_per_weight_overlap': 12, 'median_rel_stderr_within_domain': 0.0702}
+
+T2 allocation from one domain's costs, scored with the other's (additive model)
+Q8_0 {'changed_C1p_vs_mean': 5, 'changed_C2_vs_mean': 6, 'changed_C1p_vs_C2': 9, 'C2score_choseC1p_over_choseC2': 1.0155, 'C1pscore_choseC2_over_choseC1p': 1.0243, 'C2score_chosemean_over_choseC2': 1.0029, 'C1pscore_chosemean_over_choseC1p': 1.0053, 'C2score_other_domain_alloc_over_llama': 0.8343, 'C2score_own_alloc_over_llama': 0.8216, 'C1pscore_other_domain_alloc_over_llama': 0.8102, 'C1pscore_own_alloc_over_llama': 0.7909}
+Q6_K {'changed_C1p_vs_mean': 30, 'changed_C2_vs_mean': 26, 'changed_C1p_vs_C2': 51, 'C2score_choseC1p_over_choseC2': 1.1043, 'C1pscore_choseC2_over_choseC1p': 1.1208, 'C2score_chosemean_over_choseC2': 1.0171, 'C1pscore_chosemean_over_choseC1p': 1.0458, 'C2score_other_domain_alloc_over_llama': 0.8025, 'C2score_own_alloc_over_llama': 0.7267, 'C1pscore_other_domain_alloc_over_llama': 0.8574, 'C1pscore_own_alloc_over_llama': 0.765}
+Q5_K_M {'changed_C1p_vs_mean': 27, 'changed_C2_vs_mean': 25, 'changed_C1p_vs_C2': 48, 'C2score_choseC1p_over_choseC2': 1.1308, 'C1pscore_choseC2_over_choseC1p': 1.1066, 'C2score_chosemean_over_choseC2': 1.0268, 'C1pscore_chosemean_over_choseC1p': 1.0264, 'C2score_other_domain_alloc_over_llama': 0.9463, 'C2score_own_alloc_over_llama': 0.8368, 'C1pscore_other_domain_alloc_over_llama': 0.9541, 'C1pscore_own_alloc_over_llama': 0.8622}
+Q4_K_M {'changed_C1p_vs_mean': 28, 'changed_C2_vs_mean': 18, 'changed_C1p_vs_C2': 46, 'C2score_choseC1p_over_choseC2': 1.1291, 'C1pscore_choseC2_over_choseC1p': 1.0734, 'C2score_chosemean_over_choseC2': 1.0152, 'C1pscore_chosemean_over_choseC1p': 1.0322, 'C2score_other_domain_alloc_over_llama': 0.7975, 'C2score_own_alloc_over_llama': 0.7063, 'C1pscore_other_domain_alloc_over_llama': 0.8544, 'C1pscore_own_alloc_over_llama': 0.796}
+
+T2b split-half by sequences (both domains), choose on half A, score on half B, 20 random splits
+Q6_K {'out_of_half_over_in_half_mean': 1.0042, 'range': [1.0016, 1.0079], 'tiers_changed_mean': 12.0, 'over_llama_out_of_half_mean': 0.7681, 'over_llama_in_half_mean': 0.7649}
+Q5_K_M {'out_of_half_over_in_half_mean': 1.0046, 'range': [1.0009, 1.0092], 'tiers_changed_mean': 9.5, 'over_llama_out_of_half_mean': 0.8744, 'over_llama_in_half_mean': 0.8704}
+Q4_K_M {'out_of_half_over_in_half_mean': 1.0024, 'range': [1.0005, 1.0057], 'tiers_changed_mean': 7.1, 'over_llama_out_of_half_mean': 0.7601, 'over_llama_in_half_mean': 0.7583}
+Q8_0 {'out_of_half_over_in_half_mean': 1.0028, 'range': [0.9996, 1.0072], 'tiers_changed_mean': 3.85, 'over_llama_out_of_half_mean': 0.8086, 'over_llama_in_half_mean': 0.8063}
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();

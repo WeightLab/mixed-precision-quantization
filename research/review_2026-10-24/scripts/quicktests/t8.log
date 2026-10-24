@@ -1,0 +1,7 @@
+L2.down_proj RTN7 9.989e-04 > Q6_K 9.051e-04 {'C1p': -3.28, 'C2': -3.58} (lower-higher)/se per domain
+L2.down_proj Q6_K 9.051e-04 > Q5_K 6.663e-04 {'C1p': -15.89, 'C2': -2.82} (lower-higher)/se per domain
+L8.k_proj RTN7 7.875e-06 > Q6_K 6.959e-06 {'C1p': -2.19, 'C2': -0.93} (lower-higher)/se per domain
+L15.v_proj RTN7 3.968e-05 > Q6_K 3.740e-05 {'C1p': -2.44, 'C2': -0.71} (lower-higher)/se per domain
+L24.v_proj RTN7 2.329e-05 > Q6_K 1.948e-05 {'C1p': -4.06, 'C2': -2.27} (lower-higher)/se per domain
+5 inversions
+L2.down_proj all tiers: {'Q8_0': [np.float64(0.0001528), np.float64(0.0001771)], 'RTN7': [np.float64(0.0009042), np.float64(0.0010936)], 'Q6_K': [np.float64(0.0008331), np.float64(0.0009771)], 'Q5_K': [np.float64(0.0004842), np.float64(0.0008485)], 'Q4_K': [np.float64(0.001058), np.float64(0.002381)]}

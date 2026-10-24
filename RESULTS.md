@@ -4,8 +4,8 @@ Every number below is measured unless labelled otherwise. Tables name their sour
 
 **Correction, 2026-10-23.** Every KL in sessions A-G is the harness's mean over all 511 logit positions of each
 sequence. Session H found that position 0 (the logits after one token of context) carries 39-72% of that mean for
-llama.cpp's files and 71% for uniform RTN 8, and that exact matrices remove most of it. Over positions 1-510 the gains
-of sessions C-G shrink or reverse: 0.78-0.82 of uniform RTN at 5-6 bits per weight and 0.77-0.81 of llama.cpp's
+llama.cpp's Q8_0, Q6_K-imat and Q5_K_M-imat files (30% for Q6_K without imatrix) and 71% for uniform RTN 8, and that exact matrices remove most of it. Over positions 1-510 the gains
+of sessions C-G shrink or reverse: 0.78-0.81 of uniform RTN at 5-6 bits per weight and 0.77-0.80 of llama.cpp's
 Q6_K-imat remain; at 7-8 bits and against llama.cpp at its other sizes our arms are 0.95-1.36 of the reference
 (§ Session H, second table). The all-position results below stand as measurements of that metric; their headlines
 are not claims about llama.cpp's measure or about use. Sessions A and B (2-6 bits) were not re-measured by position.
@@ -630,7 +630,8 @@ propagated standard error of two independent means (an upper bound for these pai
      Q6_K, Q5_K_S and Q4_K_S pure with the imatrix, and Q5_K_M-imat; 0 weights differ (`dequant_check/`).
   2. llama.cpp's quantized activations (ruled out): with every file requantized to F32 weights
      (`--allow-requantize`; for Q5_K_M-imat the F32 tensors equal the dequantized source, `f32_check/`) and an F32
-     base, llama.cpp's KLD moves little (Q8_0 0.000917 / 0.000973 on C1p / C2; Q6_K size, k-only 0.004195 / 0.005325
+     base, the ratios of our files to llama.cpp's move little, while the absolute KLD falls 1.4-2.7 times (default
+     Q8_0 0.002500 / 0.002626; corrected 2026-10-24, review: the first version said the KLD moved little) (Q8_0 0.000917 / 0.000973 on C1p / C2; Q6_K size, k-only 0.004195 / 0.005325
      against Q6_K-imat's 0.005558 / 0.006931; Q5_K_M size, k-exact 0.013555 / 0.017519 against Q5_K_M-imat's
      0.013273 / 0.017274; all lines in `f32_check/run.log`).
   3. Positions scored (accounts for it): the harness of sessions A-G averages the KL over all 511 logit positions of
@@ -663,7 +664,7 @@ Harness KL by position, mean of C1p and C2, ratio to the reference at the same s
 | g1, Q5_K_M size, k-only | Q5_K_M-imat | 0.479 | 1.006 | 1.020 |
 
 - **Excluding position 0, our allocations keep a gain at three points** (measured, harness, mean of two domains):
-  0.78-0.82 of uniform RTN at 5 and 6 bits per weight, and 0.77-0.81 of llama.cpp's Q6_K-imat at its size (with and
+  0.78-0.81 of uniform RTN at 5 and 6 bits per weight, and 0.77-0.80 of llama.cpp's Q6_K-imat at its size (with and
   without exact matrices). At 7 and 8 bits against uniform RTN, and against llama.cpp without an imatrix at all three
   sizes, they are 1.04-1.36 (worse); against Q8_0 and Q5_K_M-imat about 1.
 - The allocations were optimized for the all-position KL, with single-matrix costs measured the same way, so the
@@ -694,12 +695,13 @@ leave_one_out = all linears at the tier but one BF16.
 
 (probe32; all256 gives the same ranking, e.g. RTN 8 full 1.9931, 27.up_proj single_on 1.6272.)
 
-- **Two matrices of the last layer cause it** (measured): `model.layers.27.mlp.up_proj` and `.gate_proj` hold 99.7%
-  of the summed single-matrix cost at both tiers; the early-layer `down_proj` that the super-weight literature points
-  to (`research/LITERATURE_POSITION0.md`) is third, at 1-3% of the top cost.
+- **Two matrices of the last layer cause it** (measured): `model.layers.27.mlp.up_proj` and `.gate_proj` hold 98.5%
+  (RTN 8) and 97.3% (Q8_0) of the summed single-matrix cost, and with the third, `layers.2.mlp.down_proj`, 99.7%;
+  that early-layer `down_proj`, which the super-weight literature points to (`research/LITERATURE_POSITION0.md`), is at
+  2-4% of the top cost (1-2% of the sum). *Corrected 2026-10-24 (review): the first version gave the top-3 share as the pair's.*
 - The two interact: their single costs sum to 2.27 (RTN 8) against 1.57 with all linears quantized, and leaving one of
   them BF16 removes only 37% (RTN 8) or 33% (Q8_0) of the position-0 KL.
-- The earlier allocations agree (`position_split*.json`, tiers from the plan files): the 9 arms with both matrices
+- The earlier allocations agree (`position_split*.json`, tiers from the plan files): the 8 arms with both matrices
   exact have position-0 KL 0.0001-0.021; the 2 with only 27.up_proj exact 0.79-0.89; those with neither 1.43-1.52.
   The arm with both exact and everything else at the tier was not measured on its own.
 - So the gains of sessions C-G at position 0 came from keeping these two matrices exact; the optimizer found them
@@ -745,12 +747,12 @@ single_on cost = increase over the BF16-linears arm (0.000104); pair = `model.la
 
 - **Three matrices hold 82-100% of the position-0 cost at every tier** (measured): the pair, and
   `model.layers.2.mlp.down_proj`, whose share grows as the width falls (1% at 8 bits, 31-33% at RTN 4-5).
-- With the pair BF16, position 0 falls to 0.04-0.12 at the k-quant tiers and RTN 8; at RTN 4-7 the rest stays
+- With the pair BF16, position 0 falls to 0.04-0.12 at RTN 8, Q8_0, Q6_K and Q5_K_S (0.42 at Q4_K_S); at RTN 4-7 the rest stays
   (0.27-3.56), carried by `layers.2.mlp.down_proj` and others.
 - llama.cpp's Q5_K_S and Q4_K_S tensors give position-0 KL 12.0 and 10.9, almost all from the pair (Q5_K_M-imat's 12.1
   in § Session H has the same cause).
 - **For the cost correction:** the position-0 term (single_on cost / 511) is under 5% of the all-position bg16 cost
-  for 98% of the 196 matrices at 4, 5 and 6 bits; it is 27-92% for the pair, `layers.2.mlp.down_proj` and
+  for 98% of the 196 matrices at 4, 5 and 6 bits; it is 11-92% for the pair, `layers.2.mlp.down_proj` and
   `layers.26.mlp.down_proj`. The step 2 correction changes these few matrices and leaves the rest almost as they were.
 
 ## Step 2: single-matrix costs over positions 1-510 (Qwen3-0.6B-Base, 2026-10-23)
@@ -921,7 +923,8 @@ idx8 size (10.78 bits per weight on average, not measured for this model); "raw"
 - An RTN 8 tier is worth more than the exact tier at 6 bits per weight (0.53 with 8-6-5 against 0.71 raw / 0.59 idx8
   with 16-6-5).
 - Scope: RTN tiers in the harness only, against uniform RTN. Uniform RTN is a weaker baseline than llama.cpp's k-quants
-  (on Qwen3, step 3's allocation was 0.98-0.99 of llama.cpp with an imatrix at the Q6_K size, while session C's was
+  (on Qwen3, step 3's allocation was 0.98-0.99 of llama.cpp with an imatrix at the Q6_K size, superseded 2026-10-24 by
+  session K's 0.74 with measured costs, while session C's was
   0.78-0.81 of uniform RTN at 5-6 bits per weight); SmolLM2 against llama.cpp is not measured. One model of each family, 16 + 16 probe
   sequences.
 
@@ -945,7 +948,8 @@ in 3.78 h (phase 1) and 6 in 193 s (phase 2) on the GTX 1050 Ti.
 | Q5_K_S | 0.019117 | 0.017848 | 1.071 | 0.360 | 0.993 |
 | Q4_K_S | 0.072868 | 0.066659 | 1.093 | 0.345 | 0.968 |
 
-- **Step 3's estimates were right in total and wrong for one matrix**: summed over the 196 linears they are within 9%
+- **Step 3's estimates were right in total and wrong by a large factor for one matrix**
+  (others up to 1.7 times): summed over the 196 linears they are within 9.3%
   of the measured costs at each tier, but `model.layers.2.mlp.down_proj` costs 0.001720 at Q4_K against an estimated
   0.000183 (9.4 times) and 0.000666 at Q5_K against 0.000178 (3.7 times). Step 3's hypothesis holds.
 - **With measured costs the additive model predicts the 11 arms of session G and step 3 to 0.970-1.024**, including
@@ -968,7 +972,8 @@ The Q6_K k-bf16 and k-only arms differ in 2 matrices; k-exact and k-bf16 count e
 size and at 16 bits per weight. References over positions 1-510: Q8_0 0.001037, Q6_K-imat 0.006618, Q5_K_M-imat
 0.015908.
 
-- **The allocation beats llama.cpp's imatrix files at all three sizes over positions 1-510**: 0.73-0.81 at the Q8_0
+- **The allocation beats llama.cpp's Q8_0, Q6_K-imat and Q5_K_M-imat files at all three sizes over positions 1-510
+  (in-sample, probe sets)**: 0.73-0.81 at the Q8_0
   size, 0.74 at the Q6_K size, 0.88 at the Q5_K_M size, with the 95% intervals of both domains below 1 for every arm.
   The k-only Q6_K arm uses llama.cpp's own tiers and no exact matrix, so it is a file llama.cpp can run.
   The plan's decision rule (arms at 0.95 or more of llama.cpp at the Q6_K and Q5_K_M sizes) is not met.
@@ -1011,13 +1016,14 @@ llama.cpp, `llama-perplexity --kl-divergence` against the BF16 GGUF (positions 2
 | Q6_K, k-only | 532,770,816 (532,787,200) | 0.720 | 0.699 | 0.755 | 0.672 | 0.829 |
 | Q5_K_M | 482,095,104 (482,095,104) | 0.931 | 0.868 | 0.923 | 0.818 | 0.980 |
 
-- **The gain holds out of sample on the domains of the probe sets**: on E1 and E2 the ratios are within 0.04 of the
-  probe ratios (E2 lower than the probe sets for every arm), all intervals below 1.
+- **The gain holds out of sample on the domains of the probe sets**: on E1 and E2 the ratios are within 0.041 of the
+  probe ratios at the Q8_0 and Q6_K sizes and 0.066 at the Q5_K_M size (E2 lower than the probe sets for 5 of the 6
+  arms; corrected 2026-10-24, review), all intervals below 1.
 - **On code (E3), unseen by the costs and the imatrix, it shrinks at the Q6_K and Q5_K_M sizes**: 0.94-0.96, the
   k-only Q6_K interval reaching 1.002; at the Q8_0 size 0.79-0.85.
 - **In llama.cpp itself the files reproduce it**: every linear of the 4 files equals the harness's tensor bit for bit
   (196 of 196, `h1_ground_truth.json`), the files are no larger than llama.cpp's at the same size, and their KLD is
-  0.67-0.76 of Q6_K-imat's at the Q6_K size on C1p, C2, E1, E2 (0.83 on E3), 0.87-0.94 of Q8_0's, 0.82-0.98 of
+  0.67-0.76 of Q6_K-imat's at the Q6_K size on C1p, C2, E1, E2 (0.83-0.84 on E3), 0.87-0.94 of Q8_0's, 0.82-0.98 of
   Q5_K_M-imat's. Ratios of two independent means, without intervals (llama-perplexity prints means and standard
   errors only).
 - On E3 llama.cpp's tokenizer splits the text differently from the harness's token ids (first 14,792 of 16,384
@@ -1044,11 +1050,12 @@ k-only at the others). Ratio = arm / llama.cpp's file of the size targeted [95% 
 | Q5_K_M, 1.00 | 0.981 | 1.017 | 1.065 [1.052, 1.079] | 0.942 [0.893, 0.976] | 1.118 [1.090, 1.148] |
 
 - **Matching llama.cpp's error saves little size**: 0.5-2.4% of the linears (Q8_0 0.986, Q6_K 0.976, Q5_K_M 0.995)
-  keeps the KL below llama.cpp's on E1 and E2; 2.7-4.0% matches it on the probe sets only and is 1.04-1.07 times it on
-  E1. On code (E3) every reduced arm is at or above llama.cpp's error except Q8_0 at f = 0.90 (1.019, interval
-  crossing 1).
-- The same method gives 0.72-0.88 of llama.cpp's error at equal size on the probe sets (above): the KL falls by a factor of about
-  2.5-4 per bit per weight, so a 26% lower KL is worth about 0.24 bits per weight (a 3.7% smaller Q6_K-size file).
+  keeps the KL below llama.cpp's on E1 and E2; 1.9-4.0% matches it on the probe sets only and is 1.04-1.07 times it on
+  E1. On code (E3) every reduced arm is above llama.cpp's error (1.008-1.272); the intervals of Q8_0 and Q5_K_M at
+  f = 0.90 include 1. (Range and E3 sentence corrected 2026-10-24, review.)
+- The same method gives 0.725-0.878 of llama.cpp's error at equal size on the probe sets (above): the KL falls by a factor of
+  about 2.5-4 per bit per weight, so a 26% lower KL is worth about 0.22-0.33 bits per weight (3.3-5.0% of a Q6_K-size
+  file; estimated from that factor, corrected 2026-10-24, review: 0.24 was written).
   The method buys error at a given size more than size at a given error.
 - Sizes are of the linears (bits per weight from the size model); harness only, no GGUF built for these arms.
 
@@ -1082,7 +1089,8 @@ The Q6_K-size k-only arm with one matrix set to BF16 (ratio = arm / the arm with
 - **Setting a low-cost matrix to BF16 gives back its own cost and nothing more**: 0.00-0.16% lower KL (additive
   prediction 0.10-0.14%), intervals at or near 1. The costly control gives 0.6-2.1% for 3 times the extra size.
   No interaction effect of a few per cent was found for these three matrices.
-- The additive model predicted all 8 arms to 0.99-1.03 on the probe sets.
+- The additive model predicted the 4 ladder arms to 0.99-1.03 on the probe sets; the 4 promotion arms are 0.97 of
+  their absolute prediction (as their base arm) and 1.00 as ratios to the base (corrected 2026-10-24, review).
 
 ### Q4_K_M reference and 7-bit single costs (measured, 2026-10-24)
 
@@ -1093,15 +1101,15 @@ Harness KL over positions 1-510, mean of C1p and C2, from `evals.jsonl`.
 | arm | linear bpw | probe KL | / llama.cpp Q8_0 |
 |---|---|---|---|
 | llama.cpp Q8_0 | 8.5 | 0.001037 | 1 |
-| uniform RTN 8 g128 | 8.1797 | 0.001278 | 1.232 |
+| uniform RTN 8 g128 | 8.1875 | 0.001278 | 1.232 |
 | uniform RTN 7 g128 | 7.1797 | 0.004789 | 4.616 |
 | llama.cpp Q6_K-imat | 6.5625 | 0.006618 | 6.380 |
-| uniform RTN 6 g128 | 6.1797 | 0.017072 | 16.46 |
+| uniform RTN 6 g128 | 6.1719 | 0.017072 | 16.46 |
 | llama.cpp Q4_K_M-imat | 4.775 | 0.056078 | 54.06 |
 
 Held-out Q4_K_M-imat (`kh/k/ref/llama/Q4_K_M-imat/*`) is in `evals.jsonl`; it enters the Q4_K_M-size comparison.
 
-- RTN 6 g128 has 2.58 times Q6_K-imat's KL at 0.38 fewer bits per weight; RTN 7 sits between Q6_K and Q8_0
+- RTN 6 g128 has 2.58 times Q6_K-imat's KL at 0.39 fewer bits per weight (RTN 8 and 6 bpw corrected 2026-10-24, review: 8.1797 and 6.1797 were written); RTN 7 sits between Q6_K and Q8_0
   (Q6_K-imat has 1.38 times its KL, Q8_0 0.22 times).
 - The bg16 base (0.000195) plus the 196 single RTN 7 costs predicts 0.004753 for uniform RTN 7: 0.993 of the measured
   value. One matrix, `layers.2.mlp.down_proj`, carries 22% of the summed 7-bit cost; `layers.27.mlp.down_proj` 8%.
@@ -1146,5 +1154,5 @@ With the RTN 7 g128 tier added (`k_r7_plan.json`), ratio = arm / the same size w
 
 - **An RTN 7 tier is worth 0-5% of the KL at the Q6_K size and 1-3% at the Q8_0 size** (measured), as the plan
   predicted (0.965-1.018 of the predictions). At the Q8_0 size with llama.cpp's tiers only the allocator does not use
-  it (the arm equals Q8_0 to 5e-6). Whether a better 7-bit quantizer would pay is the estimate of § Q4_K_M reference
+  it (the arm's per-sequence KLs are identical to Q8_0's). Whether a better 7-bit quantizer would pay is the estimate of § Q4_K_M reference
   above and `research/LLAMACPP_PORT_DESIGN.md`.

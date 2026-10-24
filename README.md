@@ -5,8 +5,11 @@ different bit widths (including BF16 or the project's lossless idx8 coding for t
 measured sensitivity, to reduce size with the smallest loss. First a small dense model, then small mixture-of-experts
 models. Private.
 
-Status (2026-10-19): literature review, four independent reviews of it, and a round-1 plan waiting for the author's
-decisions; no experiment has run.
+~~Status (2026-10-19): literature review, four independent reviews of it, and a round-1 plan waiting for the author's
+decisions; no experiment has run.~~ Superseded 2026-10-24: sessions A-H, K and S, steps 0-3 and the adapter study have run (2026-10-19 to
+2026-10-24); session I was planned and not run.
+`INVENTORY.md` lists every session, its data and its status in date order; results are in `RESULTS.md`, predictions
+and their checks in `PREDICTIONS.md`.
 
 - `research/ANALYSIS.md`: the synthesis, the flaws found in the initial plan, the proposed staged method, the decisions open.
 - `research/PLAN_ROUND1.md`: the round-1 plan (hypotheses H1–H9 with thresholds, three parallel tracks, decisions open).

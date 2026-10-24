@@ -1,0 +1,14 @@
+Q8_0: L2.down 1.649e-04 = 0.199 of summed; L3.down 3.776e-06; ratio 43.7
+Q6_K: L2.down 9.051e-04 = 0.139 of summed; L3.down 4.347e-05; ratio 20.8
+Q5_K: L2.down 6.663e-04 = 0.035 of summed; L3.down 1.791e-04; ratio 3.7
+Q4_K: L2.down 1.720e-03 = 0.024 of summed; L3.down 7.477e-04; ratio 2.3
+RTN7: L2.down 9.989e-04 = 0.219 of summed; L3.down 2.513e-05; ratio 39.7
+tier of L2.down_proj in plans: {'k/Q8_0/k-exact': 16, 'k/Q8_0/k-bf16': 16, 'k/Q6_K/k-exact': 16, 'k/Q6_K/k-bf16': 80, 'k/Q6_K/k-only': 80, 'k/Q5_K_M/k-exact': 80, 'k/Q5_K_M/k-bf16': 80, 'k/Q5_K_M/k-only': 80, 'k/Q4_K_M/k-exact': 50, 'k/Q4_K_M/k-bf16': 50, 'k/Q4_K_M/k-only': 50, 'k7/Q8_0/k-bf16+7': 16, 'k7/Q8_0/k-only+7': 80, 'k7/Q6_K/k-only+7': 80, 'k7/Q8_0/k-only+7/q7k': 80, 'k7i/Q8_0/k-only+7/1.00': 80}
+Q8_0 {'pred': 0.0008, 'pred_swapped': 0.0008, 'ratio': 0.9617, 'over_llama': 0.779, 'L2_tier': 16, 'L2_tier_swapped': 80}
+Q6_K {'pred': 0.0051, 'pred_swapped': 0.0049, 'ratio': 0.9615, 'over_llama': 0.7369, 'L2_tier': 80, 'L2_tier_swapped': 60}
+Q5_K_M {'pred': 0.0138, 'pred_swapped': 0.0135, 'ratio': 0.9731, 'over_llama': 0.8472, 'L2_tier': 80, 'L2_tier_swapped': 60}
+Q4_K_M {'pred': 0.0426, 'pred_swapped': 0.0421, 'ratio': 0.9886, 'over_llama': 0.7515, 'L2_tier': 50, 'L2_tier_swapped': 50}
+pure Q8_0: L2.down share of predicted uniform KL above base 0.199
+pure Q6_K: L2.down share of predicted uniform KL above base 0.139
+pure Q5_K: L2.down share of predicted uniform KL above base 0.035
+pure Q4_K: L2.down share of predicted uniform KL above base 0.024
