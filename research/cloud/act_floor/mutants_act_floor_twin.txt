@@ -1,0 +1,10 @@
+# test_act_floor_twin against 6 mutants of act_floor_twin.py; date: 2026-10-25T19:57:00Z
+baseline (unmutated): exit 0, failing tests []
+  general.file_type left as the source's                  caught by test_twin_file
+  BF16 tensors copied raw instead of upcast               caught by test_twin_file
+  dequantized values rounded through F16                  caught by test_twin_file
+  metadata fields not copied                              caught by test_twin_file
+  tensors written in reverse order                        caught by test_twin_file
+  dequantized with the wrong type (Q4_K for everything)   caught by test_twin_file
+restored copy: exit 0
+6 of 6 mutants caught
