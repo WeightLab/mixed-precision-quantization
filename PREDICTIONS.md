@@ -928,3 +928,15 @@ diagnostic, every block), from llama.cpp's Q4_K_S-imat-pure tensors; evaluated b
 - QR-2 held: 0.680.
 - QR-3 held: E1 0.484, E2 0.771, E3 0.865; E3 above E1.
 - QR-4 held: 13.0 min.
+
+## QAT run 2 in llama.cpp predictions (written 2026-10-25 before the run; committed on their own; code f5f22f7)
+
+`scripts/qat_gguf.py` writes run 2's tuned blocks into a copy of llama.cpp's Q4_K_S-imat-pure file;
+`scripts/session_h.py --stages h2` scores it and the source file (`llama-perplexity`, positions 256-510; C1p, C2 16
+sequences; E1, E2, E3 the first 32, as session K).
+
+- QG-1. The written file has the source's size and tensor layout; 196 of 196 linears dequantize bit for bit to the
+  tuned tensors the harness evaluated.
+- QG-2. llama.cpp KLD, tuned / Q4_K_S-imat-pure: C1p and E1 0.45-0.70; C2 and E2 0.70-0.92; E3 0.75-0.97 (the harness
+  gave 0.478, 0.484, 0.813, 0.771, 0.865; harness and llama.cpp ratios differed by up to 0.15 in session K).
+- QG-3. Writing and checking at most 15 minutes; scoring at most 1 hour.
