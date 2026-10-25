@@ -1,0 +1,3 @@
+# dequantized twin of Q8_0; date: 2026-10-25T20:09:25Z; commit: d201f33; llama.cpp b11727 8f97d82da33b5f4262a87b9c4208298378b8a165; machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores
+base-Q8_0-twin.gguf: converted to F32 {'Q8_0': 197}; sha256 290135e9bf9e3135db03a2041ef0ce18c509596c045cf85128f6cb9c2789650d
+exit: 0

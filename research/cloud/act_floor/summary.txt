@@ -1,0 +1,9 @@
+# summary.json; mean KLD against the F32 twin of the BF16 file, -c 512, 40 chunks, f32 caches, -fa off
+| type | quantized mean KLD | twin mean KLD | quantized - twin | quantized / twin | quantized same top p | twin same top p | logs |
+|---|---|---|---|---|---|---|---|
+| Q8_0 | 0.002165 ± 0.000031 | 0.000868 ± 0.000012 | 0.001297 | 2.494 | 97.118% | 98.324% | logs/kld_Q8_0.txt, logs/kld_Q8_0_twin.txt |
+| Q6_K | 0.016450 ± 0.000212 | 0.009285 ± 0.000123 | 0.007165 | 1.772 | 93.020% | 94.824% | logs/kld_Q6_K.txt, logs/kld_Q6_K_twin.txt |
+| Q5_K_S | 0.045853 ± 0.000582 | 0.038035 ± 0.000489 | 0.007818 | 1.206 | 88.108% | 88.971% | logs/kld_Q5_K_S.txt, logs/kld_Q5_K_S_twin.txt |
+| Q4_K_S | 0.171652 ± 0.002058 | 0.165809 ± 0.002029 | 0.005843 | 1.035 | 78.353% | 78.510% | logs/kld_Q4_K_S.txt, logs/kld_Q4_K_S_twin.txt |
+
+BF16 file (activations rounded to BF16, weights exact): mean KLD 0.000037 ± 0.000001, same top p 99.627% (logs/kld_BF16.txt)

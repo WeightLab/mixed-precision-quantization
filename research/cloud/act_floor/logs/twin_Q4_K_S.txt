@@ -1,0 +1,3 @@
+# dequantized twin of Q4_K_S; date: 2026-10-25T20:19:17Z; commit: d201f33; llama.cpp b11727 8f97d82da33b5f4262a87b9c4208298378b8a165; machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores
+base-Q4_K_S-twin.gguf: converted to F32 {'Q4_K': 197}; sha256 6cf01e6f1959fbb1e7cf41010ae51e99628367bf11c2b949ce233de6dd0a75bd
+exit: 0
