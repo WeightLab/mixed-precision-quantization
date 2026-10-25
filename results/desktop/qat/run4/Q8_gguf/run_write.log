@@ -1,0 +1,10 @@
+{
+ "source": "m_l_Q8_0_k-bf16_emb.gguf",
+ "file": "q_m_l_Q8_0_k-bf16_emb-qat.gguf",
+ "bytes": 639217664,
+ "source_bytes": 639217664,
+ "tensors_written": 193,
+ "same_layout": true,
+ "linears_equal": 196,
+ "tuned_blocks": 12730368
+}

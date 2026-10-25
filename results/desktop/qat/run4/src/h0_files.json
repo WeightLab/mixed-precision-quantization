@@ -1,0 +1,22 @@
+{
+ "m/l/Q6_K-def/k-only/emb": {
+  "file": "m_l_Q6_K-def_k-only_emb.gguf",
+  "file_bytes": 495098880,
+  "linear_bpw_exact_bf16": 6.562351190476191,
+  "planned_bpw": 6.562351190476191,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "m/l/Q8_0/k-bf16/emb": {
+  "file": "m_l_Q8_0_k-bf16_emb.gguf",
+  "file_bytes": 639217664,
+  "linear_bpw_exact_bf16": 8.495833333333334,
+  "planned_bpw": 8.495833333333334,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q8_0"
+ }
+}

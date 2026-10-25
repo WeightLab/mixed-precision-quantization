@@ -367,3 +367,10 @@ Session L's plans were checked: none of its arms uses a forbidden tier.
 | M-N3 | `unit_matrices` sizes Q3_K at 4.5 bits | test_make_plan_is_brute_force_optimum | prediction off the optimum |
 | M-N4 | `make_plan` gives the 4.00 size an emb60 control | test_make_plan_is_brute_force_optimum | arm set differs |
 | M-N5 | `make_plan` keeps an allocation using a forbidden tier | test_make_plan_marks_infeasible | infeasible arm kept |
+
+## QAT run 4 analysis (scripts/analyze_qat_run4.py, tests/test_analyze_qat_run4.py), 2026-10-25
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-R1 | `tuned_over_llama_Q8_0` divides by the same-size file | test_ratios | Q6 ratio 0.5, not 3.2 |
+| M-R2 | `tuned_over_untuned` divides by the same-size llama.cpp file | test_ratios | ratio 0.5, not 0.667 |

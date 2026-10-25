@@ -1,0 +1,14 @@
+{
+ "m/l/Q6_K-def/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "m/l/Q8_0/k-bf16/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ }
+}

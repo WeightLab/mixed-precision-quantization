@@ -1349,3 +1349,41 @@ only, keep-best, 2 epochs). Measured; llama.cpp KLD over positions 256-510 unles
   took 6 h 50 min (60 llama-perplexity runs and 6 bases on 4 CPU threads).
 - Predictions: M-5 and M-6 held. M-2, M-3 and M-4 missed in part, below their ranges (larger gains than predicted);
   M-1 missed on Q6_K E2 and M-7 on the chain's time (details in `PREDICTIONS.md`, check of session M).
+
+## QAT run 4: Q6_K and Q8_0 tuned, toward T2 (Qwen3-0.6B-Base, desktop, 2026-10-25)
+
+Plan `research/QAT_PLAN.md` § Run 4; predictions `PREDICTIONS.md` § QAT run 4 (R4-1 to R4-6); data
+`results/desktop/qat/run4/` (`check_q6k.json`, `check_q8_0.json`; `Q6/`, `Q8/`: tuning, harness eval,
+`analysis.{json,md}`; `src/`, `Q6_gguf/`, `Q8_gguf/`: files and llama.cpp KLD; table `analysis_r4.md` from
+`scripts/analyze_qat_run4.py`). Session L's `l/Q6_K-def/k-only/emb` (23 Q8_0, 141 Q6_K, 32 Q5_K linears; embedding
+Q6_K; 495,098,880 B, llama.cpp's default Q6_K 495,107,072 B) and `l/Q8_0/k-bf16/emb` (3 BF16, 182 Q8_0, 11 Q6_K;
+embedding Q8_0; 639,217,664 B), tier files with the C3 imatrix, every quantized linear tuned with C3 (as session M).
+Measured; llama.cpp KLD over positions 256-510.
+
+- **Formats exact**: Q6_K (C3 Q6_K-imat-pure) and Q8_0, 196 of 196 matrices each dequantize bit for bit; 440,401,920 of
+  440,401,920 codes equal in both.
+
+| ratio | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| Q6_K-size arm tuned / untuned | 0.818 | 0.794 | 0.810 | 0.787 | 0.820 |
+| Q6_K-size arm tuned / llama.cpp Q6_K default (C3) | 0.639 | 0.602 | 0.643 | 0.608 | 0.691 |
+| **Q6_K-size arm tuned / llama.cpp Q8_0 (T2)** | **4.133** | **3.649** | **3.972** | **3.527** | **4.472** |
+| Q6_K-size arm untuned / llama.cpp Q8_0 | 5.053 | 4.594 | 4.905 | 4.483 | 5.451 |
+| Q8_0-size arm tuned / untuned | 0.972 | 0.887 | 0.922 | 0.900 | 0.986 |
+| **Q8_0-size arm tuned / llama.cpp Q8_0** | **0.890** | **0.779** | **0.832** | **0.767** | **0.962** |
+
+  Harness KL (positions 1-510), tuned / untuned: Q6_K-size C1p 0.624, C2 0.550, E1 0.608, E2 0.568, E3 0.644;
+  Q8_0-size 0.851, 0.661, 0.824, 0.648, 0.973 (intervals in each `analysis.md`).
+- **T2**: the Q6_K-size file goes from 4.48-5.45 to 3.53-4.47 times llama.cpp Q8_0's KLD. **T1** (error at most
+  Q8_0's): the tuned Q8_0-size arm, 0.77-0.96 of Q8_0's KLD, meets it at 8.50 bits per linear weight, as session L's
+  untuned arm did (0.85-0.98 here).
+- **The gain is smaller in llama.cpp than in the harness at these sizes** (Q6_K-size 0.79-0.82 against 0.55-0.64);
+  at Q4_K the two agreed (session M). *Hypothesis*, not tested here: llama.cpp's CPU kernels quantize the activations
+  in Q6_K and Q8_0 matrix products (Q8_0's KLD 0.0025 in llama.cpp against 0.0010 in the harness, session K), a floor
+  that weighs more as the weight error falls. A check was given to the cloud session (`research/cloud/act_floor/`
+  when it reports).
+- Files: both keep their source's size and layout; 196 of 196 linears of each bit-exact to the harness tensors (193
+  tensors written in the Q8_0-size file: its 3 BF16 linears are not tuned); the untuned sources match their plans.
+- Times (`chain.log`): tunings 10.6 and 10.0 min; chain 2 h 42 min.
+- Predictions: R4-1, R4-3 and R4-6 held; R4-2 missed low on the harness's Catalan sets; R4-4 missed on C1p and E3
+  in llama.cpp (high) and on C2, E2 (low) and E3 (high) in the harness; R4-5 missed on E3 (details in `PREDICTIONS.md`).

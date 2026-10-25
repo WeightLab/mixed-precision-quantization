@@ -1046,3 +1046,15 @@ most 15%, and keeping C1 keeps these costs comparable with session K's). Session
 - N-4. Pure arms, additive / measured KL: IQ4_XS 0.90-1.05; Q3_K 0.75-1.05 (larger errors interact more).
 - N-5. llama.cpp's three default files order by KL as by size: Q3_K_S > Q3_K_M > IQ4_XS, each on the probe sets and
   E1, E2, E3.
+
+### Check of the QAT run 4 predictions, 2026-10-25 (`results/desktop/qat/run4/analysis_r4.md`; `RESULTS.md` § QAT run 4)
+
+- R4-1 held: Q6_K and Q8_0, 196 of 196 bit-exact, 100% of codes equal.
+- R4-2: llama.cpp 0.787-0.820 held on every set; harness C1p 0.624, E1 0.608, E3 0.644 held, C2 0.550 and E2 0.568
+  missed low.
+- R4-3 held: against default Q6_K 0.602-0.691 (0.45-0.75); against Q8_0 3.53-4.47 (2.8-4.8).
+- R4-4: llama.cpp C2 0.887, E1 0.922, E2 0.900 held, C1p 0.972 and E3 0.986 missed high; harness C1p 0.851 and E1
+  0.824 held, C2 0.661 and E2 0.648 missed low, E3 0.973 missed high. The gain at 8 bits splits by domain: about
+  0.65 on Catalan in the harness, about none on code.
+- R4-5: 0.767-0.890 held on C1p, C2, E1, E2; E3 0.962 missed high.
+- R4-6 held: tunings 10.6 and 10.0 min; sizes, layouts and bit-exactness as predicted; chain 2 h 42 min.

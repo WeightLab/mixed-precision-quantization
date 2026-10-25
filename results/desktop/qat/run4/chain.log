@@ -1,0 +1,10 @@
+checks done Sun Oct 25 16:52:37 UTC 2026
+tune Q6 done Sun Oct 25 17:04:31 UTC 2026
+tune Q8 done Sun Oct 25 17:14:50 UTC 2026
+eval Q6 done Sun Oct 25 17:31:30 UTC 2026
+eval Q8 done Sun Oct 25 17:49:48 UTC 2026
+src built Sun Oct 25 17:55:27 UTC 2026
+gguf written Sun Oct 25 17:58:29 UTC 2026
+h2 src done Sun Oct 25 18:45:52 UTC 2026
+h2 Q6_gguf done Sun Oct 25 19:05:34 UTC 2026
+h2 Q8_gguf done Sun Oct 25 19:32:50 UTC 2026
