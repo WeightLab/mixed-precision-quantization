@@ -11,6 +11,7 @@ Mutants (tests/MUTANTS.md, M-Q1..M-Q5):
 - M-Q8: ``qat_blockwise.parse_blocks`` accepts blocks that do not start at 0; test_qat_blockwise_helpers fails.
 - M-Q9: ``qat_eval.qat_plan`` leaves the embedding BF16 (unlike k/pure/40); test_qat_eval_plan fails.
 - M-Q10: ``qat_blockwise.snapshot`` keeps references instead of copies; test_qat_snapshot_restore fails.
+- M-Q11: ``analyze_qat.block_summary`` inverts the ratio; test_analyze_qat_block_summary fails.
 """
 
 from __future__ import annotations
@@ -188,3 +189,20 @@ def test_qat_snapshot_restore():
     assert not torch.equal(fakes["x"](), before)
     qb.restore(fakes, snap)
     assert torch.equal(fakes["x"](), before)
+
+
+def test_analyze_qat_block_summary():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import analyze_qat as aq
+
+    rows = [
+        {"val_mse_before": 2.0, "val_mse_after": 1.0, "seconds": 30, "codes_changed": 1, "codes_total": 10},
+        {"val_mse_before": 1.0, "val_mse_after": 3.0, "seconds": 30, "codes_changed": 3, "codes_total": 10},
+        {"val_mse_before": 4.0, "val_mse_after": 4.0, "seconds": 60, "codes_changed": 0, "codes_total": 20},
+    ]
+    s = aq.block_summary(rows)
+    assert s["ratios"] == [0.5, 3.0, 1.0] and s["below_1"] == 1 and s["at_most_1"] == 2
+    assert s["median"] == 1.0 and s["minutes"] == 2.0 and s["codes_changed_share"] == 0.1

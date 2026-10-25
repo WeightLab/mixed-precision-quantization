@@ -318,3 +318,4 @@ float32 in either order, so only the final subtraction rounds; it was replaced b
 | M-Q8 | `qat_blockwise.parse_blocks` accepts blocks not starting at 0 | test_qat_blockwise_helpers | "1-3" accepted |
 | M-Q9 | `qat_eval.qat_plan` leaves the embedding BF16 | test_qat_eval_plan | embedding entry missing |
 | M-Q10 | `qat_blockwise.snapshot` keeps references instead of copies | test_qat_snapshot_restore | restore leaves the changed values |
+| M-Q11 | `analyze_qat.block_summary` inverts the ratio | test_analyze_qat_block_summary | ratios inverted |

@@ -1227,3 +1227,34 @@ q8_0-embedding files (`prep_stock.json`; same linear types).
   0.80-0.95); SL2-7 held for T1, T2 and T3 at the q8_0-embedding size, missed at the default size (2.49-3.10, better
   than the predicted 3.0-5.0); SL2-8 held for prep-stock (2.2 min) and session_h (2 h 50 min), missed for eval (92.4
   min against 90).
+
+## QAT pilot: block-wise tuning of llama.cpp's Q4_K tensors (Qwen3-0.6B-Base, desktop GPU, 2026-10-24/25)
+
+Plan `research/QAT_PLAN.md` (approved 2026-10-24); predictions `PREDICTIONS.md` § QAT pilot (QP-1 to QP-5),
+§ QAT diagnostic (QD-1, QD-2), § QAT run 2 (QR-1 to QR-4); code `mpq/kquant.py`, `scripts/qat_check.py`,
+`scripts/qat_blockwise.py`, `scripts/qat_eval.py`, `scripts/analyze_qat.py`; data `results/desktop/qat/run1/`,
+`diag/`, `run2/` (`blocks.jsonl`, `evals.jsonl`, `analysis.{json,md}`, conditions). Every linear at Q4_K; the
+reference is llama.cpp's Q4_K_S-imat-pure file of session G (same type, same size, imatrix from C1); embedding RTN 8
+in both. Tuning data: C1 sequences 0-111 (the imatrix's own data, English WikiText), block MSE checked on 112-127;
+harness KL over positions 1-510. Measured.
+
+- **The Q4_K implementation is exact** (`qat/run1/check_q4k.json`): for the 196 matrices, the unpacked blocks
+  dequantize bit for bit to gguf-py's tensors, and the codes rebuilt from the BF16 weights and the file's scales equal
+  the file's codes for 440,401,920 of 440,401,920 weights.
+- **Pilot (run 1, every parameter trained)**: block 2 diverged (training loss 0.0050 to 0.074, held-out block MSE
+  7.9 times its start) and block 27 ended at 1.7 times; the tuned model is worse: 1.196 of the reference's KL on the
+  probe sets, E1 1.008, E2 1.235, E3 1.468.
+- **Diagnostic** (`qat/diag/`, blocks 0-2): the divergence comes from training the fp16 super-block scales d and dmin
+  (and, with them frozen, still partly from the 6-bit scales); training the latent weights only has none, and gives
+  blocks 0 and 1 0.543 and 0.744 of their held-out block MSE against 0.909 and 0.866. Gradient clipping at norm 1 did
+  not prevent it.
+- **Run 2 (latent weights only, `--keep-best`)**: every block lower (median 0.916); 1.9% of the codes changed; 13
+  min for 28 blocks. Tuned / reference, harness KL: **probe 0.680 (C1p 0.478 [0.464, 0.491], C2 0.813 [0.793,
+  0.835]); held-out E1 0.484 [0.473, 0.497], E2 0.771 [0.763, 0.780], E3 0.865 [0.851, 0.880]**. The gain follows the
+  tuning data's language: English (C1p, E1) about half the error, Catalan and code less. The reference's imatrix saw
+  the same English data, so the comparison is on equal calibration data.
+- Not yet run in llama.cpp: the tuned tensors are in `work/qat/q4k_v2/*.q4k.npy` (packed Q4_K blocks); a GGUF writer
+  and a llama.cpp KLD check are the next step.
+- Predictions: QP-1, QP-5 held; QP-2 held for the count (26 of 28), missed for the median (0.966); QP-3, QP-4 missed
+  (the divergence). QD-1 missed for B and E, QD-2 held. QR-2, QR-3, QR-4 held; QR-1 held for the count (28 of 28 below
+  1), missed for the median (0.916 against at most 0.85).

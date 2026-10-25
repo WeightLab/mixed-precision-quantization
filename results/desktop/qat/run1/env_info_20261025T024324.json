@@ -1,0 +1,20 @@
+{
+ "date": "2026-10-25T02:43:25+0200",
+ "git_commit": "",
+ "git_dirty": "",
+ "command": "scripts/qat_eval.py --stages eval --out ~/compression/runs/qat/run1 --arms-dir ~/compression/mixed-precision-quantization/work/llamacpp_f --qat-dir ~/compression/mixed-precision-quantization/work/qat/q4k --machine desktop --device cuda --ref-cache --pos-chunk 128 --batch 1 --workers 1",
+ "machine": "desktop",
+ "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "cpu": "Model name:                              AMD Ryzen 3 1300X Quad-Core Processor",
+ "cpu_count": 4,
+ "python": "3.12.3",
+ "torch": "2.14.1+cu126",
+ "cuda": "12.6",
+ "transformers": "5.17.0",
+ "numpy": "2.5.4",
+ "tf32_matmul": false,
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "nvidia_smi": "name, driver_version, memory.total [MiB], clocks.current.sm [MHz], clocks.max.sm [MHz]\nNVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB, 139 MHz, 1923 MHz"
+}

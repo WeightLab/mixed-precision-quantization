@@ -916,3 +916,15 @@ diagnostic, every block), from llama.cpp's Q4_K_S-imat-pure tensors; evaluated b
 - SL2-7 held for T1 (0.699-0.732), T2 (4.52-5.90), T3 at the q8_0-embedding size (1.57-1.80); missed for T3 at the
   default size: 2.49-3.10, below the predicted 3.0-5.0.
 - SL2-8: prep-stock 2.2 min and session_h 2 h 50 min held; eval 92.4 min missed (at most 90).
+
+### Check of the QAT pilot and run 2 predictions, 2026-10-25 (`results/desktop/qat/run1/analysis.json`, `run2/analysis.json`, `run1/check_q4k.json`; `RESULTS.md` § QAT pilot)
+
+- QP-1 held: 196 of 196 bit-exact; 440,401,920 of 440,401,920 codes equal.
+- QP-2: count held (26 of 28 below 1); median missed (0.966, at most 0.8 predicted).
+- QP-3 missed: 1.196 (0.70-0.95 predicted). QP-4 missed: E1 1.008, E2 1.235, E3 1.468. Cause: the divergence of blocks
+  2 and 27 from training d/dmin and the 6-bit scales (§ QAT diagnostic check).
+- QP-5 held: 12.0 min tuning, 1.3 min check.
+- QR-1: count held (28 of 28 below 1); median missed (0.916, at most 0.85 predicted).
+- QR-2 held: 0.680.
+- QR-3 held: E1 0.484, E2 0.771, E3 0.865; E3 above E1.
+- QR-4 held: 13.0 min.
