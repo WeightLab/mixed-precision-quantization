@@ -946,3 +946,21 @@ sequences; E1, E2, E3 the first 32, as session K).
 - QG-1 held: 419,246,080 bytes as the source, same layout, 196 of 196 linears equal.
 - QG-2 held: C1p 0.536, E1 0.503 (0.45-0.70); C2 0.800, E2 0.757 (0.70-0.92); E3 0.865 (0.75-0.97).
 - QG-3 held: writing and checking 2.2 minutes, scoring 25 minutes.
+
+## QAT run 3 predictions: Q5_K, and the tuned tiers inside the allocation (written 2026-10-25 before the run; committed on their own; code 5e53a75)
+
+Same tuning as run 2 (`--lr-s 0 --lr-d-rel 0 --keep-best`, 2 epochs, C1 0-111). Ratios are tuned / untuned, harness KL
+over positions 1-510 and llama.cpp KLD over positions 256-510.
+
+- QT-1. `qat_check.py` on Q5_K_S-imat-pure: 196 of 196 matrices bit-exact; the derived codes equal the file's for at
+  least 99.9% of the weights.
+- QT-2. Arm A, every linear at Q5_K, against llama.cpp's Q5_K_S-imat-pure: harness probe 0.65-0.92; in both the
+  harness and llama.cpp, C1p and E1 0.55-0.85, C2 and E2 0.75-0.97, E3 0.80-1.00 (less to recover than at Q4_K).
+- QT-3. Arm B, session L's `l/Q4_K_M-def/k-only/emb` (llama.cpp's default Q4_K_M size: 9 linears Q6_K frozen, 114
+  Q5_K and 73 Q4_K tuned, embedding Q5_K as the student's input), against the same arm untuned: harness probe
+  0.60-0.90; harness and llama.cpp C1p and E1 0.55-0.85, C2 and E2 0.75-0.97, E3 0.80-1.00.
+- QT-4. Arm B in llama.cpp against llama.cpp's default Q4_K_M-imat file (untuned arm 0.573-0.750): C1p and E1
+  0.35-0.65; C2 and E2 0.43-0.58; E3 0.50-0.64. Against llama.cpp's default Q6_K-imat (target T3; untuned 2.49-3.10):
+  1.4-2.7 on every set.
+- QT-5. Each tuning at most 30 minutes; the files keep their source's size and layout, every linear bit-exact against
+  the harness tensors.
