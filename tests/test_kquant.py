@@ -12,6 +12,8 @@ Mutants (tests/MUTANTS.md, M-Q1..M-Q5):
 - M-Q9: ``qat_eval.qat_plan`` leaves the embedding BF16 (unlike k/pure/40); test_qat_eval_plan fails.
 - M-Q10: ``qat_blockwise.snapshot`` keeps references instead of copies; test_qat_snapshot_restore fails.
 - M-Q11: ``analyze_qat.block_summary`` inverts the ratio; test_analyze_qat_block_summary fails.
+- M-Q12: ``qat_gguf.replace_blocks`` writes the blocks in reverse order; test_qat_gguf_replace_blocks fails.
+- M-Q13 (survives): ``replace_blocks`` without the final flush; in one process the memory map is read back without it. The run re-reads the written file and compares every linear with the tuned tensor (qat_gguf.json).
 """
 
 from __future__ import annotations
@@ -206,3 +208,33 @@ def test_analyze_qat_block_summary():
     s = aq.block_summary(rows)
     assert s["ratios"] == [0.5, 3.0, 1.0] and s["below_1"] == 1 and s["at_most_1"] == 2
     assert s["median"] == 1.0 and s["minutes"] == 2.0 and s["codes_changed_share"] == 0.1
+
+
+def test_qat_gguf_replace_blocks(tmp_path):
+    import sys
+    from pathlib import Path
+
+    import gguf
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_gguf
+
+    a, b = blocks(2, 8), blocks(3, 9)
+    p = tmp_path / "t.gguf"
+    w = gguf.GGUFWriter(str(p), "llama")
+    w.add_tensor("a", a, raw_dtype=gguf.GGMLQuantizationType.Q4_K)
+    w.add_tensor("b", b, raw_dtype=gguf.GGMLQuantizationType.Q4_K)
+    w.write_header_to_file()
+    w.write_kv_data_to_file()
+    w.write_tensors_to_file()
+    w.close()
+    new = blocks(2, 10)
+    assert qat_gguf.replace_blocks(p, {"a": new}) == 1
+    r = {t.name: np.asarray(t.data, np.uint8).reshape(-1, kq.Q4K_BYTES) for t in gguf.GGUFReader(str(p)).tensors}
+    assert np.array_equal(r["a"], new) and np.array_equal(r["b"], b)
+    for bad in ({"a": blocks(3, 1)}, {"zz": new}):
+        try:
+            qat_gguf.replace_blocks(p, bad)
+            raise AssertionError(bad)
+        except ValueError:
+            pass

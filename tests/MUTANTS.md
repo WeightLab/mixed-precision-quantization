@@ -319,3 +319,5 @@ float32 in either order, so only the final subtraction rounds; it was replaced b
 | M-Q9 | `qat_eval.qat_plan` leaves the embedding BF16 | test_qat_eval_plan | embedding entry missing |
 | M-Q10 | `qat_blockwise.snapshot` keeps references instead of copies | test_qat_snapshot_restore | restore leaves the changed values |
 | M-Q11 | `analyze_qat.block_summary` inverts the ratio | test_analyze_qat_block_summary | ratios inverted |
+| M-Q12 | `qat_gguf.replace_blocks` writes the blocks in reverse order | test_qat_gguf_replace_blocks | blocks differ |
+| M-Q13 | `qat_gguf.replace_blocks` without the final flush | test_qat_gguf_replace_blocks | **survives**: the same process reads the memory map back; covered at run time by re-reading the file in a new reader and comparing all linears |
