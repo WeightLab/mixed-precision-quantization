@@ -1,4 +1,4 @@
-# test_act_floor_twin against 6 mutants of act_floor_twin.py; date: 2026-10-25T19:57:00Z
+# test_act_floor_twin against 6 mutants of act_floor_twin.py; date: 2026-10-25T19:57:42Z
 baseline (unmutated): exit 0, failing tests []
   general.file_type left as the source's                  caught by test_twin_file
   BF16 tensors copied raw instead of upcast               caught by test_twin_file
