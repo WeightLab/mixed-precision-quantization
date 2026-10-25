@@ -43,3 +43,25 @@ A9. (If run) with an imatrix from 128 x 512 tokens of wikitext-2 train: the Q8_0
 
 Reasoning: the activation quantization adds an error that does not depend on the weights, so it
 weighs most where the weight error is smallest (Q8_0) and least at 4 bits.
+
+## Outcomes (2026-10-25)
+
+Runs 2026-10-25T20:01Z to 21:05Z; table `summary.txt` (from `parse_act_floor.py`), logs in `logs/`.
+All measured; mean KLD against the F32 twin of the BF16 file, 40 chunks of 512 tokens.
+
+| | predicted | measured | |
+|---|---|---|---|
+| A1 | twin lower than quantized, every type | Q8_0 0.000868 < 0.002165; Q6_K 0.009285 < 0.016450; Q5_K_S 0.038035 < 0.045853; Q4_K_S 0.165809 < 0.171652 | hit |
+| A2 | BF16 file 3e-5 to 3e-4 | 0.000037 | hit |
+| A3 | Q8_0 quantized 0.0015-0.005, twin 0.0003-0.0015, ratio >= 2 | 0.002165, 0.000868, 2.494 | hit |
+| A4 | Q6_K quantized 0.003-0.015, ratio 1.2-2.5 | 0.016450, 1.772 | **miss** (KLD just above the range); ratio hit |
+| A5 | Q5_K_S quantized 0.01-0.04, ratio 1.05-1.6 | 0.045853, 1.206 | **miss** (KLD above); ratio hit |
+| A6 | Q4_K_S quantized 0.03-0.12, ratio 1.0-1.3 | 0.171652, 1.035 | **miss** (KLD above); ratio hit |
+| A7 | k-quant gaps within a factor 3; Q8_0 gap below each | 0.007165, 0.007818, 0.005843 (factor 1.34); Q8_0 0.001297 | hit |
+| A8 | Q8_0 gap above the BF16 file's KLD | 0.001297 > 0.000037 | hit |
+| A9 | imatrix: Q8_0 file byte-identical; Q4_K_S gap within 30% | Q8_0: files differ, but only in 4 metadata fields recording the imatrix; all 310 tensors identical, KLD identical to every digit. Q4_K_S gap 0.006724 against 0.005843 (+15.1%) | Q8_0 **miss as worded** (the weights are identical); Q4_K_S hit |
+
+What the misses say: the weight error of this model at 6, 5 and 4 bits is larger than predicted
+(each quantized KLD 1.1 to 1.4 times the top of its range), while the activation-step share was
+predicted well (every ratio in range). A9's wording was about the file; the claim behind it
+(llama-quantize does not use the imatrix for Q8_0) holds for the tensors.

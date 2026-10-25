@@ -7,3 +7,17 @@
 | Q4_K_S | 0.171652 ± 0.002058 | 0.165809 ± 0.002029 | 0.005843 | 1.035 | 78.353% | 78.510% | logs/kld_Q4_K_S.txt, logs/kld_Q4_K_S_twin.txt |
 
 BF16 file (activations rounded to BF16, weights exact): mean KLD 0.000037 ± 0.000001, same top p 99.627% (logs/kld_BF16.txt)
+
+## with an imatrix (128 x 512 tokens of wikitext-2 train)
+| type | quantized mean KLD | twin mean KLD | quantized - twin | quantized / twin | quantized same top p | twin same top p | logs |
+|---|---|---|---|---|---|---|---|
+| Q8_0_imatrix | 0.002165 ± 0.000031 | 0.000868 ± 0.000012 | 0.001297 | 2.494 | 97.118% | 98.324% | logs/kld_Q8_0_imatrix.txt, logs/kld_Q8_0_imatrix_twin.txt |
+| Q4_K_S_imatrix | 0.088301 ± 0.001176 | 0.081577 ± 0.001167 | 0.006724 | 1.082 | 83.441% | 83.882% | logs/kld_Q4_K_S_imatrix.txt, logs/kld_Q4_K_S_imatrix_twin.txt |
+
+## generic CPU kernels (-nr, weights not repacked into the AMX buffer); not in the brief
+| type | quantized, -nr | quantized, AMX (default) | twin | -nr - twin | -nr / twin | log |
+|---|---|---|---|---|---|---|
+| Q8_0 | 0.002149 ± 0.000028 | 0.002165 | 0.000868 | 0.001281 | 2.476 | logs/kld_Q8_0_norepack.txt |
+| Q6_K | 0.016513 ± 0.000220 | 0.016450 | 0.009285 | 0.007228 | 1.778 | logs/kld_Q6_K_norepack.txt |
+| Q5_K_S | 0.045718 ± 0.000583 | 0.045853 | 0.038035 | 0.007683 | 1.202 | logs/kld_Q5_K_S_norepack.txt |
+| Q4_K_S | 0.172578 ± 0.002090 | 0.171652 | 0.165809 | 0.006769 | 1.041 | logs/kld_Q4_K_S_norepack.txt |

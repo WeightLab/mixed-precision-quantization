@@ -212,5 +212,231 @@
   },
   "difference": 0.005842999999999987,
   "ratio": 1.035239341652142
+ },
+ "imatrix": {
+  "BF16": {
+   "log": "logs/kld_BF16.txt",
+   "exit": 0,
+   "chunks": 40,
+   "n_ctx": 512,
+   "Mean PPL(Q)": [
+    12.083818,
+    0.337922
+   ],
+   "Mean KLD": [
+    3.7e-05,
+    1e-06
+   ],
+   "Median KLD": [
+    2.7e-05,
+    null
+   ],
+   "Same top p": [
+    99.627,
+    0.06
+   ]
+  },
+  "Q8_0_imatrix": {
+   "quantized": {
+    "log": "logs/kld_Q8_0_imatrix.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     12.104292,
+     0.338298
+    ],
+    "Mean KLD": [
+     0.002165,
+     3.1e-05
+    ],
+    "Median KLD": [
+     0.001575,
+     null
+    ],
+    "Same top p": [
+     97.118,
+     0.166
+    ]
+   },
+   "twin": {
+    "log": "logs/kld_Q8_0_imatrix_twin.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     12.095032,
+     0.33799
+    ],
+    "Mean KLD": [
+     0.000868,
+     1.2e-05
+    ],
+    "Median KLD": [
+     0.000618,
+     null
+    ],
+    "Same top p": [
+     98.324,
+     0.127
+    ]
+   },
+   "difference": 0.001297,
+   "ratio": 2.4942396313364052
+  },
+  "Q4_K_S_imatrix": {
+   "quantized": {
+    "log": "logs/kld_Q4_K_S_imatrix.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     13.087426,
+     0.371481
+    ],
+    "Mean KLD": [
+     0.088301,
+     0.001176
+    ],
+    "Median KLD": [
+     0.064921,
+     null
+    ],
+    "Same top p": [
+     83.441,
+     0.368
+    ]
+   },
+   "twin": {
+    "log": "logs/kld_Q4_K_S_imatrix_twin.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     13.020011,
+     0.369812
+    ],
+    "Mean KLD": [
+     0.081577,
+     0.001167
+    ],
+    "Median KLD": [
+     0.059741,
+     null
+    ],
+    "Same top p": [
+     83.882,
+     0.364
+    ]
+   },
+   "difference": 0.006724000000000008,
+   "ratio": 1.082425193375584
+  }
+ },
+ "norepack": {
+  "Q8_0": {
+   "run": {
+    "log": "logs/kld_Q8_0_norepack.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     12.113128,
+     0.338658
+    ],
+    "Mean KLD": [
+     0.002149,
+     2.8e-05
+    ],
+    "Median KLD": [
+     0.001603,
+     null
+    ],
+    "Same top p": [
+     96.961,
+     0.17
+    ]
+   },
+   "difference": 0.001281,
+   "ratio": 2.475806451612903
+  },
+  "Q6_K": {
+   "run": {
+    "log": "logs/kld_Q6_K_norepack.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     12.315803,
+     0.344691
+    ],
+    "Mean KLD": [
+     0.016513,
+     0.00022
+    ],
+    "Median KLD": [
+     0.011996,
+     null
+    ],
+    "Same top p": [
+     92.961,
+     0.253
+    ]
+   },
+   "difference": 0.007228,
+   "ratio": 1.7784598815293484
+  },
+  "Q5_K_S": {
+   "run": {
+    "log": "logs/kld_Q5_K_S_norepack.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     12.705909,
+     0.3569
+    ],
+    "Mean KLD": [
+     0.045718,
+     0.000583
+    ],
+    "Median KLD": [
+     0.034418,
+     null
+    ],
+    "Same top p": [
+     88.108,
+     0.321
+    ]
+   },
+   "difference": 0.007683000000000002,
+   "ratio": 1.2019981595898515
+  },
+  "Q4_K_S": {
+   "run": {
+    "log": "logs/kld_Q4_K_S_norepack.txt",
+    "exit": 0,
+    "chunks": 40,
+    "n_ctx": 512,
+    "Mean PPL(Q)": [
+     14.322558,
+     0.411464
+    ],
+    "Mean KLD": [
+     0.172578,
+     0.00209
+    ],
+    "Median KLD": [
+     0.127565,
+     null
+    ],
+    "Same top p": [
+     78.314,
+     0.408
+    ]
+   },
+   "difference": 0.006768999999999997,
+   "ratio": 1.0408240807193818
+  }
  }
 }

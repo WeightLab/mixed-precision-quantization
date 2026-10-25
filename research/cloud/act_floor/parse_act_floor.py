@@ -37,7 +37,7 @@ def parse(name):
     return out
 
 
-def table(variants):
+def table(variants, show_bf16=True):
     res = {"BF16": parse("BF16")}
     print(
         "| type | quantized mean KLD | twin mean KLD | quantized - twin | quantized / twin | quantized same top p | twin same top p | logs |"
@@ -59,7 +59,7 @@ def table(variants):
             f"{q['log']}, {w['log']} |"
         )
     r = res["BF16"]
-    if r:
+    if r and show_bf16:
         print(
             f"\nBF16 file (activations rounded to BF16, weights exact): mean KLD "
             f"{r['Mean KLD'][0]:.6f} ± {r['Mean KLD'][1]:.6f}, same top p {r['Same top p'][0]:.3f}% ({r['log']})"
@@ -74,5 +74,26 @@ res = table(TYPES)
 imat = [t + "_imatrix" for t in ("Q8_0", "Q4_K_S") if parse(t + "_imatrix")]
 if imat:
     print("\n## with an imatrix (128 x 512 tokens of wikitext-2 train)")
-    res["imatrix"] = table(imat)
+    res["imatrix"] = table(imat, show_bf16=False)
+nr = [t for t in TYPES if parse(f"{t}_norepack")]
+if nr:
+    print(
+        "\n## generic CPU kernels (-nr, weights not repacked into the AMX buffer); not in the brief"
+    )
+    print(
+        "| type | quantized, -nr | quantized, AMX (default) | twin | -nr - twin | -nr / twin | log |"
+    )
+    print("|---|---|---|---|---|---|---|")
+    res["norepack"] = {}
+    for t in nr:
+        g, q, w = parse(f"{t}_norepack"), parse(t), parse(f"{t}_twin")
+        if g["exit"] != 0 or "Mean KLD" not in g:
+            print(f"| {t} | incomplete (exit {g['exit']}) | | | | | {g['log']} |")
+            continue
+        a_, q_, w_ = g["Mean KLD"][0], q["Mean KLD"][0], w["Mean KLD"][0]
+        res["norepack"][t] = {"run": g, "difference": a_ - w_, "ratio": a_ / w_}
+        print(
+            f"| {t} | {a_:.6f} ± {g['Mean KLD'][1]:.6f} | {q_:.6f} | {w_:.6f} | {a_ - w_:.6f} | "
+            f"{a_ / w_:.3f} | {g['log']} |"
+        )
 (HERE / "summary.json").write_text(json.dumps(res, indent=1) + "\n")
