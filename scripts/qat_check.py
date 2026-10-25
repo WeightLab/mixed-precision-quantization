@@ -27,19 +27,17 @@ from mpq import kquant as kq
 
 def check_matrix(w: np.ndarray, blocks: np.ndarray, ref: np.ndarray, cls=kq.Q4KFake) -> dict:
     p = cls.UNPACK(blocks)
-    deq = kq.dequant_np(p).reshape(w.shape)
+    deq = cls.DEQUANT(p).reshape(w.shape)
     e = cls(torch.from_numpy(w), blocks).export()
     same_q = e["q"] == p["q"]
+    ints = [x for x in p if x != "q" and x not in cls.FP16]
     return {
         "blocks": int(blocks.shape[0]),
         "dequant_equal_npy": bool(np.array_equal(deq.view(np.uint32), ref.view(np.uint32))),
         "codes_equal": int(same_q.sum()),
         "codes_total": int(same_q.size),
-        "scales_equal": bool(np.array_equal(e["sc"], p["sc"]) and np.array_equal(e["m"], p["m"])),
-        "d_equal": bool(
-            np.array_equal(e["d"].view(np.uint16), p["d"].view(np.uint16))
-            and np.array_equal(e["dmin"].view(np.uint16), p["dmin"].view(np.uint16))
-        ),
+        "scales_equal": all(np.array_equal(e[x], p[x]) for x in ints),
+        "d_equal": all(np.array_equal(e[x].view(np.uint16), p[x].view(np.uint16)) for x in cls.FP16),
     }
 
 

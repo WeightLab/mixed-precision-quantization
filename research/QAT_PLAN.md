@@ -79,3 +79,14 @@ Then the best tuned file run in llama.cpp (`llama-perplexity --kl-divergence`, a
 Code and tests: the fake-quantizer and writer are the bulk. Tuning: 28 blocks × 2 epochs over 64 k tokens, minutes
 per block on the GTX 1050 Ti (to be measured on one block first). Evaluation: about 1 h per three arms with the
 held-out sets, as session K.
+
+## Run 4 (added 2026-10-25): Q6_K and Q8_0 tuned, toward target T2
+
+Approved 2026-10-25 (step 3 of the next steps). At llama.cpp's default Q6_K size session L's allocation has 23 linears
+at Q8_0, 141 at Q6_K and 32 at Q5_K (embedding Q6_K), and its KLD is 4.5-5.9 times Q8_0's (`research/TARGETS.md`):
+tuning only Q4_K and Q5_K cannot move it. `mpq/kquant.py` now has Q6_K and Q8_0 (bit-exact against gguf-py; for Q8_0
+the tuning starts from the file's tensor, because llama.cpp rounds Q8_0 codes with the scale before its fp16 rounding).
+Arms, tuned as run 2 (latent weights only, keep-best), with the calibration set session M finds better: session L's
+allocations at llama.cpp's default Q6_K size and at the Q8_0 size, every linear type tuned; compared with the same arms
+untuned and with llama.cpp's Q6_K-imat (default embedding) and Q8_0 files, in the harness and in llama.cpp.
+Predictions written after session M, before the run.

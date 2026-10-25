@@ -42,9 +42,18 @@ from mpq import data
 from mpq.baselines import llamacpp as lc
 
 EXACT = 16
-GGML_TYPE = {EXACT: "bf16", 80: "q8_0", 60: "q6_k", 50: "q5_k", 40: "q4_k"}
+GGML_TYPE = {
+    EXACT: "bf16",
+    80: "q8_0",
+    60: "q6_k",
+    50: "q5_k",
+    40: "q4_k",
+    42: "iq4_xs",
+    30: "q3_k",
+}  # 42, 30: session N
 EMB = "model.embed_tokens"
 TIER_ARM = {80: "Q8_0", 60: "Q6_K-imat-pure", 50: "Q5_K_S-imat-pure", 40: "Q4_K_S-imat-pure"}  # as session G
+TIER_ARM |= {42: "IQ4_XS-imat-pure", 30: "Q3_K_S-imat-pure"}  # session N
 STOCK = ("Q8_0", "Q6_K", "Q5_K_M", "Q6_K-imat", "Q5_K_M-imat")
 PROBE = ("C1p", "C2")
 T0 = time.time()
@@ -84,7 +93,7 @@ def model_order(md: str) -> list[str]:
 def planned_bpw(lin, n, tiers, idx8_bits, exact_bits: int | None = None) -> float:
     """Session G's size accounting: exact matrices at their idx8 size (or at ``exact_bits`` per weight, session I's
     BF16 arms), the tiers at their GGUF bits per weight."""
-    bits = {80: 8.5, 60: 6.5625, 50: 5.5, 40: 4.5}
+    bits = {80: 8.5, 60: 6.5625, 50: 5.5, 40: 4.5, 42: 4.25, 30: 3.4375}
 
     def size(m, t):
         if t != EXACT:

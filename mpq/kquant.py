@@ -8,6 +8,10 @@ the low and high nibbles of bytes 32g..32g+31). Weight = (d * sc) * q - (dmin * 
 
 Q5_K (176 bytes) is the same with 5-bit codes: after the scales, 32 bytes ``qh`` whose bit i of byte j is the fifth bit
 of weight j of sub-block i, then the low 4 bits as in Q4_K (``gguf.quants.Q5_K.dequantize_blocks``).
+
+Q6_K (210 bytes per 256 weights): 128 bytes of low 4 bits, 64 bytes of high 2 bits, 16 int8 scales (one per 16
+weights), fp16 ``d``; weight = (d * scale) * (q - 32), q in 0..63. Q8_0 (34 bytes per 32 weights): fp16 ``d`` and 32
+int8 codes; weight = q * d. In both every product is exact in float32 (``gguf.quants.Q6_K``, ``Q8_0``).
 """
 
 from __future__ import annotations
@@ -145,7 +149,17 @@ class Q4KFake(torch.nn.Module):
     QMAX = 15.0
     UNPACK = staticmethod(unpack_q4k)
     PACK = staticmethod(pack_q4k)
+    DEQUANT = staticmethod(dequant_np)
     BYTES = Q4K_BYTES
+    FP16 = ("d", "dmin")  # parts stored as fp16 (compared by bit pattern)
+
+    def scale_params(self) -> list:
+        """The float scales (trained at a rate relative to their magnitude)."""
+        return [self.d, self.dmin]
+
+    def int_params(self) -> list:
+        """The integer-valued scales (trained through rounding, in integer units)."""
+        return [self.sc, self.m]
 
     def __init__(self, w: torch.Tensor, blocks: np.ndarray):
         super().__init__()
@@ -188,4 +202,162 @@ class Q5KFake(Q4KFake):
     BYTES = Q5K_BYTES
 
 
-FAKE = {"Q4_K": Q4KFake, "Q5_K": Q5KFake}  # GGUF type name -> fake-quantizer
+Q6K_BYTES = 210
+Q8_0_BYTES = 34
+Q8_0_BLOCK = 32
+
+
+def unpack_q6k(blocks: np.ndarray) -> dict[str, np.ndarray]:
+    """[nb, 210] uint8 -> d [nb] float16; sc [nb, 16] int8; q [nb, 16, 16] int8 (code - 32, -32..31)."""
+    b = np.ascontiguousarray(blocks, np.uint8).reshape(-1, Q6K_BYTES)
+    nb = b.shape[0]
+    ql = b[:, :128].reshape(nb, 2, 1, 64) >> np.array([0, 4], np.uint8).reshape(1, 1, 2, 1)
+    ql = (ql & 0x0F).reshape(nb, 8, 32)
+    qh = b[:, 128:192].reshape(nb, 2, 1, 32) >> np.array([0, 2, 4, 6], np.uint8).reshape(1, 1, 4, 1)
+    qh = (qh & 0x03).reshape(nb, 8, 32)
+    q = ((ql | (qh << 4)).astype(np.int16) - 32).astype(np.int8).reshape(nb, 16, 16)
+    sc = b[:, 192:208].copy().view(np.int8)
+    d = b[:, 208:210].copy().view(np.float16).reshape(nb)
+    return {"d": d, "sc": sc, "q": q}
+
+
+def pack_q6k(d, sc, q) -> np.ndarray:
+    """Inverse of unpack_q6k: [nb, 210] uint8. sc int8; q in -32..31."""
+    q = np.asarray(q, np.int16)
+    if q.min(initial=0) < -32 or q.max(initial=0) > 31:
+        raise ValueError("code out of range")
+    nb = q.shape[0]
+    u = (q + 32).astype(np.uint8).reshape(nb, 2, 4, 32)
+    lo, hi = u & 0x0F, u >> 4
+    out = np.zeros((nb, Q6K_BYTES), np.uint8)
+    ql = lo[:, :, 0:2, :].reshape(nb, 2, 64) | (lo[:, :, 2:4, :].reshape(nb, 2, 64) << 4)
+    out[:, :128] = ql.reshape(nb, 128)
+    qh = np.bitwise_or.reduce(hi << (2 * np.arange(4, dtype=np.uint8)).reshape(1, 1, 4, 1), axis=2)
+    out[:, 128:192] = qh.reshape(nb, 64)
+    out[:, 192:208] = np.asarray(sc, np.int8).reshape(nb, 16).view(np.uint8)
+    out[:, 208:210] = np.asarray(d, np.float16).reshape(nb, 1).view(np.uint8)
+    return out
+
+
+def dequant_q6k_np(p: dict) -> np.ndarray:
+    nb = p["q"].shape[0]
+    dd = (p["d"].astype(np.float32).reshape(nb, 1) * p["sc"].astype(np.float32)).reshape(nb, 16, 1)
+    return (dd * p["q"].astype(np.float32)).reshape(nb, QK_K)
+
+
+def unpack_q8_0(blocks: np.ndarray) -> dict[str, np.ndarray]:
+    """[nb, 34] uint8 -> d [nb] float16; q [nb, 32] int8."""
+    b = np.ascontiguousarray(blocks, np.uint8).reshape(-1, Q8_0_BYTES)
+    return {"d": b[:, :2].copy().view(np.float16).reshape(-1), "q": b[:, 2:].copy().view(np.int8)}
+
+
+def pack_q8_0(d, q) -> np.ndarray:
+    q = np.asarray(q, np.int16)
+    if q.min(initial=0) < -128 or q.max(initial=0) > 127:
+        raise ValueError("code out of range")
+    nb = q.shape[0]
+    out = np.zeros((nb, Q8_0_BYTES), np.uint8)
+    out[:, :2] = np.asarray(d, np.float16).reshape(nb, 1).view(np.uint8)
+    out[:, 2:] = q.astype(np.int8).reshape(nb, Q8_0_BLOCK).view(np.uint8)
+    return out
+
+
+def dequant_q8_0_np(p: dict) -> np.ndarray:
+    return p["q"].astype(np.float32) * p["d"].astype(np.float32).reshape(-1, 1)
+
+
+def _nearest(x: torch.Tensor, step: torch.Tensor, lo: float, hi: float) -> torch.Tensor:
+    """round(x / step) clamped to lo..hi (straight-through rounding, true clamp); 0 where step is 0."""
+    y = x / torch.where(step == 0, torch.ones_like(step), step)
+    y = torch.where(step == 0, torch.zeros_like(y), y)
+    return ste_round(y).clamp(lo, hi)
+
+
+class Q6KFake(torch.nn.Module):
+    """A Q6_K tensor trained through the quantizer, as Q4KFake: latent weights ``w``, fp16 ``d``, int8 scales ``sc``;
+    codes the nearest of ``w`` for the rounded scales."""
+
+    UNPACK = staticmethod(unpack_q6k)
+    PACK = staticmethod(pack_q6k)
+    DEQUANT = staticmethod(dequant_q6k_np)
+    BYTES = Q6K_BYTES
+    FP16 = ("d",)
+
+    def __init__(self, w: torch.Tensor, blocks: np.ndarray):
+        super().__init__()
+        p = self.UNPACK(blocks)
+        self.shape = tuple(w.shape)
+        self.w = torch.nn.Parameter(w.detach().to(torch.float32).reshape(-1, QK_K).clone())
+        self.d = torch.nn.Parameter(torch.from_numpy(p["d"].astype(np.float32)))
+        self.sc = torch.nn.Parameter(torch.from_numpy(p["sc"].astype(np.float32)))
+
+    def scale_params(self) -> list:
+        return [self.d]
+
+    def int_params(self) -> list:
+        return [self.sc]
+
+    def parts(self):
+        d = ste_fp16(self.d)
+        sc = ste_round(self.sc).clamp(-128.0, 127.0)
+        step = (d[:, None] * sc)[:, :, None]
+        return d, sc, step, _nearest(self.w.reshape(-1, 16, 16), step, -32.0, 31.0)
+
+    def forward(self) -> torch.Tensor:
+        _, _, step, q = self.parts()
+        return (step * q).reshape(self.shape)
+
+    @torch.no_grad()
+    def export(self) -> dict[str, np.ndarray]:
+        d, sc, _, q = self.parts()
+        return {
+            "d": d.cpu().numpy().astype(np.float16),
+            "sc": sc.cpu().numpy().astype(np.int8),
+            "q": q.cpu().numpy().astype(np.int8),
+        }
+
+
+class Q8_0Fake(torch.nn.Module):
+    """A Q8_0 tensor trained through the quantizer: latent weights ``w`` and fp16 ``d`` per 32 weights. The latent
+    weights start at the file's dequantized tensor, not at the BF16 weights: llama.cpp's Q8_0 quantizer rounds
+    x / d with d before its fp16 rounding (``gguf.quants.Q8_0.quantize_blocks``, "bit-exact ... as ggml-quants.c"), so
+    its codes are not always the nearest for the stored d (5 of 1,280 differ by one in tests/test_kquant.py); starting
+    from the dequantized tensor reproduces the file's codes exactly."""
+
+    UNPACK = staticmethod(unpack_q8_0)
+    PACK = staticmethod(pack_q8_0)
+    DEQUANT = staticmethod(dequant_q8_0_np)
+    BYTES = Q8_0_BYTES
+    FP16 = ("d",)
+
+    def __init__(self, w: torch.Tensor, blocks: np.ndarray):
+        super().__init__()
+        p = self.UNPACK(blocks)
+        self.shape = tuple(w.shape)
+        start = dequant_q8_0_np(p)
+        if start.size != w.numel():
+            raise ValueError("blocks and weights differ in size")
+        self.w = torch.nn.Parameter(torch.from_numpy(start).reshape(-1, Q8_0_BLOCK).clone())
+        self.d = torch.nn.Parameter(torch.from_numpy(p["d"].astype(np.float32)))
+
+    def scale_params(self) -> list:
+        return [self.d]
+
+    def int_params(self) -> list:
+        return []
+
+    def parts(self):
+        d = ste_fp16(self.d)
+        return d, _nearest(self.w, d[:, None], -128.0, 127.0)
+
+    def forward(self) -> torch.Tensor:
+        d, q = self.parts()
+        return (q * d[:, None]).reshape(self.shape)
+
+    @torch.no_grad()
+    def export(self) -> dict[str, np.ndarray]:
+        d, q = self.parts()
+        return {"d": d.cpu().numpy().astype(np.float16), "q": q.cpu().numpy().astype(np.int8)}
+
+
+FAKE = {"Q4_K": Q4KFake, "Q5_K": Q5KFake, "Q6_K": Q6KFake, "Q8_0": Q8_0Fake}  # GGUF type name -> fake-quantizer

@@ -13,6 +13,7 @@ Mutants (tests/MUTANTS.md, M-L1..M-L12):
 - M-L10: ``find_same`` matches a size by prefix ("Q6_K" in "Q6_K-def"); test_find_same fails.
 - M-L11: ``analyze_session_l.run_minutes`` divides by 3600; test_run_minutes fails.
 - M-L12: ``analyze_session_l.ratios_over`` divides the reference by the arm; test_ratios_over_and_chain_minutes fails.
+- M-L13: ``make_plan`` keeps an allocation using a forbidden tier; test_make_plan_raises_when_nothing_fits fails.
 """
 
 from __future__ import annotations
@@ -220,3 +221,12 @@ def test_ratios_over_and_chain_minutes(tmp_path):
     (tmp_path / "run2_chain.log").write_text("prep-stock done Sat Oct 24 20:16:00 UTC 2026\neval done ...\n")
     (tmp_path / "run_eval.log").write_text("[x] === stage eval done in 3000 s\n")
     assert al.chain_minutes(tmp_path) == {"prep_stock": 6.0, "eval": 50.0}
+
+
+def test_make_plan_raises_when_nothing_fits():
+    R, L = k_records(), l_records()
+    try:  # 4.0 bits per linear weight: below every k-only tier
+        sl.make_plan(R, L, LIN, N, N_EMB, {"Q8_0": 8.5, "Q6_K": 4.0, "Q4_K_M": 5.0, "T1": 9.0})
+        raise AssertionError("an allocation outside the tier set was kept")
+    except sl.alloc.Infeasible:
+        pass

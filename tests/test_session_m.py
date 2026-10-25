@@ -1,10 +1,11 @@
 """Tests of scripts/prep_m.py, scripts/session_m.py, scripts/long_ctx.py (no model, no llama.cpp).
 
-Mutants (tests/MUTANTS.md, M-M1..M-M4):
+Mutants (tests/MUTANTS.md, M-M1..M-M4, M-M8):
 - M-M1: ``prep_m.jobs`` gives the default-embedding files a q8_0 embedding; test_prep_jobs fails.
 - M-M2: ``session_m.gguf_plan`` drops the arm's embedding file; test_gguf_plan fails.
 - M-M3: ``session_m.ref_plans`` gives the stock files the RTN 8 embedding; test_ref_plans fails.
 - M-M4: ``long_ctx.parse_files`` accepts a repeated key; test_parse_files fails.
+- M-M8: ``session_m.gguf_plan`` keeps only the first of ``--arms``; test_gguf_plan fails.
 """
 
 from __future__ import annotations
@@ -32,6 +33,10 @@ def test_gguf_plan(tmp_path):
     assert v["tiers"] == [60, 50] and v["embedding_tier"] == 50 and "same_as" not in v
     assert v["embedding_file"] == str(tmp_path / "w" / "emb" / "50" / f"{sm.sl.EMB}.npy")
     assert P["arms"][sm.ARM]["same_as"] is None  # not modified in place
+    P["arms"]["x"] = {"tiers": [80], "embedding_tier": 80, "bpw": 8.5, "same_as": "y"}
+    G2 = sm.gguf_plan(P, tmp_path / "w", tmp_path / "a", (sm.ARM, "x"))
+    assert set(G2["arms"]) == {sm.M_KEY, "m/x"} and G2["arms"]["m/x"]["tiers"] == [80]
+    assert G2["arms"]["m/x"]["embedding_file"] == str(tmp_path / "a" / "Q8_0" / f"{sm.sl.EMB}.npy")
 
 
 def test_ref_plans(tmp_path):

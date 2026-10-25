@@ -53,15 +53,16 @@ def parse_blocks(s: str, n: int) -> list[int]:
 
 
 def param_groups(fakes: dict, lr_w: float, lr_d_rel: float, lr_s: float) -> list[dict]:
-    """Adam groups: latent weights at lr_w; d and dmin at lr_d_rel times their mean magnitude (they are about 1e-4 to
-    1e-3, so a fixed rate would be either inert or too large); the 6-bit scales and minimums (integer units) at
-    lr_s."""
+    """Adam groups: latent weights at lr_w; each float scale (d, dmin) at lr_d_rel times its mean magnitude (they are
+    about 1e-4 to 1e-3, so a fixed rate would be either inert or too large); the integer-valued scales (Q4_K/Q5_K
+    6-bit scales and minimums, Q6_K int8 scales; integer units) at lr_s."""
     groups = []
     for f in fakes.values():
         groups.append({"params": [f.w], "lr": lr_w})
-        for p in (f.d, f.dmin):
+        for p in f.scale_params():
             groups.append({"params": [p], "lr": lr_d_rel * float(p.detach().abs().mean().clamp_min(1e-8))})
-        groups.append({"params": [f.sc, f.m], "lr": lr_s})
+        if f.int_params():
+            groups.append({"params": f.int_params(), "lr": lr_s})
     return groups
 
 

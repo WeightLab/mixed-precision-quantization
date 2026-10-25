@@ -299,6 +299,7 @@ tests were changed until both failed.
 | M-L10 | `session_l.find_same` matches a size by prefix | test_find_same | "Q6_K" matched "Q6_K-def" (survived the first test; a case was added) |
 | M-L11 | `analyze_session_l.run_minutes` divides seconds by 3600 | test_run_minutes | hours reported as minutes |
 | M-L12 | `analyze_session_l.ratios_over` divides the reference by the arm | test_ratios_over_and_chain_minutes | 2.0 instead of 0.5 |
+| M-L13 | `session_l.make_plan` keeps an allocation using a forbidden tier | test_make_plan_raises_when_nothing_fits | no exception |
 
 ## Q4_K format and fake-quantizer (mpq/kquant.py, tests/test_kquant.py), 2026-10-24
 
@@ -344,3 +345,25 @@ float32 in either order, so only the final subtraction rounds; it was replaced b
 | M-M2 | `session_m.gguf_plan` drops the arm's embedding file | test_gguf_plan | KeyError |
 | M-M3 | `session_m.ref_plans` gives the stock files the RTN 8 embedding | test_ref_plans | embedding entry wrong |
 | M-M4 | `long_ctx.parse_files` accepts a repeated key | test_parse_files | repeat accepted |
+| M-M5 | `analyze_session_m.long_ratios` divides the reference by our file | test_long_ratios | ratio 2, not 0.5 |
+| M-M6 | `analyze_session_m.check` M-6 drops the "below 1" condition | test_check_m6 | file above 1 counted as a hit |
+| M-M7 | `analyze_session_m.SAME_SIZE` keeps l/T1 | test_check_m6 | T1 ratio counted |
+| M-M8 | `session_m.gguf_plan` keeps only the first of `--arms` | test_gguf_plan | second arm missing |
+| M-Q19 | `unpack_q6k` reads the high bits in reverse order | test_q6k_against_gguf | dequantization differs from gguf-py |
+| M-Q20 | `pack_q6k` swaps the low-nibble halves | test_q6k_against_gguf | bytes differ |
+| M-Q21 | `Q8_0Fake` starts from the BF16 weights | test_q8_0_against_gguf | 5 codes differ from the file |
+| M-Q22 | `param_groups` leaves out the integer scales | test_param_groups_all_types | group count |
+
+## Session N (scripts/session_n.py, tests/test_session_n.py), 2026-10-25
+
+The first version of `make_plan` kept, when no allowed allocation fitted the budget, the solver's choice of a
+forbidden tier (cost BIG); test_make_plan_is_brute_force_optimum found it (an emb60 control at 4.0 bits overall).
+Session L's plans were checked: none of its arms uses a forbidden tier.
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-N1 | `plan_dict` takes session G's tier table | test_plan_dict | KeyError on tier 42 |
+| M-N2 | `linear_and_embedding_bits` counts the F32 norms | test_linear_and_embedding_bits | bits off |
+| M-N3 | `unit_matrices` sizes Q3_K at 4.5 bits | test_make_plan_is_brute_force_optimum | prediction off the optimum |
+| M-N4 | `make_plan` gives the 4.00 size an emb60 control | test_make_plan_is_brute_force_optimum | arm set differs |
+| M-N5 | `make_plan` keeps an allocation using a forbidden tier | test_make_plan_marks_infeasible | infeasible arm kept |

@@ -18,6 +18,10 @@ Mutants (tests/MUTANTS.md, M-Q1..M-Q5):
 - M-Q16: ``Q5KFake.QMAX`` 15; test_q5k_fake_init_and_export fails.
 - M-Q17: ``qat_blockwise.sources`` treats exact (BF16) linears as a tier; test_qat_sources_and_arm_plans fails.
 - M-Q18: ``qat_eval.arm_plans`` drops the arm's embedding from the tuned plan; test_qat_sources_and_arm_plans fails.
+- M-Q19: ``unpack_q6k`` reads the high bits in reverse order; test_q6k_against_gguf fails.
+- M-Q20: ``pack_q6k`` swaps the low-nibble halves; test_q6k_against_gguf fails.
+- M-Q21: ``Q8_0Fake`` starts from the BF16 weights; test_q8_0_against_gguf fails.
+- M-Q22: ``param_groups`` leaves out the integer scales; test_param_groups_all_types fails.
 - M-Q13 (survives): ``replace_blocks`` without the final flush; in one process the memory map is read back without it. The run re-reads the written file and compares every linear with the tuned tensor (qat_gguf.json).
 """
 
@@ -340,3 +344,63 @@ def test_qat_gguf_q5k_and_block_file(tmp_path):
     assert qat_gguf.block_file(tmp_path, "m1") == tmp_path / "m1.kblocks.npy"
     assert qat_gguf.block_file(tmp_path, "m2") == tmp_path / "m2.q4k.npy"
     assert qat_gguf.block_file(tmp_path, "m3") is None
+
+
+def q6_blocks(nb: int = 16, seed: int = 21) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    b = rng.integers(0, 256, (nb, kq.Q6K_BYTES), dtype=np.uint8)
+    b[:, 208:210] = (rng.random((nb, 1)) * 0.001).astype(np.float16).view(np.uint8)
+    return b
+
+
+def test_q6k_against_gguf():
+    from gguf.quants import Q6_K
+
+    b = q6_blocks()
+    p = kq.unpack_q6k(b)
+    assert p["q"].min() >= -32 and p["q"].max() <= 31 and p["q"].min() < -16 and p["q"].max() > 16
+    ref = Q6_K.dequantize_blocks(b.copy()).astype(np.float32)
+    assert np.array_equal(kq.dequant_q6k_np(p).view(np.uint32), ref.view(np.uint32))
+    assert np.array_equal(kq.pack_q6k(**p), b)
+    f = kq.FAKE["Q6_K"](torch.from_numpy(ref), b)
+    out = f().detach().numpy().reshape(ref.shape)
+    assert np.array_equal(out.view(np.uint32), ref.view(np.uint32))
+    e = f.export()
+    live = (p["sc"] != 0)[:, :, None].repeat(16, 2)
+    assert np.array_equal(e["q"][live], p["q"][live]) and np.array_equal(e["sc"], p["sc"])
+
+
+def test_q8_0_against_gguf():
+    from gguf.quants import Q8_0
+
+    rng = np.random.default_rng(22)
+    w = (rng.standard_normal((40, 32)) * 0.02).astype(np.float32)
+    b = Q8_0.quantize_blocks(w)  # llama.cpp's reference Q8_0 quantizer, in gguf-py
+    p = kq.unpack_q8_0(b)
+    ref = Q8_0.dequantize_blocks(b.copy()).astype(np.float32)
+    assert np.array_equal(kq.dequant_q8_0_np(p).view(np.uint32), ref.view(np.uint32))
+    assert np.array_equal(kq.pack_q8_0(**p), b)
+    nearest = np.clip(np.round(w / p["d"].astype(np.float32)[:, None]), -128, 127)
+    assert (nearest != p["q"]).sum() == 5  # llama.cpp rounds with d before fp16 rounding (Q8_0Fake docstring)
+    f = kq.FAKE["Q8_0"](torch.from_numpy(w), b)  # starts from the file's tensor: its codes exactly
+    e = f.export()
+    assert np.array_equal(e["q"], p["q"]) and np.array_equal(e["d"].view(np.uint16), p["d"].view(np.uint16))
+    assert np.array_equal(f().detach().numpy().reshape(ref.shape).view(np.uint32), ref.view(np.uint32))
+
+
+def test_param_groups_all_types():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_blockwise as qb
+
+    b6 = q6_blocks(2, 23)
+    f6 = kq.FAKE["Q6_K"](torch.from_numpy(kq.dequant_q6k_np(kq.unpack_q6k(b6))), b6)
+    w8 = torch.randn(4, 32) * 0.02
+    from gguf.quants import Q8_0
+
+    f8 = kq.FAKE["Q8_0"](w8, Q8_0.quantize_blocks(w8.numpy()))
+    g = qb.param_groups({"a": f6, "b": f8}, 1e-5, 1e-3, 1e-2)
+    assert [len(x["params"]) for x in g] == [1, 1, 1, 1, 1]  # Q6_K: w, d, sc; Q8_0: w, d
+    assert g[2]["params"][0] is f6.sc and g[2]["lr"] == 1e-2 and g[4]["params"][0] is f8.d

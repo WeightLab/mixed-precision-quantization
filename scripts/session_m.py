@@ -4,8 +4,9 @@ tuning. The tier files and llama.cpp's own files are scripts/prep_m.py's (``--ar
 
   refs       llama.cpp's default-embedding Q6_K, Q5_K_M, Q4_K_M with the C3 imatrix, own embedding, on the probe sets
              and on E1, E2, E3 (``l/ref/<file>``, as session L).
-  gguf-plan  (no model) ``m_gguf_plan.json``: session L's ``l/Q4_K_M-def/k-only/emb`` allocation built from the C3
-             tier files, for scripts/session_h.py (h0 with ``--imatrix``, h1), the source of the tuned file.
+  gguf-plan  (no model) ``m_gguf_plan.json``: session L's ``l/Q4_K_M-def/k-only/emb`` allocation (or ``--arms``,
+             each keyed ``m/<arm>``; file name ``--gguf-out``) built from the C3 tier files, for
+             scripts/session_h.py (h0 with ``--imatrix``, h1), the source of the tuned file.
 
     python scripts/session_m.py --stages refs --out results/desktop/session_m --arms-dir work/llamacpp_m3 \
         --machine desktop --device cuda --ref-cache --pos-chunk 128 --batch 1 --workers 1
@@ -40,13 +41,16 @@ def stage_refs(S):
     k.heldout(S, plans)
 
 
-def gguf_plan(P: dict, work: Path, arms_dir: Path) -> dict:
-    v = dict(P["arms"][ARM])
-    v["embedding_file"] = (
-        None if v["embedding_tier"] == sl.EXACT else str(sl.emb_file(work, arms_dir, v["embedding_tier"]))
-    )
-    v.pop("same_as", None)
-    return {"source": "l_plan.json (session L), tiers from the C3 tier files", "arms": {M_KEY: v}}
+def gguf_plan(P: dict, work: Path, arms_dir: Path, arms: tuple[str, ...] = (ARM,)) -> dict:
+    out = {}
+    for arm in arms:
+        v = dict(P["arms"][arm])
+        v["embedding_file"] = (
+            None if v["embedding_tier"] == sl.EXACT else str(sl.emb_file(work, arms_dir, v["embedding_tier"]))
+        )
+        v.pop("same_as", None)
+        out["m/" + arm] = v
+    return {"source": "l_plan.json (session L), tiers from the C3 tier files", "arms": out}
 
 
 STAGES = {"refs": stage_refs}
@@ -58,12 +62,14 @@ def main():
     ap.add_argument("--arms-dir", default="work/llamacpp_m3")
     ap.add_argument("--l-plan", default="results/desktop/session_l/l_plan.json")
     ap.add_argument("--work", default="work/session_l")
+    ap.add_argument("--arms", nargs="+", default=[ARM], help="gguf-plan: session L arms (key m/<arm>)")
+    ap.add_argument("--gguf-out", default="m_gguf_plan.json", help="gguf-plan: file name in --out")
     args = ap.parse_args()
     out = Path(args.out)
     if args.stages == "gguf-plan":
         out.mkdir(parents=True, exist_ok=True)
-        G = gguf_plan(json.loads(Path(args.l_plan).read_text()), Path(args.work), Path("work/llamacpp_f"))
-        (out / "m_gguf_plan.json").write_text(json.dumps(G, indent=1) + "\n")
+        G = gguf_plan(json.loads(Path(args.l_plan).read_text()), Path(args.work), Path("work/llamacpp_f"), args.arms)
+        (out / args.gguf_out).write_text(json.dumps(G, indent=1) + "\n")
         print({x: v["counts"] for x, v in G["arms"].items()})
         return
     orig_init = sa.Session.__init__

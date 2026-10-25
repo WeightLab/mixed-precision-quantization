@@ -323,6 +323,8 @@ def make_plan(R, L, lin, n, n_emb, linear_bpw: dict) -> dict:
             a = alloc.allocate(S, C, B, EMB_TIERS)
             bits = a.bits.tolist()
             tiers, et = bits[: len(lin)], bits[len(lin)]
+            if et not in allowed or not set(tiers) <= set(LIN_SETS[name]):  # a BIG-cost choice: nothing fits
+                raise alloc.Infeasible(f"l/{size}/{name}/{tag}: no allowed allocation within {B} bits")
             same = find_same(out["arms"], size, tiers, et)
             out["arms"][f"l/{size}/{name}/{tag}"] = {
                 "tiers": tiers,
