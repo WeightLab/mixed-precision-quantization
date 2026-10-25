@@ -903,3 +903,16 @@ diagnostic, every block), from llama.cpp's Q4_K_S-imat-pure tensors; evaluated b
 - QR-2. Probe KL (positions 1-510), tuned / Q4_K_S-imat-pure: 0.60-0.90.
 - QR-3. Held-out: tuned / Q4_K_S-imat-pure below 1.0 on E1, E2 and E3; the ratio on E3 above the one on E1.
 - QR-4. Tuning takes at most 30 minutes.
+
+### Check of the session L run 2 predictions, 2026-10-25 (`results/desktop/session_l/analysis_phase2.json`, `analysis_phase3.json`; `RESULTS.md` § Session L run 2)
+
+- SL2-1 held: same linear types, Q6_K embedding, 37,680,064 bytes smaller (both); probe 1.214 and 1.024.
+- SL2-2 held: 0.956-1.046.
+- SL2-3 held: 0.816, 0.619, 0.330, 0.795, 0.590, 0.628.
+- SL2-4 held for the six arms.
+- SL2-5 held: 10 of 10 files, 196 of 196 linears and the embedding equal.
+- SL2-6 held for the six allocated arms (all below 1 on the five sets); missed for the recipe with down_proj at Q8_0:
+  0.925-0.966, E3 0.966 above 0.95. The harness overstated the recipe's gain (0.867-0.906).
+- SL2-7 held for T1 (0.699-0.732), T2 (4.52-5.90), T3 at the q8_0-embedding size (1.57-1.80); missed for T3 at the
+  default size: 2.49-3.10, below the predicted 3.0-5.0.
+- SL2-8: prep-stock 2.2 min and session_h 2 h 50 min held; eval 92.4 min missed (at most 90).

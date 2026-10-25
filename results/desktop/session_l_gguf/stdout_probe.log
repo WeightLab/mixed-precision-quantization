@@ -1,0 +1,52 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 669.04it/s]
+[23:53:03 +      6s] === stage h0
+[23:53:33 +     37s] l/Q8_0/k-bf16/emb {'file_bytes': 639217664, 'linear_bpw_exact_bf16': 8.495833333333334, 'types_as_planned': True}
+[23:53:49 +     53s] l/Q6_K/k-only/emb {'file_bytes': 532782080, 'linear_bpw_exact_bf16': 7.246875, 'types_as_planned': True}
+[23:54:21 +     85s] l/Q4_K_M/k-only/emb {'file_bytes': 434376704, 'linear_bpw_exact_bf16': 5.834672619047619, 'types_as_planned': True}
+[23:54:34 +     97s] l/T1/k-bf16/emb {'file_bytes': 666972160, 'linear_bpw_exact_bf16': 9.0, 'types_as_planned': True}
+[23:54:59 +    123s] l/Q6_K-def/k-only/emb {'file_bytes': 495098880, 'linear_bpw_exact_bf16': 6.562351190476191, 'types_as_planned': True}
+[23:55:27 +    150s] l/Q6_K-def/k-only/emb60 {'file_bytes': 495090688, 'linear_bpw_exact_bf16': 6.562202380952381, 'types_as_planned': True}
+[23:56:12 +    196s] l/Q4_K_M-def/k-only/emb {'file_bytes': 396701696, 'linear_bpw_exact_bf16': 5.150297619047619, 'types_as_planned': True}
+[23:56:55 +    239s] l/Q4_K_M-def/k-only/emb60 {'file_bytes': 396696576, 'linear_bpw_exact_bf16': 4.77485119047619, 'types_as_planned': True}
+[23:57:16 +    260s] l/recipe/Q6_K-imat/down2-80 {'file_bytes': 533549056, 'linear_bpw_exact_bf16': 6.576339285714286, 'types_as_planned': True}
+[23:57:38 +    282s] l/recipe/Q6_K-imat/down2-50 {'file_bytes': 532369408, 'linear_bpw_exact_bf16': 6.554910714285715, 'types_as_planned': True}
+[23:57:38 +    282s] === stage h1
+[23:58:27 +    330s] l/Q8_0/k-bf16/emb h1 196 / 196 linears equal
+[23:58:59 +    363s] l/Q6_K/k-only/emb h1 196 / 196 linears equal
+[23:59:35 +    398s] l/Q4_K_M/k-only/emb h1 196 / 196 linears equal
+[23:59:56 +    419s] l/T1/k-bf16/emb h1 196 / 196 linears equal
+[00:00:25 +    448s] l/Q6_K-def/k-only/emb h1 196 / 196 linears equal
+[00:00:50 +    474s] l/Q6_K-def/k-only/emb60 h1 196 / 196 linears equal
+[00:01:32 +    516s] l/Q4_K_M-def/k-only/emb h1 196 / 196 linears equal
+[00:02:07 +    550s] l/Q4_K_M-def/k-only/emb60 h1 196 / 196 linears equal
+[00:02:37 +    581s] l/recipe/Q6_K-imat/down2-80 h1 196 / 196 linears equal
+[00:03:02 +    606s] l/recipe/Q6_K-imat/down2-50 h1 196 / 196 linears equal
+[00:03:02 +    606s] === stage h2
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 204.05it/s]
+[00:06:38 +    821s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[00:08:04 +    908s] h2 llama/Q6_K-imat-defemb C1p {'mean_kld': [0.015655, 0.000248], 'median_kld': 0.013072, 'same_top_p': [93.039, 0.398], 'ppl_q': [21.033742, 0.997782], 'ppl_base': [20.69845, 0.980816], 'seconds': 86.37779545783997}
+[00:09:30 +    994s] h2 llama/Q4_K_M-imat-defemb C1p {'mean_kld': [0.053756, 0.00106], 'median_kld': 0.040448, 'same_top_p': [87.304, 0.521], 'ppl_q': [21.915212, 1.051343], 'ppl_base': [20.69845, 0.980816], 'seconds': 85.68490409851074}
+[00:12:57 +   1201s] h2 l/Q8_0/k-bf16/emb C1p {'mean_kld': [0.002336, 3.9e-05], 'median_kld': 0.001839, 'same_top_p': [97.304, 0.254], 'ppl_q': [20.725353, 0.982045], 'ppl_base': [20.69845, 0.980816], 'seconds': 207.27324223518372}
+[00:15:05 +   1328s] h2 l/Q6_K/k-only/emb C1p {'mean_kld': [0.008851, 0.000128], 'median_kld': 0.007525, 'same_top_p': [94.314, 0.363], 'ppl_q': [20.873374, 0.9911], 'ppl_base': [20.69845, 0.980816], 'seconds': 127.56572461128235}
+[00:16:33 +   1417s] h2 l/Q4_K_M/k-only/emb C1p {'mean_kld': [0.025384, 0.000394], 'median_kld': 0.021167, 'same_top_p': [91.152, 0.445], 'ppl_q': [21.297288, 1.01559], 'ppl_base': [20.69845, 0.980816], 'seconds': 88.597740650177}
+[00:18:50 +   1553s] h2 l/T1/k-bf16/emb C1p {'mean_kld': [0.001777, 2.9e-05], 'median_kld': 0.001431, 'same_top_p': [97.525, 0.243], 'ppl_q': [20.792468, 0.986728], 'ppl_base': [20.69845, 0.980816], 'seconds': 136.25523591041565}
+[00:20:49 +   1672s] h2 l/Q6_K-def/k-only/emb C1p {'mean_kld': [0.012495, 0.000197], 'median_kld': 0.010256, 'same_top_p': [94.069, 0.37], 'ppl_q': [20.926318, 0.992015], 'ppl_base': [20.69845, 0.980816], 'seconds': 118.83517622947693}
+[00:23:26 +   1830s] h2 l/Q6_K-def/k-only/emb60 C1p {'mean_kld': [0.012145, 0.000188], 'median_kld': 0.009917, 'same_top_p': [93.873, 0.376], 'ppl_q': [20.891994, 0.991167], 'ppl_base': [20.69845, 0.980816], 'seconds': 157.9525694847107}
+[00:25:51 +   1974s] h2 l/Q4_K_M-def/k-only/emb C1p {'mean_kld': [0.040295, 0.000666], 'median_kld': 0.032524, 'same_top_p': [88.725, 0.495], 'ppl_q': [21.617527, 1.033952], 'ppl_base': [20.69845, 0.980816], 'seconds': 144.07694292068481}
+[00:28:07 +   2110s] h2 l/Q4_K_M-def/k-only/emb60 C1p {'mean_kld': [0.047451, 0.000929], 'median_kld': 0.036087, 'same_top_p': [87.868, 0.511], 'ppl_q': [21.746329, 1.034094], 'ppl_base': [20.69845, 0.980816], 'seconds': 136.0291440486908}
+[00:29:25 +   2188s] h2 l/recipe/Q6_K-imat/down2-80 C1p {'mean_kld': [0.012, 0.000257], 'median_kld': 0.009114, 'same_top_p': [93.848, 0.376], 'ppl_q': [20.988504, 0.995468], 'ppl_base': [20.69845, 0.980816], 'seconds': 78.31165337562561}
+[00:31:50 +   2334s] h2 l/recipe/Q6_K-imat/down2-50 C1p {'mean_kld': [0.012428, 0.000278], 'median_kld': 0.009559, 'same_top_p': [94.142, 0.368], 'ppl_q': [20.906445, 0.989812], 'ppl_base': [20.69845, 0.980816], 'seconds': 145.1263246536255}
+[00:35:00 +   2524s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[00:37:19 +   2662s] h2 llama/Q6_K-imat-defemb C2 {'mean_kld': [0.015729, 0.000316], 'median_kld': 0.01202, 'same_top_p': [92.132, 0.422], 'ppl_q': [14.616612, 0.652758], 'ppl_base': [14.365591, 0.639016], 'seconds': 138.4335834980011}
+[00:39:51 +   2815s] h2 llama/Q4_K_M-imat-defemb C2 {'mean_kld': [0.071667, 0.002244], 'median_kld': 0.043205, 'same_top_p': [85.833, 0.546], 'ppl_q': [15.272414, 0.6882], 'ppl_base': [14.365591, 0.639016], 'seconds': 152.56432676315308}
+[00:43:13 +   3017s] h2 l/Q8_0/k-bf16/emb C2 {'mean_kld': [0.00236, 5e-05], 'median_kld': 0.001704, 'same_top_p': [97.034, 0.266], 'ppl_q': [14.404473, 0.644217], 'ppl_base': [14.365591, 0.639016], 'seconds': 201.8040018081665}
+[00:44:40 +   3104s] h2 l/Q6_K/k-only/emb C2 {'mean_kld': [0.007567, 0.00014], 'median_kld': 0.005937, 'same_top_p': [94.191, 0.366], 'ppl_q': [14.478998, 0.646511], 'ppl_base': [14.365591, 0.639016], 'seconds': 86.83582353591919}
+[00:46:02 +   3185s] h2 l/Q4_K_M/k-only/emb C2 {'mean_kld': [0.025913, 0.000529], 'median_kld': 0.020506, 'same_top_p': [89.975, 0.47], 'ppl_q': [14.769921, 0.662638], 'ppl_base': [14.365591, 0.639016], 'seconds': 81.58576822280884}
+[00:47:49 +   3292s] h2 l/T1/k-bf16/emb C2 {'mean_kld': [0.001903, 4.6e-05], 'median_kld': 0.001353, 'same_top_p': [97.083, 0.263], 'ppl_q': [14.420335, 0.64491], 'ppl_base': [14.365591, 0.639016], 'seconds': 107.16506052017212}
+[00:49:08 +   3372s] h2 l/Q6_K-def/k-only/emb C2 {'mean_kld': [0.012466, 0.000305], 'median_kld': 0.008853, 'same_top_p': [93.578, 0.384], 'ppl_q': [14.575788, 0.652047], 'ppl_base': [14.365591, 0.639016], 'seconds': 79.23396873474121}
+[00:50:25 +   3449s] h2 l/Q6_K-def/k-only/emb60 C2 {'mean_kld': [0.011942, 0.000255], 'median_kld': 0.008729, 'same_top_p': [94.118, 0.368], 'ppl_q': [14.5699, 0.651835], 'ppl_base': [14.365591, 0.639016], 'seconds': 76.96528196334839}
+[00:51:40 +   3524s] h2 l/Q4_K_M-def/k-only/emb C2 {'mean_kld': [0.042463, 0.001065], 'median_kld': 0.030263, 'same_top_p': [87.745, 0.513], 'ppl_q': [14.877293, 0.667997], 'ppl_base': [14.365591, 0.639016], 'seconds': 75.0224142074585}
+[00:52:54 +   3598s] h2 l/Q4_K_M-def/k-only/emb60 C2 {'mean_kld': [0.0582, 0.001991], 'median_kld': 0.035652, 'same_top_p': [87.157, 0.524], 'ppl_q': [15.14517, 0.678703], 'ppl_base': [14.365591, 0.639016], 'seconds': 73.9938497543335}
+[00:54:11 +   3675s] h2 l/recipe/Q6_K-imat/down2-80 C2 {'mean_kld': [0.01295, 0.000263], 'median_kld': 0.008997, 'same_top_p': [93.505, 0.386], 'ppl_q': [14.61684, 0.655288], 'ppl_base': [14.365591, 0.639016], 'seconds': 77.13183403015137}
+[00:55:28 +   3752s] h2 l/recipe/Q6_K-imat/down2-50 C2 {'mean_kld': [0.01383, 0.000332], 'median_kld': 0.009559, 'same_top_p': [93.088, 0.397], 'ppl_q': [14.627766, 0.655358], 'ppl_base': [14.365591, 0.639016], 'seconds': 77.10457372665405}
+[00:55:28 +   3752s] SESSION H DONE

@@ -1,0 +1,13 @@
+~/compression/runs/l2_code/work/llama.cpp/build/bin/llama-perplexity -m work/llamacpp_f/model-bf16.gguf -f work/session_l_gguf/E2.txt --kl-divergence-base work/session_l_gguf/base_E2.kld -c 512 -t 4 -b 512
+3.48 minutes
+[1]17.0018,[2]13.8358,[3]17.1558,[4]17.7906,[5]17.4322,[6]17.6756,[7]16.8700,[8]17.1866,[9]18.1139,[10]18.2484,[11]18.6753,[12]18.9800,[13]18.9527,[14]19.1039,[15]18.6801,[16]18.6606,[17]18.5484,[18]18.5240,[19]18.5646,[20]18.7098,[21]18.8300,[22]19.0638,[23]19.2654,[24]19.3223,[25]19.2631,[26]19.0503,[27]19.0735,[28]19.0687,[29]19.1489,[30]18.9026,[31]18.5239,[32]17.7244,
+
+0.00.639.262 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.808.305 I cmn          init: llama threadpool init, n_threads = 4
+0.00.981.247 I 
+0.00.981.352 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.981.420 I perplexity: saving all logits to work/session_l_gguf/base_E2.kld
+0.00.981.423 I perplexity: tokenizing the input ..
+0.01.013.807 I perplexity: tokenization took 32.375 ms
+0.01.013.867 I perplexity: calculating perplexity over 32 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.07.601.218 I perplexity: 6.54 seconds per pass - ETA 3.42.000.338 I Final estimate: PPL = 17.7244 +/- 0.57925

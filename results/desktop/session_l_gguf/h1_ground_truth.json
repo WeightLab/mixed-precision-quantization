@@ -1,0 +1,62 @@
+{
+ "l/Q8_0/k-bf16/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/Q6_K/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/Q4_K_M/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/T1/k-bf16/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/Q6_K-def/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/Q6_K-def/k-only/emb60": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/Q4_K_M-def/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/Q4_K_M-def/k-only/emb60": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/recipe/Q6_K-imat/down2-80": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "l/recipe/Q6_K-imat/down2-50": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ }
+}

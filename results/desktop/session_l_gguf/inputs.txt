@@ -1,0 +1,16 @@
+-rw-r--r-- 1 <user> <group>  396704832 Oct 24 22:15 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q4_K_M-imat-defemb.gguf
+-rw-r--r-- 1 <user> <group>  434384896 Oct 24 12:40 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q4_K_M-imat.gguf
+-rw-r--r-- 1 <user> <group>  419246080 Oct 23 08:08 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q4_K_S-imat-pure.gguf
+-rw-r--r-- 1 <user> <group>  419245856 Oct 23 08:05 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q4_K_S-pure.gguf
+-rw-r--r-- 1 <user> <group>  482095104 Oct 23 07:59 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q5_K_M-imat.gguf
+-rw-r--r-- 1 <user> <group>  482094880 Oct 23 01:27 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q5_K_M.gguf
+-rw-r--r-- 1 <user> <group>  474296320 Oct 23 08:03 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q5_K_S-imat-pure.gguf
+-rw-r--r-- 1 <user> <group>  474296096 Oct 23 08:02 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q5_K_S-pure.gguf
+-rw-r--r-- 1 <user> <group>  495107136 Oct 24 22:14 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q6_K-imat-defemb.gguf
+-rw-r--r-- 1 <user> <group>  532787200 Oct 23 08:01 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q6_K-imat-pure.gguf
+-rw-r--r-- 1 <user> <group>  532787200 Oct 23 07:58 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q6_K-imat.gguf
+-rw-r--r-- 1 <user> <group>  532786976 Oct 23 08:00 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q6_K-pure.gguf
+-rw-r--r-- 1 <user> <group>  532786976 Oct 23 01:26 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q6_K.gguf
+-rw-r--r-- 1 <user> <group>  639446816 Oct 23 01:25 ~/compression/mixed-precision-quantization/work/llamacpp_f/Q8_0.gguf
+-rw-r--r-- 1 <user> <group>    2360000 Oct 23 07:58 ~/compression/mixed-precision-quantization/work/llamacpp_f/imatrix-C1.gguf
+-rw-r--r-- 1 <user> <group> 1198182176 Oct 23 01:25 ~/compression/mixed-precision-quantization/work/llamacpp_f/model-bf16.gguf

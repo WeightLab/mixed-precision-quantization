@@ -1,0 +1,102 @@
+{
+ "l/Q8_0/k-bf16/emb": {
+  "file": "l_Q8_0_k-bf16_emb.gguf",
+  "file_bytes": 639217664,
+  "linear_bpw_exact_bf16": 8.495833333333334,
+  "planned_bpw": 8.495833333333334,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q8_0"
+ },
+ "l/Q6_K/k-only/emb": {
+  "file": "l_Q6_K_k-only_emb.gguf",
+  "file_bytes": 532782080,
+  "linear_bpw_exact_bf16": 7.246875,
+  "planned_bpw": 7.246875,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "l/Q4_K_M/k-only/emb": {
+  "file": "l_Q4_K_M_k-only_emb.gguf",
+  "file_bytes": 434376704,
+  "linear_bpw_exact_bf16": 5.834672619047619,
+  "planned_bpw": 5.834672619047619,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q5_K"
+ },
+ "l/T1/k-bf16/emb": {
+  "file": "l_T1_k-bf16_emb.gguf",
+  "file_bytes": 666972160,
+  "linear_bpw_exact_bf16": 9.0,
+  "planned_bpw": 9.0,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q8_0"
+ },
+ "l/Q6_K-def/k-only/emb": {
+  "file": "l_Q6_K-def_k-only_emb.gguf",
+  "file_bytes": 495098880,
+  "linear_bpw_exact_bf16": 6.562351190476191,
+  "planned_bpw": 6.562351190476191,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "l/Q6_K-def/k-only/emb60": {
+  "file": "l_Q6_K-def_k-only_emb60.gguf",
+  "file_bytes": 495090688,
+  "linear_bpw_exact_bf16": 6.562202380952381,
+  "planned_bpw": 6.562202380952381,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "l/Q4_K_M-def/k-only/emb": {
+  "file": "l_Q4_K_M-def_k-only_emb.gguf",
+  "file_bytes": 396701696,
+  "linear_bpw_exact_bf16": 5.150297619047619,
+  "planned_bpw": 5.150297619047619,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q5_K"
+ },
+ "l/Q4_K_M-def/k-only/emb60": {
+  "file": "l_Q4_K_M-def_k-only_emb60.gguf",
+  "file_bytes": 396696576,
+  "linear_bpw_exact_bf16": 4.77485119047619,
+  "planned_bpw": 4.77485119047619,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "l/recipe/Q6_K-imat/down2-80": {
+  "file": "l_recipe_Q6_K-imat_down2-80.gguf",
+  "file_bytes": 533549056,
+  "linear_bpw_exact_bf16": 6.576339285714286,
+  "planned_bpw": 6.576339285714286,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q8_0"
+ },
+ "l/recipe/Q6_K-imat/down2-50": {
+  "file": "l_recipe_Q6_K-imat_down2-50.gguf",
+  "file_bytes": 532369408,
+  "linear_bpw_exact_bf16": 6.554910714285715,
+  "planned_bpw": 6.554910714285715,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q8_0"
+ }
+}

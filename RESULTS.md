@@ -1187,3 +1187,43 @@ K. Measured. The first launch failed (the work directory did not exist, `failed1
   Not yet run in llama.cpp (run 2).
 - Predictions: SL-1 to SL-5 and SL-7 to SL-9 held; SL-6 missed (the outlier hypothesis of the review is refuted, see
   above). Times: prep 3.2 min, measure 46.6 min (the archive check of `ARCHIVE_INDEX.md` ran on the same CPU).
+
+## Session L run 2: the embedding allocated, llama.cpp's default files, and the targets (Qwen3-0.6B-Base, desktop, 2026-10-24/25)
+
+Predictions `PREDICTIONS.md` § Session L run 2 (SL2-1 to SL2-8); plan `results/desktop/session_l/l_plan.json`;
+harness data `results/desktop/session_l/` (`evals.jsonl`, `prep_stock.json`, `run_eval.log`,
+`analysis_phase2.{json,md}`), llama.cpp data `results/desktop/session_l_gguf/` (session_h: `h0_files.json`,
+`h1_ground_truth.json`, `h2_kld.json`, `kld_logs/`; `analysis_phase3.{json,md}`). Measured. Every allocated arm is a
+MILP over the 196 linears and the embedding (`scripts/session_l.py` plan), at the total size of a llama.cpp file
+(linear bits + its embedding). "-defemb" files are llama.cpp's own Q6_K and Q4_K_M with the imatrix and llama.cpp's
+default type for this model's tied embedding (Q6_K), both 37,680,064 bytes smaller than session F's
+q8_0-embedding files (`prep_stock.json`; same linear types).
+
+- **The additive model holds with the embedding in it**: measured / predicted 0.956-1.046 over 11 arms (harness,
+  positions 1-510).
+- **llama.cpp KLD (positions 256-510), our file / llama.cpp's file of the same size**, on C1p, C2, E1, E2, E3
+  (`analysis_phase3.md`); every linear and the embedding of every file equal the harness's tensors bit for bit (h1):
+
+| size (our file's bytes; llama.cpp's) | embedding | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|---|
+| Q8_0 (639,217,664; 639,446,816) | Q8_0 | 0.934 | 0.899 | 0.905 | 0.874 | 0.962 |
+| default Q6_K (495,098,880; 495,107,136) | Q6_K | 0.798 | 0.793 | 0.799 | 0.762 | 0.879 |
+| default Q4_K_M (396,701,696; 396,704,832) | **Q5_K** | 0.750 | 0.593 | 0.691 | 0.573 | 0.637 |
+| Q6_K with q8_0 embedding (532,782,080; 532,787,200) | Q6_K | 0.697 | 0.550 | 0.652 | 0.550 | 0.664 |
+| Q4_K_M with q8_0 embedding (434,376,704; 434,384,896) | Q5_K | 0.489 | 0.361 | 0.425 | 0.366 | 0.382 |
+
+  At llama.cpp's default Q4_K_M size the allocation moves the embedding from Q6_K to Q5_K and spends the 20.7 MB on
+  the linears (5.15 bits per linear weight against 4.77); the control with the embedding fixed at Q6_K gives 0.776-0.883.
+  At the default Q6_K size the planner keeps the embedding at Q6_K. The harness ratios are lower than llama.cpp's on
+  every arm (e.g. 0.590 against 0.57-0.75 at the default Q4_K_M size), as in session K.
+- **Targets** (`research/TARGETS.md`), llama.cpp KLD on the five sets:
+  - T1: at 9 bits per linear weight (666,972,160 bytes, 4.3% above Q8_0's file) 0.699-0.732 of Q8_0's: met.
+  - T2: at the default Q6_K size 4.52-5.90 times Q8_0's: far.
+  - T3: at 434,376,704 bytes (the q8_0-embedding Q4_K_M size) 1.57-1.80 times llama.cpp's default Q6_K-imat
+    (495,107,136 bytes); at the default Q4_K_M size 2.49-3.10 times.
+- **One-tensor recipe in llama.cpp**: Q6_K-imat with only `blk.2.ffn_down` at Q8_0 (761,856 bytes larger) has
+  0.925-0.966 of the file's KLD (harness 0.867-0.906); at Q5_K 0.962-1.006.
+- Predictions: SL2-1 to SL2-5 held; SL2-6 held for every allocated arm, missed for the recipe on E3 (0.966, range
+  0.80-0.95); SL2-7 held for T1, T2 and T3 at the q8_0-embedding size, missed at the default size (2.49-3.10, better
+  than the predicted 3.0-5.0); SL2-8 held for prep-stock (2.2 min) and session_h (2 h 50 min), missed for eval (92.4
+  min against 90).
