@@ -977,3 +977,21 @@ over positions 1-510 and llama.cpp KLD over positions 256-510.
 - QT-4: against default Q4_K_M-imat held (C1p 0.490, E1 0.421, C2 0.503, E2 0.495, E3 0.611); against default
   Q6_K-imat held for C1p, C2, E1, E2 (1.681, 2.291, 1.702, 2.153), missed for E3 (2.971, above 2.7).
 - QT-5 held: 10.8 and 11.0 minutes; same sizes and layouts; 196 of 196 linears bit-exact in both files.
+
+## Session M predictions: mixed calibration and long context (written 2026-10-25 before the run; committed on their own; code a38f111)
+
+Plan `research/SESSION_M_PLAN.md`. llama.cpp KLD over positions 256-510 (C1p, C2, E1, E2, E3) unless stated; "C3
+files" are llama.cpp's files with the C3 imatrix (`scripts/prep_m.py`), "C1 files" session F/L's.
+
+- M-1. llama.cpp's own default files, C3 / C1 imatrix: Q4_K_M and Q6_K KLD 3-20% lower on E2 and on E3, and within
+  -5% to +10% on E1.
+- M-2. QAT with C3, every linear Q4_K, tuned / the C3 Q4_K_S-imat-pure file: E1 0.50-0.75, E2 0.60-0.85, E3 0.60-0.88.
+- M-3. QAT with C3, every linear Q5_K, tuned / the C3 Q5_K_S-imat-pure file: below 1 on all five sets; E1 0.60-0.88,
+  E2 0.70-0.97, E3 0.75-0.99.
+- M-4. Session L's allocation at the default Q4_K_M size from the C3 tier files, tuned with C3, against llama.cpp's
+  default Q4_K_M with the C3 imatrix (same size, same calibration data): 0.40-0.70 on every set.
+- M-5. That file against QAT run 3's arm B (C1 tuning, C1 tiers): KLD lower on E2 and E3, higher on E1 and C1p by at
+  most 25%.
+- M-6. Long context: for each of our files and its llama.cpp reference at the same size, the ratio at `-c 2048`
+  (positions 1024-2047) is within 0.10 of the ratio at `-c 512` on the same L text, and below 1 on L1, L2 and L3.
+- M-7. Times: prep_m at most 30 minutes; each tuning at most 15 minutes; the whole chain at most 9 hours.
