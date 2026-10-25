@@ -1031,3 +1031,18 @@ BF16 frozen; tuning as session M (latent weights only, keep-best, 2 epochs). lla
 - R4-5. Q8_0-size arm tuned / llama.cpp's Q8_0: 0.60-0.90 on every set (untuned 0.874-0.962).
 - R4-6. Each tuning at most 20 minutes; both files keep their source's size and layout, every linear bit-exact against
   the harness tensors; chain at most 5 hours.
+
+## Session N run 1 predictions: tiers IQ4_XS and Q3_K measured (written 2026-10-25 before the run; committed on their own)
+
+Plan `research/SESSION_N_PLAN.md`; code `scripts/session_n.py` (b71a1b2). Run 1 = prep (CPU) and measure (GPU),
+harness KL over positions 1-510, C1 imatrix (kept after session M: the C3 imatrix moved llama.cpp's own files by at
+most 15%, and keeping C1 keeps these costs comparable with session K's). Session K's summed single-matrix costs
+(`RESULTS.md` § Session K, phase 1) are Q4_K_S 0.072868, Q5_K_S 0.019117.
+
+- N-1. The bg16 base `n/bg16` equals session K's to every stored digit (same tensors, same sets, deterministic).
+- N-2. Summed bg16 single-matrix cost over the 196 linears: IQ4_XS (4.25 bits) 0.060-0.100 (about Q4_K_S's at 0.25
+  bits less); Q3_K (3.4375) 0.20-0.45.
+- N-3. At Q3_K, at least 190 of 196 linears cost more than at Q4_K_S; IQ4_XS / Q4_K_S per-matrix median 0.8-1.3.
+- N-4. Pure arms, additive / measured KL: IQ4_XS 0.90-1.05; Q3_K 0.75-1.05 (larger errors interact more).
+- N-5. llama.cpp's three default files order by KL as by size: Q3_K_S > Q3_K_M > IQ4_XS, each on the probe sets and
+  E1, E2, E3.
