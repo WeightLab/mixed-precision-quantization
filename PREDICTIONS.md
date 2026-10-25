@@ -1066,3 +1066,19 @@ most 15%, and keeping C1 keeps these costs comparable with session K's). Session
 - N-3 held: 196 of 196 linears cost more at Q3_K than at Q4_K_S; IQ4_XS / Q4_K_S median 1.209 (0.8-1.3).
 - N-4 held: IQ4_XS 0.964 (0.90-1.05), Q3_K 0.895 (0.75-1.05).
 - N-5 held: Q3_K_S > Q3_K_M > IQ4_XS on the probe sets and on E1, E2, E3.
+
+## Session N run 2 predictions: the planned arms in the harness and in llama.cpp (written 2026-10-25 after run 1, before run 2; committed on their own)
+
+Arms of `results/desktop/session_n/n_plan.json` (run 1). Harness KL over positions 1-510 (probe = mean of C1p and C2;
+E1, E2, E3); llama.cpp KLD over positions 256-510 through `scripts/session_h.py` (h0 with the C1 imatrix, h1, h2).
+Ratios are arm / llama.cpp's default-embedding file at the same linear plus embedding size. Run 1's pure arms put the
+additive model at 0.895-0.964 of the measured KL, so measured KL is expected above the plan's predictions.
+
+- N2-1. Harness, embedding allocated: Q3_K_S size 0.28-0.42, Q3_K_M size 0.33-0.48, IQ4_XS size 0.55-0.72, on the
+  probe sets and on E1, E2, E3. Embedding fixed at Q6_K: 0.88-1.08, 0.60-0.78, 0.80-0.98.
+- N2-2. Plan's predicted probe KL / measured: 0.85-1.02 for every arm.
+- N2-3. The 4.00 bits-per-weight arm: harness probe KL 0.165-0.21; against llama.cpp's Q3_K_S (4.25 bits per weight)
+  at most 0.55 on every set, in the harness and in llama.cpp.
+- N2-4. llama.cpp's ratios within 0.12 of the harness's on each set, with the same ordering of arms.
+- N2-5. Every GGUF file has its planned types, linears and embedding bit-exact to the harness tensors (h1), and its
+  size within 0.1% of its plan; the chain at most 4 hours.
