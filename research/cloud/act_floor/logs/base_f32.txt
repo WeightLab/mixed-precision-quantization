@@ -1,0 +1,16 @@
+# base logits; date: 2026-10-25T20:01:12Z; commit: d60bad9; llama.cpp b11727 8f97d82da33b5f4262a87b9c4208298378b8a165; machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores
+# command: llama-perplexity -m <base-f32.gguf> -f <wikitext-2 test joined> -c 512 --chunks 40 -t 4 -ctk f32 -ctv f32 -fa off --kl-divergence-base <base>
+0.00.741.211 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.067.695 I cmn          init: llama threadpool init, n_threads = 4
+0.01.235.785 I 
+0.01.236.335 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.236.461 I perplexity: saving all logits to <work>/base_f32.kld
+0.01.236.500 I perplexity: tokenizing the input ..
+0.02.104.013 I perplexity: tokenization took 867.521 ms
+0.02.104.258 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.14.502.263 I perplexity: 11.97 seconds per pass - ETA 1.98 minutes
+[1]8.1614,[2]11.2140,[3]11.1830,[4]11.6131,[5]12.0922,[6]12.4189,[7]12.7992,[8]13.6345,[9]14.4273,[10]14.9373,[11]15.0225,[12]15.4095,[13]15.8931,[14]15.4254,[15]15.1460,[16]15.3801,[17]14.2179,[18]14.4673,[19]14.1970,[20]14.3128,[21]13.8813,[22]13.8510,[23]13.2438,[24]12.6229,[25]12.3240,[26]12.0559,[27]11.7346,[28]11.5631,[29]11.6565,[30]11.6576,[31]11.5396,[32]11.6124,[33]11.4047,[34]11.5171,[35]11.6128,[36]11.8091,[37]12.0408,[38]12.1133,[39]12.0141,[40]12.0835,
+1.53.118.222 I Final estimate: PPL = 12.0835 +/- 0.33788
+
+exit: 0
+# base logits sha256: 8b6c10467d85c51efe3bdb2834fcf86f5576a3b0101c75a4c07708a37cc09b06, 3099657940 bytes

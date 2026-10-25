@@ -1,0 +1,14 @@
+# buffers for base-bf16.gguf: llama-perplexity -m <base-bf16.gguf> -f <text> -c 512 --chunks 1 -t 4 -ctk f32 -ctv f32 -fa off -v; date: 2026-10-25T20:06:07Z; commit: d60bad9
+0.00.358.156 D done_getting_tensors: tensor 'token_embd.weight' (bf16) (and 310 others) cannot be used with preferred buffer type AMX, using CPU instead
+0.00.358.240 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.362.066 I llama_context:        CPU  output buffer size =     2.32 MiB
+0.00.362.671 I llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+0.00.369.172 I sched_reserve:        CPU compute buffer size =   313.77 MiB
+0.00.724.438 D done_getting_tensors: tensor 'token_embd.weight' (bf16) (and 310 others) cannot be used with preferred buffer type AMX, using CPU instead
+0.00.733.257 I load_tensors:   CPU_Mapped model buffer size =  1137.00 MiB
+0.00.739.235 I llama_context:        CPU  output buffer size =     2.32 MiB
+0.00.739.809 I llama_kv_cache:        CPU KV buffer size =   448.00 MiB
+0.00.994.997 I sched_reserve:        CPU compute buffer size =   313.77 MiB
+0.09.833.832 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.25.284.690 D ~llama_context:        CPU compute buffer size is 313.7656 MiB, matches expectation of 313.7656 MiB
+exit: 0
