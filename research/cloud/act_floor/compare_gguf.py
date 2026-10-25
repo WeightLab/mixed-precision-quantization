@@ -1,6 +1,6 @@
 """Compares two GGUFs tensor by tensor and field by field (2026-10-25, ACT_FLOOR.md).
 
-    python compare_gguf.py A.gguf B.gguf
+python compare_gguf.py A.gguf B.gguf
 """
 
 import sys
@@ -18,7 +18,9 @@ def main(a, b):
         for n in ta
         if n in tb
         and ta[n].tensor_type == tb[n].tensor_type
-        and np.array_equal(np.asarray(ta[n].data).view(np.uint8), np.asarray(tb[n].data).view(np.uint8))
+        and np.array_equal(
+            np.asarray(ta[n].data).view(np.uint8), np.asarray(tb[n].data).view(np.uint8)
+        )
     ]
     print(f"tensors: {len(ta)} and {len(tb)}; identical bytes and type: {len(same)}")
     for n in sorted(set(ta) ^ set(tb)):
