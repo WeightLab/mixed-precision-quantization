@@ -995,3 +995,19 @@ files" are llama.cpp's files with the C3 imatrix (`scripts/prep_m.py`), "C1 file
 - M-6. Long context: for each of our files and its llama.cpp reference at the same size, the ratio at `-c 2048`
   (positions 1024-2047) is within 0.10 of the ratio at `-c 512` on the same L text, and below 1 on L1, L2 and L3.
 - M-7. Times: prep_m at most 30 minutes; each tuning at most 15 minutes; the whole chain at most 9 hours.
+
+### Check of the session M predictions, 2026-10-25 (`results/desktop/session_m/analysis_m.md`; `RESULTS.md` § Session M)
+
+- M-1 held in part. Q4_K_M, C3 / C1: E2 0.964, E3 0.850 (3-20% lower: held), E1 1.031 (held). Q6_K: E3 0.965 and E1
+  1.012 held; E2 0.977 (2.3% lower) missed the 3% floor: at Q6_K the imatrix moves Catalan less than predicted.
+- M-2 held for E1 (0.569) and E3 (0.663); E2 0.524 missed below 0.60. Mixed tuning helps Catalan more than predicted.
+- M-3: below 1 on all five sets and E1 0.667 held; E2 0.591 (below 0.70) and E3 0.683 (below 0.75) missed low. The
+  prediction carried run 3's English-only Q5_K result (small, domain-narrow gain) into a mixed calibration; with
+  Catalan and code in the calibration the Q5_K gain is about as large as at Q4_K.
+- M-4: 0.393-0.492; held on C1p, E1, E3; missed low on C2 (0.3995) and E2 (0.393), below the 0.40 floor.
+- M-5 held: E2 0.765 and E3 0.684 (lower than run 3), E1 1.096 and C1p 1.073 (higher by at most 25%).
+- M-6 held: for the five same-size files the 2048 / 512 ratios differ by at most 0.036 (largest: l/Q6_K-def on L2,
+  0.809 against 0.774) and are below 1 on every text.
+- M-7: prep 22 min and tunings 10.8-11.0 min held; the chain took 11 h 10 min (above 9 h): missed. The estimate
+  undercounted the long-context runs (6 h 50 min: ten files, three texts, two lengths, on 4 CPU threads).
+

@@ -1,0 +1,33 @@
+{
+ "date": "2026-10-25T07:47:13+0100",
+ "command": "scripts/qat_blockwise.py --gguf work/llamacpp_m3/Q4_K_S-imat-pure.gguf --plan results/desktop/session_l/l_plan.json --arm l/Q4_K_M-def/k-only/emb --llama-dir work/llamacpp_m3 --student-emb work/session_l/emb/50/model.embed_tokens.npy --save-dir work/qat/m_B --out ~/compression/runs/session_m/B --blocks 0-27 --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib C3",
+ "torch": "2.14.1+cu126",
+ "device": "NVIDIA GeForce GTX 1050 Ti",
+ "args": {
+  "gguf": "work/llamacpp_m3/Q4_K_S-imat-pure.gguf",
+  "save_dir": "work/qat/m_B",
+  "out": "~/compression/runs/session_m/B",
+  "blocks": "0-27",
+  "epochs": 2,
+  "batch": 2,
+  "train_seqs": 112,
+  "val_seqs": 16,
+  "lr_w": 1e-05,
+  "lr_d_rel": 0.0,
+  "lr_s": 0.0,
+  "grad_clip": 0.0,
+  "keep_best": true,
+  "plan": "results/desktop/session_l/l_plan.json",
+  "arm": "l/Q4_K_M-def/k-only/emb",
+  "llama_dir": "work/llamacpp_m3",
+  "tune_types": [
+   "Q4_K",
+   "Q5_K"
+  ],
+  "student_emb": "work/session_l/emb/50/model.embed_tokens.npy",
+  "calib": "C3",
+  "device": "cuda",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "data_tag": "qwen3-0.6b-base"
+ }
+}

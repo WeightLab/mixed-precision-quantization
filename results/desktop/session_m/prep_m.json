@@ -1,0 +1,82 @@
+{
+ "calib": "C3",
+ "versions": {
+  "llamacpp_tag": "b11727",
+  "llamacpp_commit_pinned": "8f97d82da33b5f4262a87b9c4208298378b8a165",
+  "gguf_py_installed": "0.19.0",
+  "llamacpp_commit_built": "8f97d82da33b5f4262a87b9c4208298378b8a165"
+ },
+ "files": {
+  "Q6_K-imat-pure": {
+   "qtype": "Q6_K",
+   "pure": true,
+   "bytes": 532787200,
+   "embedding_type": "Q8_0",
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q8_0": 155582464,
+    "Q6_K": 440401920
+   }
+  },
+  "Q5_K_S-imat-pure": {
+   "qtype": "Q5_K_S",
+   "pure": true,
+   "bytes": 474296320,
+   "embedding_type": "Q8_0",
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q8_0": 155582464,
+    "Q5_K": 440401920
+   }
+  },
+  "Q4_K_S-imat-pure": {
+   "qtype": "Q4_K_S",
+   "pure": true,
+   "bytes": 419246080,
+   "embedding_type": "Q8_0",
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q8_0": 155582464,
+    "Q4_K": 440401920
+   }
+  },
+  "Q6_K-imat-defemb": {
+   "qtype": "Q6_K",
+   "pure": false,
+   "bytes": 495107072,
+   "embedding_type": "Q6_K",
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q6_K": 595984384
+   }
+  },
+  "Q5_K_M-imat-defemb": {
+   "qtype": "Q5_K_M",
+   "pure": false,
+   "bytes": 444414976,
+   "embedding_type": "Q6_K",
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q6_K": 214302720,
+    "Q5_K": 381681664
+   }
+  },
+  "Q4_K_M-imat-defemb": {
+   "qtype": "Q4_K_M",
+   "pure": false,
+   "bytes": 396704768,
+   "embedding_type": "Q6_K",
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q6_K": 214302720,
+    "Q4_K": 381681664
+   }
+  }
+ },
+ "imatrix_text_tokens": 65536,
+ "retokenize": {
+  "n_orig": 65536,
+  "n_llama": 65530,
+  "prefix_match": 23039
+ }
+}

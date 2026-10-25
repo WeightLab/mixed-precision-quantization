@@ -1,0 +1,12 @@
+{
+ "m/l/Q4_K_M-def/k-only/emb": {
+  "file": "m_l_Q4_K_M-def_k-only_emb.gguf",
+  "file_bytes": 396701696,
+  "linear_bpw_exact_bf16": 5.150297619047619,
+  "planned_bpw": 5.150297619047619,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q5_K"
+ }
+}

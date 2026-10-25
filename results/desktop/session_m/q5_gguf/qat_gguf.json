@@ -1,0 +1,11 @@
+{
+ "source": "Q5_K_S-imat-pure.gguf",
+ "file": "q_pure_50-qat.gguf",
+ "bytes": 474296320,
+ "source_bytes": 474296320,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "differ": [],
+ "tuned_blocks": 1720320
+}

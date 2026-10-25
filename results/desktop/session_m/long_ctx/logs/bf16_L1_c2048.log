@@ -1,0 +1,13 @@
+~/compression/runs/m_code/work/llama.cpp/build/bin/llama-perplexity -m work/llamacpp_f/model-bf16.gguf -f work/long_ctx/L1.txt --kl-divergence-base work/long_ctx/base_L1_c2048.kld -c 2048 -t 4 -b 2048
+8.55 minutes
+[1]11.0247,[2]9.9021,[3]8.5287,[4]8.0949,[5]7.9506,[6]7.4669,[7]7.2711,[8]7.8505,[9]8.7173,[10]9.5349,[11]9.9056,[12]10.4558,[13]10.7377,[14]11.0450,[15]11.2843,[16]11.0576,
+
+0.00.583.960 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.16.124.598 I cmn          init: llama threadpool init, n_threads = 4
+0.16.206.411 I 
+0.16.206.581 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.16.206.679 I perplexity: saving all logits to work/long_ctx/base_L1_c2048.kld
+0.16.206.705 I perplexity: tokenizing the input ..
+0.16.290.736 I perplexity: tokenization took 84.025 ms
+0.16.290.798 I perplexity: calculating perplexity over 16 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.48.567.779 I perplexity: 32.08 seconds per pass - ETA 8.27.197.435 I Final estimate: PPL = 11.0576 +/- 0.23227

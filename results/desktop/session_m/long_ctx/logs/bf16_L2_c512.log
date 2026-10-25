@@ -1,0 +1,13 @@
+~/compression/runs/m_code/work/llama.cpp/build/bin/llama-perplexity -m work/llamacpp_f/model-bf16.gguf -f work/long_ctx/L2.txt --kl-divergence-base work/long_ctx/base_L2_c512.kld -c 512 -t 4 -b 512
+6.55 minutes
+[1]6.8401,[2]4.6219,[3]7.1975,[4]8.5353,[5]8.8650,[6]10.8282,[7]11.1272,[8]11.6642,[9]11.9741,[10]12.1634,[11]12.8357,[12]13.5545,[13]14.0807,[14]14.8500,[15]15.5666,[16]15.1447,[17]14.9554,[18]14.4620,[19]14.6631,[20]15.1758,[21]15.6394,[22]15.8585,[23]15.4031,[24]14.8450,[25]14.4623,[26]14.7168,[27]14.3775,[28]14.3616,[29]14.1852,[30]14.3150,[31]14.1926,[32]14.4739,[33]14.3809,[34]14.1885,[35]14.4542,[36]14.5812,[37]14.6339,[38]14.6570,[39]14.5673,[40]14.3477,[41]14.3710,[42]14.2605,[43]14.1729,[44]14.0769,[45]13.9670,[46]13.9566,[47]13.8730,[48]13.8723,[49]13.8740,[50]14.0171,[51]14.2113,[52]14.1753,[53]14.0779,[54]14.1195,[55]14.1443,[56]14.2136,[57]14.2008,[58]14.2439,[59]14.2690,[60]14.2908,[61]14.2977,[62]14.2741,[63]14.1848,[64]14.2007,
+
+0.00.623.665 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.772.876 I cmn          init: llama threadpool init, n_threads = 4
+0.00.838.730 I 
+0.00.838.873 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.839.061 I perplexity: saving all logits to work/long_ctx/base_L2_c512.kld
+0.00.839.085 I perplexity: tokenizing the input ..
+0.00.899.859 I perplexity: tokenization took 60.768 ms
+0.00.899.921 I perplexity: calculating perplexity over 64 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.07.091.630 I perplexity: 6.14 seconds per pass - ETA 7.19.795.201 I Final estimate: PPL = 14.2007 +/- 0.32703

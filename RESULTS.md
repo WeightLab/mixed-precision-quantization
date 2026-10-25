@@ -1293,3 +1293,59 @@ KLD). Tuning as run 2 (latent weights only, keep-best, C1 English sequences 0-11
   llama.cpp, above 0.97) and E3 (1.129, 1.039, above 1.00): the gain at Q5_K is narrower to the tuning language than
   predicted. QT-3 held on every set in both measures. QT-4 held against Q4_K_M-imat; against Q6_K-imat held on four
   sets (1.68-2.29), missed on E3 (2.97). QT-5 held (10.8 and 11.0 min; sizes and bit-exactness).
+
+## Session M: mixed calibration (C3) for both sides, and long context (Qwen3-0.6B-Base, desktop, 2026-10-25)
+
+Plan `research/SESSION_M_PLAN.md`; predictions `PREDICTIONS.md` § Session M (M-1 to M-7); data
+`results/desktop/session_m/` (`prep_m.json`; `q4/`, `q5/`, `B/`: tuning, harness eval, `analysis.{json,md}`;
+`B_src/`, `q4_gguf/`, `q5_gguf/`, `B_gguf/`: files and llama.cpp KLD; `long_ctx/long_ctx.json`; tables
+`analysis_m.{json,md}` from `scripts/analyze_session_m.py`). C3 = 43 English, 43 Catalan, 42 code sequences of 512
+tokens (`scripts/make_data_m.py`), used for llama.cpp's imatrix and for our tuning. Tuning as run 3 (latent weights
+only, keep-best, 2 epochs). Measured; llama.cpp KLD over positions 256-510 unless stated.
+
+- **llama.cpp's own files, C3 / C1 (English) imatrix**: Q4_K_M C1p 1.067, C2 0.938, E1 1.031, E2 0.964, E3 0.850;
+  Q6_K 1.033, 1.012, 1.012, 0.977, 0.965. A mixed imatrix moves llama.cpp by at most 15% (code at Q4_K_M) and costs
+  1-7% on English.
+- **Tuned / llama.cpp's file with the same C3 imatrix** (same size):
+
+| ratio | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| Q4_K pure, tuned / Q4_K_S-imat-pure (419,246,080 B) | 0.599 | 0.543 | 0.569 | 0.524 | 0.663 |
+| Q5_K pure, tuned / Q5_K_S-imat-pure (474,296,320 B) | 0.688 | 0.576 | 0.667 | 0.591 | 0.683 |
+| Q5_K pure tuned (474,296,320 B) / llama.cpp Q6_K default (495,107,072 B) | 0.981 | 0.989 | 1.037 | 1.027 | 1.157 |
+| arm B untuned (C3 tiers) / Q4_K_M default (396,704,768 B) | 0.688 | 0.618 | 0.663 | 0.573 | 0.667 |
+| **arm B tuned / Q4_K_M default** | **0.492** | **0.400** | **0.448** | **0.393** | **0.492** |
+| arm B tuned / Q6_K default (target T3) | 1.746 | 1.687 | 1.842 | 1.685 | 2.105 |
+| arm B tuned with C3 / run 3's arm B (tuned with C1, C1 tiers) | 1.073 | 0.745 | 1.096 | 0.765 | 0.684 |
+
+  Harness KL (positions 1-510), tuned / untuned: Q4_K C1p 0.550, C2 0.504, E1 0.546, E2 0.501, E3 0.620; Q5_K 0.570,
+  0.445, 0.550, 0.476, 0.600; arm B 0.653, 0.592, 0.621, 0.596, 0.680 (bootstrap intervals in each `analysis.md`).
+- **Against run 3** (English-only tuning): the gain is now spread over the three domains. Q5_K no longer gets worse on
+  Catalan and code (run 3: C2 0.999, E3 1.039; now 0.576, 0.683). Arm B loses 7-10% on English and gains 23-32% on
+  Catalan and code.
+- **T3 not met**: arm B tuned is 1.69-2.11 times llama.cpp's Q6_K (run 3: 1.68-2.97). The Q5_K tuned file, 4.2%
+  smaller than llama.cpp's default Q6_K, has 0.98-1.16 of its KLD.
+- **Long context** (`long_ctx/long_ctx.json`; L1 English, L2 Catalan, L3 code, 16 x 2048 tokens each; `-c 2048`
+  scored on positions 1024-2047, `-c 512` on 256-511 of each 512-token chunk of the same text). Ours / llama.cpp
+  reference:
+
+| file / reference | L1 2048 | L1 512 | L2 2048 | L2 512 | L3 2048 | L3 512 |
+|---|---|---|---|---|---|---|
+| l/T1 (9 bpw) / Q8_0 | 0.715 | 0.697 | 0.719 | 0.723 | 0.737 | 0.698 |
+| l/Q8_0 / Q8_0 | 0.931 | 0.926 | 0.891 | 0.880 | 0.961 | 0.932 |
+| l/Q6_K-def / Q6_K default (C1) | 0.807 | 0.820 | 0.809 | 0.774 | 0.841 | 0.841 |
+| l/Q4_K_M-def / Q4_K_M default (C1) | 0.689 | 0.680 | 0.603 | 0.583 | 0.666 | 0.659 |
+| run 3 arm B / Q4_K_M default (C1) | 0.473 | 0.446 | 0.489 | 0.478 | 0.631 | 0.627 |
+| session M arm B / Q4_K_M default (C3) | 0.488 | 0.473 | 0.395 | 0.363 | 0.515 | 0.510 |
+
+  The ratios at 2048 tokens are within 0.04 of those at 512 for every file and text: the gains measured at 512 tokens
+  hold at 2048 on this model.
+- Files: the three tuned files keep their source's size and tensor layout; 196 of 196 linears of each dequantize bit for
+  bit to the harness tensors; the untuned arm B file matches its plan (196 of 196 linears, embedding equal).
+- Tokenization: llama.cpp re-tokenizes the decoded code text differently from the HF tokenizer (C3: first 23,039 of
+  65,536 tokens equal; L3: 95 of 32,768; E3: 14,792 of 16,384). Every file of a comparison is scored on the same
+  llama.cpp tokens, so the ratios are like for like; the code numbers are on llama.cpp's tokenization, not ours.
+- Times (`chain.log`): prep 22 min, tunings 10.8, 10.8, 11.0 min, chain 11 h 10 min, of which the long-context check
+  took 6 h 50 min (60 llama-perplexity runs and 6 bases on 4 CPU threads).
+- Predictions: M-5 and M-6 held. M-2, M-3 and M-4 missed in part, below their ranges (larger gains than predicted);
+  M-1 missed on Q6_K E2 and M-7 on the chain's time (details in `PREDICTIONS.md`, check of session M).
