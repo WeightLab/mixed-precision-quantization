@@ -34,6 +34,22 @@ llama.cpp) reaches the harness KL of llama.cpp's Q8_0 file is 8.27 bits per weig
 With RTN 7 or idx8 as extra tiers (neither a ggml type): 8.18-8.22 and 6.28-6.29. At 9 bits per weight the
 prediction is 0.64 of Q8_0's KL with BF16 as the exact tier, 0.48 with idx8.
 
+## Where session L stands (2026-10-25)
+
+Measured, llama.cpp KLD (positions 256-510, five sets), `RESULTS.md` § Session L run 2 (`analysis_phase3.md`). The
+tied embedding is now allocated with the linears, and llama.cpp's default files (embedding Q6_K below Q8_0, which
+session K's references did not use) are measured too.
+
+| target | our file | / reference | ratio |
+|---|---|---|---|
+| T1 | 9 bits per linear weight, 666,972,160 B | Q8_0 (639,446,816 B) | 0.699-0.732: met |
+| T2 | default Q6_K size, 495,098,880 B | Q8_0 | 4.52-5.90 |
+| T3 | 434,376,704 B (q8_0-embedding Q4_K_M size) | default Q6_K-imat (495,107,136 B) | 1.57-1.80 |
+| T3 | default Q4_K_M size, 396,701,696 B | default Q6_K-imat | 2.49-3.10 |
+
+Against llama.cpp's own default files at their sizes: 0.57-0.75 (Q4_K_M), 0.76-0.88 (Q6_K). The consequences below
+(written for session K) still hold for T2: allocation does not close it.
+
 ## Consequences
 
 - T1 holds now at 8.50 bits per weight; spending up to 9 bits lowers the error further (estimate above; no file
