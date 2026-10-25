@@ -1,0 +1,12 @@
+{
+ "source": "Q4_K_S-imat-pure.gguf",
+ "file": "q_pure_40-qat.gguf",
+ "bytes": 419246080,
+ "source_bytes": 419246080,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "differ": [],
+ "blocks_per_tensor_check": 1720320,
+ "q4k_bytes": 144
+}

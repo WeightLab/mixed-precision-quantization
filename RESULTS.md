@@ -1253,8 +1253,12 @@ harness KL over positions 1-510. Measured.
   0.835]); held-out E1 0.484 [0.473, 0.497], E2 0.771 [0.763, 0.780], E3 0.865 [0.851, 0.880]**. The gain follows the
   tuning data's language: English (C1p, E1) about half the error, Catalan and code less. The reference's imatrix saw
   the same English data, so the comparison is on equal calibration data.
-- Not yet run in llama.cpp: the tuned tensors are in `work/qat/q4k_v2/*.q4k.npy` (packed Q4_K blocks); a GGUF writer
-  and a llama.cpp KLD check are the next step.
+- ~~Not yet run in llama.cpp.~~ Run 2026-10-25, next bullet.
+- **In llama.cpp** (`results/desktop/qat/run2_gguf/`, `scripts/qat_gguf.py`, session_h h2): the tuned blocks
+  written into a copy of llama.cpp's Q4_K_S-imat-pure file (419,246,080 bytes, same size and tensor layout; 196 of 196
+  linears dequantize bit for bit to the tuned tensors). `llama-perplexity` KLD over positions 256-510, tuned / llama.cpp:
+  **C1p 0.536, C2 0.800, E1 0.503, E2 0.757, E3 0.865** (C1p 0.0349 against 0.0652; perplexity 21.33 against 22.14,
+  BF16 20.70). The harness ratios hold in llama.cpp within 0.06.
 - Predictions: QP-1, QP-5 held; QP-2 held for the count (26 of 28), missed for the median (0.966); QP-3, QP-4 missed
   (the divergence). QD-1 missed for B and E, QD-2 held. QR-2, QR-3, QR-4 held; QR-1 held for the count (28 of 28 below
   1), missed for the median (0.916 against at most 0.85).

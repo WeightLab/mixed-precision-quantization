@@ -1,0 +1,6 @@
+Sun Oct 25 01:32:52 UTC 2026
+commit b1cdab3 (code f5f22f7), QAT run 2 GGUF and llama.cpp KLD
+Linux 6.18.54.1-microsoft-standard-WSL2
+4
+Sun Oct 25 01:35:06 UTC 2026
+Sun Oct 25 01:59:57 UTC 2026

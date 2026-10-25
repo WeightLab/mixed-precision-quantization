@@ -1,0 +1,21 @@
+[02:38:52 +     16s] === stage h2
+[02:38:53 +     17s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[02:40:09 +     93s] h2 llama/Q4_K_S-imat-pure C1p {'mean_kld': [0.065206, 0.00138], 'median_kld': 0.046548, 'same_top_p': [86.201, 0.54], 'ppl_q': [22.139138, 1.065566], 'ppl_base': [20.69845, 0.980816], 'seconds': 75.52084231376648}
+[02:41:39 +    183s] h2 q/pure/40-qat C1p {'mean_kld': [0.034925, 0.000849], 'median_kld': 0.023572, 'same_top_p': [89.828, 0.473], 'ppl_q': [21.334372, 1.015343], 'ppl_base': [20.69845, 0.980816], 'seconds': 89.96750402450562}
+[02:41:39 +    183s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[02:42:59 +    262s] h2 llama/Q4_K_S-imat-pure C2 {'mean_kld': [0.097621, 0.003187], 'median_kld': 0.05672, 'same_top_p': [84.289, 0.57], 'ppl_q': [15.580025, 0.702017], 'ppl_base': [14.365591, 0.639016], 'seconds': 79.298259973526}
+[02:44:18 +    342s] h2 q/pure/40-qat C2 {'mean_kld': [0.078054, 0.002254], 'median_kld': 0.046526, 'same_top_p': [84.804, 0.562], 'ppl_q': [15.302726, 0.683948], 'ppl_base': [14.365591, 0.639016], 'seconds': 79.61962699890137}
+[02:44:18 +    342s] SESSION H DONE
+exit 0
+[02:44:29 +      8s] === stage h2
+[02:44:30 +      9s] h2 base E1 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[02:47:34 +    193s] h2 llama/Q4_K_S-imat-pure E1 {'mean_kld': [0.06447, 0.001227], 'median_kld': 0.039729, 'same_top_p': [86.801, 0.375], 'ppl_q': [12.662998, 0.399613], 'ppl_base': [11.968153, 0.371526], 'seconds': 183.8476164340973}
+[02:49:57 +    336s] h2 q/pure/40-qat E1 {'mean_kld': [0.032422, 0.000753], 'median_kld': 0.018308, 'same_top_p': [90.453, 0.325], 'ppl_q': [12.330641, 0.386746], 'ppl_base': [11.968153, 0.371526], 'seconds': 142.70117282867432}
+[02:49:57 +    337s] h2 base E2 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[02:52:28 +    488s] h2 llama/Q4_K_S-imat-pure E2 {'mean_kld': [0.09201, 0.001594], 'median_kld': 0.05597, 'same_top_p': [84.154, 0.404], 'ppl_q': [19.434365, 0.644078], 'ppl_base': [17.708517, 0.57785], 'seconds': 151.0399215221405}
+[02:54:50 +    630s] h2 q/pure/40-qat E2 {'mean_kld': [0.06969, 0.001184], 'median_kld': 0.042658, 'same_top_p': [85.956, 0.385], 'ppl_q': [18.970033, 0.622455], 'ppl_base': [17.708517, 0.57785], 'seconds': 142.1447193622589}
+[02:54:51 +    630s] h2 base E3 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16380, 'prefix_match': 14792}
+[02:57:35 +    794s] h2 llama/Q4_K_S-imat-pure E3 {'mean_kld': [0.054488, 0.001252], 'median_kld': 0.020257, 'same_top_p': [91.385, 0.311], 'ppl_q': [4.072779, 0.101887], 'ppl_base': [3.85717, 0.094556], 'seconds': 163.9370219707489}
+[02:59:56 +    935s] h2 q/pure/40-qat E3 {'mean_kld': [0.047136, 0.001045], 'median_kld': 0.017879, 'same_top_p': [91.998, 0.3], 'ppl_q': [4.051324, 0.10054], 'ppl_base': [3.85717, 0.094556], 'seconds': 140.78804659843445}
+[02:59:56 +    935s] SESSION H DONE
+exit 0

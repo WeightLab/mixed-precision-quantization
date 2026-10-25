@@ -940,3 +940,9 @@ sequences; E1, E2, E3 the first 32, as session K).
 - QG-2. llama.cpp KLD, tuned / Q4_K_S-imat-pure: C1p and E1 0.45-0.70; C2 and E2 0.70-0.92; E3 0.75-0.97 (the harness
   gave 0.478, 0.484, 0.813, 0.771, 0.865; harness and llama.cpp ratios differed by up to 0.15 in session K).
 - QG-3. Writing and checking at most 15 minutes; scoring at most 1 hour.
+
+### Check of the QAT run 2 in llama.cpp predictions, 2026-10-25 (`results/desktop/qat/run2_gguf/qat_gguf.json`, `h2_kld.json`)
+
+- QG-1 held: 419,246,080 bytes as the source, same layout, 196 of 196 linears equal.
+- QG-2 held: C1p 0.536, E1 0.503 (0.45-0.70); C2 0.800, E2 0.757 (0.70-0.92); E3 0.865 (0.75-0.97).
+- QG-3 held: writing and checking 2.2 minutes, scoring 25 minutes.
