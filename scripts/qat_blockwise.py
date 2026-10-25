@@ -4,8 +4,8 @@ linears as Q4KFake, initialised from llama.cpp's Q4_K file and the BF16 weights;
 already tuned student blocks; the target is the BF16 block's output on the BF16 model's own input; loss the mean
 squared error of the block output; Adam over the latent weights, d/dmin and the 6-bit scales and minimums.
 
-Calibration: the first ``--train-seqs`` sequences of C1 (llama.cpp's imatrix used all 128); block MSE reported on the
-last ``--val-seqs`` (not trained on). The tied embedding stays BF16 for the student's input here (the harness then
+Calibration: the first ``--train-seqs`` sequences of ``--calib`` (C1 by default; llama.cpp's imatrix used all 128 of
+the same set); block MSE reported on the last ``--val-seqs`` (not trained on). The tied embedding stays BF16 for the student's input here (the harness then
 evaluates the tuned tensors with its usual embedding). Writes per linear the dequantized tensor
 ``<save-dir>/<name>.npy`` (for the harness, as a tier directory) and the packed blocks ``<name>.q4k.npy``; per block
 a record in ``<out>/blocks.jsonl``.
@@ -152,6 +152,7 @@ def main():
     ap.add_argument("--llama-dir", default="work/llamacpp_f", help="session G's tier files (with --plan)")
     ap.add_argument("--tune-types", nargs="+", default=["Q4_K", "Q5_K"], help="GGUF types tuned; others frozen")
     ap.add_argument("--student-emb", help=".npy embedding for the student's input (default: the BF16 embedding)")
+    ap.add_argument("--calib", default="C1", help="calibration set (C1: English; C3: English, Catalan, code)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
@@ -176,7 +177,7 @@ def main():
     lin = linear_order(model)
     src = sources(lin, a)
     readers: dict[str, dict] = {}
-    ids = data.load_set("C1", a.data_tag)
+    ids = data.load_set(a.calib, a.data_tag)
     if a.train_seqs + a.val_seqs > ids.shape[0]:
         raise SystemExit("train + val sequences exceed C1")
     va = slice(ids.shape[0] - a.val_seqs, ids.shape[0])  # training uses sequences 0..train_seqs-1

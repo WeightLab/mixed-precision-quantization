@@ -326,3 +326,21 @@ float32 in either order, so only the final subtraction rounds; it was replaced b
 | M-Q16 | `Q5KFake.QMAX` 15 | test_q5k_fake_init_and_export | codes clamped |
 | M-Q17 | `qat_blockwise.sources` treats exact (BF16) linears as a tier | test_qat_sources_and_arm_plans | KeyError on tier 16 |
 | M-Q18 | `qat_eval.arm_plans` drops the arm's embedding from the tuned plan | test_qat_sources_and_arm_plans | embeddings differ |
+
+## Session M data (scripts/make_data_m.py, tests/test_make_data_m.py), 2026-10-25
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-D1 | `interleave` takes the domains in the order code, ca, en | test_interleave | wrong sequence order |
+| M-D2 | `clean_windows` keeps a window sharing a 32-token window with the forbidden set | test_clean_windows | forbidden window kept |
+| M-D3 | `clean_windows` steps by half a window | test_clean_windows | overlapping windows |
+| M-D4 | `clean_windows` ignores the stride | test_clean_windows_stride | consecutive windows taken |
+
+## Session M (scripts/prep_m.py, scripts/session_m.py, scripts/long_ctx.py; tests/test_session_m.py), 2026-10-25
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-M1 | `prep_m.jobs` gives the default-embedding files a q8_0 embedding | test_prep_jobs | job tuple wrong |
+| M-M2 | `session_m.gguf_plan` drops the arm's embedding file | test_gguf_plan | KeyError |
+| M-M3 | `session_m.ref_plans` gives the stock files the RTN 8 embedding | test_ref_plans | embedding entry wrong |
+| M-M4 | `long_ctx.parse_files` accepts a repeated key | test_parse_files | repeat accepted |

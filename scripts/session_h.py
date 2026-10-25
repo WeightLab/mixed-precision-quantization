@@ -105,7 +105,8 @@ def stage_h0(a, out, work, plan, lin, gguf_of):
         tf = work / (arm_file(key)[:-5] + ".types.txt")
         tf.write_text("\n".join(type_lines(lin, v["tiers"], gguf_of)) + "\n")
         if not path.exists():
-            cmd = [lc.bin_path("llama-quantize"), "--imatrix", str(Path(a.llama_dir) / "imatrix-C1.gguf"), "--pure"]
+            cmd = [lc.bin_path("llama-quantize"), "--imatrix", a.imatrix or str(Path(a.llama_dir) / "imatrix-C1.gguf")]
+            cmd += ["--pure"]
             et = embedding_type(v)
             cmd += ["--token-embedding-type", et, "--output-tensor-type", et, "--tensor-type-file", str(tf)]
             cmd += [str(Path(a.llama_dir) / "model-bf16.gguf"), str(path), "Q6_K", str(a.threads)]
@@ -195,7 +196,7 @@ def stage_h2(a, out, work, plan):
     logs.mkdir(exist_ok=True)
     resf = out / "h2_kld.json"
     res = json.loads(resf.read_text()) if resf.exists() else {"texts": {}, "arms": {}}
-    common = ["-c", "512", "-t", str(a.threads), "-b", "512"]
+    common = ["-c", str(a.ctx), "-t", str(a.threads), "-b", str(min(a.ctx, 2048))]
     for d in a.texts:
         ids = data.load_set(d, a.data_tag)[: a.text_seqs or a.probe_seqs]  # the first sequences of each set
         txt = work / f"{d}.txt"
@@ -279,6 +280,8 @@ def main():
     ap.add_argument("--texts", nargs="+", default=list(PROBE), help="h2: the sets to score (default the probe sets)")
     ap.add_argument("--text-seqs", type=int, help="h2: sequences per set (default --probe-seqs)")
     ap.add_argument("--stages", nargs="+", default=["h0", "h1", "h2", "h3"])
+    ap.add_argument("--imatrix", help="h0: imatrix file (default <llama-dir>/imatrix-C1.gguf)")
+    ap.add_argument("--ctx", type=int, default=512, help="h2: llama-perplexity context (scored on its second half)")
     a = ap.parse_args()
     out, work = Path(a.out), Path(a.work)
     out.mkdir(parents=True, exist_ok=True)
