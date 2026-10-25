@@ -1,0 +1,66 @@
+{
+ "files": {
+  "IQ4_XS-imat-pure": {
+   "bytes": 405483520,
+   "embedding_type": "Q8_0",
+   "linear_and_embedding_bits": 3194159104,
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q8_0": 155582464,
+    "IQ4_XS": 440401920
+   }
+  },
+  "Q3_K_S-imat-pure": {
+   "bytes": 360755200,
+   "embedding_type": "Q8_0",
+   "linear_and_embedding_bits": 2836332544,
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q8_0": 155582464,
+    "Q3_K": 440401920
+   }
+  },
+  "Q3_K_S-imat-defemb": {
+   "bytes": 323075072,
+   "embedding_type": "Q6_K",
+   "linear_and_embedding_bits": 2534891520,
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q6_K": 155582464,
+    "Q3_K": 440401920
+   }
+  },
+  "Q3_K_M-imat-defemb": {
+   "bytes": 347126784,
+   "embedding_type": "Q6_K",
+   "linear_and_embedding_bits": 2727305216,
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q6_K": 155582464,
+    "Q3_K": 264241152,
+    "Q4_K": 170917888,
+    "Q5_K": 5242880
+   }
+  },
+  "IQ4_XS-imat-defemb": {
+   "bytes": 367803392,
+   "embedding_type": "Q6_K",
+   "linear_and_embedding_bits": 2892718080,
+   "tensor_type_counts": {
+    "F32": 65536,
+    "Q6_K": 155582464,
+    "IQ4_XS": 440401920
+   }
+  }
+ },
+ "embedding": {
+  "42": {
+   "type": "IQ4_XS",
+   "n_bytes": 82653184
+  },
+  "30": {
+   "type": "Q3_K",
+   "n_bytes": 66851840
+  }
+ }
+}

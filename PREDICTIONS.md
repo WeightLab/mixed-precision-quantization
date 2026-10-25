@@ -1058,3 +1058,11 @@ most 15%, and keeping C1 keeps these costs comparable with session K's). Session
   0.65 on Catalan in the harness, about none on code.
 - R4-5: 0.767-0.890 held on C1p, C2, E1, E2; E3 0.962 missed high.
 - R4-6 held: tunings 10.6 and 10.0 min; sizes, layouts and bit-exactness as predicted; chain 2 h 42 min.
+
+### Check of the session N run 1 predictions, 2026-10-25 (`results/desktop/session_n/analysis_n1.json`)
+
+- N-1 held: the base record's stored numbers equal session K's.
+- N-2 held: IQ4_XS 0.089888 (0.060-0.100), Q3_K 0.365118 (0.20-0.45).
+- N-3 held: 196 of 196 linears cost more at Q3_K than at Q4_K_S; IQ4_XS / Q4_K_S median 1.209 (0.8-1.3).
+- N-4 held: IQ4_XS 0.964 (0.90-1.05), Q3_K 0.895 (0.75-1.05).
+- N-5 held: Q3_K_S > Q3_K_M > IQ4_XS on the probe sets and on E1, E2, E3.

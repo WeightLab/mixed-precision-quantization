@@ -374,3 +374,10 @@ Session L's plans were checked: none of its arms uses a forbidden tier.
 |---|---|---|---|
 | M-R1 | `tuned_over_llama_Q8_0` divides by the same-size file | test_ratios | Q6 ratio 0.5, not 3.2 |
 | M-R2 | `tuned_over_untuned` divides by the same-size llama.cpp file | test_ratios | ratio 0.5, not 0.667 |
+
+## Session N run 1 analysis (scripts/analyze_session_n.py, tests/test_analyze_session_n.py), 2026-10-25
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-N6 | `same_base` compares only the first domain | test_same_base | differing base accepted |
+| M-N7 | `tier_summary` counts Q3_K costs at or above Q4_K's | test_tier_summary | tie counted |

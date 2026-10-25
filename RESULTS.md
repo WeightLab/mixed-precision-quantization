@@ -1387,3 +1387,28 @@ Measured; llama.cpp KLD over positions 256-510.
 - Times (`chain.log`): tunings 10.6 and 10.0 min; chain 2 h 42 min.
 - Predictions: R4-1, R4-3 and R4-6 held; R4-2 missed low on the harness's Catalan sets; R4-4 missed on C1p and E3
   in llama.cpp (high) and on C2, E2 (low) and E3 (high) in the harness; R4-5 missed on E3 (details in `PREDICTIONS.md`).
+
+## Session N run 1: tiers IQ4_XS and Q3_K measured, files near 4 bits per weight planned (Qwen3-0.6B-Base, desktop, 2026-10-25)
+
+Plan `research/SESSION_N_PLAN.md`; predictions `PREDICTIONS.md` § Session N run 1 (N-1 to N-5); data
+`results/desktop/session_n/` (`prep_n.json`, `evals.jsonl`; analysis `analysis_n1.json` from
+`scripts/analyze_session_n.py`; plan `n_plan.json`, `n_gguf_plan.json`). C1 imatrix, harness KL over positions
+1-510 (probe = mean of C1p and C2). Bits per weight below are over linears and embedding (596.0 M weights).
+Measured, except the plan's predictions (additive model, *estimated*).
+
+- llama.cpp's default-embedding files (embedding Q6_K): Q3_K_S 323,075,072 B (4.25 bits per weight), Q3_K_M
+  347,126,784 B (4.58), IQ4_XS 367,803,392 B (4.85). Harness KL, probe / E1 / E2 / E3: Q3_K_S 0.4095 / 0.3345 /
+  0.4514 / 0.2583; Q3_K_M 0.2274 / 0.1832 / 0.2515 / 0.1424; IQ4_XS 0.0955 / 0.0748 / 0.1068 / 0.0565.
+- The bg16 base equals session K's in every stored number, so the costs merge.
+- Summed bg16 single-matrix costs over the 196 linears: Q4_K_S 0.072868 (session K), **IQ4_XS 0.089888**, **Q3_K
+  0.365118**. IQ4_XS costs more than Q4_K_S for 0.25 bit less (per-matrix median 1.21 times); Q3_K costs more than
+  Q4_K_S for all 196 linears. Embedding alone: IQ4_XS 0.03513, Q4_K 0.02743, Q3_K 0.12858.
+- Pure arms, additive / measured: IQ4_XS 0.964, Q3_K 0.895 (the additive model underpredicts more at lower bits).
+- Plan (MILP, tiers Q8_0 to Q3_K, embedding allocated), predicted probe KL / llama.cpp's file at the same linear plus
+  embedding size: Q3_K_S size 0.276 (embedding IQ4_XS), Q3_K_M size 0.334 (embedding Q4_K), IQ4_XS size 0.573
+  (embedding Q5_K); with the embedding fixed at Q6_K as llama.cpp's: 0.896, 0.622, 0.841. At **4.00 bits per weight**
+  (3.91 over linears; 98 IQ4_XS, 82 Q3_K, 13 Q4_K, 3 Q5_K linears; embedding IQ4_XS) the predicted probe KL is 0.1667,
+  0.41 of llama.cpp's Q3_K_S (4.25 bits per weight). Most of the predicted gain comes from the embedding: at these
+  sizes llama.cpp's Q6_K embedding (151,936 x 1,024 weights) takes 35-40% of the linear plus embedding bits.
+- Times (`chain.log`): prep 6 min 46 s, measure 2 h 15 min.
+- Predictions N-1 to N-5 held (`PREDICTIONS.md`, check of session N run 1).
