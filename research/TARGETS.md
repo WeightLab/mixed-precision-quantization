@@ -47,7 +47,10 @@ session K's references did not use) are measured too.
 | T3 | 434,376,704 B (q8_0-embedding Q4_K_M size) | default Q6_K-imat (495,107,136 B) | 1.57-1.80 |
 | T3 | default Q4_K_M size, 396,701,696 B | default Q6_K-imat | 2.49-3.10 |
 
-Against llama.cpp's own default files at their sizes: 0.57-0.75 (Q4_K_M), 0.76-0.88 (Q6_K). The consequences below
+Against llama.cpp's own default files at their sizes: 0.57-0.75 (Q4_K_M), 0.76-0.88 (Q6_K). With QAT (2026-10-25, `RESULTS.md` § QAT run 3): the
+allocation at the default Q4_K_M size with its Q5_K and Q4_K linears tuned, 396,701,696 bytes, has 0.42-0.61 of
+llama.cpp's default Q4_K_M KLD and 1.68-2.97 times its default Q6_K's (T3; English 1.68-1.70, Catalan 2.15-2.29, code
+2.97); the tuning used English data only. The consequences below
 (written for session K) still hold for T2: allocation does not close it.
 
 ## Consequences

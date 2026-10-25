@@ -1262,3 +1262,34 @@ harness KL over positions 1-510. Measured.
 - Predictions: QP-1, QP-5 held; QP-2 held for the count (26 of 28), missed for the median (0.966); QP-3, QP-4 missed
   (the divergence). QD-1 missed for B and E, QD-2 held. QR-2, QR-3, QR-4 held; QR-1 held for the count (28 of 28 below
   1), missed for the median (0.916 against at most 0.85).
+
+## QAT run 3: Q5_K tuned, and the tuned tiers inside the allocation (Qwen3-0.6B-Base, desktop, 2026-10-25)
+
+Predictions `PREDICTIONS.md` § QAT run 3 (QT-1 to QT-5); data `results/desktop/qat/run3/` (`check_q5k.json`;
+`A/`, `B/`: tuning, harness eval, `analysis.{json,md}`; `A_gguf/`, `B_gguf/`: the written files' checks and llama.cpp
+KLD). Tuning as run 2 (latent weights only, keep-best, C1 English sequences 0-111). Measured.
+
+- **Q5_K implementation exact** (`check_q5k.json`): 196 of 196 matrices of llama.cpp's Q5_K_S-imat-pure dequantize bit
+  for bit; 440,401,920 of 440,401,920 codes equal.
+- **Arm A, every linear Q5_K, tuned / llama.cpp's Q5_K_S-imat-pure** (474,296,320-byte files): harness probe 0.796;
+  llama.cpp C1p 0.636, C2 0.999, E1 0.629, E2 0.900, E3 1.039 (harness 0.498, 1.024, 0.509, 0.944, 1.129). At Q5_K
+  the English-only tuning helps English, does nothing for Catalan and makes code slightly worse.
+- **Arm B, session L's allocation at llama.cpp's default Q4_K_M size with its 114 Q5_K and 73 Q4_K linears tuned** (9
+  Q6_K linears frozen; embedding Q5_K; 396,701,696 bytes, llama.cpp's file 396,704,832). llama.cpp KLD over
+  positions 256-510:
+
+| tuned arm B / | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| the same arm untuned | 0.653 | 0.848 | 0.610 | 0.864 | 0.959 |
+| **llama.cpp's default Q4_K_M-imat** | **0.490** | **0.503** | **0.421** | **0.495** | **0.611** |
+| llama.cpp's default Q6_K-imat (495,107,136 bytes; target T3) | 1.681 | 2.291 | 1.702 | 2.153 | 2.971 |
+
+  Harness, tuned / untuned: probe 0.728; C1p 0.585, C2 0.858, E1 0.575, E2 0.828, E3 0.985. llama.cpp's
+  Q4_K_M-imat-defemb file scored in this run reproduces its session L values on every set to the digit.
+- Files: both keep their source's size and tensor layout; 196 of 196 linears of each dequantize bit for bit to the
+  harness tensors (tuned and frozen).
+- Predictions: QT-1 held. QT-2 held for the harness probe (0.796), llama.cpp C1p, E1 and E2 (0.636, 0.629, 0.900)
+  and harness E2 (0.944); missed for harness C1p and E1 (0.498, 0.509, below 0.55), for C2 (1.024 harness, 0.999
+  llama.cpp, above 0.97) and E3 (1.129, 1.039, above 1.00): the gain at Q5_K is narrower to the tuning language than
+  predicted. QT-3 held on every set in both measures. QT-4 held against Q4_K_M-imat; against Q6_K-imat held on four
+  sets (1.68-2.29), missed on E3 (2.97). QT-5 held (10.8 and 11.0 min; sizes and bit-exactness).

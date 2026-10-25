@@ -1,0 +1,10 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 569.91it/s]
+[04:33:19 +      7s] === stage h2
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 780.71it/s]
+[04:33:20 +      9s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[04:34:41 +     90s] h2 llama/Q5_K_S-imat-pure C1p {'mean_kld': [0.023394, 0.000508], 'median_kld': 0.017357, 'same_top_p': [91.74, 0.431], 'ppl_q': [21.269767, 1.008854], 'ppl_base': [20.69845, 0.980816], 'seconds': 81.12203693389893}
+[04:35:52 +    160s] h2 q/pure/50-qat C1p {'mean_kld': [0.014868, 0.000272], 'median_kld': 0.01105, 'same_top_p': [92.819, 0.404], 'ppl_q': [20.908721, 0.991938], 'ppl_base': [20.69845, 0.980816], 'seconds': 70.64959406852722}
+[04:35:52 +    161s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[04:37:14 +    243s] h2 llama/Q5_K_S-imat-pure C2 {'mean_kld': [0.029247, 0.000721], 'median_kld': 0.018903, 'same_top_p': [90.392, 0.461], 'ppl_q': [14.826566, 0.664533], 'ppl_base': [14.365591, 0.639016], 'seconds': 81.70374751091003}
+[04:38:25 +    314s] h2 q/pure/50-qat C2 {'mean_kld': [0.029206, 0.000764], 'median_kld': 0.019399, 'same_top_p': [90.049, 0.469], 'ppl_q': [14.804954, 0.66932], 'ppl_base': [14.365591, 0.639016], 'seconds': 71.27162408828735}
+[04:38:25 +    314s] SESSION H DONE

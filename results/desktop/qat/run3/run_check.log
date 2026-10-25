@@ -1,0 +1,9 @@
+{
+ "matrices": 196,
+ "checked_matrices": 196,
+ "dequant_equal_npy": 196,
+ "codes_equal": 440401920,
+ "codes_total": 440401920,
+ "scales_equal": 196,
+ "d_equal": 196
+}

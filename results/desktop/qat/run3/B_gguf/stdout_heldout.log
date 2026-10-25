@@ -1,0 +1,13 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 721.94it/s]
+[04:58:54 +      5s] === stage h2
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1002.15it/s]
+[04:58:55 +      6s] h2 base E1 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[05:01:09 +    140s] h2 llama/Q4_K_M-imat-defemb E1 {'mean_kld': [0.054121, 0.000879], 'median_kld': 0.034475, 'same_top_p': [87.23, 0.369], 'ppl_q': [12.533282, 0.39233], 'ppl_base': [11.968153, 0.371526], 'seconds': 134.16052317619324}
+[05:03:26 +    277s] h2 q/l/Q4_K_M-def/k-only/emb-qat E1 {'mean_kld': [0.022808, 0.000324], 'median_kld': 0.016394, 'same_top_p': [91.115, 0.315], 'ppl_q': [12.275635, 0.383298], 'ppl_base': [11.968153, 0.371526], 'seconds': 137.39478373527527}
+[05:03:27 +    278s] h2 base E2 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[05:05:42 +    413s] h2 llama/Q4_K_M-imat-defemb E2 {'mean_kld': [0.068843, 0.001137], 'median_kld': 0.042663, 'same_top_p': [85.392, 0.391], 'ppl_q': [19.007179, 0.628054], 'ppl_base': [17.708517, 0.57785], 'seconds': 134.99840569496155}
+[05:07:59 +    550s] h2 q/l/Q4_K_M-def/k-only/emb-qat E2 {'mean_kld': [0.034092, 0.000508], 'median_kld': 0.025895, 'same_top_p': [88.873, 0.348], 'ppl_q': [18.403195, 0.606232], 'ppl_base': [17.708517, 0.57785], 'seconds': 136.85422778129578}
+[05:07:59 +    550s] h2 base E3 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16380, 'prefix_match': 14792}
+[05:10:12 +    683s] h2 llama/Q4_K_M-imat-defemb E3 {'mean_kld': [0.046542, 0.001031], 'median_kld': 0.017781, 'same_top_p': [92.169, 0.297], 'ppl_q': [4.039665, 0.100829], 'ppl_base': [3.85717, 0.094556], 'seconds': 132.99164295196533}
+[05:12:29 +    821s] h2 q/l/Q4_K_M-def/k-only/emb-qat E3 {'mean_kld': [0.028448, 0.000588], 'median_kld': 0.011973, 'same_top_p': [93.407, 0.275], 'ppl_q': [3.985659, 0.099738], 'ppl_base': [3.85717, 0.094556], 'seconds': 137.3918526172638}
+[05:12:30 +    821s] SESSION H DONE

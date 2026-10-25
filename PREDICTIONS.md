@@ -964,3 +964,16 @@ over positions 1-510 and llama.cpp KLD over positions 256-510.
   1.4-2.7 on every set.
 - QT-5. Each tuning at most 30 minutes; the files keep their source's size and layout, every linear bit-exact against
   the harness tensors.
+
+### Check of the QAT run 3 predictions, 2026-10-25 (`results/desktop/qat/run3/`; `RESULTS.md` § QAT run 3)
+
+- QT-1 held: 196 of 196 bit-exact; 440,401,920 of 440,401,920 codes equal.
+- QT-2: harness probe 0.796 held. Harness / llama.cpp: C1p 0.498 / 0.636, E1 0.509 / 0.629 (0.55-0.85: harness missed
+  low, llama.cpp held); C2 1.024 / 0.999 (0.75-0.97: missed), E2 0.944 / 0.900 (held); E3 1.129 / 1.039 (0.80-1.00:
+  missed). The assumption that a smaller error at Q5_K means a smaller but same-signed gain on every domain was
+  wrong: tuning on English alone makes Catalan no better and code worse at Q5_K.
+- QT-3 held: harness probe 0.728; harness / llama.cpp C1p 0.585 / 0.653, E1 0.575 / 0.610, C2 0.858 / 0.848,
+  E2 0.828 / 0.864, E3 0.985 / 0.959.
+- QT-4: against default Q4_K_M-imat held (C1p 0.490, E1 0.421, C2 0.503, E2 0.495, E3 0.611); against default
+  Q6_K-imat held for C1p, C2, E1, E2 (1.681, 2.291, 1.702, 2.153), missed for E3 (2.971, above 2.7).
+- QT-5 held: 10.8 and 11.0 minutes; same sizes and layouts; 196 of 196 linears bit-exact in both files.

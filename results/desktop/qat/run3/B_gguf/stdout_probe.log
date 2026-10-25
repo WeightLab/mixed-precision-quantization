@@ -1,0 +1,10 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 657.70it/s]
+[04:54:07 +      6s] === stage h2
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 952.43it/s]
+[04:54:07 +      7s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[04:55:19 +     78s] h2 llama/Q4_K_M-imat-defemb C1p {'mean_kld': [0.053756, 0.00106], 'median_kld': 0.040448, 'same_top_p': [87.304, 0.521], 'ppl_q': [21.915212, 1.051343], 'ppl_base': [20.69845, 0.980816], 'seconds': 71.26453709602356}
+[04:56:30 +    150s] h2 q/l/Q4_K_M-def/k-only/emb-qat C1p {'mean_kld': [0.026315, 0.000378], 'median_kld': 0.021908, 'same_top_p': [90.76, 0.453], 'ppl_q': [21.289715, 1.016387], 'ppl_base': [20.69845, 0.980816], 'seconds': 71.29103302955627}
+[04:56:30 +    150s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[04:57:38 +    218s] h2 llama/Q4_K_M-imat-defemb C2 {'mean_kld': [0.071667, 0.002244], 'median_kld': 0.043205, 'same_top_p': [85.833, 0.546], 'ppl_q': [15.272414, 0.6882], 'ppl_base': [14.365591, 0.639016], 'seconds': 67.90649652481079}
+[04:58:47 +    286s] h2 q/l/Q4_K_M-def/k-only/emb-qat C2 {'mean_kld': [0.036028, 0.000836], 'median_kld': 0.026723, 'same_top_p': [88.627, 0.497], 'ppl_q': [14.736429, 0.662694], 'ppl_base': [14.365591, 0.639016], 'seconds': 68.1782796382904}
+[04:58:47 +    286s] SESSION H DONE

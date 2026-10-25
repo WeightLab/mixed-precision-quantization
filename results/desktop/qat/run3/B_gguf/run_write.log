@@ -1,0 +1,10 @@
+{
+ "source": "l_Q4_K_M-def_k-only_emb.gguf",
+ "file": "q_l_Q4_K_M-def_k-only_emb-qat.gguf",
+ "bytes": 396701696,
+ "source_bytes": 396701696,
+ "tensors_written": 187,
+ "same_layout": true,
+ "linears_equal": 196,
+ "tuned_blocks": 1646592
+}
