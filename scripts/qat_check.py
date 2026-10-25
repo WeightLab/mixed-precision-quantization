@@ -1,5 +1,5 @@
-"""QAT plan step 1 (research/QAT_PLAN.md): mpq.kquant against llama.cpp's own Q4_K tensors. For every linear of a
-Q4_K GGUF file (session G's Q4_K_S-imat-pure): the raw blocks unpacked and dequantized equal gguf-py's dequantization
+"""QAT plan step 1 (research/QAT_PLAN.md): mpq.kquant against llama.cpp's own Q4_K and Q5_K tensors. For every Q4_K
+or Q5_K linear of a GGUF file (session G's Q4_K_S-imat-pure): the raw blocks unpacked and dequantized equal gguf-py's dequantization
 (the tier's ``.npy``); and Q4KFake initialised from those blocks and the BF16 weights gives the file's codes (the
 nearest codes for the file's scales), so the tuning starts exactly at llama.cpp's tensor.
 
@@ -25,10 +25,10 @@ from session_h import model_order
 from mpq import kquant as kq
 
 
-def check_matrix(w: np.ndarray, blocks: np.ndarray, ref: np.ndarray) -> dict:
-    p = kq.unpack_q4k(blocks)
+def check_matrix(w: np.ndarray, blocks: np.ndarray, ref: np.ndarray, cls=kq.Q4KFake) -> dict:
+    p = cls.UNPACK(blocks)
     deq = kq.dequant_np(p).reshape(w.shape)
-    e = kq.Q4KFake(torch.from_numpy(w), blocks).export()
+    e = cls(torch.from_numpy(w), blocks).export()
     same_q = e["q"] == p["q"]
     return {
         "blocks": int(blocks.shape[0]),
@@ -65,16 +65,19 @@ def main():
                 if m + ".weight" not in h.keys():  # noqa: SIM118 (safe_open has no iterator)
                     continue
                 t = tensors[gguf_of[m]]
-                if t.tensor_type != gguf.GGMLQuantizationType.Q4_K:
+                if t.tensor_type.name not in kq.FAKE:
                     res[m] = {"type": t.tensor_type.name}
                     continue
+                cls = kq.FAKE[t.tensor_type.name]
                 w = h.get_tensor(m + ".weight").to(torch.float32).numpy()
                 ref = np.load(Path(a.npy_dir) / f"{m}.npy").astype(np.float32)
-                res[m] = check_matrix(w, np.asarray(t.data, np.uint8).reshape(-1, kq.Q4K_BYTES), ref)
+                res[m] = check_matrix(w, np.asarray(t.data, np.uint8).reshape(-1, cls.BYTES), ref, cls) | {
+                    "type": t.tensor_type.name
+                }
     q4 = [v for v in res.values() if "codes_total" in v]
     summary = {
         "matrices": len(res),
-        "q4k_matrices": len(q4),
+        "checked_matrices": len(q4),
         "dequant_equal_npy": sum(v["dequant_equal_npy"] for v in q4),
         "codes_equal": sum(v["codes_equal"] for v in q4),
         "codes_total": sum(v["codes_total"] for v in q4),

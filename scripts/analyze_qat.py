@@ -15,7 +15,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyze_session_k as ak
-import qat_eval as qe
 import session_k as k
 
 
@@ -36,9 +35,14 @@ def analyse(d: Path) -> dict:
     rows = [json.loads(x) for x in (d / "blocks.jsonl").read_text().splitlines() if x.strip()]
     A = {"blocks": block_summary(rows)}
     R = k.load_records(d)
-    if qe.QAT_KEY in R:
-        A["ratios"] = ak._ratios(R, qe.QAT_KEY, qe.BASE_KEY, R[qe.BASE_KEY])
-        A["pos1"] = {key: k.mean_probe(R[key]) for key in (qe.BASE_KEY, qe.QAT_KEY)}
+    pairs = [(x.removesuffix("-qat"), x) for x in R if x.endswith("-qat") and not x.startswith("kh/")]
+    if len(pairs) > 1:
+        raise SystemExit(f"more than one tuned arm in {d}: {pairs}")
+    if pairs:
+        base, tuned = pairs[0]
+        A["arms"] = {"base": base, "tuned": tuned}
+        A["ratios"] = ak._ratios(R, tuned, base, R[base])
+        A["pos1"] = {key: k.mean_probe(R[key]) for key in (base, tuned)}
     return A
 
 
@@ -60,7 +64,11 @@ def main():
     ]
     if "ratios" in A:
         r = A["ratios"]
-        L += ["", "| tuned / Q4_K_S-imat-pure | probe | C1p | C2 | E1 | E2 | E3 |", "|---|---|---|---|---|---|---|"]
+        L += [
+            "",
+            f"| {A['arms']['tuned']} / {A['arms']['base']} | probe | C1p | C2 | E1 | E2 | E3 |",
+            "|---|---|---|---|---|---|---|",
+        ]
         cells = " | ".join(f"{r[x][0]:.3f} [{r[x][1]:.3f}, {r[x][2]:.3f}]" for x in (*k.PROBE, *ak.HELDOUT))
         L.append(f"| harness KL, positions 1-510 | {r['probe']:.3f} | {cells} |")
     (a.dir / "analysis.md").write_text("\n".join(L) + "\n")

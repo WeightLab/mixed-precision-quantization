@@ -1,8 +1,9 @@
-"""QAT plan step 2 (research/QAT_PLAN.md): the tuned Q4_K tensors as a GGUF file llama.cpp runs. Copies llama.cpp's
-Q4_K file (``--gguf``), overwrites each linear's blocks in place with the tuned ones (``<qat-dir>/<name>.q4k.npy``,
-packed by scripts/qat_blockwise.py), then checks the result: same size and tensor layout as the source, and every
-linear dequantized by gguf-py equal bit for bit to the tuned tensor the harness evaluated (``<name>.npy``). Writes
-``<out>/qat_gguf.json`` and a session_h plan (``qat_gguf_plan.json``) to score the file with
+"""QAT plan step 2 (research/QAT_PLAN.md): the tuned tensors as a GGUF file llama.cpp runs. Copies a llama.cpp file
+(``--gguf``: llama.cpp's Q4_K file, or session L's GGUF of an allocated arm), overwrites in place the blocks of every
+tuned linear (``<qat-dir>/<name>.kblocks.npy``, Q4_K or Q5_K, or the older ``<name>.q4k.npy``, packed by
+scripts/qat_blockwise.py), then checks the result: same size and tensor layout as the source, and every linear
+dequantized by gguf-py equal bit for bit to the tensor the harness evaluated (``<qat-dir>/<name>.npy``, tuned or frozen).
+Writes ``<out>/qat_gguf.json`` and a session_h plan (``qat_gguf_plan.json``) to score the file with
 ``scripts/session_h.py --stages h2``.
 
     python scripts/qat_gguf.py --gguf work/llamacpp_f/Q4_K_S-imat-pure.gguf --qat-dir work/qat/q4k_v2 \
@@ -27,9 +28,17 @@ from mpq import kquant as kq
 KEY = "q/pure/40-qat"
 
 
+def block_file(qd: Path, m: str) -> Path | None:
+    """The tuned blocks of linear m, or None for a linear that was not tuned."""
+    for suffix in (".kblocks.npy", ".q4k.npy"):
+        if (qd / f"{m}{suffix}").exists():
+            return qd / f"{m}{suffix}"
+    return None
+
+
 def replace_blocks(path: Path, blocks: dict[str, np.ndarray]) -> int:
-    """Overwrite, in place, the data of the GGUF tensors named in ``blocks`` (GGUF name -> [nb, 144] uint8). Each
-    tensor must be Q4_K with the same byte count. Returns the number of tensors written."""
+    """Overwrite, in place, the data of the GGUF tensors named in ``blocks`` (GGUF name -> [nb, bytes] uint8). Each
+    tensor must be Q4_K or Q5_K with the same block size and byte count. Returns the number of tensors written."""
     import gguf
 
     r = gguf.GGUFReader(str(path), "r+")
@@ -37,10 +46,10 @@ def replace_blocks(path: Path, blocks: dict[str, np.ndarray]) -> int:
     for t in r.tensors:
         if t.name not in blocks:
             continue
-        if t.tensor_type != gguf.GGMLQuantizationType.Q4_K:
-            raise ValueError(f"{t.name}: {t.tensor_type.name}, not Q4_K")
+        if t.tensor_type.name not in kq.FAKE:
+            raise ValueError(f"{t.name}: {t.tensor_type.name}, not Q4_K or Q5_K")
         b = np.ascontiguousarray(blocks[t.name], np.uint8)
-        if b.size != t.data.size:
+        if b.ndim != 2 or b.shape[1] != kq.FAKE[t.tensor_type.name].BYTES or b.size != t.data.size:
             raise ValueError(f"{t.name}: {b.size} bytes, tensor has {t.data.size}")
         t.data[...] = b.reshape(t.data.shape)
         n += 1
@@ -57,6 +66,9 @@ def main():
     ap.add_argument("--file", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
+    ap.add_argument("--key", default=KEY, help="arm key of the session_h plan")
+    ap.add_argument("--pure-tier", type=int, default=40, help="without --tiers-from: every linear at this tier")
+    ap.add_argument("--tiers-from", help="session L plan and arm (path:key) for the session_h plan's tiers and bpw")
     a = ap.parse_args()
     import gguf
     import torch
@@ -73,7 +85,7 @@ def main():
     tmap = gguf.get_tensor_name_map(gguf.MODEL_ARCH.QWEN3, 1 + max(int(m.split(".")[2]) for m in lin))
     gguf_of = {m: tmap.get_name(m + ".weight", try_suffixes=(".weight",)) for m in lin}
     shutil.copyfile(a.gguf, f)
-    n = replace_blocks(f, {gguf_of[m]: np.load(qd / f"{m}.q4k.npy") for m in lin})
+    n = replace_blocks(f, {gguf_of[m]: np.load(b) for m in lin if (b := block_file(qd, m))})
     src, dst = lc.tensor_types(a.gguf), lc.tensor_types(str(f))
     same_layout = {k: (v["type"], v["n_bytes"]) for k, v in src.items()} == {
         k: (v["type"], v["n_bytes"]) for k, v in dst.items()
@@ -94,11 +106,16 @@ def main():
         "same_layout": same_layout,
         "linears_equal": len(lin) - len(differ),
         "differ": differ,
-        "blocks_per_tensor_check": int(sum(np.load(qd / f"{m}.q4k.npy").shape[0] for m in lin)),
-        "q4k_bytes": kq.Q4K_BYTES,
+        "tuned_blocks": int(sum(np.load(b).shape[0] for m in lin if (b := block_file(qd, m)))),
     }
     (out / "qat_gguf.json").write_text(json.dumps(rec, indent=1) + "\n")
-    plan = {"source": "qat_gguf.py", "arms": {KEY: {"tiers": [40] * len(lin), "bpw": 4.5}}}
+    if a.tiers_from:
+        path, key = a.tiers_from.split(":", 1)
+        v = json.loads(Path(path).read_text())["arms"][key]
+        arm = {"tiers": v["tiers"], "bpw": v["bpw"], "exact_bits": 16}
+    else:
+        arm = {"tiers": [a.pure_tier] * len(lin), "bpw": {40: 4.5, 50: 5.5}[a.pure_tier]}
+    plan = {"source": "qat_gguf.py", "arms": {a.key: arm}}
     (out / "qat_gguf_plan.json").write_text(json.dumps(plan, indent=1) + "\n")
     print(json.dumps({k: v for k, v in rec.items() if k != "differ"}, indent=1))
     if differ or not same_layout:

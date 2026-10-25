@@ -13,6 +13,11 @@ Mutants (tests/MUTANTS.md, M-Q1..M-Q5):
 - M-Q10: ``qat_blockwise.snapshot`` keeps references instead of copies; test_qat_snapshot_restore fails.
 - M-Q11: ``analyze_qat.block_summary`` inverts the ratio; test_analyze_qat_block_summary fails.
 - M-Q12: ``qat_gguf.replace_blocks`` writes the blocks in reverse order; test_qat_gguf_replace_blocks fails.
+- M-Q14: ``unpack_q5k`` reads the high bits of qh in reverse order; test_q5k_against_gguf fails.
+- M-Q15: ``pack_q5k`` takes bit 3 instead of bit 4 as the high bit; test_q5k_against_gguf fails.
+- M-Q16: ``Q5KFake.QMAX`` 15; test_q5k_fake_init_and_export fails.
+- M-Q17: ``qat_blockwise.sources`` treats exact (BF16) linears as a tier; test_qat_sources_and_arm_plans fails.
+- M-Q18: ``qat_eval.arm_plans`` drops the arm's embedding from the tuned plan; test_qat_sources_and_arm_plans fails.
 - M-Q13 (survives): ``replace_blocks`` without the final flush; in one process the memory map is read back without it. The run re-reads the written file and compares every linear with the tuned tensor (qat_gguf.json).
 """
 
@@ -238,3 +243,100 @@ def test_qat_gguf_replace_blocks(tmp_path):
             raise AssertionError(bad)
         except ValueError:
             pass
+
+
+def q5_blocks(nb: int = 16, seed: int = 11) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    b = rng.integers(0, 256, (nb, kq.Q5K_BYTES), dtype=np.uint8)
+    b[:, 0:2] = (rng.random((nb, 1)) * 0.01).astype(np.float16).view(np.uint8)
+    b[:, 2:4] = (rng.random((nb, 1)) * 0.01).astype(np.float16).view(np.uint8)
+    return b
+
+
+def test_q5k_against_gguf():
+    from gguf.quants import Q5_K
+
+    b = q5_blocks()
+    p = kq.unpack_q5k(b)
+    assert p["q"].max() <= 31 and p["q"].max() >= 16  # high bits present
+    ref = Q5_K.dequantize_blocks(b.copy()).astype(np.float32)
+    assert np.array_equal(kq.dequant_np(p).view(np.uint32), ref.view(np.uint32))
+    t = {k: torch.from_numpy(v.astype(np.float32)) for k, v in p.items()}
+    got = kq.dequant_torch(t["d"], t["dmin"], t["sc"], t["m"], t["q"]).numpy()
+    assert np.array_equal(got.view(np.uint32), ref.view(np.uint32))
+    assert np.array_equal(kq.pack_q5k(**p), b)
+
+
+def test_q5k_fake_init_and_export():
+    b = q5_blocks(4, 12)
+    p = kq.unpack_q5k(b)
+    p["sc"][:, :] = np.maximum(p["sc"], 1)
+    b = kq.pack_q5k(**p)
+    w = kq.dequant_np(p).reshape(4, 256)
+    f = kq.FAKE["Q5_K"](torch.from_numpy(w), b)
+    e = f.export()
+    assert np.array_equal(e["q"], p["q"]) and np.array_equal(f.PACK(**e), b)
+    assert f.BYTES == kq.Q5K_BYTES and f.QMAX == 31.0
+
+
+def test_qat_sources_and_arm_plans(tmp_path):
+    import json
+    import sys
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_blockwise as qb
+    import qat_eval as qe
+
+    lin = ["model.layers.0.mlp.down_proj", "model.layers.0.mlp.up_proj", "model.layers.1.mlp.up_proj"]
+    plan = tmp_path / "p.json"
+    plan.write_text(json.dumps({"arms": {"x": {"tiers": [16, 60, 50], "embedding_tier": 50}}}))
+    a = SimpleNamespace(plan=str(plan), arm="x", llama_dir=str(tmp_path / "ll"), gguf=None)
+    s = qb.sources(lin, a)
+    assert s[lin[0]] == (None, None)
+    assert s[lin[1]] == (
+        str(tmp_path / "ll" / "Q6_K-imat-pure.gguf"),
+        str(tmp_path / "ll" / "Q6_K-imat-pure" / f"{lin[1]}.npy"),
+    )
+    assert s[lin[2]][0] == str(tmp_path / "ll" / "Q5_K_S-imat-pure.gguf")
+    assert qb.sources(lin, SimpleNamespace(plan=None, gguf="g.gguf"))[lin[2]] == ("g.gguf", None)
+    v = json.loads(plan.read_text())["arms"]["x"]
+    base, q = qe.arm_plans(lin, v, tmp_path / "q", tmp_path / "w", tmp_path / "ll")
+    emb = qe.sa.EMB
+    assert base[emb] == q[emb] and base[emb]["file"] == str(tmp_path / "w" / "emb" / "50" / f"{emb}.npy")
+    assert all(q[m]["file"] == str(tmp_path / "q" / f"{m}.npy") for m in lin)
+    assert base[lin[0]] == {"bits": 16, "group": 128}
+
+
+def test_qat_gguf_q5k_and_block_file(tmp_path):
+    import sys
+    from pathlib import Path
+
+    import gguf
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import qat_gguf
+
+    a = q5_blocks(2, 13)
+    p = tmp_path / "t.gguf"
+    w = gguf.GGUFWriter(str(p), "llama")
+    w.add_tensor("a", a, raw_dtype=gguf.GGMLQuantizationType.Q5_K)
+    w.write_header_to_file()
+    w.write_kv_data_to_file()
+    w.write_tensors_to_file()
+    w.close()
+    new = q5_blocks(2, 14)
+    assert qat_gguf.replace_blocks(p, {"a": new}) == 1
+    got = np.asarray(next(iter(gguf.GGUFReader(str(p)).tensors)).data, np.uint8).reshape(-1, kq.Q5K_BYTES)
+    assert np.array_equal(got, new)
+    try:
+        qat_gguf.replace_blocks(p, {"a": blocks(3, 1)[:, :144].reshape(-1)[: 2 * 176].reshape(2, 176)[:, :144]})
+        raise AssertionError("Q4_K-sized blocks accepted for a Q5_K tensor")
+    except ValueError:
+        pass
+    (tmp_path / "m1.kblocks.npy").write_bytes(b"")
+    (tmp_path / "m2.q4k.npy").write_bytes(b"")
+    assert qat_gguf.block_file(tmp_path, "m1") == tmp_path / "m1.kblocks.npy"
+    assert qat_gguf.block_file(tmp_path, "m2") == tmp_path / "m2.q4k.npy"
+    assert qat_gguf.block_file(tmp_path, "m3") is None

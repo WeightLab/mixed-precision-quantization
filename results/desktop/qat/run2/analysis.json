@@ -37,6 +37,10 @@
   "minutes": 12.956666666666667,
   "codes_changed_share": 0.018635881514776322
  },
+ "arms": {
+  "base": "q/pure/40",
+  "tuned": "q/pure/40-qat"
+ },
  "ratios": {
   "C1p": [
    0.4779639545549712,

@@ -3,6 +3,10 @@
 G's tier; session K's ``k/pure/40``), embedding RTN 8 in both, on the probe sets and on E1, E2, E3 (blocks of 32 as
 session K).
 
+With ``--plan`` and ``--arm`` (a session L arm): the arm as planned (``q/<arm>``, llama.cpp's tier tensors and the
+arm's embedding) against the same arm with the tuned tensors (``q/<arm>-qat``, every linear from ``--qat-dir``, which
+holds the frozen ones too), same embedding.
+
     python scripts/qat_eval.py --stages eval --out results/desktop/qat/run1 --arms-dir work/llamacpp_f \
         --qat-dir work/qat/q4k --machine desktop --device cuda --ref-cache --pos-chunk 128 --batch 1 --workers 1
 """
@@ -22,9 +26,19 @@ QAT_KEY = "q/pure/40-qat"
 
 
 def qat_plan(lin, qat_dir: Path) -> dict:
-    p = {m: {"file": str(qat_dir / f"{m}.npy"), "label": "q4k-qat"} for m in lin}
+    """Every linear from qat_dir; the embedding RTN 8 as session K's pure arms."""
+    p = {m: {"file": str(qat_dir / f"{m}.npy"), "label": "qat"} for m in lin}
     p[sa.EMB] = {"bits": 8, "group": 128}
     return p
+
+
+def arm_plans(lin, v: dict, qat_dir: Path, work: Path, arms_dir: Path) -> tuple[dict, dict]:
+    """(the session L arm as planned, the same arm with every linear from qat_dir), with the arm's embedding."""
+    import session_l as sl
+
+    base = sl.arm_plan(lin, v, work, arms_dir)
+    q = {m: {"file": str(qat_dir / f"{m}.npy"), "label": "qat"} for m in lin}
+    return base, sl.with_emb(q, base.get(sa.EMB))
 
 
 def stage_eval(S):
@@ -32,7 +46,18 @@ def stage_eval(S):
     missing = [m for m in lin if not (S.qat_dir / f"{m}.npy").exists()]
     if missing:
         raise SystemExit(f"{len(missing)} tuned tensors missing, first {missing[0]}")
-    plans = {BASE_KEY: sg._plan_dict(lin, [40] * len(lin), S.arms_dir), QAT_KEY: qat_plan(lin, S.qat_dir)}
+    if S.a.plan:
+        import json
+
+        v = json.loads(Path(S.a.plan).read_text())["arms"][S.a.arm]
+        b, q = arm_plans(lin, v, S.qat_dir, Path(S.a.work), S.arms_dir)
+        plans = {f"q/{S.a.arm}": b, f"q/{S.a.arm}-qat": q}
+    else:
+        t = S.a.pure_tier
+        plans = {
+            f"q/pure/{t}": sg._plan_dict(lin, [t] * len(lin), S.arms_dir),
+            f"q/pure/{t}-qat": qat_plan(lin, S.qat_dir),
+        }
     for key, p in plans.items():
         S.evaluate(key, "eval", p, "probe")
     k.heldout(S, plans)
@@ -46,6 +71,10 @@ def main():
     ap.add_argument("--stages", default="eval")
     ap.add_argument("--arms-dir", required=True)
     ap.add_argument("--qat-dir", required=True)
+    ap.add_argument("--pure-tier", type=int, default=40, help="without --plan: every linear at this tier (40, 50)")
+    ap.add_argument("--plan")
+    ap.add_argument("--arm")
+    ap.add_argument("--work", default="work/session_l")
     args = ap.parse_args()
     orig_init = sa.Session.__init__
 

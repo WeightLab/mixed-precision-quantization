@@ -321,3 +321,8 @@ float32 in either order, so only the final subtraction rounds; it was replaced b
 | M-Q11 | `analyze_qat.block_summary` inverts the ratio | test_analyze_qat_block_summary | ratios inverted |
 | M-Q12 | `qat_gguf.replace_blocks` writes the blocks in reverse order | test_qat_gguf_replace_blocks | blocks differ |
 | M-Q13 | `qat_gguf.replace_blocks` without the final flush | test_qat_gguf_replace_blocks | **survives**: the same process reads the memory map back; covered at run time by re-reading the file in a new reader and comparing all linears |
+| M-Q14 | `unpack_q5k` reads the high bits of qh in reverse order | test_q5k_against_gguf | dequantization differs from gguf-py |
+| M-Q15 | `pack_q5k` packs bit 3 as the high bit | test_q5k_against_gguf | bytes differ |
+| M-Q16 | `Q5KFake.QMAX` 15 | test_q5k_fake_init_and_export | codes clamped |
+| M-Q17 | `qat_blockwise.sources` treats exact (BF16) linears as a tier | test_qat_sources_and_arm_plans | KeyError on tier 16 |
+| M-Q18 | `qat_eval.arm_plans` drops the arm's embedding from the tuned plan | test_qat_sources_and_arm_plans | embeddings differ |
