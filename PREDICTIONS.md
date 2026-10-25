@@ -1011,3 +1011,23 @@ files" are llama.cpp's files with the C3 imatrix (`scripts/prep_m.py`), "C1 file
 - M-7: prep 22 min and tunings 10.8-11.0 min held; the chain took 11 h 10 min (above 9 h): missed. The estimate
   undercounted the long-context runs (6 h 50 min: ten files, three texts, two lengths, on 4 CPU threads).
 
+## QAT run 4 predictions: Q6_K and Q8_0 tuned (written 2026-10-25 after session M, before the run; committed on their own)
+
+Plan `research/QAT_PLAN.md` § Run 4. Calibration C3 for the tuning (session M: the gain spreads over the three
+domains, 7-10% less on English than C1); tier files and llama.cpp references with the C3 imatrix
+(`work/llamacpp_m3`). Arms: session L's `l/Q6_K-def/k-only/emb` (23 Q8_0, 141 Q6_K, 32 Q5_K linears; embedding Q6_K)
+and `l/Q8_0/k-bf16/emb` (3 BF16, 182 Q8_0, 11 Q6_K; embedding Q8_0), every quantized linear tuned (Q8_0, Q6_K, Q5_K),
+BF16 frozen; tuning as session M (latent weights only, keep-best, 2 epochs). llama.cpp KLD over positions 256-510.
+
+- R4-1. Q6_K format check on the C3 Q6_K-imat-pure file: 196 of 196 matrices dequantize bit for bit to gguf-py; the
+  fake-quantizer's initial codes equal the file's on at least 99.99% of codes. Q8_0 check on Q8_0.gguf: 196 of 196
+  bit-exact and 100% of codes equal (the fake-quantizer starts from the file's tensor).
+- R4-2. Q6_K-size arm, tuned / untuned: harness and llama.cpp 0.60-0.90 on every set (Q5_K tuned: 0.58-0.69).
+- R4-3. Q6_K-size arm tuned / llama.cpp's default Q6_K with the C3 imatrix: 0.45-0.75 on every set (untuned, C1:
+  0.762-0.879). Against llama.cpp's Q8_0 (target T2): 2.8-4.8 on every set (untuned 4.5-5.9): T2's gap narrows but
+  stays above 2.5.
+- R4-4. Q8_0-size arm, tuned / untuned: 0.70-0.95 on every set (less to recover at 8 bits, and only the code can move
+  by one step from the nearest).
+- R4-5. Q8_0-size arm tuned / llama.cpp's Q8_0: 0.60-0.90 on every set (untuned 0.874-0.962).
+- R4-6. Each tuning at most 20 minutes; both files keep their source's size and layout, every linear bit-exact against
+  the harness tensors; chain at most 5 hours.
