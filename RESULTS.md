@@ -1412,3 +1412,33 @@ Measured, except the plan's predictions (additive model, *estimated*).
   sizes llama.cpp's Q6_K embedding (151,936 x 1,024 weights) takes 35-40% of the linear plus embedding bits.
 - Times (`chain.log`): prep 6 min 46 s, measure 2 h 15 min.
 - Predictions N-1 to N-5 held (`PREDICTIONS.md`, check of session N run 1).
+
+## Session N run 2: files near 4 bits per weight, in the harness and in llama.cpp (Qwen3-0.6B-Base, desktop, 2026-10-25/26)
+
+Predictions `PREDICTIONS.md` § Session N run 2 (N2-1 to N2-5); data `results/desktop/session_n/run2/` (`evals.jsonl`;
+`gguf/`: files, checks, llama.cpp KLD); table `run2/analysis_n2.json` from `scripts/analyze_session_n.py`. Arms of run
+1's plan, C1 imatrix. Ratios are arm / llama.cpp's default-embedding file at the same linear plus embedding size (the
+4.00 arm against Q3_K_S). Measured.
+
+| arm (bits per weight, linears + embedding) | harness probe | harness E1 | E2 | E3 | llama.cpp C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|---|---|---|---|
+| Q3_K_S size (4.25), embedding IQ4_XS | 0.282 | 0.312 | 0.263 | 0.294 | 0.340 | 0.264 | 0.332 | 0.275 | 0.291 |
+| Q3_K_M size (4.58), embedding Q4_K | 0.343 | 0.377 | 0.306 | 0.381 | 0.414 | 0.328 | 0.383 | 0.323 | 0.388 |
+| IQ4_XS size (4.85), embedding Q5_K | 0.590 | 0.669 | 0.544 | 0.706 | 0.695 | 0.582 | 0.698 | 0.555 | 0.727 |
+| **4.00, embedding IQ4_XS, / Q3_K_S (4.25)** | **0.423** | **0.459** | **0.393** | **0.470** | **0.489** | **0.390** | **0.483** | **0.392** | **0.468** |
+| Q3_K_S size, embedding Q6_K (control) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Q3_K_M size, embedding Q6_K (control) | 0.655 | 0.708 | 0.620 | 0.779 | 0.717 | 0.632 | 0.720 | 0.599 | 0.788 |
+| IQ4_XS size, embedding Q6_K (control) | 0.867 | 0.946 | 0.840 | 1.016 | 0.934 | 0.878 | 0.976 | 0.852 | 1.025 |
+
+- **Below 5 bits per weight the allocation gains most**: 0.26-0.34 of llama.cpp's KLD at the Q3_K_S size, and a
+  304,201,728-byte file at 4.00 bits per weight has 0.39-0.49 of the KLD of llama.cpp's 323,075,072-byte Q3_K_S.
+- **Most of the gain is the embedding's bits**: with the embedding fixed at Q6_K the Q3_K_S-size budget leaves every
+  linear at Q3_K, which is llama.cpp's file tensor for tensor (ratio 1.000 on every set); at the Q3_K_M and IQ4_XS
+  sizes the linear allocation alone gives 0.60-0.79 and 0.84-1.03.
+- llama.cpp's ratios are within 0.05 of the harness's on every arm and set (probe against the mean of C1p and C2).
+- Plan's predicted probe KL / measured: 0.896 (the Q3_K_S-size control, the pure Q3_K tensors) to 0.981.
+- Files: planned types, 196 of 196 linears and the embedding bit-exact to the harness tensors; each at or up to 7,168
+  bytes below its llama.cpp counterpart. Chain 3 h 2 min (eval 1 h 5 min, h2 1 h 44 min).
+- Predictions: N2-2 to N2-5 held; N2-1 missed by at most 0.024 low on E2 for the three allocated arms (0.263, 0.306,
+  0.544) and 0.036 high on E3 for the IQ4_XS-size control (1.016).
+- Scope: one model (Qwen3-0.6B-Base), the C1 imatrix, these five sets.

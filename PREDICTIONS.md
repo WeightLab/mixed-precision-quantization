@@ -1082,3 +1082,15 @@ additive model at 0.895-0.964 of the measured KL, so measured KL is expected abo
 - N2-4. llama.cpp's ratios within 0.12 of the harness's on each set, with the same ordering of arms.
 - N2-5. Every GGUF file has its planned types, linears and embedding bit-exact to the harness tensors (h1), and its
   size within 0.1% of its plan; the chain at most 4 hours.
+
+### Check of the session N run 2 predictions, 2026-10-26 (`results/desktop/session_n/run2/analysis_n2.json`)
+
+- N2-1: Q3_K_S size probe 0.282, E1 0.312, E3 0.294 held, E2 0.263 missed low (0.28-0.42); Q3_K_M size probe 0.343,
+  E1 0.377, E3 0.381 held, E2 0.306 missed low (0.33-0.48); IQ4_XS size probe 0.590, E1 0.669, E3 0.706 held, E2
+  0.544 missed low (0.55-0.72). Controls: Q3_K_S 1.000 and Q3_K_M 0.620-0.779 held; IQ4_XS probe, E1, E2 held, E3
+  1.016 missed high (0.80-0.98). Catalan gains slightly more and code slightly less than the ranges allowed.
+- N2-2 held: 0.896-0.981.
+- N2-3 held: probe KL 0.1732; at most 0.470 (harness) and 0.489 (llama.cpp) of Q3_K_S on every set.
+- N2-4 held: largest gap 0.048 (IQ4_XS size); same ordering of arms on every set.
+- N2-5 held: types as planned, 196 of 196 linears and the embedding bit-exact, sizes at or below the planned files;
+  chain 3 h 2 min.

@@ -1,8 +1,9 @@
 """Tests of scripts/analyze_session_n.py on synthetic records (no model).
 
-Mutants (tests/MUTANTS.md, M-N6..M-N7):
+Mutants (tests/MUTANTS.md, M-N6..M-N8):
 - M-N6: ``same_base`` compares only the first domain; test_same_base fails.
 - M-N7: ``tier_summary`` counts Q3_K costs at or above Q4_K's; test_tier_summary fails.
+- M-N8: ``ref_of`` matches a file by its first four characters; test_ref_of fails.
 """
 
 from __future__ import annotations
@@ -34,3 +35,9 @@ def test_tier_summary():
     S = an.tier_summary(R, lin)
     assert S["q3k_above_q4k"] == 1  # b ties: not above
     assert abs(S["summed"]["30"] - 0.05) < 1e-12 and abs(S["iq4xs_over_q4k_median"] - 1.1) < 1e-12
+
+
+def test_ref_of():
+    assert an.ref_of("n/Q3_K_M-imat-defemb/k-only/emb60") == "Q3_K_M-imat-defemb"
+    assert an.ref_of("n/IQ4_XS-imat-defemb/k-only/emb") == "IQ4_XS-imat-defemb"
+    assert an.ref_of("n/4.00/k-only/emb") == "Q3_K_S-imat-defemb"

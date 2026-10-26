@@ -1,0 +1,44 @@
+{
+ "n/Q3_K_S-imat-defemb/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "n/Q3_K_S-imat-defemb/k-only/emb60": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "n/Q3_K_M-imat-defemb/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "n/Q3_K_M-imat-defemb/k-only/emb60": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "n/IQ4_XS-imat-defemb/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "n/IQ4_XS-imat-defemb/k-only/emb60": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ },
+ "n/4.00/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ }
+}

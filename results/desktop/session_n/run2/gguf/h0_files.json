@@ -1,0 +1,72 @@
+{
+ "n/Q3_K_S-imat-defemb/k-only/emb": {
+  "file": "n_Q3_K_S-imat-defemb_k-only_emb.gguf",
+  "file_bytes": 323067904,
+  "linear_bpw_exact_bf16": 4.2543154761904765,
+  "planned_bpw": 4.2543154761904765,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "IQ4_XS"
+ },
+ "n/Q3_K_S-imat-defemb/k-only/emb60": {
+  "file": "n_Q3_K_S-imat-defemb_k-only_emb60.gguf",
+  "file_bytes": 323075072,
+  "linear_bpw_exact_bf16": 3.4375,
+  "planned_bpw": 3.4375,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "n/Q3_K_M-imat-defemb/k-only/emb": {
+  "file": "n_Q3_K_M-imat-defemb_k-only_emb.gguf",
+  "file_bytes": 347123712,
+  "linear_bpw_exact_bf16": 4.60297619047619,
+  "planned_bpw": 4.60297619047619,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q4_K"
+ },
+ "n/Q3_K_M-imat-defemb/k-only/emb60": {
+  "file": "n_Q3_K_M-imat-defemb_k-only_emb60.gguf",
+  "file_bytes": 347126784,
+  "linear_bpw_exact_bf16": 3.8744047619047617,
+  "planned_bpw": 3.8744047619047617,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "n/IQ4_XS-imat-defemb/k-only/emb": {
+  "file": "n_IQ4_XS-imat-defemb_k-only_emb.gguf",
+  "file_bytes": 367800320,
+  "linear_bpw_exact_bf16": 4.625297619047619,
+  "planned_bpw": 4.625297619047619,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q5_K"
+ },
+ "n/IQ4_XS-imat-defemb/k-only/emb60": {
+  "file": "n_IQ4_XS-imat-defemb_k-only_emb60.gguf",
+  "file_bytes": 367803392,
+  "linear_bpw_exact_bf16": 4.25,
+  "planned_bpw": 4.25,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "Q6_K"
+ },
+ "n/4.00/k-only/emb": {
+  "file": "n_4.00_k-only_emb.gguf",
+  "file_bytes": 304201728,
+  "linear_bpw_exact_bf16": 3.911607142857143,
+  "planned_bpw": 3.911607142857143,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "IQ4_XS"
+ }
+}

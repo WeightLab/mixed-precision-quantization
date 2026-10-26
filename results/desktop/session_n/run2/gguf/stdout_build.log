@@ -1,0 +1,18 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 164.10it/s]
+[00:46:35 +     19s] === stage h0
+[00:47:43 +     87s] n/Q3_K_S-imat-defemb/k-only/emb {'file_bytes': 323067904, 'linear_bpw_exact_bf16': 4.2543154761904765, 'types_as_planned': True}
+[00:48:02 +    107s] n/Q3_K_S-imat-defemb/k-only/emb60 {'file_bytes': 323075072, 'linear_bpw_exact_bf16': 3.4375, 'types_as_planned': True}
+[00:48:51 +    156s] n/Q3_K_M-imat-defemb/k-only/emb {'file_bytes': 347123712, 'linear_bpw_exact_bf16': 4.60297619047619, 'types_as_planned': True}
+[00:49:26 +    190s] n/Q3_K_M-imat-defemb/k-only/emb60 {'file_bytes': 347126784, 'linear_bpw_exact_bf16': 3.8744047619047617, 'types_as_planned': True}
+[00:50:12 +    236s] n/IQ4_XS-imat-defemb/k-only/emb {'file_bytes': 367800320, 'linear_bpw_exact_bf16': 4.625297619047619, 'types_as_planned': True}
+[00:50:57 +    281s] n/IQ4_XS-imat-defemb/k-only/emb60 {'file_bytes': 367803392, 'linear_bpw_exact_bf16': 4.25, 'types_as_planned': True}
+[00:51:47 +    332s] n/4.00/k-only/emb {'file_bytes': 304201728, 'linear_bpw_exact_bf16': 3.911607142857143, 'types_as_planned': True}
+[00:51:47 +    332s] === stage h1
+[00:52:32 +    376s] n/Q3_K_S-imat-defemb/k-only/emb h1 196 / 196 linears equal
+[00:53:04 +    409s] n/Q3_K_S-imat-defemb/k-only/emb60 h1 196 / 196 linears equal
+[00:53:30 +    434s] n/Q3_K_M-imat-defemb/k-only/emb h1 196 / 196 linears equal
+[00:53:57 +    461s] n/Q3_K_M-imat-defemb/k-only/emb60 h1 196 / 196 linears equal
+[00:54:25 +    489s] n/IQ4_XS-imat-defemb/k-only/emb h1 196 / 196 linears equal
+[00:54:47 +    512s] n/IQ4_XS-imat-defemb/k-only/emb60 h1 196 / 196 linears equal
+[00:55:22 +    547s] n/4.00/k-only/emb h1 196 / 196 linears equal
+[00:55:22 +    547s] SESSION H DONE

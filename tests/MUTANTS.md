@@ -381,3 +381,4 @@ Session L's plans were checked: none of its arms uses a forbidden tier.
 |---|---|---|---|
 | M-N6 | `same_base` compares only the first domain | test_same_base | differing base accepted |
 | M-N7 | `tier_summary` counts Q3_K costs at or above Q4_K's | test_tier_summary | tie counted |
+| M-N8 | `ref_of` matches a file by its first four characters | test_ref_of | Q3_K_M arm paired with Q3_K_S |
