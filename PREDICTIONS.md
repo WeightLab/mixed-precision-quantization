@@ -1094,3 +1094,30 @@ additive model at 0.895-0.964 of the measured KL, so measured KL is expected abo
 - N2-4 held: largest gap 0.048 (IQ4_XS size); same ordering of arms on every set.
 - N2-5 held: types as planned, 196 of 196 linears and the embedding bit-exact, sizes at or below the planned files;
   chain 3 h 2 min.
+
+## Act-floor GPU predictions: does llama.cpp's CUDA back-end add the same floor? (written 2026-10-26 before any run; committed on their own)
+
+Repeats `research/cloud/act_floor/` (CPU, cloud) on the desktop's GTX 1050 Ti (compute capability 6.1), llama.cpp
+b11727 (8f97d82) built with CUDA 12.6.3, `-ngl 99`, and on the desktop's CPU (Ryzen 3 1300X, AVX2, no AMX) with the
+existing CPU build. Same model, text, files and settings as there: Qwen3-0.6B-Base da87bfb, wikitext-2-raw-v1 test
+joined with "", `-c 512`, 40 chunks, `-ctk f32 -ctv f32 -fa off`, pure Q8_0, Q6_K, Q5_K_S, Q4_K_S without imatrix, a
+dequantized F32 twin of each, base logits from the F32 twin of the BF16 file on the same back-end as the run.
+
+What the CUDA back-end does with the activations (read in b11727, `ggml/src/ggml-cuda/mmq.cu`
+`ggml_cuda_should_use_mmq`, `ggml-cuda.cu`): on an NVIDIA card without fp16 MMA (this one) every one of these weight
+types goes through MMQ (or MMVQ for batches of at most 8), which quantizes the activations to q8_1: blocks of 32, one
+scale each, the same rounding as q8_0. On the CPU, the k-quants use q8_K (blocks of 256). F32 weights: F32 activations.
+
+- G1. Control: the GPU F32-twin logits against the CPU ones (desktop): mean KLD below 1e-5.
+- G2. Each GPU twin's KLD (against the GPU base) within 5% of the cloud CPU twin's (`summary.txt`).
+- G3. On the GPU, each quantized file's KLD is above its twin's (gap > 0).
+- G4. GPU gap (quantized - twin) at Q8_0: 0.0009-0.0018 (cloud CPU 0.001297).
+- G5. GPU gaps at Q6_K, Q5_K_S, Q4_K_S: each 0.0007-0.0030, so each below the cloud CPU gap of the same type
+  (0.0058-0.0078): blocks of 32 instead of 256.
+- G6. GPU: the Q6_K gap is smaller than the whole KLD of the GPU Q8_0 file (the T2 bound found on CPU does not hold on
+  this GPU).
+- G7. Desktop CPU (AVX2 kernels): each gap within 20% of the cloud CPU gap of the same type.
+- G8. BF16 file on the GPU: mean KLD at most 1e-4.
+
+Reasoning: the CPU floor came from the activation step, and its size from the block length (Q8_0's gap, with blocks of
+32, was 5.4 times smaller than the k-quants' mean gap); CUDA uses blocks of 32 for all four types.
