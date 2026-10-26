@@ -1,0 +1,106 @@
+Mon Oct 26 04:39:55 UTC 2026
+81d60e48044796d7883aa8a049afe6501b843f2c45639b3703b2378de30d55d3  cuda.run
+Cuda compilation tools, release 12.6, V12.6.85
+Build cuda_12.6.r12.6/compiler.35059454_0
+b11727
+?? BUILD_INFO.txt
+FAILED cmake
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- llama.cpp version: 0.7.0-dev
+CMAKE_BUILD_TYPE=Release
+-- Found Git: /usr/bin/git (found version "2.43.0") 
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- GGML_SYSTEM_ARCH: x86
+-- Found OpenMP_C: -fopenmp (found version "4.5") 
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5")  
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -march=native 
+-- Could not find nvcc, please set CUDAToolkit_ROOT.
+CMake Error at ggml/src/ggml-cuda/CMakeLists.txt:267 (message):
+  CUDA Toolkit not found
+
+
+-- Configuring incomplete, errors occurred!
+Mon Oct 26 04:58:27 UTC 2026
+81d60e48044796d7883aa8a049afe6501b843f2c45639b3703b2378de30d55d3  cuda.run
+Cuda compilation tools, release 12.6, V12.6.85
+Build cuda_12.6.r12.6/compiler.35059454_0
+b11727
+?? BUILD_INFO.txt
+FAILED build
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cublasCreate_v2@libcublas.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaMemGetInfo@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaMemsetAsync@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cublasSetMathMode@libcublas.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `__cudaPushCallConfiguration@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaHostAlloc@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaDeviceEnablePeerAccess@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaMemcpyAsync@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaGraphExecUpdate@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaMemcpy2DAsync@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaMemset@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cublasGetStatusString@libcublas.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaHostUnregister@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaStreamCreateWithFlags@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaDeviceCanAccessPeer@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cublasSgemmStridedBatched@libcublas.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaPeekAtLastError@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaGraphLaunch@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaStreamIsCapturing@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaMallocManaged@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `__cudaRegisterVar@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `__cudaUnregisterFatBinary@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `__cudaPopCallConfiguration@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaGetDeviceProperties_v2@libcudart.so.12'
+/usr/bin/ld: ../../bin/libggml-cuda.so.0.27.0: undefined reference to `cudaGetLastError@libcudart.so.12'
+collect2: error: ld returned 1 exit status
+gmake[3]: *** [tools/perplexity/CMakeFiles/llama-perplexity.dir/build.make:105: bin/llama-perplexity] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:4795: tools/perplexity/CMakeFiles/llama-perplexity.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:4802: tools/perplexity/CMakeFiles/llama-perplexity.dir/rule] Error 2
+gmake: *** [Makefile:1726: llama-perplexity] Error 2
+Mon Oct 26 05:14:59 UTC 2026
+81d60e48044796d7883aa8a049afe6501b843f2c45639b3703b2378de30d55d3  cuda.run
+Cuda compilation tools, release 12.6, V12.6.85
+Build cuda_12.6.r12.6/compiler.35059454_0
+b11727
+?? BUILD_INFO.txt
+total 122216
+drwxr-xr-x  2 user user      4096 Oct 26 06:16 .
+drwxr-xr-x 14 user user      4096 Oct 26 06:15 ..
+lrwxrwxrwx  1 user user        17 Oct 26 06:15 libggml-base.so -> libggml-base.so.0
+lrwxrwxrwx  1 user user        22 Oct 26 06:15 libggml-base.so.0 -> libggml-base.so.0.27.0
+-rwxr-xr-x  1 user user    930344 Oct 26 06:15 libggml-base.so.0.27.0
+lrwxrwxrwx  1 user user        16 Oct 26 06:15 libggml-cpu.so -> libggml-cpu.so.0
+lrwxrwxrwx  1 user user        21 Oct 26 06:15 libggml-cpu.so.0 -> libggml-cpu.so.0.27.0
+-rwxr-xr-x  1 user user   1361000 Oct 26 06:15 libggml-cpu.so.0.27.0
+lrwxrwxrwx  1 user user        17 Oct 26 06:16 libggml-cuda.so -> libggml-cuda.so.0
+lrwxrwxrwx  1 user user        22 Oct 26 06:16 libggml-cuda.so.0 -> libggml-cuda.so.0.27.0
+-rwxr-xr-x  1 user user 110994656 Oct 26 06:16 libggml-cuda.so.0.27.0
+lrwxrwxrwx  1 user user        12 Oct 26 06:16 libggml.so -> libggml.so.0
+lrwxrwxrwx  1 user user        17 Oct 26 06:16 libggml.so.0 -> libggml.so.0.27.0
+-rwxr-xr-x  1 user user     56208 Oct 26 06:16 libggml.so.0.27.0
+lrwxrwxrwx  1 user user        20 Oct 26 06:16 libllama-common.so -> libllama-common.so.0
+lrwxrwxrwx  1 user user        24 Oct 26 06:16 libllama-common.so.0 -> libllama-common.so.0.7.0
+-rwxr-xr-x  1 user user   6352568 Oct 26 06:16 libllama-common.so.0.7.0
+-rwxr-xr-x  1 user user    164776 Oct 26 06:16 libllama-perplexity-impl.so
+lrwxrwxrwx  1 user user        13 Oct 26 06:16 libllama.so -> libllama.so.0
+lrwxrwxrwx  1 user user        17 Oct 26 06:16 libllama.so.0 -> libllama.so.0.7.0
+-rwxr-xr-x  1 user user   5249832 Oct 26 06:16 libllama.so.0.7.0
+-rwxr-xr-x  1 user user     15968 Oct 26 06:16 llama-perplexity
+bbf94c53a05abe9ee670d3b6343608095822c85e26de37c70b24fc571964574a  wt2_test.txt
+Mon Oct 26 05:16:29 UTC 2026
+SETUP DONE

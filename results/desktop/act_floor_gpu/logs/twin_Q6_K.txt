@@ -1,0 +1,1 @@
+base-Q6_K-twin.gguf: converted to F32 {'Q6_K': 197}; sha256 7ca5231f41222ff0a4f55299429a56bdf96169f5deb1bb079f3c7ea610f91653

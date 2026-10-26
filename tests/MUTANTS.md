@@ -382,3 +382,11 @@ Session L's plans were checked: none of its arms uses a forbidden tier.
 | M-N6 | `same_base` compares only the first domain | test_same_base | differing base accepted |
 | M-N7 | `tier_summary` counts Q3_K costs at or above Q4_K's | test_tier_summary | tie counted |
 | M-N8 | `ref_of` matches a file by its first four characters | test_ref_of | Q3_K_M arm paired with Q3_K_S |
+
+## Act-floor GPU analysis (scripts/analyze_act_floor_gpu.py, tests/test_analyze_act_floor_gpu.py), 2026-10-26
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-G1 | the gap is twin - file | test_gaps | gap -0.001, not 0.001 |
+| M-G2 | `mean_kld` ignores the exit line | test_failed_run_is_missing | a failed run's KLD 0.5 is kept |
+| M-G3 | the sum-test gap subtracts the CPU twin | test_sum_test | gap 0.0007, not 0.0012 |

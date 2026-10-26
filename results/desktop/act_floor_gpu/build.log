@@ -1,0 +1,18 @@
+[  2%] Linking CXX shared library ../../bin/libggml-base.so
+[  2%] Built target cpp-httplib
+[  2%] Built target llama-common-base
+[  6%] Built target ggml-base
+[  6%] Linking CXX shared library ../../bin/libggml-cpu.so
+[ 12%] Built target ggml-cpu
+[ 12%] Linking CUDA shared library ../../../bin/libggml-cuda.so
+[ 62%] Built target ggml-cuda
+[ 62%] Linking CXX shared library ../../bin/libggml.so
+[ 62%] Built target ggml
+[ 62%] Linking CXX shared library ../bin/libllama.so
+[ 78%] Built target llama
+[ 78%] Linking CXX shared library ../bin/libllama-common.so
+[ 98%] Built target llama-common
+[ 98%] Linking CXX shared library ../../bin/libllama-perplexity-impl.so
+[ 98%] Built target llama-perplexity-impl
+[100%] Linking CXX executable ../../bin/llama-perplexity
+[100%] Built target llama-perplexity

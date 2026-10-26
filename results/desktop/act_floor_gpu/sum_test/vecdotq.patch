@@ -1,0 +1,56 @@
+--- ~/compression/mixed-precision-quantization/work/llama.cpp/ggml/src/ggml-cuda/vecdotq.cuh	2026-10-22 16:31:28.496310737 +0200
++++ ~/compression/runs/llama.cpp-sumtest/ggml/src/ggml-cuda/vecdotq.cuh	2026-10-26 07:05:31.998202496 +0100
+@@ -1,5 +1,9 @@
+ #pragma once
+ 
++#ifndef ACT_SUM_MODE
++#define ACT_SUM_MODE 0
++#endif
++
+ #include "common.cuh"
+ 
+ #include <cstdint>
+@@ -547,10 +551,21 @@
+             sumi_d = ggml_cuda_dp4a((v[j] >> (4*i)) & 0x0F0F0F0F, u[i*QI8_1 + j], sumi_d); // SIMD dot product
+         }
+ 
++        int sumi_s = 0;
++#pragma unroll
++        for (int j = 0; j < QI8_1; ++j) {
++            sumi_s = ggml_cuda_dp4a(0x01010101, u[i*QI8_1 + j], sumi_s);
++        }
+         const float2 ds8f = __half22float2(ds8[i]);
+ 
+         sumf_d += ds8f.x * (sc[i] * sumi_d);
++#if ACT_SUM_MODE == 1
++        sumf_m += ds8f.x * (float) sumi_s * m[i];
++#elif ACT_SUM_MODE == 2
++        sumf_m += __half2float(__float2half(ds8f.x * (float) sumi_s)) * m[i];
++#else
+         sumf_m += ds8f.y *   m[i]; // sum of q8_1 block * q4_K min val
++#endif
+     }
+ 
+     const float2 dm4f = __half22float2(dm4);
+@@ -610,10 +625,21 @@
+             sumi_d = ggml_cuda_dp4a(v[i*QI8_1 + j], u[i*QI8_1 + j], sumi_d); // SIMD dot product
+         }
+ 
++        int sumi_s = 0;
++#pragma unroll
++        for (int j = 0; j < QI8_1; ++j) {
++            sumi_s = ggml_cuda_dp4a(0x01010101, u[i*QI8_1 + j], sumi_s);
++        }
+         const float2 ds8f = __half22float2(ds8[i]);
+ 
+         sumf_d += ds8f.x * (sc[i] * sumi_d);
++#if ACT_SUM_MODE == 1
++        sumf_m += ds8f.x * (float) sumi_s * m[i];
++#elif ACT_SUM_MODE == 2
++        sumf_m += __half2float(__float2half(ds8f.x * (float) sumi_s)) * m[i];
++#else
+         sumf_m += ds8f.y *   m[i]; // sum of q8_1 block * q4_K min val
++#endif
+     }
+ 
+     const float2 dm4f = __half22float2(dm4);

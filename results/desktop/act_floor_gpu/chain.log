@@ -1,0 +1,24 @@
+start 2026-10-26T05:16:50Z
+gguf done 2026-10-26T05:21:48Z
+base gpu: 0.28.957.732 I Final estimate: PPL = 12.0835 +/- 0.33788 2026-10-26T05:22:54Z
+base cpu: 3.00.621.073 I Final estimate: PPL = 12.0835 +/- 0.33788 2026-10-26T05:25:57Z
+kld F32_vs_cpu_base gpu: Mean    KLD:  -0.000000 ±   0.000000 2026-10-26T05:26:24Z
+kld BF16 gpu: Mean    KLD:  -0.000000 ±   0.000000 2026-10-26T05:27:06Z
+kld Q8_0 gpu: Mean    KLD:   0.002180 ±   0.000031 2026-10-26T05:27:27Z
+kld Q8_0_twin gpu: Mean    KLD:   0.000868 ±   0.000012 2026-10-26T05:27:50Z
+kld Q6_K gpu: Mean    KLD:   0.010467 ±   0.000129 2026-10-26T05:28:09Z
+kld Q6_K_twin gpu: Mean    KLD:   0.009285 ±   0.000123 2026-10-26T05:28:32Z
+kld Q5_K_S gpu: Mean    KLD:   0.044838 ±   0.000588 2026-10-26T05:28:51Z
+kld Q5_K_S_twin gpu: Mean    KLD:   0.038035 ±   0.000489 2026-10-26T05:29:15Z
+kld Q4_K_S gpu: Mean    KLD:   0.173895 ±   0.002075 2026-10-26T05:29:32Z
+kld Q4_K_S_twin gpu: Mean    KLD:   0.165809 ±   0.002029 2026-10-26T05:29:55Z
+kld BF16 cpu: Mean    KLD:   0.000037 ±   0.000001 2026-10-26T05:35:17Z
+kld Q8_0 cpu: Mean    KLD:   0.002167 ±   0.000028 2026-10-26T05:40:01Z
+kld Q8_0_twin cpu: Mean    KLD:   0.000868 ±   0.000012 2026-10-26T05:42:57Z
+kld Q6_K cpu: Mean    KLD:   0.016248 ±   0.000200 2026-10-26T05:47:34Z
+kld Q6_K_twin cpu: Mean    KLD:   0.009285 ±   0.000123 2026-10-26T05:50:58Z
+kld Q5_K_S cpu: Mean    KLD:   0.046017 ±   0.000569 2026-10-26T05:54:37Z
+kld Q5_K_S_twin cpu: Mean    KLD:   0.038034 ±   0.000489 2026-10-26T05:58:05Z
+kld Q4_K_S cpu: Mean    KLD:   0.171902 ±   0.002049 2026-10-26T06:01:49Z
+kld Q4_K_S_twin cpu: Mean    KLD:   0.165809 ±   0.002029 2026-10-26T06:04:58Z
+ALL DONE 2026-10-26T06:05:03Z

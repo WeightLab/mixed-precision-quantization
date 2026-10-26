@@ -1143,3 +1143,25 @@ base (GPU F32 twin) and settings as the section above.
 - S3. Mode 2: each of those gaps within 25% of mode 1's (fp16 rounding of the sum is a minor part).
 - S4. Mode 1: Q4_K_S and Q5_K_S KLDs below the unpatched GPU's (0.173895, 0.044838) and below the cloud CPU's
   (0.171652, 0.045853).
+
+### Outcomes of the act-floor GPU and sum-term predictions (2026-10-26)
+
+From `results/desktop/act_floor_gpu/analysis.md`; all measured.
+
+| | predicted | measured | |
+|---|---|---|---|
+| G1 | GPU vs CPU F32 base below 1e-5 | 0.000000 | hit |
+| G2 | GPU twins within 5% of the cloud's | equal to every printed digit (0.000868, 0.009285, 0.038035, 0.165809) | hit |
+| G3 | every GPU gap > 0 | 0.001312, 0.001182, 0.006803, 0.008086 | hit |
+| G4 | GPU Q8_0 gap 0.0009-0.0018 | 0.001312 | hit |
+| G5 | GPU gaps at Q6_K, Q5_K_S, Q4_K_S each 0.0007-0.0030 | 0.001182; 0.006803; 0.008086 | hit at Q6_K; **miss** at Q5_K_S and Q4_K_S |
+| G6 | GPU Q6_K gap below the GPU Q8_0 file's KLD | 0.001182 < 0.002180 | hit |
+| G7 | desktop CPU gaps within 20% of the cloud's | ratios 1.002, 0.972, 1.021, 1.043 | hit |
+| G8 | GPU BF16 KLD at most 1e-4 | 0.000000 | hit |
+| S1 | Q8_0, Q6_K unchanged on both patched builds | 0.002180, 0.010467 on both | hit |
+| S2 | mode 1 gaps at Q5_K_S, Q4_K_S 0.0005-0.003 | 0.001604, 0.001668 | hit |
+| S3 | mode 2 within 25% of mode 1 | 0.001421 (-11%), 0.002009 (+20%) | hit |
+| S4 | mode 1 files below unpatched GPU and cloud CPU | Q5_K_S 0.039639 < 0.044838, 0.045853; Q4_K_S 0.167477 < 0.173895, 0.171652 | hit |
+
+G5's miss: the reasoning took block length as the only difference between back-ends; at Q4_K/Q5_K the GPU kernels'
+min term uses the unquantized activation sum, which the S tests then isolated.

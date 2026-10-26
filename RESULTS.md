@@ -1445,3 +1445,42 @@ Predictions `PREDICTIONS.md` § Session N run 2 (N2-1 to N2-5); data `results/de
 - Predictions: N2-2 to N2-5 held; N2-1 missed by at most 0.024 low on E2 for the three allocated arms (0.263, 0.306,
   0.544) and 0.036 high on E3 for the IQ4_XS-size control (1.016).
 - Scope: one model (Qwen3-0.6B-Base), the C1 imatrix, these five sets.
+
+## Act floor on GPU, and its cause at Q4_K/Q5_K (Qwen3-0.6B-Base, desktop, 2026-10-26)
+
+Repeats `research/cloud/act_floor/` (cloud CPU, 2026-10-25) on the desktop's GTX 1050 Ti (CUDA 12.6.3, `-ngl 99`) and
+CPU (Ryzen 3 1300X, AVX2), llama.cpp b11727, same text, settings and pure files (no imatrix). Each back-end's KLD is
+against its own F32-twin base; gap = file KLD - its dequantized F32 twin's KLD, the part the kernels add on top of the
+weights' error. All *measured*; `results/desktop/act_floor_gpu/analysis.md` (from `scripts/analyze_act_floor_gpu.py`),
+logs in `logs/` and `sum_test/logs/`.
+
+| type | GPU file | GPU gap | desktop CPU gap | cloud CPU gap | GPU gap, min term patched (mode 1) |
+|---|---|---|---|---|---|
+| Q8_0 | 0.002180 | 0.001312 | 0.001299 | 0.001297 | 0.001312 (not affected) |
+| Q6_K | 0.010467 | 0.001182 | 0.006963 | 0.007165 | 0.001182 (not affected) |
+| Q5_K_S | 0.044838 | 0.006803 | 0.007983 | 0.007818 | 0.001604 (file 0.039639) |
+| Q4_K_S | 0.173895 | 0.008086 | 0.006093 | 0.005843 | 0.001668 (file 0.167477) |
+
+- **The CPU floor is not specific to the cloud machine**: the desktop's CPU gaps are within 5% of the cloud's.
+- **On this GPU the floor is about 0.0012-0.0013 at Q8_0 and Q6_K**, six times below the CPU's at Q6_K: the CUDA
+  kernels quantize the activations to q8_1 (blocks of 32) for every type, the CPU to q8_K (blocks of 256) for the
+  k-quants (read in the source, `ggml-cuda/mmq.cu`, `ggml-cpu/ggml-cpu.c`). The same Q6_K file has 0.64 of its CPU KLD
+  here (0.010467 / 0.016450, cloud CPU).
+- **At Q5_K and Q4_K the GPU gap stayed at the CPU's size, and the cause is the min term**: those kernels compute
+  `d*sc*(q . a_q) - dmin*m*S` with `S` the sum of the *unquantized* activations (stored with the q8_1 block,
+  `quantize.cu`), while `a_q` is quantized; the CPU uses the sum of the quantized values. Replacing `S` by
+  `d8 * sum(a_q)` in `vec_dot_q4_K_q8_1_impl_mmq` and `vec_dot_q5_K_q8_1_impl_mmq` (patch `sum_test/vecdotq.patch`,
+  only those two lines) brings both gaps to 0.0016-0.0017; Q8_0 and Q6_K, which have no min term, are unchanged to
+  every digit. Rounding the patched sum to fp16 (mode 2) gives 0.001421 and 0.002009: the mismatch, not the fp16
+  storage, is the cause.
+- Controls: GPU and CPU F32 bases agree (KLD 0.000000); the twins give the cloud's KLD to every printed digit (the
+  GGUFs differ from the cloud's only in metadata: the model name comes from the folder name); BF16 file on the GPU
+  0.000000 (activations not rounded on this card; mechanism not checked), on the desktop CPU 0.000037 as on the cloud.
+- For T2 (estimate): on this GPU the Q6_K floor (0.0012) is below Q8_0's whole KLD (0.0022), so the CPU bound noted in
+  `research/TARGETS.md` does not apply here; what remains is the weights' part (Q6_K twin 0.009285).
+- Not measured: the patched kernels' speed; MMA (Turing and newer) and MMVQ (batches of at most 8) paths, which have
+  their own code; other GPUs; imatrix files; our allocated or tuned files on GPU.
+- Predictions (`PREDICTIONS.md`, both act-floor GPU sections): G1-G4 and G6-G8 held; G5 held at Q6_K and missed at
+  Q5_K_S and Q4_K_S (the miss that led to the sum-term test); S1-S4 held.
+- Times (`chain.log`, `sum_test/chain.log`): first chain 48 min (GGUFs 5, GPU runs and CPU base 8, CPU runs 35); sum
+  test 28 min, of which the two builds about 12 min each.

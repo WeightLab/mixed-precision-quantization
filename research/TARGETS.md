@@ -59,6 +59,8 @@ while the whole KLD of a pure Q8_0 file is 0.002165. *Estimate*, assuming that g
 (measured only across types, not across tunings): on llama.cpp's CPU back-end, a file made mostly of k-quant tensors
 cannot reach Q8_0's KLD however exact its weights, so T2 is bounded by the engine; measured on a dequantized (F32)
 twin, the weights alone can still be compared. GPU back-ends were not measured.
+*2026-10-26:* measured on one GPU (GTX 1050 Ti, `RESULTS.md` § Act floor on GPU): the Q6_K gap is 0.0012 there, below
+Q8_0's whole KLD (0.0022), so on that back-end T2 is not bounded by the engine.
 
 ## Consequences
 

@@ -1,0 +1,15 @@
+# base logits on cpu; 2026-10-26T05:22:54Z
+0.00.630.041 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.960.771 I cmn          init: llama threadpool init, n_threads = 4
+0.01.134.528 I 
+0.01.134.750 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.134.876 I perplexity: saving all logits to <work>/base_cpu.kld
+0.01.134.902 I perplexity: tokenizing the input ..
+0.02.066.776 I perplexity: tokenization took 931.864 ms
+0.02.067.057 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.22.568.724 I perplexity: 20.38 seconds per pass - ETA 3.38 minutes
+[1]8.1614,[2]11.2140,[3]11.1830,[4]11.6131,[5]12.0922,[6]12.4189,[7]12.7992,[8]13.6345,[9]14.4273,[10]14.9373,[11]15.0225,[12]15.4095,[13]15.8931,[14]15.4254,[15]15.1460,[16]15.3801,[17]14.2179,[18]14.4673,[19]14.1970,[20]14.3128,[21]13.8813,[22]13.8510,[23]13.2438,[24]12.6229,[25]12.3240,[26]12.0559,[27]11.7346,[28]11.5631,[29]11.6565,[30]11.6576,[31]11.5396,[32]11.6124,[33]11.4047,[34]11.5171,[35]11.6128,[36]11.8091,[37]12.0408,[38]12.1133,[39]12.0141,[40]12.0835,
+3.00.621.073 I Final estimate: PPL = 12.0835 +/- 0.33788
+
+exit: 0
+# sha256 6abbbd9c20e894334723c0609ff101aebb374ed95be935cdab94e09a844be440

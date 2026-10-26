@@ -1,0 +1,1 @@
+base-Q8_0-twin.gguf: converted to F32 {'Q8_0': 197}; sha256 e213bc124c5f3951fc2d207388526c379ded5249573fe954fd097b06169895e1

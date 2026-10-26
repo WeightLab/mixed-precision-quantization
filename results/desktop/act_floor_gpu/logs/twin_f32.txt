@@ -1,0 +1,1 @@
+base-f32.gguf: converted to F32 {'BF16': 197}; sha256 977e122e9cfd3d9b6b50c2386527fe1c82f0e46c48e3091853e742fef323173f

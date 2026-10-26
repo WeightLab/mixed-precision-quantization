@@ -1,0 +1,10 @@
+Mon Oct 26 05:16:36 UTC 2026
+llama.cpp b11727 8f97d82da33b5f4262a87b9c4208298378b8a165
+NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB, 6.1
+model name	: AMD Ryzen 3 1300X Quad-Core Processor
+4
+Mem:              23           0          17           0           6          22
+Build cuda_12.6.r12.6/compiler.35059454_0
+model da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+model.safetensors cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba
+text bbf94c53a05abe9ee670d3b6343608095822c85e26de37c70b24fc571964574a
