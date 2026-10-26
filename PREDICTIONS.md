@@ -1121,3 +1121,25 @@ scale each, the same rounding as q8_0. On the CPU, the k-quants use q8_K (blocks
 
 Reasoning: the CPU floor came from the activation step, and its size from the block length (Q8_0's gap, with blocks of
 32, was 5.4 times smaller than the k-quants' mean gap); CUDA uses blocks of 32 for all four types.
+
+## Act-floor GPU sum-term test predictions (written 2026-10-26 after the GPU runs of the section above, before this test; committed on their own)
+
+Seen on the GTX 1050 Ti (section above): the activation gap fell from the CPU's at Q8_0 and Q6_K (0.001312, 0.001182)
+but not at Q5_K_S and Q4_K_S (0.006803, 0.008086). Read in b11727: on this card (DP4A MMQ path) Q4_K and Q5_K compute
+`d*sc*(q . a_q) - dmin*m*S`, where `a_q` is the q8_1-quantized activation and `S` the q8_1 block's stored sum, which
+is the sum of the *unquantized* activations rounded to fp16 (`quantize.cu`, `make_half2(d, sum)`;
+`vecdotq.cuh` `vec_dot_q4_K_q8_1_impl_mmq`, `vec_dot_q5_K_q8_1_impl_mmq`). The CPU uses the exact sum of the quantized
+values (q8_K `bsums`) in the same place. *Hypothesis*: since q runs 0-15 (0-31), `d*sc*q` is far from zero-mean, and
+its activation-rounding error only cancels against the min term when both use the same quantized activations; Q6_K and
+Q8_0 have no min term.
+
+Test: a copy of llama.cpp b11727 with only the min term of those two functions changed (macro `ACT_SUM_MODE`), built
+twice; mode 1 uses `d * sum(a_q)` (exact integer sum, the CPU's choice); mode 2 the same rounded to fp16. Same files,
+base (GPU F32 twin) and settings as the section above.
+
+- S1. Control: on both builds, the Q8_0 and Q6_K KLDs equal the unpatched GPU's (0.002180, 0.010467) to every printed
+  digit.
+- S2. Mode 1: gap (KLD - the GPU twin's) at Q5_K_S and at Q4_K_S each 0.0005-0.003.
+- S3. Mode 2: each of those gaps within 25% of mode 1's (fp16 rounding of the sum is a minor part).
+- S4. Mode 1: Q4_K_S and Q5_K_S KLDs below the unpatched GPU's (0.173895, 0.044838) and below the cloud CPU's
+  (0.171652, 0.045853).
