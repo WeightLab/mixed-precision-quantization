@@ -1382,6 +1382,9 @@ Measured; llama.cpp KLD over positions 256-510.
   in Q6_K and Q8_0 matrix products (Q8_0's KLD 0.0025 in llama.cpp against 0.0010 in the harness, session K), a floor
   that weighs more as the weight error falls. A check was given to the cloud session (`research/cloud/act_floor/`
   when it reports).
+  *2026-10-26: measured* (`research/cloud/act_floor/ACT_FLOOR.md`; one model, one text, one x86 CPU, pure
+  files): the activation conversion accounts for 59.9% of a pure Q8_0 file's llama.cpp KLD and 43.6% of a pure Q6_K
+  file's; ACT_FLOOR.md estimates 0.746-0.797 for a 0.55-0.64 weight gain at Q6_K, against the 0.79-0.82 above.
 - Files: both keep their source's size and layout; 196 of 196 linears of each bit-exact to the harness tensors (193
   tensors written in the Q8_0-size file: its 3 BF16 linears are not tuned); the untuned sources match their plans.
 - Times (`chain.log`): tunings 10.6 and 10.0 min; chain 2 h 42 min.

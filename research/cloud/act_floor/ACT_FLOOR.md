@@ -8,6 +8,7 @@ unless labelled otherwise.
 
 This work was asked for in WeightLab/mixed-precision-quantization; this session was not granted
 access to add that repository, so it is here, the brief's fallback.
+*2026-10-26: moved into WeightLab/mixed-precision-quantization, `research/cloud/act_floor/` (see `README.md`).*
 
 ## Method
 

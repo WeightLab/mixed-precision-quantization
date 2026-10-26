@@ -53,6 +53,13 @@ llama.cpp's default Q4_K_M KLD and 1.68-2.97 times its default Q6_K's (T3; Engli
 2.97); the tuning used English data only. The consequences below
 (written for session K) still hold for T2: allocation does not close it.
 
+*2026-10-26 status note on T2* (`research/cloud/act_floor/ACT_FLOOR.md`, measured on one x86 CPU with llama.cpp
+b11727): converting the activations to q8_K adds 0.0058-0.0078 to the KLD of pure Q6_K, Q5_K_S and Q4_K_S files,
+while the whole KLD of a pure Q8_0 file is 0.002165. *Estimate*, assuming that gap stays as the weight error falls
+(measured only across types, not across tunings): on llama.cpp's CPU back-end, a file made mostly of k-quant tensors
+cannot reach Q8_0's KLD however exact its weights, so T2 is bounded by the engine; measured on a dequantized (F32)
+twin, the weights alone can still be compared. GPU back-ends were not measured.
+
 ## Consequences
 
 - T1 holds now at 8.50 bits per weight; spending up to 9 bits lowers the error further (estimate above; no file
