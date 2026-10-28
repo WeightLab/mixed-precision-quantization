@@ -1,5 +1,13 @@
 # Targets (author, 2026-10-24)
 
+> **Status 2026-10-28** (the text below is as written 2026-10-24/26, with superseded lines marked): T1 met (session L
+> run 2: 0.699-0.732 of Q8_0's KLD at 9 bits per linear weight, measured). T2 not met: the Q6_K-size file with Q6_K
+> and Q8_0 tuned is 3.53-4.47 times Q8_0's KLD (QAT run 4; 4.52-5.90 untuned). T3 not met: the default Q4_K_M-size
+> allocation with its tiers tuned is 1.69-2.11 times llama.cpp's Q6_K with the same C3 imatrix (session M; 1.68-2.97
+> against the C1-imatrix Q6_K in QAT run 3). Below 5 bits per weight see session N (`RESULTS.md` § Session N run 2).
+> QAT ran (pilot and runs 2-4) and the embedding is allocated with the linears since session L; sizes since session
+> N count linears plus embedding. All figures: llama.cpp KLD on CPU, positions 256-510, one model.
+
 Set by the author on 2026-10-24 in answer to the review's first decision (`research/REVIEW_2026-10-24.md`, Direction).
 In the author's words, translated: the largest acceptable error is close to llama.cpp's Q8_0; staying at about 9
 bits per weight with less error than Q8_0 is fine; the Q6_K size should come as close to Q8_0's error as possible; at
@@ -7,7 +15,8 @@ the Q4_K_M size, coming close to llama.cpp's Q6_K would be very good.
 
 Our reading, for the author to confirm: error is llama.cpp's mean KLD against BF16 (`llama-perplexity`, positions
 256-510, sets C1p, C2, E1-E3, the session K protocol); sizes are bits per linear weight, the embedding at Q8_0 in every
-file; "Q6_K" in T3 is the imatrix file (stricter), the plain file reported too.
+file (*superseded 2026-10-24/25*: session L allocates the embedding and measures llama.cpp's default files; session N
+counts linears plus embedding); "Q6_K" in T3 is the imatrix file (stricter), the plain file reported too.
 
 | target | size | error |
 |---|---|---|
@@ -64,16 +73,18 @@ Q8_0's whole KLD (0.0022), so on that back-end T2 is not bounded by the engine.
 
 ## Consequences
 
-- T1 holds now at 8.50 bits per weight; spending up to 9 bits lowers the error further (estimate above; no file
-  above 8.50 bpw was built or measured).
+- T1 holds now at 8.50 bits per weight; spending up to 9 bits lowers the error further (estimate above; ~~no file
+  above 8.50 bpw was built or measured~~ *2026-10-28: the 9-bpw file was built and measured in session L run 2,
+  0.699-0.732, table above*).
 - T2 and T3 are out of reach for allocation over the existing tiers: each is about 1.5-1.7 bits per weight short
   (estimated: 8.27 - 6.56 for T2, 6.30 - 4.77 for T3). The gap has to come from tiers with less error at the same size,
   not from where the bits go. Candidates in this repo and what is known of each:
   - ECSQ (track B): 0.47-0.51 bits per weight smaller than RTN 3-5 at equal weighted error, 0.28 than Q4_K (measured on
     weighted error, not KL; `RESULTS.md` § Track B); against the k-quants (0.28) about a sixth of the gap if it
     carried over to KL (hypothesis); variable-length codes, not a ggml type.
-  - QAT (`research/QAT_PLAN.md`, not run; needs the author's go-ahead).
+  - QAT (`research/QAT_PLAN.md`): ~~not run; needs the author's go-ahead~~ *approved 2026-10-24, run as the pilot
+    and runs 2-4 (`RESULTS.md`); T2 3.53-4.47, T3 1.69-2.11 after tuning, neither met.*
   - GPTQ in the 5-7 bpw region (not run).
-  - The embedding (26% of the weights, fixed at Q8_0): demoting it at the Q4_K_M size frees about 9% of the file
+  - The embedding (26% of the weights, ~~fixed at Q8_0~~ *allocated since session L, 2026-10-24/25*): demoting it at the Q4_K_M size frees about 9% of the file
     for the linears (review estimate); its own cost is 18.8% of Q8_0's harness KL.
   These are listed, not ranked; none has been measured against T2 or T3.

@@ -1167,11 +1167,12 @@ K. Measured. The first launch failed (the work directory did not exist, `failed1
 
 - **The embedding is sensitive.** Alone, with every linear BF16: cost 1.61e-4 at Q8_0 (0.83 of the RTN 8 g128
   embedding of the earlier sessions), 1.76e-3 at Q6_K, 7.69e-3 at Q5_K, 2.74e-2 at Q4_K. Q6_K / Q8_0 is 10.9 for the
-  embedding against 6.4 for the pure linear arms.
+  embedding against 6.4 for the pure linear arms (session K, `PREDICTIONS.md` § Session K).
 - **llama.cpp's files with their own Q8_0 embedding** score 0.970 (Q8_0), 0.996 (Q6_K-imat), 1.000 (Q4_K_M-imat) of
   session K's scoring of them with the RTN 8 embedding.
 - **llama.cpp's default embedding is not Q8_0.** For a tied embedding (this model) llama.cpp b11727 uses the output
-  tensor's type, Q6_K for every type below Q8_0 (`src/llama-quant.cpp`, read 2026-10-24). Every llama.cpp file of
+  tensor's type, Q6_K for every type used in this repository below Q8_0 (Q5_K for the IQ1/IQ2/IQ3_XXS types, Q8_0
+  for MXFP4_MOE; lines 523-536, scoped 2026-10-28) (`src/llama-quant.cpp`, read 2026-10-24). Every llama.cpp file of
   sessions F-L was made with `--token-embedding-type q8_0 --output-tensor-type q8_0` (`scripts/prep_baselines.py`), and
   our arms carried the same embedding: the comparisons are like for like, but "llama.cpp's Q6_K / Q5_K_M / Q4_K_M
   file" in this file means that variant, 155,582,464 × 1.9375 bits (37.7 MB, estimate from the type sizes) larger than
@@ -1214,8 +1215,13 @@ q8_0-embedding files (`prep_stock.json`; same linear types).
 
   At llama.cpp's default Q4_K_M size the allocation moves the embedding from Q6_K to Q5_K and spends the 20.7 MB on
   the linears (5.15 bits per linear weight against 4.77); the control with the embedding fixed at Q6_K gives 0.776-0.883.
-  At the default Q6_K size the planner keeps the embedding at Q6_K. The harness ratios are lower than llama.cpp's on
-  every arm (e.g. 0.590 against 0.57-0.75 at the default Q4_K_M size), as in session K.
+  At the default Q6_K size the planner keeps the embedding at Q6_K. The harness ratios are lower than llama.cpp's on the
+  Q8_0, T1, Q4_K_M and default Q4_K_M arms (e.g. probe mean 0.590 at the default Q4_K_M size, against 0.573-0.750 per
+  set), as in session K; on the two Q6_K-size arms the harness is higher on 3 to 4 of the 5 sets (default Q6_K: C1p
+  0.813 against 0.798, E3 0.926 against 0.879; `analysis_phase2.md`, `analysis_phase3.md`). *(Corrected 2026-10-28,
+  review: "on every arm" was written.)* The control `l/Q6_K-def/k-only/emb60` (same Q6_K embedding, budget 8,192 B
+  smaller) beats the allocated arm by 2-4% in llama.cpp on C1p, C2, E1 and E2 (0.776, 0.759, 0.791, 0.733;
+  `h2_kld.json`): a lower bound on the spread between near-identical plans.
 - **Targets** (`research/TARGETS.md`), llama.cpp KLD on the five sets:
   - T1: at 9 bits per linear weight (666,972,160 bytes, 4.3% above Q8_0's file) 0.699-0.732 of Q8_0's: met.
   - T2: at the default Q6_K size 4.52-5.90 times Q8_0's: far.
@@ -1314,7 +1320,7 @@ only, keep-best, 2 epochs). Measured; llama.cpp KLD over positions 256-510 unles
 | Q5_K pure, tuned / Q5_K_S-imat-pure (474,296,320 B) | 0.688 | 0.576 | 0.667 | 0.591 | 0.683 |
 | Q5_K pure tuned (474,296,320 B) / llama.cpp Q6_K default (495,107,072 B) | 0.981 | 0.989 | 1.037 | 1.027 | 1.157 |
 | arm B untuned (C3 tiers) / Q4_K_M default (396,704,768 B) | 0.688 | 0.618 | 0.663 | 0.573 | 0.667 |
-| **arm B tuned / Q4_K_M default** | **0.492** | **0.400** | **0.448** | **0.393** | **0.492** |
+| **arm B tuned / Q4_K_M default** | **0.492** | **0.3995** | **0.448** | **0.393** | **0.492** |
 | arm B tuned / Q6_K default (target T3) | 1.746 | 1.687 | 1.842 | 1.685 | 2.105 |
 | arm B tuned with C3 / run 3's arm B (tuned with C1, C1 tiers) | 1.073 | 0.745 | 1.096 | 0.765 | 0.684 |
 
@@ -1339,7 +1345,7 @@ only, keep-best, 2 epochs). Measured; llama.cpp KLD over positions 256-510 unles
 | session M arm B / Q4_K_M default (C3) | 0.488 | 0.473 | 0.395 | 0.363 | 0.515 | 0.510 |
 
   The ratios at 2048 tokens are within 0.04 of those at 512 for every file and text: the gains measured at 512 tokens
-  hold at 2048 on this model.
+  hold at 2048 on this model, over 16 sequences per text, three texts (L1-L3), positions 1024-2047.
 - Files: the three tuned files keep their source's size and tensor layout; 196 of 196 linears of each dequantize bit for
   bit to the harness tensors; the untuned arm B file matches its plan (196 of 196 linears, embedding equal).
 - Tokenization: llama.cpp re-tokenizes the decoded code text differently from the HF tokenizer (C3: first 23,039 of
@@ -1383,8 +1389,8 @@ Measured; llama.cpp KLD over positions 256-510.
   that weighs more as the weight error falls. A check was given to the cloud session (`research/cloud/act_floor/`
   when it reports).
   *2026-10-26: measured* (`research/cloud/act_floor/ACT_FLOOR.md`; one model, one text, one x86 CPU, pure
-  files): the activation conversion accounts for 59.9% of a pure Q8_0 file's llama.cpp KLD and 43.6% of a pure Q6_K
-  file's; ACT_FLOOR.md estimates 0.746-0.797 for a 0.55-0.64 weight gain at Q6_K, against the 0.79-0.82 above.
+  files): file minus its F32 twin is 59.9% of a pure Q8_0 file's llama.cpp KLD and 43.6% of a pure Q6_K
+  file's (KLDs do not add exactly; not a decomposition); ACT_FLOOR.md estimates 0.746-0.797 for a 0.55-0.64 weight gain at Q6_K, against the 0.79-0.82 above.
 - Files: both keep their source's size and layout; 196 of 196 linears of each bit-exact to the harness tensors (193
   tensors written in the Q8_0-size file: its 3 BF16 linears are not tuned); the untuned sources match their plans.
 - Times (`chain.log`): tunings 10.6 and 10.0 min; chain 2 h 42 min.
@@ -1433,7 +1439,7 @@ Predictions `PREDICTIONS.md` § Session N run 2 (N2-1 to N2-5); data `results/de
 | Q3_K_M size, embedding Q6_K (control) | 0.655 | 0.708 | 0.620 | 0.779 | 0.717 | 0.632 | 0.720 | 0.599 | 0.788 |
 | IQ4_XS size, embedding Q6_K (control) | 0.867 | 0.946 | 0.840 | 1.016 | 0.934 | 0.878 | 0.976 | 0.852 | 1.025 |
 
-- **Below 5 bits per weight the allocation gains most**: 0.26-0.34 of llama.cpp's KLD at the Q3_K_S size, and a
+- **Of the sizes measured, the allocation gains most below 5 bits per weight**: 0.26-0.34 of llama.cpp's KLD at the Q3_K_S size, and a
   304,201,728-byte file at 4.00 bits per weight has 0.39-0.49 of the KLD of llama.cpp's 323,075,072-byte Q3_K_S.
 - **Most of the gain is the embedding's bits**: with the embedding fixed at Q6_K the Q3_K_S-size budget leaves every
   linear at Q3_K, which is llama.cpp's file tensor for tensor (ratio 1.000 on every set); at the Q3_K_M and IQ4_XS
@@ -1444,9 +1450,16 @@ Predictions `PREDICTIONS.md` § Session N run 2 (N2-1 to N2-5); data `results/de
   bytes below its llama.cpp counterpart. Chain 3 h 2 min (eval 1 h 5 min, h2 1 h 44 min).
 - Predictions: N2-2 to N2-5 held; N2-1 missed by at most 0.024 low on E2 for the three allocated arms (0.263, 0.306,
   0.544) and 0.036 high on E3 for the IQ4_XS-size control (1.016).
-- Scope: one model (Qwen3-0.6B-Base), the C1 imatrix, these five sets.
+- Scope: one model (Qwen3-0.6B-Base), the C1 imatrix, these five sets. Calibration is asymmetric: llama.cpp's
+  references use the C1 (English) imatrix, our tier choices come from costs on C1p and C2 (English and Catalan), and the
+  largest gains are on the Catalan sets (C2 0.390, E2 0.392 against C1p 0.489, E1 0.483 for the 4.00 arm). Session M
+  bounds the imatrix's effect on llama.cpp's files at 15% or less, and most of the gain is the embedding's bits, which
+  do not depend on calibration; not measured against C3-imatrix references. The same applies to session L run 2.
+  Bits per weight here count tensor bits only; `research/SESSION_N_PLAN.md`'s 5.32 for the default Q4_K_M counts file
+  bytes (metadata included): on that basis the 4.00 file is 4.08 and Q3_K_S 4.34. The ratios compare file bytes.
+  *(Scope added 2026-10-28, review.)*
 
-## Act floor on GPU, and its cause at Q4_K/Q5_K (Qwen3-0.6B-Base, desktop, 2026-10-26)
+## Act floor on GPU, and its cause at Q4_K/Q5_K on one GTX 1050 Ti (Qwen3-0.6B-Base, desktop, 2026-10-26)
 
 Repeats `research/cloud/act_floor/` (cloud CPU, 2026-10-25) on the desktop's GTX 1050 Ti (CUDA 12.6.3, `-ngl 99`) and
 CPU (Ryzen 3 1300X, AVX2), llama.cpp b11727, same text, settings and pure files (no imatrix). Each back-end's KLD is
@@ -1463,7 +1476,8 @@ logs in `logs/` and `sum_test/logs/`.
 
 - **The CPU floor is not specific to the cloud machine**: the desktop's CPU gaps are within 5% of the cloud's.
 - **On this GPU the floor is about 0.0012-0.0013 at Q8_0 and Q6_K**, six times below the CPU's at Q6_K: the CUDA
-  kernels quantize the activations to q8_1 (blocks of 32) for every type, the CPU to q8_K (blocks of 256) for the
+  kernels on this path (DP4A MMQ, compute capability 6.1, batch 512) quantize the activations to q8_1 (blocks of 32)
+  for every type, the CPU to q8_K (blocks of 256) for the
   k-quants (read in the source, `ggml-cuda/mmq.cu`, `ggml-cpu/ggml-cpu.c`). The same Q6_K file has 0.64 of its CPU KLD
   here (0.010467 / 0.016450, cloud CPU).
 - **At Q5_K and Q4_K the GPU gap stayed at the CPU's size, and the cause is the min term**: those kernels compute
@@ -1475,7 +1489,7 @@ logs in `logs/` and `sum_test/logs/`.
   storage, is the cause.
 - Controls: GPU and CPU F32 bases agree (KLD 0.000000); the twins give the cloud's KLD to every printed digit (the
   GGUFs differ from the cloud's only in metadata: the model name comes from the folder name); BF16 file on the GPU
-  0.000000 (activations not rounded on this card; mechanism not checked), on the desktop CPU 0.000037 as on the cloud.
+  0.000000 (*hypothesis*: activations not rounded on this card; mechanism not checked), on the desktop CPU 0.000037 as on the cloud.
 - For T2 (estimate): on this GPU the Q6_K floor (0.0012) is below Q8_0's whole KLD (0.0022), so the CPU bound noted in
   `research/TARGETS.md` does not apply here; what remains is the weights' part (Q6_K twin 0.009285).
 - Not measured: the patched kernels' speed; MMA (Turing and newer) and MMVQ (batches of at most 8) paths, which have

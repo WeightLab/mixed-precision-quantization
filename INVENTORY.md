@@ -1,4 +1,7 @@
-# Inventory of the mixed-precision work, 2026-10-19 to 2026-10-24
+# Inventory of the mixed-precision work, 2026-10-19 to 2026-10-26
+
+*Updated 2026-10-28 after the review of that day (`research/REVIEW_2026-10-28.md`): rows for 2026-10-24 to 2026-10-26
+added, statuses brought up to date; the rest as written 2026-10-24.*
 
 Written 2026-10-24 (to-do 5 of the author's list of that day). Every session, study, plan, result directory and
 conclusion of this repository, in date order, with its status. Dates are commit dates from `git log` (UTC). Numbers are
@@ -51,10 +54,21 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | 2026-10-24 | session K held-out sets and GGUF files | desktop GPU, CPU | b4f990d | `session_k/`, `session_k_gguf/` | current | held-out 0.71-0.96; llama.cpp KLD 0.67-0.98; § Session K held-out |
 | 2026-10-24 | session K iso-error | desktop GPU | ccbb0b3 | `session_k/k_iso_plan.json`, `analysis_phase4.*` | current | 0.5-2.4% smaller at llama.cpp's error (E1, E2); § Session K smallest size |
 | 2026-10-24 | session K ladder and BF16 promotions | desktop GPU | 21da701 | `session_k/k_ladder_plan.json`, `analysis_phase5.*` | current | no matrix free to demote; § Session K demoting |
-| 2026-10-24 | QAT plan | — | — | `research/QAT_PLAN.md` | plan only, waits for the author | — |
+| 2026-10-24 | QAT plan | — | — | `research/QAT_PLAN.md` | approved by the author 2026-10-24; run below | — |
 | 2026-10-24 | session K Q4_K_M reference, RTN 7 costs, plans, 7-bit sensitivity | desktop GPU | 39b43b6 | `session_k/` (`run_q4ref_r7.log`, `k_q4_plan.json`, `k_r7_plan.json`, `r7_sensitivity.json`) | current; first attempt failed (`run_q4ref_failed.log`) | § Session K Q4_K_M reference |
 | 2026-10-24 | session K Q4_K_M-size and 7-bit evaluation, Q4 GGUF | desktop GPU, CPU | 2bcf53a | `session_k/`, `session_k_gguf_q4/` | current | 0.74-0.84 of Q4_K_M-imat in the harness, 0.76-0.87 in llama.cpp; RTN 7 tier 0-5%; § Session K at the Q4_K_M size |
 | 2026-10-24 | llama.cpp port design (idx8, Q7) | — | — | `research/LLAMACPP_PORT_DESIGN.md` | design only, waits for the author | — |
+| 2026-10-24 | targets T1-T3 set by the author | — | — | `research/TARGETS.md` | current (status note 2026-10-28) | T1 met; T2, T3 not met |
+| 2026-10-24 | **session L run 1**: embedding costs, layer 2's down_proj, one-tensor recipes | desktop GPU | 65bb32d | `results/desktop/session_l/` | current; first launch failed (`failed1_*.log`, fixed d2906a5) | embedding Q6_K / Q8_0 cost 10.9; down_proj anomaly not a few weights; § Session L run 1 |
+| 2026-10-24/25 | **session L run 2**: embedding allocated, llama.cpp default files, targets | desktop GPU, CPU | e630b77 | `session_l/`, `session_l_gguf/` | current | 0.57-0.75 of default Q4_K_M, 0.76-0.88 of default Q6_K (llama.cpp KLD); T1 met at 9 bpw; § Session L run 2 |
+| 2026-10-24/25 | **QAT pilot, diagnostic, run 2**: Q4_K tensors tuned against BF16 block outputs | desktop GPU, CPU | e630b77, c24dfac, eea494b, b1cdab3 | `results/desktop/qat/` | current | tuned Q4_K file 0.50-0.87 of llama.cpp's KLD at the same size; § QAT pilot |
+| 2026-10-25 | **QAT run 3**: Q5_K tuned, tuned tiers in the allocation | desktop GPU, CPU | cc2e8dd | `qat/` | current | 0.42-0.61 of default Q4_K_M; T3 1.68-2.97; § QAT run 3 |
+| 2026-10-25 | **session M**: mixed calibration C3 for both sides, long context L1-L3 | desktop GPU, CPU | eb324bc | `results/desktop/session_m/` | current | C3 imatrix moves llama.cpp by ≤ 15%; gains hold at 2048 tokens; T3 1.69-2.11; § Session M |
+| 2026-10-25 | **QAT run 4**: Q6_K and Q8_0 tuned (T2) | desktop GPU, CPU | e68afdf | `qat/` | current | T2 4.48-5.45 → 3.53-4.47 times Q8_0's KLD; § QAT run 4 |
+| 2026-10-25 | act floor (cloud CPU), moved from mantissa-compression 2026-10-26 | cloud x86 CPU | aad14ed | `research/cloud/act_floor/` | current | file minus F32 twin 59.9% (Q8_0), 43.6% (Q6_K) of the KLD; `ACT_FLOOR.md` |
+| 2026-10-25 | **session N run 1**: IQ4_XS and Q3_K tiers, plan near 4 bpw | desktop GPU | b32b405 | `results/desktop/session_n/` | current | § Session N run 1 |
+| 2026-10-25/26 | **session N run 2**: files near 4 bpw in the harness and llama.cpp | desktop GPU, CPU | 7f1a191 | `session_n/run2/` | current; calibration asymmetry stated (2026-10-28) | 4.00-bpw file 0.39-0.49 of Q3_K_S's KLD; § Session N run 2 |
+| 2026-10-26 | **act floor on GPU** and min-term test | desktop GTX 1050 Ti, CPU | 822464c, c7f1088 | `results/desktop/act_floor_gpu/` | current; one GPU | Q6_K floor 0.0012; CUDA DP4A min term causes the Q4_K/Q5_K gap; § Act floor on GPU |
 
 ## 3. Superseded, wrong or failed: where each is labelled
 
@@ -80,7 +94,7 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 |---|---|---|
 | ECSQ / entropy-coded tiers (track B) | 0.28 bpw below Q4_K at equal weighted error, storage only | never measured in KL or in an allocation; forgotten after round 1 (no decision recorded) |
 | entropy coding of the k-quant codes | RTN 8 codes have 7.63 bits of entropy; `gguf-compression` (sibling repo) estimated an idx8-style coded Q8_0 file at 94.90% of its size | not combined with the allocation; no runtime |
-| QAT / tuning the k-quant tensors | plan written | the author's go-ahead |
+| ~~QAT / tuning the k-quant tensors~~ | ~~plan written~~ | *run 2026-10-24/25 (pilot, runs 2-4); see § 2* |
 | idx8 and Q7 in llama.cpp | design written | the author's go-ahead; Q7 gated by a Python measurement |
 | session I | plan only | superseded (metric) |
 | GPTQ inside the 5-7 bpw allocations | session B only, at 3-4 bits | not run in sessions C-K (no decision recorded) |
@@ -102,23 +116,38 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | `research/ADAPTER_PROTOCOL.md` | 2026-10-20/21 | protocol with deviations |
 | `research/SESSION_C_PROTOCOL.md` | 2026-10-22 | protocol with run notes |
 | `research/STEP3_RUNTIME.md`, `LITERATURE_POSITION0.md`, `REVIEW_2026-10-23.md`, `SESSION_S_PLAN.md`, `SESSION_K_PLAN.md` | 2026-10-23 | plans as written |
-| `research/QAT_PLAN.md`, `LLAMACPP_PORT_DESIGN.md` | 2026-10-24 | plans awaiting the author |
+| `research/QAT_PLAN.md` | 2026-10-24 | approved and run (status note 2026-10-28) |
+| `research/LLAMACPP_PORT_DESIGN.md` | 2026-10-24 | design awaiting the author |
+| `research/TARGETS.md` | 2026-10-24 | targets and their status (note 2026-10-28) |
+| `research/SESSION_N_PLAN.md`, `research/cloud/act_floor/` | 2026-10-25 | plan as written; cloud study with its own README |
+| `research/REVIEW_2026-10-24.md`, `REVIEW_2026-10-28.md` | 2026-10-24, 2026-10-28 | fresh-eyes reviews; corrections dated in the files they touch |
+| `METHODOLOGY.md` | 2026-10-28 | the protocol common to all sessions |
 | `docs/INTERFACES.md` | 2026-10-19 | conventions of the round-1 tools |
 | `docs/size_vs_kl.png` | 2026-10-23 | all-position metric |
 | `tests/MUTANTS.md` | 2026-10-19 onward | every mutant and whether it was caught |
 
-Missing against NORMS § 4: a `METHODOLOGY.md` (the methodology is spread over the protocols, the plan files and the
-headers of each `RESULTS.md` section); no `CHANGELOG.md` (corrections are dated inside `RESULTS.md`).
+~~Missing against NORMS § 4: a `METHODOLOGY.md`~~ (written 2026-10-28); no `CHANGELOG.md` (corrections are dated inside
+`RESULTS.md`).
 
 ## 6. Code and tests
 
 46 scripts in `scripts/` (one driver and one analysis script per session, plus tools), the `mpq/` package, 17 files in
-`tests/`; the last full suite: 233 passed, 2 skipped with reasons (`results/desktop/session_k/suite_r7_sensitivity.txt`,
-2026-10-24). Mutants are listed with their tests in `tests/MUTANTS.md`.
+`tests/`; the last full suite on file: 284 passed, 2 skipped with reasons (`results/desktop/session_n/run2/suite_code.txt`,
+2026-10-25); commit b6dabab's message says 288 passed, 2 skipped, with no suite file (weaker evidence). Mutants are listed with their tests in `tests/MUTANTS.md`.
+
+## 6b. Known gaps in the run records (review 2026-10-28)
+
+- `git_commit` and `git_dirty` are empty in every `env_info_*.json` of sessions H to N and the act floor: the runs used
+  code copies (`~/compression/runs/*_code/`). The commit is in each run's `conditions*.txt`, except `qat/run1` (pilot),
+  `session_l_gguf/` and `act_floor_gpu/`, which record llama.cpp's commit only. Not recoverable after the fact.
+- `act_floor_gpu/logs/kld_*_gpu.txt` show no device lines; GPU use rests on `-ngl 99` and on values that differ from
+  the CPU's.
+- Mutants M-L1 to M-G3 in `tests/MUTANTS.md` are recorded as text, without run logs (the cloud study keeps one).
+- The tuned tensors are not shown to be regenerable bit for bit (seeded, determinism on the GPU not checked).
 
 ## 7. Raw data outside git, and the archive
 
 Data that git does not track (`.gitignore`): the Hessians (`results/**/proxies/**/H*/`), the adapter study's reference
 log-probs and fits (`results/**/adapter/**/ref_*/`, `fits/**/*.npz`), `data/raw/`, `work/`; and on the desktop the
 llama.cpp files, dequantized tiers and logit bases under `work/`. Their list, sizes, checksums and the archive that holds
-them: `ARCHIVE_INDEX.md`. The originals were left in place.
+them: `ARCHIVE_INDEX.md` (covers data up to 2026-10-24; later files are listed there as not yet archived). The originals were left in place.

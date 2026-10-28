@@ -46,7 +46,7 @@ weighs most where the weight error is smallest (Q8_0) and least at 4 bits.
 
 ## Outcomes (2026-10-25)
 
-Runs 2026-10-25T20:01Z to 21:05Z; table `summary.txt` (from `parse_act_floor.py`), logs in `logs/`.
+Runs 2026-10-25T20:01Z to 20:41Z (corrected 2026-10-28, review: "21:05Z" was written; the last log header is 20:41:16Z); table `summary.txt` (from `parse_act_floor.py`), logs in `logs/`.
 All measured; mean KLD against the F32 twin of the BF16 file, 40 chunks of 512 tokens.
 
 | | predicted | measured | |

@@ -52,3 +52,13 @@ Per-file sizes and sha256 checksums, path as inside the archive:
 - `work/llama.cpp/` on both machines: the llama.cpp source at b11727 and its build (`scripts/build_llamacpp.sh`).
 - Code copies under `runs/*_code/` on the desktop: tarballs of git commits named in each run's conditions file.
 - Python environments and caches.
+
+## Not yet archived: raw data made after 2026-10-24 (noted 2026-10-28, review)
+
+On the desktop under `work/`, not in the archive above and without recorded sha256: the GGUF files of session L run 2,
+sessions M and N and QAT runs 2-4; the tuned tensors (`work/qat/...`); the C3 tier files and C3 imatrix; the
+long-context logit bases. Their sizes and bit-exactness checks are recorded (`h0_files.json`, `qat_gguf.json`); only
+the act-floor GGUFs have sha256 (`research/cloud/act_floor/gguf_sha256.txt`). To do: write the sha256 of the kept files
+into each result directory and add them to an archive. The tuned tensors are not shown to be regenerable bit for bit
+(seeded; GPU determinism not checked). 2026-10-28: not done, the desktop's SSH host key no longer matched the recorded
+one, so the session stopped before connecting.

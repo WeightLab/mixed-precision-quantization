@@ -8,6 +8,23 @@ models. Private.
 ~~Status (2026-10-19): literature review, four independent reviews of it, and a round-1 plan waiting for the author's
 decisions; no experiment has run.~~ Superseded 2026-10-24: sessions A-H, K and S, steps 0-3 and the adapter study have run (2026-10-19 to
 2026-10-24); session I was planned and not run.
+Status 2026-10-28: sessions L, M and N, QAT (pilot and runs 2-4) and the act-floor studies ran on
+2026-10-24/26; reviewed 2026-10-28 (`research/REVIEW_2026-10-28.md`).
+
+Headline results (measured; one model, Qwen3-0.6B-Base; llama.cpp b11727 KLD on CPU, positions 256-510, five text
+sets; ratios ours / llama.cpp's file of the same size; details and sources in `RESULTS.md`):
+
+- Allocation with the embedding, against llama.cpp's default files: 0.57-0.75 of the KLD at the Q4_K_M size,
+  0.76-0.88 at the Q6_K size (§ Session L run 2).
+- With the k-quant tensors tuned (QAT): 0.42-0.61 at the Q4_K_M size (§ QAT run 3); 0.39-0.49 at the Q4_K_M size when
+  both sides use the same mixed (C3) imatrix (§ Session M).
+- Near 4 bits per weight: a 4.00-bpw file has 0.39-0.49 of the KLD of llama.cpp's Q3_K_S (4.25 bpw); most of the gain
+  is the embedding's bits (§ Session N run 2).
+- Targets: T1 met; T2 and T3 not met (`research/TARGETS.md`).
+- On one GTX 1050 Ti the CUDA Q4_K/Q5_K kernels' min term adds most of the activation error at those types (§ Act
+  floor on GPU).
+
+Method, data, hardware and how to reproduce: `METHODOLOGY.md`.
 Targets (author, 2026-10-24) and where the work stands against them: `research/TARGETS.md`.
 `INVENTORY.md` lists every session, its data and its status in date order; results are in `RESULTS.md`, predictions
 and their checks in `PREDICTIONS.md`.

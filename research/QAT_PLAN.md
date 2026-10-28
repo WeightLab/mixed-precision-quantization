@@ -1,5 +1,8 @@
 # Plan: tuning k-quant tensors against the BF16 model (Qwen3-0.6B-Base, desktop GPU)
 
+> **Status 2026-10-28:** approved by the author on 2026-10-24 and run: pilot, diagnostic and runs 2-4
+> (`RESULTS.md` § QAT pilot to § QAT run 4). The line below saying nothing runs is the plan as written.
+
 Written 2026-10-24. This is a plan only; nothing runs until the author agrees. Predictions are written after the code
 and before the run, in their own commit (NORMS 3.1).
 
