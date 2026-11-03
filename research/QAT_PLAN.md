@@ -111,3 +111,22 @@ against the GPU results of the same texts (run 4's tuned and untuned arms, llama
 Cost (estimate): about 32 min tuning and 17 min harness eval per arm, 10 min GPU KLD; about 2 h on the desktop.
 What it decides: if neither knob lowers the T2 ratio by at least 10% against run 4 on the GPU, block-wise tuning of
 these tiers is near its limit and T2 needs a different tier or method.
+
+## Run 5b (added 2026-11-03): the integer scales at rates that can move them
+
+Asked by the author on 2026-11-03 after run 5. R5-S was inert: at `--lr-s 1e-3`, Adam's drift over 336 steps
+(about 0.34) never reaches the 0.5 that changes a straight-through-rounded integer scale, and R5-S came out byte for
+byte equal to R5-E (`RESULTS.md` § QAT run 5). Same setup as R5-S (run 4's Q6_K-size arm, C3, 6 epochs, keep-best,
+d/dmin frozen), two rates:
+
+- **R5-S3**: `--lr-s 3e-3` (drift up to about 1 unit).
+- **R5-S10**: `--lr-s 1e-2` (up to about 3.4 units; the rate that degraded block 2 in the Q4_K diagnostic, here
+  under keep-best, which can fall back to epoch 0).
+
+New check, `scripts/qat_scale_diff.py`: per type, the integer scales changed against R5-E's tensors (whose scales
+are the file's), their largest change, and the fp16 scales changed (must be 0, d/dmin frozen). Run first on R5-S
+against R5-E as a control (0 expected). Each arm then: harness eval, GGUF, GPU KLD, as run 5; table
+`analysis_r5b.{json,md}` from `scripts/analyze_qat_run5.py --arms S3 S10 --e-dir run5`. Data
+`results/desktop/qat/run5b/`. Cost (estimate, run 5's times): about 45 min per arm, 1.5 h.
+What it decides: whether trained integer scales add to latent-weight tuning at Q6_K size on the GPU; if neither
+lowers T2 by 5% against R5-E on at least four of five sets, they are dropped for these tiers.

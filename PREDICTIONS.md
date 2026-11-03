@@ -1296,3 +1296,16 @@ re-planned costs help least: the C3 windows hold ten code sequences, and their c
 Tally: 1 right, 2 vacuous, 2 misses. The misses are on the side of "six epochs help a little"; they did not help in
 llama.cpp. R5-3 and R5-4 were written assuming the scales would move; at `--lr-s 1e-3` they could not (Adam's
 drift over 336 steps, about 0.34, is below the 0.5 that changes a rounded scale), which the plan did not check.
+
+## QAT run 5b predictions: integer scales at --lr-s 3e-3 and 1e-2 (written 2026-11-03 before the run; committed on their own)
+
+Plan `research/QAT_PLAN.md` § Run 5b. R5-E's GPU T2: C1p 2.376, C2 2.195, E1 2.284, E2 2.102, E3 2.760. "Scales
+changed" = `scripts/qat_scale_diff.py` against R5-E, over the Q5_K and Q6_K tensors.
+
+- S0. Control, R5-S against R5-E: 0 integer scales, 0 fp16 scales changed.
+- S1. R5-S3: 2-40% of the integer scales changed; largest change at most 2; 0 fp16 scales changed.
+- S2. R5-S10: more scales changed than in R5-S3, 10-80%; largest change at most 5; 0 fp16 scales changed.
+- S3. Both arms: at least 20 of 28 blocks keep a tuned epoch.
+- S4. R5-S3 T2 / R5-E T2 in 0.96-1.02 on every set.
+- S5. R5-S10 T2 / R5-E T2 in 0.90-1.05 on every set.
+- S6. Neither arm lowers T2 by 5% or more against R5-E on four or more of the five sets.
