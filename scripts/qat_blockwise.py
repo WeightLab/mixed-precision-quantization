@@ -155,6 +155,7 @@ def main():
     ap.add_argument("--student-emb", help=".npy embedding for the student's input (default: the BF16 embedding)")
     ap.add_argument("--calib", default="C1", help="calibration set (C1: English; C3: English, Catalan, code)")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--seed", type=int, default=0, help="torch seed (the order of the training sequences)")
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
     a = ap.parse_args()
@@ -163,7 +164,7 @@ def main():
     import gguf
     from transformers import AutoModelForCausalLM
 
-    torch.manual_seed(0)
+    torch.manual_seed(a.seed)
     torch.backends.cuda.matmul.allow_tf32 = False
     dev = torch.device(a.device)
     out, save = Path(a.out), Path(a.save_dir)

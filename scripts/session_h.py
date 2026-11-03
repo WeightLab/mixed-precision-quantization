@@ -12,6 +12,7 @@ GGUF files and run in stock llama.cpp b11727.
       file, on the probe texts C1p and C2 (16 x 512 tokens; scored on the second half of each chunk), or on the first
       ``--text-seqs`` sequences of the sets ``--texts``. Our files and llama.cpp's Q8_0, Q6_K, Q5_K_M with and without
       the imatrix.
+      With ``--gpu``: llama.cpp's CUDA build, every layer on the GPU, base logits from the same back-end.
   h3  speed: ``llama-bench -p 512 -n 128 -r 3 -t <threads> -o json`` for every file and the BF16 GGUF.
 
     python scripts/session_h.py --plan results/desktop/session_g/g_plan.json --llama-dir work/llamacpp_f \
@@ -181,8 +182,16 @@ def parse_kld(text: str) -> dict:
     return out
 
 
-def _perplexity(args: list[str], logpath: Path) -> str:
-    cmd = [lc.bin_path("llama-perplexity"), *args]
+def backend(gpu: bool) -> tuple[str, list[str], str]:
+    """llama-perplexity binary, extra arguments and base-logits file prefix: the CPU build (``build/``), or with
+    ``gpu`` the CUDA build (``build-cuda/``, every layer offloaded) with base logits of its own."""
+    if gpu:
+        return os.path.join(lc.LLAMA_DIR, "build-cuda", "bin", "llama-perplexity"), ["-ngl", "99"], "base_gpu_"
+    return lc.bin_path("llama-perplexity"), [], "base_"
+
+
+def _perplexity(args: list[str], logpath: Path, binary: str | None = None) -> str:
+    cmd = [binary or lc.bin_path("llama-perplexity"), *args]
     r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     logpath.write_text(" ".join(cmd) + "\n" + r.stdout + r.stderr)
     if r.returncode:
@@ -205,7 +214,8 @@ def stage_h2(a, out, work, plan):
     logs.mkdir(exist_ok=True)
     resf = out / "h2_kld.json"
     res = json.loads(resf.read_text()) if resf.exists() else {"texts": {}, "arms": {}}
-    common = ["-c", str(a.ctx), "-t", str(a.threads), "-b", str(min(a.ctx, 2048))]
+    binary, extra, prefix = backend(a.gpu)
+    common = ["-c", str(a.ctx), "-t", str(a.threads), "-b", str(min(a.ctx, 2048)), *extra]
     for d in a.texts:
         ids = data.load_set(d, a.data_tag)[: a.text_seqs or a.probe_seqs]  # the first sequences of each set
         txt = work / f"{d}.txt"
@@ -214,10 +224,12 @@ def stage_h2(a, out, work, plan):
             "tokens": n,
             **lc.retokenize_check(bf16, str(txt), ids, log=str(out / "llamacpp_commands.log")),
         }
-        base = work / f"base_{d}.kld"
+        base = work / f"{prefix}{d}.kld"
         if not base.exists():
             _perplexity(
-                ["-m", bf16, "-f", str(txt), "--kl-divergence-base", str(base), *common], logs / f"bf16_{d}.log"
+                ["-m", bf16, "-f", str(txt), "--kl-divergence-base", str(base), *common],
+                logs / f"bf16_{d}.log",
+                binary,
             )
         log(out, "h2 base", d, res["texts"][d])
         for key, path in files(a, work, plan).items():
@@ -227,6 +239,7 @@ def stage_h2(a, out, work, plan):
             txt_out = _perplexity(
                 ["-m", str(path), "--kl-divergence-base", str(base), "--kl-divergence", *common],
                 logs / f"{key.replace('/', '_')}_{d}.log",
+                binary,
             )
             res["arms"].setdefault(key, {})[d] = parse_kld(txt_out) | {"seconds": time.time() - t}
             resf.write_text(json.dumps(res, indent=1) + "\n")
@@ -290,6 +303,7 @@ def main():
     ap.add_argument("--text-seqs", type=int, help="h2: sequences per set (default --probe-seqs)")
     ap.add_argument("--stages", nargs="+", default=["h0", "h1", "h2", "h3"])
     ap.add_argument("--imatrix", help="h0: imatrix file (default <llama-dir>/imatrix-C1.gguf)")
+    ap.add_argument("--gpu", action="store_true", help="h2: CUDA build (build-cuda, -ngl 99), base logits on the GPU")
     ap.add_argument("--ctx", type=int, default=512, help="h2: llama-perplexity context (scored on its second half)")
     a = ap.parse_args()
     out, work = Path(a.out), Path(a.work)

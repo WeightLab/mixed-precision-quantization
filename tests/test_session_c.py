@@ -298,6 +298,18 @@ def test_h_parse_kld():
     assert r["ppl_base"] == [12.0, 0.12]
 
 
+# Mutants (tests/MUTANTS.md, M-H5..M-H7): backend(True) keeps the CPU binary, or drops ``-ngl 99``, or shares the CPU
+# base-logits prefix; test_h_backend fails.
+def test_h_backend():
+    import session_h as sh
+
+    cpu_bin, cpu_extra, cpu_prefix = sh.backend(False)
+    gpu_bin, gpu_extra, gpu_prefix = sh.backend(True)
+    assert cpu_bin.endswith("/build/bin/llama-perplexity") and cpu_extra == [] and cpu_prefix == "base_"
+    assert gpu_bin.endswith("/build-cuda/bin/llama-perplexity") and gpu_extra == ["-ngl", "99"]
+    assert gpu_prefix != cpu_prefix  # GPU logits never overwrite or reuse the CPU base files
+
+
 # Mutant (tests/MUTANTS.md, M-H3): planned_bpw counts exact matrices at 16 bits; test_h_planned_bpw fails.
 def test_h_planned_bpw():
     import session_h as sh
