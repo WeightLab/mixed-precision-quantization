@@ -1,0 +1,16 @@
+start, code ea5ad0e 2026-11-03T15:52:10Z
+gpu: a2 tune seed 0 exit 0 2026-11-03T16:03:50Z
+gpu: a2 eval seed 0 exit 0 2026-11-03T16:17:39Z
+cpu: a2 gguf seed 0 exit 0 2026-11-03T16:19:16Z
+gpu: a2 tune seed 1 exit 0 2026-11-03T16:31:15Z
+gpu: a2 eval seed 1 exit 0 2026-11-03T16:46:01Z
+cpu: a2 gguf seed 1 exit 0 2026-11-03T16:47:35Z
+a2 codes compared 2026-11-03T16:48:27Z
+gpu: a3 dry run exit 0 2026-11-03T16:50:41Z
+cpu: a2 h2 seed 0 exit 0 2026-11-03T17:34:20Z
+gpu: a3 measure exit 0 2026-11-03T17:46:30Z
+cpu: a3 plan exit 0 2026-11-03T17:46:54Z
+cpu: a2 h2 seed 1 exit 0 2026-11-03T18:08:43Z
+cpu: a3 h0 h1 exit 0 2026-11-03T18:10:51Z
+cpu: a3 h2 exit 0 2026-11-03T18:22:19Z
+ALL DONE 2 2026-11-03T18:22:20Z

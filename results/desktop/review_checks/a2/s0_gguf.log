@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 185.35it/s]
+{
+ "source": "Q4_K_S-imat-pure.gguf",
+ "file": "q_pure_40-qat-s0.gguf",
+ "bytes": 419246080,
+ "source_bytes": 419246080,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "tuned_blocks": 1720320
+}

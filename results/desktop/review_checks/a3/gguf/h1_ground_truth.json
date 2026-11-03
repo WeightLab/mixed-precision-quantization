@@ -1,0 +1,8 @@
+{
+ "c3/4.00/k-only/emb": {
+  "linears": 196,
+  "equal": 196,
+  "differ": [],
+  "embedding_equal": true
+ }
+}

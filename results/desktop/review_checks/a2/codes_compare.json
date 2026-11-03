@@ -1,0 +1,18 @@
+{
+ "rc_q4_s0 vs m_q4": {
+  "files": 196,
+  "files_identical": 196,
+  "kblocks_bytes": 247726080,
+  "kblocks_bytes_diff": 0,
+  "npy_values": 440401920,
+  "npy_values_diff": 0
+ },
+ "rc_q4_s1 vs m_q4": {
+  "files": 196,
+  "files_identical": 0,
+  "kblocks_bytes": 247726080,
+  "kblocks_bytes_diff": 3092488,
+  "npy_values": 440401920,
+  "npy_values_diff": 3107641
+ }
+}

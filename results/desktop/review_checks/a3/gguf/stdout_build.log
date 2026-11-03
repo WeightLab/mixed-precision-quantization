@@ -1,0 +1,6 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 698.79it/s]
+[19:08:54 +      9s] === stage h0
+[19:09:50 +     65s] c3/4.00/k-only/emb {'file_bytes': 304193536, 'linear_bpw_exact_bf16': 3.9114583333333335, 'types_as_planned': True}
+[19:09:50 +     65s] === stage h1
+[19:10:50 +    125s] c3/4.00/k-only/emb h1 196 / 196 linears equal
+[19:10:50 +    125s] SESSION H DONE

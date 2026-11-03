@@ -1,0 +1,19 @@
+[19:08:54 +      9s] === stage h0
+[19:09:50 +     65s] c3/4.00/k-only/emb {'file_bytes': 304193536, 'linear_bpw_exact_bf16': 3.9114583333333335, 'types_as_planned': True}
+[19:09:50 +     65s] === stage h1
+[19:10:50 +    125s] c3/4.00/k-only/emb h1 196 / 196 linears equal
+[19:10:50 +    125s] SESSION H DONE
+[19:10:58 +      5s] === stage h2
+[19:10:59 +      6s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[19:12:32 +     99s] h2 c3/4.00/k-only/emb C1p {'mean_kld': [0.168078, 0.002384], 'median_kld': 0.139981, 'same_top_p': [78.578, 0.642], 'ppl_q': [24.380348, 1.169292], 'ppl_base': [20.69845, 0.980816], 'seconds': 92.90690875053406}
+[19:12:32 +    100s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[19:13:54 +    181s] h2 c3/4.00/k-only/emb C2 {'mean_kld': [0.184087, 0.003512], 'median_kld': 0.130079, 'same_top_p': [76.838, 0.661], 'ppl_q': [17.298006, 0.793517], 'ppl_base': [14.365591, 0.639016], 'seconds': 81.87303423881531}
+[19:13:54 +    181s] SESSION H DONE
+[19:14:04 +      8s] === stage h2
+[19:14:05 +      8s] h2 base E1 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[19:16:48 +    172s] h2 c3/4.00/k-only/emb E1 {'mean_kld': [0.15196, 0.001918], 'median_kld': 0.113784, 'same_top_p': [79.093, 0.45], 'ppl_q': [13.721823, 0.429273], 'ppl_base': [11.968153, 0.371526], 'seconds': 163.42592239379883}
+[19:16:48 +    172s] h2 base E2 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[19:19:32 +    336s] h2 c3/4.00/k-only/emb E2 {'mean_kld': [0.182841, 0.002532], 'median_kld': 0.131844, 'same_top_p': [75.49, 0.476], 'ppl_q': [21.182049, 0.701511], 'ppl_base': [17.708517, 0.57785], 'seconds': 163.4727668762207}
+[19:19:32 +    336s] h2 base E3 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16380, 'prefix_match': 14792}
+[19:22:18 +    502s] h2 c3/4.00/k-only/emb E3 {'mean_kld': [0.130293, 0.00254], 'median_kld': 0.059746, 'same_top_p': [86.103, 0.383], 'ppl_q': [4.34673, 0.110982], 'ppl_base': [3.85717, 0.094556], 'seconds': 165.5338966846466}
+[19:22:18 +    502s] SESSION H DONE

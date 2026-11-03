@@ -1,0 +1,11 @@
+.....................................s.................................. [ 24%]
+............sss......................................................... [ 49%]
+...s.................................................................... [ 74%]
+........................................................................ [ 98%]
+...                                                                      [100%]
+286 passed, 5 skipped in 237.36s (0:03:57)
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();

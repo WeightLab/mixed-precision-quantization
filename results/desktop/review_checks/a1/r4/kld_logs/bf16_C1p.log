@@ -1,0 +1,13 @@
+~/compression/runs/rc_code/work/llama.cpp/build-cuda/bin/llama-perplexity -m work/llamacpp_m3/model-bf16.gguf -f work/r4_gguf/C1p.txt --kl-divergence-base work/r4_gguf/base_gpu_C1p.kld -c 512 -t 4 -b 512 -ngl 99
+0.20 minutes
+[1]13.0743,[2]16.6001,[3]19.7557,[4]22.0789,[5]19.0545,[6]20.5127,[7]21.1467,[8]19.7357,[9]19.0432,[10]19.5657,[11]19.9528,[12]20.1863,[13]20.0526,[14]19.7622,[15]19.9540,[16]20.7096,
+
+0.01.105.407 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.521.840 I cmn          init: llama threadpool init, n_threads = 4
+0.01.946.065 I 
+0.01.946.173 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CUDA : ARCHS = 610 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.946.276 I perplexity: saving all logits to work/r4_gguf/base_gpu_C1p.kld
+0.01.946.300 I perplexity: tokenizing the input ..
+0.01.972.405 I perplexity: tokenization took 26.097 ms
+0.01.972.456 I perplexity: calculating perplexity over 16 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.02.869.156 I perplexity: 0.76 seconds per pass - ETA 0.11.679.888 I Final estimate: PPL = 20.7096 +/- 0.98237

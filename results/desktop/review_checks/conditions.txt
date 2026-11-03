@@ -1,0 +1,12 @@
+Tue Nov  3 15:05:04 UTC 2026
+code commit e86ff54
+llama.cpp 8f97d82da33b5f4262a87b9c4208298378b8a165
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=61
+GGML_CUDA:BOOL=ON
+NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB, 6.1
+model name	: AMD Ryzen 3 1300X Quad-Core Processor
+4
+Mem:              23           0          21           0           1          22
+model-bf16 llamacpp_f b220c2138bc99e238b28e5a5e6ab5725e9538c048ea3c00f41c634ea06ade295
+model-bf16 llamacpp_m3 b220c2138bc99e238b28e5a5e6ab5725e9538c048ea3c00f41c634ea06ade295
+imatrix-C3 12405c4aafc7ef150f33566da631cde58dc32f0b0dbc96f0fd138fb1e9da0a4b

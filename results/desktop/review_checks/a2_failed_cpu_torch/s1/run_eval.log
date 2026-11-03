@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "~/compression/runs/rc_code/scripts/qat_eval.py", line 91, in <module>
+    main()
+  File "~/compression/runs/rc_code/scripts/qat_eval.py", line 87, in main
+    sa.run(args, STAGES, "QAT EVAL DONE")
+  File "~/compression/runs/rc_code/scripts/session_a.py", line 968, in run
+    S = Session(args)
+        ^^^^^^^^^^^^^
+  File "~/compression/runs/rc_code/scripts/qat_eval.py", line 82, in init
+    orig_init(self, a)
+  File "~/compression/runs/rc_code/scripts/session_a.py", line 383, in __init__
+    self.qm = AutoModelForCausalLM.from_pretrained(args.model, **kw).eval()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4313, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4393, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, load_config.hf_quantizer)
+  File "~/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5024, in caching_allocator_warmup
+    free_device_memory, total_device_memory = accelerator_module.mem_get_info(index)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/cuda/memory.py", line 863, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 668, in cudart
+    _lazy_init()
+  File "~/venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 584, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled

@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 735.00it/s]
+Traceback (most recent call last):
+  File "~/compression/runs/rc_code/scripts/qat_gguf.py", line 126, in <module>
+    main()
+  File "~/compression/runs/rc_code/scripts/qat_gguf.py", line 97, in main
+    ref = np.load(qd / f"{m}.npy").astype(np.float32)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/qat/rc_q4_s1/model.layers.0.self_attn.q_proj.npy'

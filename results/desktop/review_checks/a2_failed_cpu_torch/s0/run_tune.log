@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<03:46,  1.36it/s]Loading weights:   1%|          | 2/310 [00:00<02:09,  2.38it/s]Loading weights:  10%|▉         | 30/310 [00:01<00:08, 31.21it/s]Loading weights:  11%|█         | 34/310 [00:01<00:10, 25.55it/s]Loading weights:  12%|█▏        | 37/310 [00:01<00:11, 23.51it/s]Loading weights:  14%|█▎        | 42/310 [00:02<00:10, 24.63it/s]Loading weights:  15%|█▌        | 48/310 [00:02<00:09, 26.27it/s]Loading weights:  17%|█▋        | 53/310 [00:02<00:09, 26.92it/s]Loading weights:  21%|██        | 64/310 [00:02<00:06, 37.94it/s]Loading weights:  22%|██▏       | 69/310 [00:02<00:06, 35.19it/s]Loading weights:  24%|██▎       | 73/310 [00:03<00:09, 25.78it/s]Loading weights:  25%|██▍       | 76/310 [00:03<00:09, 24.76it/s]Loading weights:  28%|██▊       | 88/310 [00:03<00:07, 30.06it/s]Loading weights:  32%|███▏      | 100/310 [00:03<00:05, 40.63it/s]Loading weights:  35%|███▍      | 107/310 [00:03<00:05, 39.35it/s]Loading weights:  38%|███▊      | 119/310 [00:04<00:03, 47.97it/s]Loading weights:  40%|████      | 125/310 [00:04<00:04, 45.49it/s]Loading weights:  42%|████▏     | 130/310 [00:04<00:04, 38.88it/s]Loading weights:  44%|████▎     | 135/310 [00:04<00:04, 37.64it/s]Loading weights:  45%|████▌     | 141/310 [00:04<00:05, 30.48it/s]Loading weights:  47%|████▋     | 147/310 [00:04<00:05, 31.90it/s]Loading weights:  49%|████▊     | 151/310 [00:05<00:05, 29.75it/s]Loading weights:  51%|█████▏    | 159/310 [00:05<00:04, 34.67it/s]Loading weights:  54%|█████▎    | 166/310 [00:05<00:03, 36.36it/s]Loading weights:  55%|█████▍    | 170/310 [00:05<00:04, 33.36it/s]Loading weights:  57%|█████▋    | 178/310 [00:05<00:03, 38.72it/s]Loading weights:  59%|█████▉    | 184/310 [00:06<00:04, 27.35it/s]Loading weights:  63%|██████▎   | 195/310 [00:06<00:03, 36.24it/s]Loading weights:  65%|██████▍   | 201/310 [00:06<00:02, 36.58it/s]Loading weights:  67%|██████▋   | 207/310 [00:06<00:02, 36.79it/s]Loading weights:  72%|███████▏  | 223/310 [00:07<00:02, 41.07it/s]Loading weights:  74%|███████▍  | 229/310 [00:07<00:01, 40.67it/s]Loading weights:  75%|███████▌  | 234/310 [00:07<00:02, 36.98it/s]Loading weights:  77%|███████▋  | 239/310 [00:07<00:02, 29.40it/s]Loading weights:  78%|███████▊  | 243/310 [00:07<00:02, 26.81it/s]Loading weights:  82%|████████▏ | 253/310 [00:08<00:01, 30.57it/s]Loading weights:  83%|████████▎ | 257/310 [00:08<00:01, 31.43it/s]Loading weights:  84%|████████▍ | 261/310 [00:08<00:01, 31.82it/s]Loading weights:  87%|████████▋ | 269/310 [00:08<00:01, 25.27it/s]Loading weights:  90%|████████▉ | 278/310 [00:08<00:01, 30.21it/s]Loading weights:  93%|█████████▎| 287/310 [00:09<00:00, 34.64it/s]Loading weights:  94%|█████████▍| 291/310 [00:09<00:00, 30.20it/s]Loading weights:  96%|█████████▌| 298/310 [00:09<00:00, 32.61it/s]Loading weights: 100%|██████████| 310/310 [00:09<00:00, 32.46it/s]
+Traceback (most recent call last):
+  File "~/compression/runs/rc_code/scripts/qat_blockwise.py", line 307, in <module>
+    main()
+  File "~/compression/runs/rc_code/scripts/qat_blockwise.py", line 195, in main
+    rot = model.model.rotary_emb.to(dev)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1036, in _apply
+    self._buffers[key] = fn(buf)
+                         ^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 584, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled

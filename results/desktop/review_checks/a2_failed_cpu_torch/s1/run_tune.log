@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<00:47,  6.52it/s]Loading weights:   5%|▍         | 15/310 [00:00<00:16, 17.37it/s]Loading weights:   7%|▋         | 23/310 [00:01<00:11, 25.23it/s]Loading weights:   9%|▊         | 27/310 [00:01<00:23, 11.81it/s]Loading weights:  11%|█         | 33/310 [00:02<00:18, 14.71it/s]Loading weights:  12%|█▏        | 37/310 [00:02<00:19, 14.22it/s]Loading weights:  14%|█▍        | 44/310 [00:02<00:14, 18.60it/s]Loading weights:  15%|█▌        | 47/310 [00:02<00:15, 17.43it/s]Loading weights:  18%|█▊        | 56/310 [00:03<00:10, 25.05it/s]Loading weights:  28%|██▊       | 88/310 [00:03<00:03, 69.33it/s]Loading weights:  43%|████▎     | 132/310 [00:03<00:01, 133.85it/s]Loading weights:  53%|█████▎    | 165/310 [00:03<00:00, 148.01it/s]Loading weights:  60%|██████    | 186/310 [00:04<00:01, 76.24it/s] Loading weights:  65%|██████▌   | 202/310 [00:04<00:02, 44.16it/s]Loading weights:  69%|██████▉   | 214/310 [00:05<00:01, 49.90it/s]Loading weights:  73%|███████▎  | 226/310 [00:05<00:01, 45.48it/s]Loading weights:  76%|███████▌  | 235/310 [00:05<00:01, 39.89it/s]Loading weights:  79%|███████▊  | 244/310 [00:06<00:02, 32.79it/s]Loading weights:  81%|████████  | 250/310 [00:06<00:02, 24.29it/s]Loading weights:  83%|████████▎ | 258/310 [00:07<00:02, 24.64it/s]Loading weights:  86%|████████▋ | 268/310 [00:07<00:01, 26.76it/s]Loading weights:  89%|████████▊ | 275/310 [00:07<00:01, 30.08it/s]Loading weights: 100%|██████████| 310/310 [00:07<00:00, 40.75it/s]
+Traceback (most recent call last):
+  File "~/compression/runs/rc_code/scripts/qat_blockwise.py", line 307, in <module>
+    main()
+  File "~/compression/runs/rc_code/scripts/qat_blockwise.py", line 195, in main
+    rot = model.model.rotary_emb.to(dev)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1036, in _apply
+    self._buffers[key] = fn(buf)
+                         ^^^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+  File "~/venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 584, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled

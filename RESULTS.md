@@ -1532,3 +1532,65 @@ patched loader registers it as the BF16 tensor `<name>` and decodes it into its 
   accept (`--load-mode none` replaces it); no measurement was taken.
 - Not measured: GPU back ends; files mixing idx8 and quantized tensors; mmap of idx8 files; other models.
 - Predictions: X1-X5 held (X4: 1.76 s decode, load 1.50 s slower; X5: +0.3%).
+
+## Review 2026-10-28 cheap checks 1-5 (Qwen3-0.6B-Base, desktop, 2026-11-03)
+
+Checks from `research/REVIEW_2026-10-28.md` § Direction; predictions `PREDICTIONS.md` § Review 2026-10-28 cheap
+checks 1, 2 and 4, and § cheap check 3; data `results/desktop/review_checks/` (scripts `run_rc.sh`, `run_rc2.sh`,
+`run_a5.sh`; logs `chain.log`, `chain2.log`; conditions `conditions.txt`; tables `analysis.{json,md}` from
+`scripts/analyze_review_checks.py`). llama.cpp b11727, desktop GTX 1050 Ti and Ryzen 3 1300X. KLD is llama.cpp's
+mean over positions 256-510; ratios ours / llama.cpp's. All *measured*.
+
+**1. GPU re-score** (`a1/`; CUDA build, `-ngl 99`, base logits from the BF16 file on the GPU) of QAT run 4's and
+session M's files, against the CPU runs of 2026-10-25:
+
+| ratio | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| llama.cpp Q8_0, GPU / CPU | 0.979 | 0.962 | 0.993 | 0.955 | 0.977 |
+| llama.cpp Q6_K-imat-defemb (C3), GPU / CPU | 0.542 | 0.598 | 0.578 | 0.601 | 0.576 |
+| tuned Q6_K-size file, GPU / CPU | 0.563 | 0.568 | 0.588 | 0.559 | 0.605 |
+| **T2 on the GPU** (tuned Q6_K-size / Q8_0) | **2.377** | **2.157** | **2.352** | **2.064** | **2.771** |
+| T2 on the CPU (2026-10-25) | 4.133 | 3.649 | 3.972 | 3.527 | 4.472 |
+| tuned Q8_0-size / Q8_0, GPU | 0.803 | 0.765 | 0.777 | 0.744 | 0.893 |
+| tuned Q8_0-size / Q8_0, CPU | 0.890 | 0.779 | 0.832 | 0.767 | 0.962 |
+| **T3 on the GPU** (session M arm B tuned / Q6_K-imat-defemb, C3) | **2.961** | **2.719** | **2.949** | **2.630** | **3.437** |
+| T3 on the CPU | 1.746 | 1.687 | 1.842 | 1.685 | 2.105 |
+| arm B tuned / Q4_K_M-imat-defemb, GPU | 0.476 | 0.382 | 0.433 | 0.384 | 0.482 |
+
+- On this GPU the Q6_K files lose 40-46% of their CPU KLD (the q8_K activation step is gone, § Act floor on GPU),
+  Q8_0 and the Q4_K/Q5_K-heavy files between +1% and -13% (`analysis.md`, first table). So T2 is 2.06-2.77 on the GPU, not 3.53-4.47: the CPU figure
+  was mostly the CPU back end. T3 moves the other way, 2.63-3.44, because its reference (Q6_K) gains on the GPU
+  and the Q4_K_M-size file does not. Ours / llama.cpp at the same size is unchanged by the back end (Q4_K_M size
+  0.38-0.48 on both).
+
+**2. QAT seed repeat** (`a2/`): session M's pure Q4_K tuning (C3, 2 epochs, keep-best) run again with seeds 0 and 1.
+
+- Seed 0 gives session M's tuned codes byte for byte (196 of 196 files, `codes_compare.json`): the tuning is
+  deterministic on this GPU, torch 2.14.1+cu126. Seed 1 changes 3,107,641 of 440,401,920 values (0.71%).
+- Seed 1 / seed 0 spread: harness tuned / untuned 0.545, 0.501, 0.543, 0.506, 0.624 against 0.550, 0.504, 0.546,
+  0.501, 0.620 (probe 0.520 against 0.524); llama.cpp tuned / Q4_K_S-imat-pure 0.593, 0.536, 0.570, 0.527, 0.657
+  against 0.599, 0.543, 0.569, 0.524, 0.663. Seed to seed, at most 0.007.
+- Failed first attempt, kept (`a2_failed_cpu_torch/`): the GPU steps ran with the CPU-only torch of `~/venv`
+  ("Torch not compiled with CUDA enabled"); rerun with `~/venv_gpu`.
+
+**3. Costs on C3 windows** (`a3/`; `scripts/c3_costs.py`): IQ4_XS costs of the 196 linears on C3[:30] (ten
+English, ten Catalan, ten code) against the old C1p+C2 costs: Spearman 0.989, 18 of the 20 costliest in common,
+ratio quantiles (5/25/50/75/95%) 0.77, 0.88, 0.93, 0.97, 1.08. Re-planned 4.00 arm (every tier's cost scaled by
+the matrix's ratio; *hypothesis* that the ratio is the same at every tier): 19 linears change tier (98/82/13/3 to
+105/83/5/3 at IQ4_XS/Q3_K/Q4_K/Q5_K), embedding still IQ4_XS, file 304,193,536 B against 304,201,728. h1: 196 of
+196 linears and the embedding bit-exact. llama.cpp KLD new / old arm: 0.979, 1.000, 0.986, 1.010, 1.017. Costs
+measured on mixed windows change the plan little and its result by -2% to +2%.
+
+**4. Session N against C3-imatrix references** (`a4/`, CPU): llama.cpp's Q3_K_S, Q3_K_M and IQ4_XS with the C3
+imatrix have 0.88-1.04 of the C1-imatrix files' KLD (lowest on E3 code, 0.88-0.95). Session N's arms over the C3
+references: Q3_K_S size 0.286-0.336, Q3_K_M 0.343-0.434, IQ4_XS 0.593-0.770, the 4.00 arm over Q3_K_S 0.421-0.532
+(against the C1 references: 0.264-0.340, 0.323-0.414, 0.555-0.727, 0.390-0.489). Fair calibration on llama.cpp's
+side moves these ratios by -0.02 to +0.06; the allocation's gain at 3-4 bits per weight stands.
+
+**5. Checksums** (`a5/`): size and sha256 of the 6,818 files written on the desktop after the 2026-10-24 archive
+(170.645 GB); `ARCHIVE_INDEX.md` updated.
+
+- Predictions: A1-1 to A1-5 held; A1-6 missed on C1p, E1, E3 (GPU and CPU ratios 0.055-0.087 apart). A2-1 missed
+  (the codes are reproduced exactly; the non-determinism hypothesis is wrong for this setup); A2-2, A2-3 held.
+  C3-1, C3-2, C3-3, C3-5 held; C3-4 held on the range and missed on where the lowest ratio falls (C1p, not E3).
+  A4-1 held on the range and missed on where the lowest ratios fall (E3, not C2/E2); A4-2, A4-3 held.

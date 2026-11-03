@@ -1,0 +1,17 @@
+gpu: a1 start 2026-11-03T15:05:23Z
+cpu: suite start 2026-11-03T15:05:23Z
+cpu: suite HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run(); 2026-11-03T15:09:50Z
+cpu: a4 quantized 2026-11-03T15:11:21Z
+gpu: a1 r4 done 2026-11-03T15:15:44Z
+gpu: a1 m done 2026-11-03T15:25:59Z
+gpu: a2 tune seed 0 exit 1 2026-11-03T15:26:27Z
+gpu: a2 eval seed 0 exit 1 2026-11-03T15:26:48Z
+gpu: a2 gguf seed 0 exit 1 2026-11-03T15:28:10Z
+gpu: a2 tune seed 1 exit 1 2026-11-03T15:28:36Z
+gpu: a2 eval seed 1 exit 1 2026-11-03T15:28:46Z
+gpu: a2 gguf seed 1 exit 1 2026-11-03T15:30:02Z
+gpu: a2 codes compared 2026-11-03T15:30:02Z
+cpu: a4 done 2026-11-03T15:51:56Z
+cpu: a2 h2 seed 0 done 2026-11-03T15:52:02Z
+cpu: a2 h2 seed 1 done 2026-11-03T15:52:05Z
+ALL DONE 2026-11-03T15:52:06Z

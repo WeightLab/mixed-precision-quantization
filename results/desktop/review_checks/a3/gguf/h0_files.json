@@ -1,0 +1,12 @@
+{
+ "c3/4.00/k-only/emb": {
+  "file": "c3_4.00_k-only_emb.gguf",
+  "file_bytes": 304193536,
+  "linear_bpw_exact_bf16": 3.9114583333333335,
+  "planned_bpw": 3.9114583333333335,
+  "planned_exact_bits": 16,
+  "types_as_planned": true,
+  "type_mismatches": {},
+  "embedding_type": "IQ4_XS"
+ }
+}

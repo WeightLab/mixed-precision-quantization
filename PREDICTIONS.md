@@ -1257,3 +1257,28 @@ F-N (1,198,182,176 B). Basis for the size: the 196 linears at the measured 10.83
 | X3 | logit files byte-identical; KLD 0, same top 100% | identical; -0.000000, 100.000% | right |
 | X4 | decode 1-15 s on 4 threads; load slower by about the decode | 1.76 s; load +1.50 s | right |
 | X5 | peak RSS within 10% of the BF16 file's | +0.3% | right |
+
+### Check of the review 2026-10-28 cheap checks 1-4, 2026-11-03 (`results/desktop/review_checks/analysis.md`; `RESULTS.md` § Review 2026-10-28 cheap checks 1-5)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| A1-1 | Q8_0 GPU / CPU in 0.90-1.10 | 0.955-0.993 | right |
+| A1-2 | Q6_K-imat GPU / CPU in 0.50-0.80 | 0.542-0.601 | right |
+| A1-3 | tuned Q6_K-size GPU / CPU in 0.40-0.85 | 0.559-0.605 | right |
+| A1-4 | T2 on the GPU below the CPU's, in 1.3-3.0 | 2.064-2.771 | right |
+| A1-5 | T3 on the GPU above the CPU's | 2.630-3.437 against 1.685-2.105 | right |
+| A1-6 | tuned Q8_0-size ratio, GPU within 0.05 of CPU | differences 0.087, 0.014, 0.055, 0.023, 0.069 | miss on C1p, E1, E3 |
+| A2-1 | seed 0 not bit for bit; under 0.5% of codes differ | 196 of 196 files identical | miss: deterministic |
+| A2-2 | seed 1 harness within 0.02 (probe) / 0.03 (sets) | 0.004 / at most 0.005 | right |
+| A2-3 | seed 1 llama.cpp within 0.03 | at most 0.007 | right |
+| C3-1 | Spearman at least 0.85 | 0.989 | right |
+| C3-2 | at least 14 of top 20 shared | 18 | right |
+| C3-3 | at most 30 tiers changed; embedding tier unchanged | 19; IQ4_XS | right |
+| C3-4 | new / old in 0.92-1.05, lowest on E3 | 0.979-1.017, lowest on C1p (E3 highest) | half |
+| C3-5 | h1 196 of 196 and embedding bit-exact | yes | right |
+| A4-1 | C3 / C1 reference in 0.75-1.05, lowest on C2 or E2 | 0.88-1.04, lowest on E3 | half |
+| A4-2 | 4.00 arm / C3 Q3_K_S below 0.60 | 0.421-0.532 | right |
+| A4-3 | every arm below its C3 reference | 0.286-0.770 | right |
+
+Tally: 13 right, 2 half, 2 misses. The code set (E3) is where a mixed calibration helps llama.cpp most and where
+re-planned costs help least: the C3 windows hold ten code sequences, and their costs did not lower E3.

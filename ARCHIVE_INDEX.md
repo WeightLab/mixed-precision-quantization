@@ -62,3 +62,15 @@ the act-floor GGUFs have sha256 (`research/cloud/act_floor/gguf_sha256.txt`). To
 into each result directory and add them to an archive. The tuned tensors are not shown to be regenerable bit for bit
 (seeded; GPU determinism not checked). 2026-10-28: not done, the desktop's SSH host key no longer matched the recorded
 one, so the session stopped before connecting.
+
+*Update 2026-11-03 (review 2026-10-28 cheap check 5):* the sha256 are now recorded, the files are still not in
+an archive. `results/desktop/review_checks/a5/work_sha256_after_2026-10-24.tsv` lists path (under the desktop's
+`work/`), size and sha256 of every file modified after 2026-10-24 21:00 UTC (6,818 files, 170.645 GB; the llama.cpp
+build excluded; script `review_checks/run_a5.sh`). The file list was taken at 2026-11-03 16:54 UTC and hashed by
+17:53 UTC while the A2/A3 runs went on, so files written after 16:54 (the A3 GGUFs, QAT run 5) are not in it. Per
+directory: `llamacpp_f` 990 files, 13.724 GB (session N tier files and GGUFs); `llamacpp_m3` 1,194, 18.107 GB (C3
+imatrix, its GGUFs and tier files); `long_ctx` 9, 29.801 GB; `m_gguf` 22, 22.364 GB; `n_gguf` 24, 12.299 GB; `qat`
+4,501, 23.649 GB (tuned tensors); `qat_gguf` 23, 11.209 GB; `r4_gguf` 21, 22.107 GB; `session_l` 4, 2.342 GB;
+`session_l_gguf` 30, 15.042 GB. Determinism of the tuned tensors: session M's pure Q4_K tuning, run again with
+seed 0 on 2026-11-03, gave the same 196 files byte for byte (`review_checks/a2/codes_compare.json`), so that run is
+regenerable on this GPU and software; the others were not repeated.
