@@ -144,6 +144,9 @@ Runner and log: `results/devbox/mutants_session_a/` (each mutant applied to a sc
 | M-H5 | session H: `backend(True)` returns the CPU binary (`build/`) | test_h_backend (run 2026-11-03: 1 failed) |
 | M-H6 | session H: `backend(True)` drops `-ngl 99` | test_h_backend (run 2026-11-03: 1 failed) |
 | M-H7 | session H: `backend(True)` uses the CPU base-logits prefix `base_` | test_h_backend (run 2026-11-03: 1 failed) |
+| M-C3a | c3_costs: `scale` divides old by new | test_c3_scale (run 2026-11-03: 1 failed) |
+| M-C3b | c3_costs: `plan_scaled` does not scale the cost rows | test_c3_plan_scaled (run 2026-11-03: 1 failed) |
+| M-C3c | c3_costs: `plan_scaled` scales the embedding row too | test_c3_plan_scaled (run 2026-11-03: 1 failed) |
 | M-I1 | session I: `min_size` passes size and cost unswapped (minimises cost under a size budget) | test_i_min_size (MILP infeasible) |
 | M-I2 | session I: `mark_duplicates` does not mark the all-Q8_0 arm | test_i_mark_duplicates (KeyError 'same_as') |
 | M-P1 | position-0 sensitivity: `concentration` ranks lowest cost first | test_pos0_concentration (['a', 'c', 'b']) |

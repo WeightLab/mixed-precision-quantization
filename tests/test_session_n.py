@@ -109,3 +109,32 @@ def test_make_plan_marks_infeasible():
     assert not P["arms"]["n/X/k-only/emb"].get("infeasible")
     G = sn.gguf_plan(P, Path("w"), Path("a"))
     assert set(G["arms"]) == {"n/X/k-only/emb"}
+
+
+# Mutants (tests/MUTANTS.md, M-C3a..M-C3c): c3_costs.scale swaps old and new; plan_scaled ignores r (no scaling);
+# plan_scaled scales the embedding row too; test_c3_scale and test_c3_plan_scaled fail.
+def test_c3_scale():
+    import c3_costs as cc
+
+    r = cc.scale(np.array([2e-4, 1e-4, 0.0]), np.array([4e-4, 1e-4, 3e-6]))
+    assert np.allclose(r, [2.0, 1.0, 3.0])  # a cost below EPS is floored at EPS (1e-6) before the ratio
+    assert abs(cc.spearman(np.array([1.0, 2, 3]), np.array([10.0, 30, 20])) - 0.5) < 1e-12
+
+
+def test_c3_plan_scaled():
+    import c3_costs as cc
+
+    R, L = records()
+    B = 3.9 * (sum(N) + N_EMB)
+    plain = sn.make_plan(R, L, LIN, N, N_EMB, {"4.00": B})["arms"]["n/4.00/k-only/emb"]
+    same = cc.plan_scaled(R, L, LIN, N, N_EMB, B, np.ones(len(LIN)))
+    assert same["tiers"] == plain["tiers"] and same["embedding_tier"] == plain["embedding_tier"]
+    # make matrix 0 very sensitive at every tier: the re-plan must give it at least the bits it had
+    r = np.ones(len(LIN))
+    r[0] = 1e4
+    hot = cc.plan_scaled(R, L, LIN, N, N_EMB, B, r)
+    assert sn.BITS[hot["tiers"][0]] >= sn.BITS[plain["tiers"][0]]
+    assert hot["tiers"] != plain["tiers"] and hot["total_bits"] <= B + 1e-6
+    # the embedding row is not scaled: making every linear 1e4 times cheaper moves bits to the embedding
+    small = cc.plan_scaled(R, L, LIN, N, N_EMB, B, np.full(len(LIN), 1e-4))
+    assert sn.BITS[small["embedding_tier"]] > sn.BITS[plain["embedding_tier"]]
