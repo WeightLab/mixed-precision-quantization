@@ -93,3 +93,21 @@ Arms, tuned as run 2 (latent weights only, keep-best), with the calibration set 
 allocations at llama.cpp's default Q6_K size and at the Q8_0 size, every linear type tuned; compared with the same arms
 untuned and with llama.cpp's Q6_K-imat (default embedding) and Q8_0 files, in the harness and in llama.cpp.
 Predictions written after session M, before the run.
+
+## Run 5 (added 2026-11-03): longer tuning and trained integer scales, toward T2 on the GPU
+
+Option B of the author's list of 2026-11-03 ("attack T2/T3 with better tiers"), approved in the same list. The
+2026-11-03 GPU re-score (`RESULTS.md` § Review 2026-10-28 cheap checks) puts T2 at 2.06-2.77 on the GTX 1050 Ti
+(3.53-4.47 on the CPU), so the GPU is where tuning can still move it. Two knobs not tried at Q6_K, each on run 4's
+Q6_K-size arm (`l/Q6_K-def/k-only/emb`, C3 tier files, C3 tuning data, keep-best per block):
+
+- **R5-E**: 6 epochs instead of 2, latent weights only (run 4's other settings).
+- **R5-S**: 6 epochs, latent weights and the integer scales (Q5_K 6-bit scales and minimums, Q6_K int8 scales) at
+  `--lr-s 1e-3`, d/dmin frozen. The pilot's divergence came from d/dmin and partly from the 6-bit scales at
+  `--lr-s 1e-2`; keep-best keeps the epoch with the lowest held-out block MSE, epoch 0 (untouched) included.
+
+Each tuned arm: harness eval (`qat_eval.py`), GGUF (`qat_gguf.py`), llama.cpp KLD on the GPU (`session_h.py --gpu`)
+against the GPU results of the same texts (run 4's tuned and untuned arms, llama.cpp's Q8_0 and Q6_K-imat-defemb).
+Cost (estimate): about 32 min tuning and 17 min harness eval per arm, 10 min GPU KLD; about 2 h on the desktop.
+What it decides: if neither knob lowers the T2 ratio by at least 10% against run 4 on the GPU, block-wise tuning of
+these tiers is near its limit and T2 needs a different tier or method.

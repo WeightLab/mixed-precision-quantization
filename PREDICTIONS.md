@@ -1219,3 +1219,14 @@ h2 on the CPU against the C3-imatrix references of check 4).
 - C3-3. The re-planned arm gives a different tier to at most 30 of the 196 linears; its embedding tier is unchanged.
 - C3-4. llama.cpp KLD of the re-planned arm / the old 4.00 arm in 0.92-1.05 on every set, the lowest ratio on E3 (code).
 - C3-5. h1: 196 of 196 linears and the embedding bit-exact to the harness tensors.
+
+## QAT run 5 predictions: 6 epochs, and trained integer scales (written 2026-11-03 before the run; committed on their own)
+
+Plan `research/QAT_PLAN.md` § Run 5. T2 ratio = arm's GPU KLD / llama.cpp Q8_0's GPU KLD (same texts, GPU base); run 4's
+tuned arm on the GPU: 2.06-2.77 (C1p 2.377, C2 2.157, E1 2.352, E2 2.064, E3 2.771).
+
+- R5-1. R5-E: harness KL tuned / untuned 0.50-0.62 on each set (run 4: 0.550-0.644).
+- R5-2. R5-E: GPU T2 ratio 0.85-1.00 of run 4's on every set.
+- R5-3. R5-S: at least 20 of 28 blocks keep a tuned epoch (not epoch 0).
+- R5-4. R5-S: GPU T2 ratio within 0.05 (relative) of R5-E's on every set; no set lower by more than 10%.
+- R5-5. Neither arm lowers the T2 ratio by 10% or more against run 4 on all five sets.
