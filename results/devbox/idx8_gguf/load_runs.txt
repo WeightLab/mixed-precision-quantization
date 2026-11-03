@@ -1,0 +1,6 @@
+bf16 r1 exit 0  1614.96 ms wall 0:38.41 rss 1598832
+idx8 r1 exit 0 idx8: 197 tensors decoded in 1764.4 ms  2429.00 ms wall 0:35.45 rss 1603456
+bf16 r2 exit 0  922.05 ms wall 0:33.96 rss 1598864
+idx8 r2 exit 0 idx8: 197 tensors decoded in 1759.0 ms  2425.91 ms wall 0:35.46 rss 1602904
+bf16 r3 exit 0  924.94 ms wall 0:33.89 rss 1598448
+idx8 r3 exit 0 idx8: 197 tensors decoded in 1769.2 ms  2430.55 ms wall 0:35.43 rss 1602892

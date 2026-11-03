@@ -1247,3 +1247,13 @@ F-N (1,198,182,176 B). Basis for the size: the 196 linears at the measured 10.83
   core); load with `--no-mmap` slower than the BF16 file's by about the decode time.
 - X5. Peak RSS of `llama-perplexity` with the idx8 file within 10% of the BF16 file's (both `--no-mmap`): the
   decoded model is BF16, the blob buffer is one tensor at a time.
+
+### Check of X1-X5, 2026-11-03 (`results/devbox/idx8_gguf/`; `RESULTS.md` § idx8 tensors in a GGUF)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| X1 | file ratio 0.665-0.690; linears within 0.5% of measured idx8 sizes | 0.6773; 0.9953-1.0005 | right |
+| X2 | 197 of 197 equal; each decoder mutant caught | 197 of 197; X-M1-X-M3 caught | right |
+| X3 | logit files byte-identical; KLD 0, same top 100% | identical; -0.000000, 100.000% | right |
+| X4 | decode 1-15 s on 4 threads; load slower by about the decode | 1.76 s; load +1.50 s | right |
+| X5 | peak RSS within 10% of the BF16 file's | +0.3% | right |

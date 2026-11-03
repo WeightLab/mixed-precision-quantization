@@ -1,0 +1,9 @@
+bf16 unpatched exit 0
+bf16 exit 0
+idx8 exit 0
+idx8 kld exit 0
+cmp base_bf16 base_bf16_unpatched: identical
+cmp base_bf16 base_idx8: identical
+6ef3439879eed17352d3dc23c0f7a208baf5c97b20e64ef86903078b5d18fada  base_bf16.kld
+6ef3439879eed17352d3dc23c0f7a208baf5c97b20e64ef86903078b5d18fada  base_idx8.kld
+6ef3439879eed17352d3dc23c0f7a208baf5c97b20e64ef86903078b5d18fada  base_bf16_unpatched.kld

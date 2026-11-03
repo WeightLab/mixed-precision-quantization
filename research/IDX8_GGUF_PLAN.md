@@ -41,3 +41,7 @@ the loader); peak RSS (`/usr/bin/time -v`) of the same `llama-perplexity` run fo
 GPU back ends (the loader decodes on the host; a CUDA upload of the decoded tensor would follow the existing path,
 not tested here); mmap of idx8 files; mixing idx8 with k-quant tensors in one file (the same loader path; one test
 file would do, left for later); speed beyond load time (the decoded model is BF16).
+
+*Note 2026-11-03, after the run:* the decoder lives in the patch as `src/llama-idx8.{h,cpp}` (not separate files in
+`llamacpp_idx8/`), and b11727's option for loading without mmap is `--load-mode none` (`--no-mmap` is gone).
+Results: `RESULTS.md` § idx8 tensors in a GGUF.

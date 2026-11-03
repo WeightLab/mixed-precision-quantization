@@ -1,0 +1,9 @@
+../df11pack/target/release/df11pack compress --arch work/idx8_gguf/arch.toml --index idx8 -o work/idx8_gguf/df11 work/idx8_gguf/st
+warning: --index=idx8 output is NOT DFloat11. No DF11 loader or the official
+kernel can read it; it needs an idx8 decoder. It is stamped
+df11pack_index="idx8" and carries no dfloat11_config.
+See docs/INDEX_SCHEMES.md.
+compressed 197 unit(s) from 1 shard(s)
+  1136.8 MiB -> 768.1 MiB  (0.676)
+  reads: device reports rotational=1, so reads are serialised to avoid seeks
+  wrote 198 safetensors files + config.json -> work/idx8_gguf/df11

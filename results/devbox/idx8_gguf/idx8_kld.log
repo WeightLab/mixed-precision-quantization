@@ -1,0 +1,88 @@
+0.00.596.252 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.816.352 I cmn          init: llama threadpool init, n_threads = 4
+0.02.954.888 I 
+0.02.954.966 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | F16C = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.03.041.718 I kl_divergence: computing over 16 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.35.088.210 I kl_divergence: 32.05 seconds per pass - ETA 8.53 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+   1      13.0801 ±    2.1286      -0.00001 ±    0.00002       0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   2      16.6167 ±    2.0781      -0.00000 ±    0.00001       0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   3      19.7598 ±    2.1065      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   4      22.0850 ±    2.0531      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   5      19.0595 ±    1.5931      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   6      20.5156 ±    1.5963      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   7      21.1501 ±    1.5279      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   8      19.7405 ±    1.3110      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+   9      19.0480 ±    1.1847      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+  10      19.5715 ±    1.1651      -0.00000 ±    0.00000      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+  11      19.9584 ±    1.1316      -0.00000 ±       -nan      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+  12      20.1925 ±    1.0971      -0.00000 ±    0.00000      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+  13      20.0577 ±    1.0442      -0.00000 ±    0.00000      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+  14      19.7674 ±    0.9920       0.00086 ±    0.00086      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+  15      19.9588 ±    0.9701       0.00080 ±    0.00080      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+  16      20.7140 ±    0.9827       0.00075 ±    0.00075      -0.00000 ±    0.00000     0.001 ±  0.000 %    100.000 ±  0.000 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :  20.714048 ±   0.982659
+Mean PPL(base)                :  20.698502 ±   0.980736
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.99%
+Mean ln(PPL(Q)/PPL(base))     :   0.000751 ±   0.000751
+Mean PPL(Q)/PPL(base)         :   1.000751 ±   0.000752
+Mean PPL(Q)-PPL(base)         :   0.015546 ±   0.015625
+
+====== KL divergence statistics ======
+Mean    KLD:  -0.000000 ±   0.000000
+Maximum KLD:   0.000070
+99.9%   KLD:   0.000045
+99.0%   KLD:   0.000034
+95.0%   KLD:   0.000020
+90.0%   KLD:   0.000014
+Median  KLD:   0.000000
+10.0%   KLD:  -0.000014
+ 5.0%   KLD:  -0.000020
+ 1.0%   KLD:  -0.000032
+ 0.1%   KLD:  -0.000046
+Minimum KLD:  -0.000055
+
+====== Token probability statistics ======
+Mean    Δp: -0.000 ± 0.000 %
+Maximum Δp:  0.003%
+99.9%   Δp:  0.003%
+99.0%   Δp:  0.002%
+95.0%   Δp:  0.001%
+90.0%   Δp:  0.000%
+75.0%   Δp:  0.000%
+Median  Δp:  0.000%
+25.0%   Δp: -0.000%
+10.0%   Δp: -0.000%
+ 5.0%   Δp: -0.001%
+ 1.0%   Δp: -0.002%
+ 0.1%   Δp: -0.004%
+Minimum Δp: -0.004%
+RMS Δp    :  0.001 ± 0.000 %
+Same top p: 100.000 ± 0.000 %
+
+	Command being timed: "work/llama.cpp-idx8/build/bin/llama-perplexity -m work/idx8_gguf/model-idx8.gguf -f work/idx8_gguf/C1p.txt -c 512 -b 512 -t 4 --load-mode none --kl-divergence-base work/idx8_gguf/base_bf16.kld --kl-divergence"
+	User time (seconds): 2051.29
+	System time (seconds): 2.54
+	Percent of CPU this job got: 388%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:48.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1678720
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 532084
+	Voluntary context switches: 671
+	Involuntary context switches: 220635
+	Swaps: 0
+	File system inputs: 2413472
+	File system outputs: 96
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

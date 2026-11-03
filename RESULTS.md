@@ -1498,3 +1498,37 @@ logs in `logs/` and `sum_test/logs/`.
   Q5_K_S and Q4_K_S (the miss that led to the sum-term test); S1-S4 held.
 - Times (`chain.log`, `sum_test/chain.log`): first chain 48 min (GGUFs 5, GPU runs and CPU base 8, CPU runs 35); sum
   test 28 min, of which the two builds about 12 min each.
+
+## idx8 tensors in a GGUF, decoded at load in llama.cpp (Qwen3-0.6B-Base, dev box CPU, 2026-11-03)
+
+Plan `research/IDX8_GGUF_PLAN.md` (part 2a of `research/LLAMACPP_PORT_DESIGN.md`); predictions `PREDICTIONS.md`
+§ idx8 in a GGUF (X1-X5); patch `llamacpp_idx8/idx8.patch` on llama.cpp b11727; data `results/devbox/idx8_gguf/`
+(conditions in `x3_conditions.txt`). Dev box: Intel i5-3470T, 4 cores, CPU build. All *measured*.
+
+`scripts/idx8_gguf.py` stores each of the 197 BF16 tensors of the BF16 GGUF (196 linears and `token_embd.weight`,
+shared with the output layer) as one I8 tensor `<name>.idx8` (df11pack 0.1.2 `--index idx8`, block 64); the
+patched loader registers it as the BF16 tensor `<name>` and decodes it into its buffer at load, with mmap off.
+
+| | BF16 file | idx8 file |
+|---|---|---|
+| bytes | 1,198,182,176 | 811,483,200 (0.6773) |
+| bits per weight, linears / embedding | 16 / 16 | 10.823 / 10.769 |
+| load time, llama.cpp's `load time`, warm page cache (three runs) | 922-925 ms | 2,426-2,431 ms |
+| of which idx8 decode (loader log, 4 threads) | | 1,759-1,769 ms |
+| peak RSS, one-chunk run | 1,598,448-1,598,864 kB | 1,602,892-1,603,456 kB |
+
+- **Lossless, checked against the source**: `llama-idx8-check` decodes the 197 blobs and compares them with the
+  source GGUF's BF16 tensors: 197 of 197 equal, 595,984,384 values (`check.txt`). The C1p logits (16 x 512 tokens)
+  written by `llama-perplexity` from the idx8 file and from the BF16 file are byte for byte identical (`x3.txt`, `cmp`);
+  KLD -0.000000, same top token 100.000% (`idx8_kld.log`). The unpatched build gives the same BF16 logits as the
+  patched one (control).
+- Sizes: the linears' blobs are 0.9953-1.0005 of their measured idx8 sizes (`idx8_sizes`), 0.9989 in total; the
+  embedding, not measured before, takes 10.769 bits per weight (0.6731 of BF16).
+- Cost: the decode adds about 1.5 s to the load of a 0.6 B model on this CPU (339 M values per second on 4 threads,
+  1 cold-cache run of the BF16 file at 1,615 ms); memory is as BF16's (+0.3% peak RSS): this is storage only.
+- Mutants of the decoder (`tests/MUTANTS.md`, X-M1-X-M3) are caught by the byte comparison; two of them are first
+  caught by the decoder's own check of the stream against the block index.
+- Failed first run, kept (`failed_no_mmap_flag/`): the script passed `--no-mmap`, which b11727's tools no longer
+  accept (`--load-mode none` replaces it); no measurement was taken.
+- Not measured: GPU back ends; files mixing idx8 and quantized tensors; mmap of idx8 files; other models.
+- Predictions: X1-X5 held (X4: 1.76 s decode, load 1.50 s slower; X5: +0.3%).

@@ -1,0 +1,9 @@
+bf16 unpatched exit 1
+bf16 exit 1
+idx8 exit 1
+idx8 kld exit 1
+cmp base_bf16 base_bf16_unpatched: DIFFERENT
+cmp base_bf16 base_idx8: DIFFERENT
+sha256sum: work/idx8_gguf/base_bf16.kld: No such file or directory
+sha256sum: work/idx8_gguf/base_idx8.kld: No such file or directory
+sha256sum: work/idx8_gguf/base_bf16_unpatched.kld: No such file or directory

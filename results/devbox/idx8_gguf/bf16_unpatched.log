@@ -1,0 +1,35 @@
+0.00.612.108 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.250.500 I cmn          init: llama threadpool init, n_threads = 4
+0.01.393.415 I 
+0.01.393.489 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.393.539 I perplexity: saving all logits to work/idx8_gguf/base_bf16_unpatched.kld
+0.01.393.543 I perplexity: tokenizing the input ..
+0.01.416.763 I perplexity: tokenization took 23.212 ms
+0.01.416.776 I perplexity: calculating perplexity over 16 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.35.105.300 I perplexity: 33.58 seconds per pass - ETA 8.95 minutes
+[1]13.0801,[2]16.6167,[3]19.7598,[4]22.0850,[5]19.0595,[6]20.5156,[7]21.1501,[8]19.7405,[9]19.0480,[10]19.5715,[11]19.9584,[12]20.1925,[13]20.0577,[14]19.7674,[15]19.9588,[16]20.7140,
+8.41.540.143 I Final estimate: PPL = 20.7140 +/- 0.98266
+
+	Command being timed: "work/llama.cpp/build/bin/llama-perplexity -m work/idx8_gguf/model-bf16.gguf -f work/idx8_gguf/C1p.txt -c 512 -b 512 -t 4 --load-mode none --kl-divergence-base work/idx8_gguf/base_bf16_unpatched.kld"
+	User time (seconds): 2045.36
+	System time (seconds): 2.99
+	Percent of CPU this job got: 392%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:41.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1748456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8
+	Minor (reclaiming a frame) page faults: 473283
+	Voluntary context switches: 513
+	Involuntary context switches: 232087
+	Swaps: 0
+	File system inputs: 13776
+	File system outputs: 2421808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

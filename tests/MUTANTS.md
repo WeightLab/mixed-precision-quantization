@@ -396,3 +396,32 @@ Session L's plans were checked: none of its arms uses a forbidden tier.
 | M-G1 | the gap is twin - file | test_gaps | gap -0.001, not 0.001 |
 | M-G2 | `mean_kld` ignores the exit line | test_failed_run_is_missing | a failed run's KLD 0.5 is kept |
 | M-G3 | the sum-test gap subtracts the CPU twin | test_sum_test | gap 0.0007, not 0.0012 |
+
+## Review 2026-10-28 cheap checks analysis (scripts/analyze_review_checks.py, tests/test_analyze_review_checks.py), 2026-11-03
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-RC1 | `ratio` divides the reference by our file | test_ratio_direction, test_a2_incomplete_seed | 2 failed (ratio 4.0, not 0.25) |
+| M-RC2 | `a2` keeps a seed whose tuned arm lacks a set | test_a2_incomplete_seed | 1 failed (KeyError on the missing set) |
+
+## idx8 in a GGUF (scripts/idx8_gguf.py, tests/test_idx8_gguf.py; llamacpp_idx8/idx8.patch, llama-idx8-check), 2026-11-03
+
+Python mutants, `pytest tests/test_idx8_gguf.py`:
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-X1 | `blob` does not pad the fields to multiples of 8 | test_blob_layout | 1 failed |
+| M-X2 | `blob` writes ne in numpy order | test_blob_layout | 1 failed |
+| M-X3 | `arch_toml` does not escape the dots | test_arch_pattern | 1 failed |
+
+Decoder mutants in `src/llama-idx8.cpp`, caught by `llama-idx8-check` on the 197 BF16 tensors of Qwen3-0.6B-Base
+(`results/devbox/idx8_gguf/mutant_*.txt`). The decoder checks the stream against the block index as it goes, so
+X-M1 and X-M2 were first caught by that check ("stream does not match its index"); rerun with the check removed
+(`-nocheck`), the byte comparison alone catches them, and the unmutated decoder without the check still passes
+(X-M0-nocheck, 197 equal).
+
+| mutant | change | observed failure |
+|---|---|---|
+| X-M1 | LUT jump to table `255 - v` | 197 differ (index check); without it 197 differ, token_embd 102,148,728 values, first at 98 |
+| X-M2 | every block starts at its superblock's offset | 197 differ (index check); without it 197 differ, token_embd 119,739,310 values, first at 64 |
+| X-M3 | sign bit dropped | 197 differ, token_embd 78,041,949 values, first at 0 |

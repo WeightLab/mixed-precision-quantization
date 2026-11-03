@@ -1,0 +1,504 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 97250c2e8..f607f4308 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -35,6 +35,7 @@ set(LLAMA_CORE_SOURCES
+     llama-memory-recurrent.cpp
+     llama-mmap.cpp
+     llama-model-loader.cpp
++    llama-idx8.cpp
+     llama-model-saver.cpp
+     llama-model.cpp
+     llama-quant.cpp
+diff --git a/src/llama-idx8.cpp b/src/llama-idx8.cpp
+new file mode 100644
+index 000000000..4e623e906
+--- /dev/null
++++ b/src/llama-idx8.cpp
+@@ -0,0 +1,165 @@
++#include "llama-idx8.h"
++
++#include <algorithm>
++#include <atomic>
++#include <cstring>
++#include <thread>
++#include <vector>
++
++static constexpr uint8_t  IDX8_ESCAPE     = 255;
++static constexpr uint32_t IDX8_SUPERBLOCK = 32;
++static constexpr size_t   IDX8_HEADER     = 128;
++static constexpr int      IDX8_FIELDS     = 7;
++
++static size_t pad8(size_t n) { return (n + 7) & ~size_t(7); }
++
++template <typename T> static T rd(const uint8_t * p) { T x; memcpy(&x, p, sizeof(T)); return x; }
++
++std::string llama_idx8_parse(const void * data, size_t size, llama_idx8_view & v) {
++    const uint8_t * b = (const uint8_t *) data;
++    if (size < IDX8_HEADER || memcmp(b, "IDX8", 4) != 0) {
++        return "not an idx8 blob";
++    }
++    if (rd<uint32_t>(b + 4) != 1) {
++        return "unknown idx8 blob version";
++    }
++    for (int i = 0; i < 4; i++) {
++        v.ne[i] = (int64_t) rd<uint64_t>(b + 8 + 8*i);
++    }
++    v.block      = rd<uint32_t>(b + 40);
++    v.minlen     = rd<uint32_t>(b + 44);
++    v.total_bits = rd<uint64_t>(b + 48);
++    v.luts_rows  = rd<uint32_t>(b + 56);
++    uint64_t sizes[IDX8_FIELDS];
++    const uint8_t * ptr[IDX8_FIELDS];
++    size_t p = IDX8_HEADER;
++    for (int i = 0; i < IDX8_FIELDS; i++) {
++        sizes[i] = rd<uint64_t>(b + 64 + 8*i);
++        if (sizes[i] > size || p > size - sizes[i]) {
++            return "idx8 field past the end of the blob";
++        }
++        ptr[i] = b + p;
++        p = pad8(p + sizes[i]);
++    }
++    if (p != size) {
++        return "idx8 blob size does not match its fields";
++    }
++    v.luts        = ptr[0];                     v.n_luts        = sizes[0];
++    v.exponent    = ptr[1];                     v.n_exponent    = sizes[1];
++    v.sm          = ptr[2];                     v.n_sm          = sizes[2];
++    v.lengths     = ptr[3];                     v.n_lengths     = sizes[3];
++    v.superblocks = (const uint32_t *) ptr[4];  v.n_superblocks = sizes[4] / 4;
++    v.esc_blocks  = (const uint32_t *) ptr[5];  v.n_esc         = sizes[5] / 4;
++    v.esc_lengths = (const uint32_t *) ptr[6];
++
++    const int64_t n = llama_idx8_nelements(v);
++    const uint64_t n_blocks = v.block ? (n + v.block - 1) / v.block : 0;
++    if (v.block == 0 || v.luts_rows < 2 || v.n_luts != (size_t) v.luts_rows * 256 || v.n_sm != (size_t) n ||
++        v.n_lengths != n_blocks || v.n_superblocks != (n_blocks + IDX8_SUPERBLOCK - 1) / IDX8_SUPERBLOCK ||
++        sizes[5] != sizes[6] || sizes[4] % 4 || sizes[5] % 4 || v.total_bits > 8 * (uint64_t) v.n_exponent) {
++        return "inconsistent idx8 field sizes";
++    }
++    // the u32 fields are read in place: they start at multiples of 8 in the blob, the blob must be 4-byte aligned
++    if (((uintptr_t) b) % 4) {
++        return "idx8 blob not 4-byte aligned";
++    }
++    return "";
++}
++
++int64_t llama_idx8_nelements(const llama_idx8_view & v) {
++    return v.ne[0] * v.ne[1] * v.ne[2] * v.ne[3];
++}
++
++// the 32 bits of the stream starting at bit p, the stream read big-endian, zeros past its end
++static uint32_t peek32(const uint8_t * s, size_t n, uint64_t p) {
++    const size_t i = p >> 3;
++    const int    k = p & 7;
++    uint64_t w = 0;
++    if (i + 5 <= n) {
++        for (int j = 0; j < 5; j++) w = (w << 8) | s[i + j];
++    } else {
++        for (int j = 0; j < 5; j++) w = (w << 8) | (i + j < n ? s[i + j] : 0);
++    }
++    return (uint32_t) (w >> (8 - k));
++}
++
++static uint32_t block_length(const llama_idx8_view & v, uint64_t b, bool & ok) {
++    const uint8_t code = v.lengths[b];
++    if (code != IDX8_ESCAPE) {
++        return code + v.minlen;
++    }
++    const uint32_t * e = std::lower_bound(v.esc_blocks, v.esc_blocks + v.n_esc, (uint32_t) b);
++    if (e == v.esc_blocks + v.n_esc || *e != b) {
++        ok = false;
++        return 0;
++    }
++    return v.esc_lengths[e - v.esc_blocks];
++}
++
++// decode superblocks [s0, s1); false if the stream disagrees with the index
++static bool decode_superblocks(const llama_idx8_view & v, uint16_t * dst, uint64_t s0, uint64_t s1) {
++    const int64_t  n        = llama_idx8_nelements(v);
++    const uint64_t n_blocks = v.n_lengths;
++    const uint32_t tables   = v.luts_rows - 1;
++    const uint8_t * lens    = v.luts + (size_t) tables * 256;
++    bool ok = true;
++    for (uint64_t s = s0; s < s1; s++) {
++        uint64_t p = v.superblocks[s];
++        for (uint64_t b = s * IDX8_SUPERBLOCK; b < std::min<uint64_t>((s + 1) * IDX8_SUPERBLOCK, n_blocks); b++) {
++            const uint64_t end_bit = p + block_length(v, b, ok);
++            const int64_t  i0 = (int64_t) b * v.block;
++            const int64_t  i1 = std::min<int64_t>(i0 + v.block, n);
++            for (int64_t i = i0; i < i1; i++) {
++                const uint32_t w = peek32(v.exponent, v.n_exponent, p);
++                uint32_t table = 0;
++                int      shift = 24;
++                uint8_t  sym;
++                for (;;) {
++                    const uint8_t x = v.luts[(size_t) table * 256 + ((w >> shift) & 0xFF)];
++                    if (x >= 240) {
++                        table = 256 - x;
++                        shift -= 8;
++                        if (table >= tables || shift < 0) {
++                            return false;
++                        }
++                        continue;
++                    }
++                    sym = x;
++                    break;
++                }
++                const uint8_t sm = v.sm[i];
++                dst[i] = (uint16_t) (((sm & 0x80) << 8) | (sym << 7) | (sm & 0x7F));
++                p += lens[sym];
++            }
++            if (!ok || p != end_bit) {
++                return false;
++            }
++        }
++        if (s + 1 < v.n_superblocks && p != v.superblocks[s + 1]) {
++            return false;
++        }
++        if (s + 1 == v.n_superblocks && p != v.total_bits) {
++            return false;
++        }
++    }
++    return true;
++}
++
++std::string llama_idx8_decode(const llama_idx8_view & v, uint16_t * dst, int n_threads) {
++    const uint64_t n_sb = v.n_superblocks;
++    n_threads = std::max(1, std::min<int>(n_threads, (int) std::max<uint64_t>(1, n_sb)));
++    std::atomic<bool> ok{true};
++    std::vector<std::thread> th;
++    for (int t = 0; t < n_threads; t++) {
++        const uint64_t s0 = n_sb * t / n_threads, s1 = n_sb * (t + 1) / n_threads;
++        th.emplace_back([&, s0, s1] {
++            if (!decode_superblocks(v, dst, s0, s1)) {
++                ok = false;
++            }
++        });
++    }
++    for (auto & x : th) {
++        x.join();
++    }
++    return ok ? "" : "idx8 stream does not match its index";
++}
+diff --git a/src/llama-idx8.h b/src/llama-idx8.h
+new file mode 100644
+index 000000000..d5d32fae5
+--- /dev/null
++++ b/src/llama-idx8.h
+@@ -0,0 +1,34 @@
++#pragma once
++
++// idx8 blobs: a BF16 tensor stored losslessly as a DF11-style Huffman-coded exponent stream with an 8-bit block index
++// (df11pack --index idx8). Layout written by scripts/idx8_gguf.py of the mixed-precision-quantization repo; the
++// decoder follows decode_block of idx8-kernels/cuda/units.py.
++
++#include <cstddef>
++#include <cstdint>
++#include <string>
++
++#define LLAMA_IDX8_SUFFIX ".idx8"
++
++struct llama_idx8_view {
++    int64_t ne[4];
++    uint32_t block;
++    uint32_t minlen;
++    uint64_t total_bits;
++    uint32_t luts_rows; // tables + the length row
++    const uint8_t * luts;      size_t n_luts;
++    const uint8_t * exponent;  size_t n_exponent;
++    const uint8_t * sm;        size_t n_sm;        // sign and mantissa, one byte per weight
++    const uint8_t * lengths;   size_t n_lengths;   // one byte per block: length - minlen, or 255 (escape)
++    const uint32_t * superblocks; size_t n_superblocks; // bit offset of every 32nd block
++    const uint32_t * esc_blocks;  size_t n_esc;
++    const uint32_t * esc_lengths;
++};
++
++// parse a blob; returns an empty string on success, else the reason
++std::string llama_idx8_parse(const void * data, size_t size, llama_idx8_view & v);
++
++int64_t llama_idx8_nelements(const llama_idx8_view & v);
++
++// decode into dst (llama_idx8_nelements(v) BF16 values) with n_threads threads; returns an empty string on success
++std::string llama_idx8_decode(const llama_idx8_view & v, uint16_t * dst, int n_threads);
+diff --git a/src/llama-model-loader.cpp b/src/llama-model-loader.cpp
+index bc93c6f9e..6af7f5d1b 100644
+--- a/src/llama-model-loader.cpp
++++ b/src/llama-model-loader.cpp
+@@ -1,4 +1,5 @@
+ #include "llama-model-loader.h"
++#include "llama-idx8.h"
+ 
+ #include "ggml-alloc.h"
+ #include "ggml.h"
+@@ -12,6 +13,7 @@
+ #include <cstdint>
+ #include <cstring>
+ #include <future>
++#include <thread>
+ #include <regex>
+ #include <unordered_set>
+ 
+@@ -715,6 +717,8 @@ llama_model_loader::llama_model_loader(
+         llm_kv = LLM_KV(llm_arch_from_string(arch_name));
+     }
+ 
++    idx8_register();
++
+     n_kv      = gguf_get_n_kv(metadata);
+     n_tensors = weights_map.size();
+ 
+@@ -837,6 +841,53 @@ llama_model_loader::llama_model_loader(
+     this->load_mtp = load_mtp;
+ }
+ 
++void llama_model_loader::idx8_register() {
++    const std::string suffix = LLAMA_IDX8_SUFFIX;
++    std::vector<std::string> blobs;
++    for (const auto & it : weights_map) {
++        const std::string & name = it.first;
++        if (name.size() > suffix.size() && name.compare(name.size() - suffix.size(), suffix.size(), suffix) == 0 &&
++            it.second.tensor->type == GGML_TYPE_I8) {
++            blobs.push_back(name);
++        }
++    }
++    if (blobs.empty()) {
++        return;
++    }
++    ggml_init_params params = { ggml_tensor_overhead() * blobs.size(), nullptr, true };
++    idx8_ctx.reset(ggml_init(params));
++    for (const std::string & name : blobs) {
++        const llama_tensor_weight w = weights_map.at(name);
++        const size_t size = ggml_nbytes(w.tensor);
++        std::vector<uint8_t> hdr(std::min<size_t>(size, 128));
++        files.at(w.idx)->seek(w.offs, SEEK_SET);
++        files.at(w.idx)->read_raw(hdr.data(), hdr.size());
++        if (hdr.size() < 128 || memcmp(hdr.data(), "IDX8", 4) != 0) {
++            throw std::runtime_error(format("tensor '%s' is not an idx8 blob", name.c_str()));
++        }
++        int64_t ne[4];
++        memcpy(ne, hdr.data() + 8, sizeof(ne));
++        int n_dims = 4;
++        while (n_dims > 1 && ne[n_dims - 1] == 1) {
++            n_dims--;
++        }
++        const std::string base = name.substr(0, name.size() - suffix.size());
++        if (weights_map.find(base) != weights_map.end()) {
++            throw std::runtime_error(format("invalid model: tensor '%s' is stored both plain and as idx8", base.c_str()));
++        }
++        ggml_tensor * t = ggml_new_tensor(idx8_ctx.get(), GGML_TYPE_BF16, n_dims, ne);
++        ggml_set_name(t, base.c_str());
++        n_elements += ggml_nelements(t) - ggml_nelements(w.tensor); // n_bytes keeps the stored (blob) size
++        weights_map.erase(name);
++        weights_map.emplace(base, llama_tensor_weight(w.idx, w.offs, t, size));
++        idx8_n++;
++    }
++    if (use_mmap) {
++        LLAMA_LOG_INFO("%s: %d idx8 tensors, decoded at load: mmap turned off\n", __func__, idx8_n);
++        use_mmap = false;
++    }
++}
++
+ std::string llama_model_loader::get_arch_name() const {
+     return arch_name;
+ }
+@@ -1696,6 +1747,34 @@ bool llama_model_loader::load_all_data(
+ 
+         size_t n_size = ggml_nbytes(cur);
+ 
++        if (weight->idx8_size > 0) {
++            const auto & file = files.at(weight->idx);
++            std::vector<no_init<uint8_t>> blob(weight->idx8_size);
++            file->seek(weight->offs, SEEK_SET);
++            file->read_raw(blob.data(), blob.size());
++            const int64_t t0 = ggml_time_us();
++            llama_idx8_view v;
++            std::string err = llama_idx8_parse(blob.data(), blob.size(), v);
++            if (err.empty() && llama_idx8_nelements(v) != ggml_nelements(cur)) {
++                err = "element count differs from the tensor's";
++            }
++            const bool host = ggml_backend_buffer_is_host(cur->buffer);
++            std::vector<no_init<uint16_t>> out(host ? 0 : ggml_nelements(cur));
++            uint16_t * dst = host ? (uint16_t *) cur->data : (uint16_t *) out.data();
++            if (err.empty()) {
++                err = llama_idx8_decode(v, dst, (int) std::thread::hardware_concurrency());
++            }
++            if (!err.empty()) {
++                throw std::runtime_error(format("tensor '%s': %s", ggml_get_name(cur), err.c_str()));
++            }
++            idx8_ms += (ggml_time_us() - t0) / 1000.0;
++            if (!host) {
++                ggml_backend_tensor_set(cur, dst, 0, n_size);
++            }
++            size_done += n_size;
++            continue;
++        }
++
+         const bool from_mapping = use_mmap || lazy.has(cur);
+ 
+         if (from_mapping) {
+@@ -1840,6 +1919,9 @@ bool llama_model_loader::load_all_data(
+ 
+     // check if this is the last call and do final cleanup
+     if (size_done >= size_data) {
++        if (idx8_n > 0) {
++            LLAMA_LOG_INFO("%s: idx8: %d tensors decoded in %.1f ms\n", __func__, idx8_n, idx8_ms);
++        }
+         // unmap offloaded tensors and metadata
+         if (use_mmap) {
+             for (uint32_t idx = 0; idx < mappings.size(); idx++) {
+diff --git a/src/llama-model-loader.h b/src/llama-model-loader.h
+index ed59079a4..c198ef22b 100644
+--- a/src/llama-model-loader.h
++++ b/src/llama-model-loader.h
+@@ -35,6 +35,11 @@ struct llama_model_loader {
+ 
+         ggml_tensor * tensor;
+ 
++        size_t idx8_size = 0; // > 0: offs holds an idx8 blob of this many bytes, decoded at load into tensor (BF16)
++
++        llama_tensor_weight(uint16_t idx, size_t offs, ggml_tensor * tensor, size_t idx8_size)
++            : idx(idx), offs(offs), tensor(tensor), idx8_size(idx8_size) {}
++
+         llama_tensor_weight(const llama_file * file, uint16_t idx, const struct gguf_context * gguf_ctx, ggml_tensor * tensor) : idx(idx), tensor(tensor) {
+             const int tensor_idx = gguf_find_tensor(gguf_ctx,  ggml_get_name(tensor));
+             if (tensor_idx < 0) {
+@@ -238,6 +243,12 @@ struct llama_model_loader {
+ 
+     void done_getting_tensors(bool partial = false) const;
+ 
++    // idx8 blobs (tensors "<name>.idx8"): replaced in weights_map by BF16 tensors "<name>"; turns mmap off
++    ggml_context_ptr idx8_ctx;
++    int    idx8_n  = 0;
++    double idx8_ms = 0.0; // decode time summed over the idx8 tensors
++    void idx8_register();
++
+     void init_mappings(bool prefetch = true, llama_mlocks * mlock_mmaps = nullptr);
+ 
+     // byte range within a mapped file
+diff --git a/tools/CMakeLists.txt b/tools/CMakeLists.txt
+index c8ad1db43..a7049a9f9 100644
+--- a/tools/CMakeLists.txt
++++ b/tools/CMakeLists.txt
+@@ -27,6 +27,7 @@ else()
+         add_subdirectory(server)
+     endif()
+     add_subdirectory(tokenize)
++    add_subdirectory(idx8-check)
+     add_subdirectory(tts)
+     add_subdirectory(mtmd)
+     if (GGML_RPC)
+diff --git a/tools/idx8-check/CMakeLists.txt b/tools/idx8-check/CMakeLists.txt
+new file mode 100644
+index 000000000..3e7b1a665
+--- /dev/null
++++ b/tools/idx8-check/CMakeLists.txt
+@@ -0,0 +1,5 @@
++set(TARGET llama-idx8-check)
++add_executable(${TARGET} idx8-check.cpp ${PROJECT_SOURCE_DIR}/src/llama-idx8.cpp)
++target_include_directories(${TARGET} PRIVATE ${PROJECT_SOURCE_DIR}/src)
++target_link_libraries(${TARGET} PRIVATE ggml ${CMAKE_THREAD_LIBS_INIT})
++target_compile_features(${TARGET} PRIVATE cxx_std_17)
+diff --git a/tools/idx8-check/idx8-check.cpp b/tools/idx8-check/idx8-check.cpp
+new file mode 100644
+index 000000000..5e2821cf5
+--- /dev/null
++++ b/tools/idx8-check/idx8-check.cpp
+@@ -0,0 +1,97 @@
++// Decode every "<name>.idx8" tensor of an idx8 GGUF and compare it byte for byte with "<name>" in the source BF16 GGUF.
++// usage: llama-idx8-check IDX8.gguf SOURCE.gguf [threads]
++// Prints one line per tensor and a summary; exit 0 only if every tensor is equal and every source BF16 tensor has
++// an idx8 counterpart.
++
++#include "gguf.h"
++#include "ggml.h"
++#include "llama-idx8.h"
++
++#include <chrono>
++#include <cinttypes>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <string>
++#include <thread>
++#include <vector>
++
++static std::vector<uint8_t> read_tensor(FILE * f, gguf_context * g, int64_t i) {
++    std::vector<uint8_t> b(gguf_get_tensor_size(g, i));
++    fseek(f, (long) (gguf_get_data_offset(g) + gguf_get_tensor_offset(g, i)), SEEK_SET);
++    if (fread(b.data(), 1, b.size(), f) != b.size()) {
++        fprintf(stderr, "short read of tensor %s\n", gguf_get_tensor_name(g, i));
++        exit(2);
++    }
++    return b;
++}
++
++int main(int argc, char ** argv) {
++    if (argc < 3) {
++        fprintf(stderr, "usage: %s IDX8.gguf SOURCE.gguf [threads]\n", argv[0]);
++        return 2;
++    }
++    const int n_threads = argc > 3 ? atoi(argv[3]) : (int) std::thread::hardware_concurrency();
++    gguf_init_params p = { true, nullptr };
++    gguf_context * gi = gguf_init_from_file(argv[1], p);
++    gguf_context * gs = gguf_init_from_file(argv[2], p);
++    if (!gi || !gs) {
++        fprintf(stderr, "cannot read the GGUF files\n");
++        return 2;
++    }
++    FILE * fi = fopen(argv[1], "rb");
++    FILE * fs = fopen(argv[2], "rb");
++    const std::string suffix = LLAMA_IDX8_SUFFIX;
++    int n_equal = 0, n_diff = 0, n_missing = 0;
++    int64_t n_weights = 0;
++    double ms = 0;
++    for (int64_t j = 0; j < gguf_get_n_tensors(gs); j++) {
++        if (gguf_get_tensor_type(gs, j) != GGML_TYPE_BF16) {
++            continue;
++        }
++        const std::string name = gguf_get_tensor_name(gs, j);
++        const int64_t i = gguf_find_tensor(gi, (name + suffix).c_str());
++        if (i < 0) {
++            printf("MISSING %s\n", name.c_str());
++            n_missing++;
++            continue;
++        }
++        std::vector<uint8_t> blob = read_tensor(fi, gi, i);
++        std::vector<uint8_t> src  = read_tensor(fs, gs, j);
++        llama_idx8_view v;
++        std::string err = llama_idx8_parse(blob.data(), blob.size(), v);
++        std::vector<uint16_t> out;
++        if (err.empty()) {
++            if ((size_t) llama_idx8_nelements(v) * 2 != src.size()) {
++                err = "element count differs from the source";
++            } else {
++                out.resize(llama_idx8_nelements(v));
++                const auto t0 = std::chrono::steady_clock::now();
++                err = llama_idx8_decode(v, out.data(), n_threads);
++                ms += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
++            }
++        }
++        int64_t first = -1, n_bad = 0;
++        if (err.empty()) {
++            const uint16_t * s = (const uint16_t *) src.data();
++            for (size_t k = 0; k < out.size(); k++) {
++                if (out[k] != s[k]) {
++                    n_bad++;
++                    if (first < 0) first = (int64_t) k;
++                }
++            }
++            n_weights += (int64_t) out.size();
++        }
++        if (err.empty() && n_bad == 0) {
++            printf("EQUAL %s %zu values, blob %zu bytes\n", name.c_str(), out.size(), blob.size());
++            n_equal++;
++        } else {
++            printf("DIFF %s %s %" PRId64 " values differ, first at %" PRId64 "\n", name.c_str(),
++                   err.empty() ? "" : err.c_str(), n_bad, first);
++            n_diff++;
++        }
++    }
++    printf("SUMMARY equal %d differ %d missing %d; %" PRId64 " values decoded in %.1f ms with %d threads\n",
++           n_equal, n_diff, n_missing, n_weights, ms, n_threads);
++    return (n_diff == 0 && n_missing == 0 && n_equal > 0) ? 0 : 1;
++}

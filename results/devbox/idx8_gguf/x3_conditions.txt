@@ -1,0 +1,10 @@
+2026-11-03T17:15:09Z
+8f97d82da33b5f4262a87b9c4208298378b8a165
+model name	: Intel(R) Core(TM) i5-3470T CPU @ 2.90GHz
+b220c2138bc99e238b28e5a5e6ab5725e9538c048ea3c00f41c634ea06ade295  model-bf16.gguf
+c9b56078f607d142e7eaad863715ad0630c3718c5271211ec643622baebd2df3  model-idx8.gguf
+ec721025fca8c7077f63c721fa9ca7ed6f1b8090773c160d6c85d3ab2cdee583  C1p.txt
+df11pack ddc5f4f df11pack 0.1.2
+llama.cpp worktree idx8-load on 8f97d82 + llamacpp_idx8/idx8.patch (sha256 68724f401089cdcd18ab2bce6ef1a7ed428732f5d76605c2da3278f979a42ea9); build: cmake Release, GGML_NATIVE=ON, static, cmake version 4.4.4, c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+check tool run: llama-idx8-check model-idx8.gguf model-bf16.gguf 4 (check.txt)
+load runs: llama-perplexity --chunks 1 -lv 4 --load-mode none, three rounds alternating (load_runs.txt, load_*_r*.log)
