@@ -1557,7 +1557,8 @@ session M's files, against the CPU runs of 2026-10-25:
 | T3 on the CPU | 1.746 | 1.687 | 1.842 | 1.685 | 2.105 |
 | arm B tuned / Q4_K_M-imat-defemb, GPU | 0.476 | 0.382 | 0.433 | 0.384 | 0.482 |
 
-- On this GPU the Q6_K files lose 40-46% of their CPU KLD (the q8_K activation step is gone, § Act floor on GPU),
+- On this GPU llama.cpp's Q6_K file and the tuned Q6_K-size file lose 40-46% of their CPU KLD, the untuned
+  Q6_K-size arm 32-36% (the q8_K activation step is gone, § Act floor on GPU),
   Q8_0 and the Q4_K/Q5_K-heavy files between +1% and -13% (`analysis.md`, first table). So T2 is 2.06-2.77 on the GPU, not 3.53-4.47: the CPU figure
   was mostly the CPU back end. T3 moves the other way, 2.63-3.44, because its reference (Q6_K) gains on the GPU
   and the Q4_K_M-size file does not. Ours / llama.cpp at the same size is unchanged by the back end (Q4_K_M size
