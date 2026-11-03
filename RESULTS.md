@@ -1595,3 +1595,45 @@ side moves these ratios by -0.02 to +0.06; the allocation's gain at 3-4 bits per
   (the codes are reproduced exactly; the non-determinism hypothesis is wrong for this setup); A2-2, A2-3 held.
   C3-1, C3-2, C3-3, C3-5 held; C3-4 held on the range and missed on where the lowest ratio falls (C1p, not E3).
   A4-1 held on the range and missed on where the lowest ratios fall (E3, not C2/E2); A4-2, A4-3 held.
+
+## QAT run 5: six epochs, and the integer scales at --lr-s 1e-3 (Qwen3-0.6B-Base, desktop GPU, 2026-11-03)
+
+Plan `research/QAT_PLAN.md` § Run 5; predictions `PREDICTIONS.md` § QAT run 5 (R5-1 to R5-5); script
+`results/desktop/review_checks/run_r5.sh`; data `results/desktop/qat/run5/` (`E/`, `S/`: tuning and harness
+eval, `analysis.{json,md}` from `scripts/analyze_qat.py`; `E_gguf/`, `S_gguf/`: files and llama.cpp KLD on the GTX
+1050 Ti; `chain.log`, `conditions.txt`; table `analysis_r5.{json,md}` from `scripts/analyze_qat_run5.py`). Run 4's
+Q6_K-size arm (`l/Q6_K-def/k-only/emb`, C3 tier files and tuning data, keep-best per block), 6 epochs instead of 2.
+T2 = arm's llama.cpp KLD / llama.cpp Q8_0's, GPU, positions 256-510; run 4's GPU KLDs are those of the 2026-11-03
+re-score (§ Review 2026-10-28 cheap checks, `a1/r4/h2_kld.json`). Measured.
+
+| | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| run 4 tuned, T2 (GPU) | 2.377 | 2.157 | 2.352 | 2.064 | 2.771 |
+| **R5-E T2 (GPU)** | **2.376** | **2.195** | **2.284** | **2.102** | **2.760** |
+| R5-E / run 4 | 0.999 | 1.018 | 0.971 | 1.018 | 0.996 |
+| R5-E harness KL tuned / untuned (positions 1-510) | 0.633 | 0.565 | 0.612 | 0.581 | 0.654 |
+| run 4 harness KL tuned / untuned | 0.624 | 0.550 | 0.608 | 0.568 | 0.644 |
+
+- **Six epochs do not lower T2**: 0.971-1.018 of run 4's on the GPU; the harness ratio is 0.004-0.015 higher than
+  run 4's on every set. Held-out block MSE after / before: median 0.906 (run 4: 0.913); kept epochs (keep-best,
+  16 held-out sequences): epoch 2 in 15 blocks, 1 in one, 3-6 in twelve; 6.88% of codes changed (run 4: 5.01%);
+  tuning 24.3 min. The extra epochs lower the block MSE a little and move llama.cpp's KLD by -3% to +2%.
+- **R5-S tested nothing: identical to R5-E.** Every number of S equals E's: per-block held-out MSEs to the last
+  digit, kept epochs, 30,288,647 codes changed, harness and GPU KLDs (S / E = 1.000 on every set); the 196 tuned-tensor files of both arms are equal and the two GGUFs have the same
+  sha256 (`E_vs_S_files.txt`).
+  Cause (*estimate*, consistent with the identical outputs): the integer scales start on integers and enter the
+  quantizer through straight-through rounding, so a scale changes only after it drifts 0.5; Adam moves a parameter
+  by about the learning rate per step, and 6 epochs are 336 steps (112 sequences, batch 2), about 0.34 at
+  `--lr-s 1e-3`. The latent-weight gradients do not see the unrounded scale, so the runs coincide. At `--lr-s
+  1e-2` the scales did move: in the Q4_K diagnostic (`qat/diag/`, d/dmin frozen, 2 epochs), arm C (1e-2) differs
+  from arm D (0) from block 0 on, and its block 2 ends at held-out MSE 0.0183 against D's 0.0053. The plan's 1e-3
+  was below the rate that can change a scale at these step counts (about 0.5 / 336 = 1.5e-3), which the plan did
+  not check; a scale test would sit between that and the 1e-2 that degraded block 2 at Q4_K.
+- **What it decides** (plan): neither knob lowered the T2 ratio by 10%; for six epochs this is measured, for the
+  integer scales it is not (the arm was inert). Block-wise tuning of these tiers with latent weights alone is near
+  its limit at T2 2.06-2.77 on the GPU.
+- Files: both GGUFs keep their source's size (495,098,880 B) and layout; 196 of 196 linears written equal to the
+  harness tensors (`E_gguf.log`, `S_gguf.log`).
+- Times (`chain.log`): chain 1 h 29 min (18:23-19:52 UTC).
+- Predictions: R5-1 missed on C1p and E3 (0.633, 0.654 above 0.62); R5-2 missed on C2 and E2 (1.018 above 1.00);
+  R5-3, R5-4 held only vacuously (S is E); R5-5 held (details in `PREDICTIONS.md`).

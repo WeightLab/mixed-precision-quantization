@@ -1,0 +1,11 @@
+{
+ "source": "m_l_Q6_K-def_k-only_emb.gguf",
+ "file": "q_m_l_Q6_K-def_k-only_emb-qat-r5s.gguf",
+ "bytes": 495098880,
+ "source_bytes": 495098880,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "differ": [],
+ "tuned_blocks": 2867200
+}

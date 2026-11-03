@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-03T20:06:01+0100",
+ "git_commit": "",
+ "git_dirty": "",
+ "command": "scripts/session_h.py --idx8-sizes results/devbox/idx8_sizes/qwen3-0.6b-base.json --threads 4 --machine desktop --plan ~/compression/runs/r5/E_gguf/qat_gguf_plan.json --out ~/compression/runs/r5/E_gguf --llama-dir work/llamacpp_m3 --work work/r4_gguf --gpu --stock Q8_0 --stages h2",
+ "machine": "desktop",
+ "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "cpu": "Model name:                              AMD Ryzen 3 1300X Quad-Core Processor",
+ "cpu_count": 4,
+ "python": "3.12.3",
+ "numpy": "2.5.4",
+ "llamacpp": {
+  "llamacpp_tag": "b11727",
+  "llamacpp_commit_pinned": "8f97d82da33b5f4262a87b9c4208298378b8a165",
+  "gguf_py_installed": "0.19.0",
+  "llamacpp_commit_built": "8f97d82da33b5f4262a87b9c4208298378b8a165"
+ },
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+}

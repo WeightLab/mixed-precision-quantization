@@ -1,0 +1,38 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<01:29,  3.46it/s]Loading weights:  51%|█████     | 158/310 [00:00<00:00, 517.77it/s]Loading weights:  80%|████████  | 249/310 [00:00<00:00, 568.81it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 501.36it/s]
+[20:34:03 +     11s] model Qwen/Qwen3-0.6B-Base@da87bfb608c14b7cf20ba1ce41287e8de496c0cd: 196 linears, 440401920 linear weights, device cuda
+[20:34:03 +     11s] === stage eval
+[20:34:28 +     35s] reference log-probs for probe: 9.94 GB host RAM (24.1 s)
+[20:34:45 +     53s] q/l/Q6_K-def/k-only/emb: C1p KL 0.00944886, C2 KL 0.00909388 (17.26 s)
+[20:35:26 +     94s] q/l/Q6_K-def/k-only/emb-qat: C1p KL 0.00397097, C2 KL 0.00365861 (41.01 s)
+[20:36:02 +    130s] reference log-probs for heldout: 9.94 GB host RAM (36.5 s)
+[20:37:05 +    193s] kh/q/l/Q6_K-def/k-only/emb/E1/0: E1 KL 0.00910827 (62.95 s)
+[20:37:48 +    235s] kh/q/l/Q6_K-def/k-only/emb-qat/E1/0: E1 KL 0.00348587 (42.13 s)
+[20:38:12 +    260s] reference log-probs for heldout: 9.94 GB host RAM (23.7 s)
+[20:38:58 +    306s] kh/q/l/Q6_K-def/k-only/emb/E1/1: E1 KL 0.00975682 (45.97 s)
+[20:39:26 +    333s] kh/q/l/Q6_K-def/k-only/emb-qat/E1/1: E1 KL 0.00355974 (27.93 s)
+[20:39:49 +    357s] reference log-probs for heldout: 9.94 GB host RAM (23.1 s)
+[20:40:07 +    374s] kh/q/l/Q6_K-def/k-only/emb/E1/2: E1 KL 0.00948247 (17.5 s)
+[20:40:31 +    399s] kh/q/l/Q6_K-def/k-only/emb-qat/E1/2: E1 KL 0.00354902 (24.69 s)
+[20:40:55 +    423s] reference log-probs for heldout: 9.94 GB host RAM (23.3 s)
+[20:41:14 +    442s] kh/q/l/Q6_K-def/k-only/emb/E1/3: E1 KL 0.00990429 (19.2 s)
+[20:41:34 +    462s] kh/q/l/Q6_K-def/k-only/emb-qat/E1/3: E1 KL 0.00389487 (19.97 s)
+[20:41:54 +    482s] reference log-probs for heldout: 9.94 GB host RAM (19.8 s)
+[20:42:14 +    502s] kh/q/l/Q6_K-def/k-only/emb/E2/0: E2 KL 0.0092 (20.02 s)
+[20:42:31 +    519s] kh/q/l/Q6_K-def/k-only/emb-qat/E2/0: E2 KL 0.00371145 (16.45 s)
+[20:42:54 +    542s] reference log-probs for heldout: 9.94 GB host RAM (23.1 s)
+[20:43:11 +    559s] kh/q/l/Q6_K-def/k-only/emb/E2/1: E2 KL 0.0100038 (16.55 s)
+[20:43:30 +    578s] kh/q/l/Q6_K-def/k-only/emb-qat/E2/1: E2 KL 0.00394896 (19.53 s)
+[20:43:54 +    602s] reference log-probs for heldout: 9.94 GB host RAM (23.2 s)
+[20:44:11 +    618s] kh/q/l/Q6_K-def/k-only/emb/E2/2: E2 KL 0.00917926 (16.55 s)
+[20:44:30 +    638s] kh/q/l/Q6_K-def/k-only/emb-qat/E2/2: E2 KL 0.0036413 (19.47 s)
+[20:44:50 +    658s] reference log-probs for heldout: 9.94 GB host RAM (19.6 s)
+[20:45:10 +    678s] kh/q/l/Q6_K-def/k-only/emb/E2/3: E2 KL 0.0101203 (20.01 s)
+[20:45:26 +    694s] kh/q/l/Q6_K-def/k-only/emb-qat/E2/3: E2 KL 0.00396379 (16.23 s)
+[20:45:50 +    718s] reference log-probs for heldout: 9.94 GB host RAM (23.3 s)
+[20:46:06 +    734s] kh/q/l/Q6_K-def/k-only/emb/E3/0: E3 KL 0.00753365 (16.31 s)
+[20:46:26 +    754s] kh/q/l/Q6_K-def/k-only/emb-qat/E3/0: E3 KL 0.00295437 (20.04 s)
+[20:46:50 +    778s] reference log-probs for heldout: 9.94 GB host RAM (23.4 s)
+[20:47:07 +    794s] kh/q/l/Q6_K-def/k-only/emb/E3/1: E3 KL 0.00723766 (16.33 s)
+[20:47:27 +    815s] kh/q/l/Q6_K-def/k-only/emb-qat/E3/1: E3 KL 0.00267669 (20.71 s)
+[20:47:28 +    816s] === stage eval done in 804 s
+[20:47:28 +    816s] QAT EVAL DONE

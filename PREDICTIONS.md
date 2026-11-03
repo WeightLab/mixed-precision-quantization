@@ -1282,3 +1282,17 @@ F-N (1,198,182,176 B). Basis for the size: the 196 linears at the measured 10.83
 
 Tally: 13 right, 2 half, 2 misses. The code set (E3) is where a mixed calibration helps llama.cpp most and where
 re-planned costs help least: the C3 windows hold ten code sequences, and their costs did not lower E3.
+
+### Check of R5-1 to R5-5, 2026-11-03 (`results/desktop/qat/run5/analysis_r5.md`; `RESULTS.md` § QAT run 5)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| R5-1 | R5-E harness tuned / untuned 0.50-0.62 on each set | 0.565-0.654 (C1p 0.633, E3 0.654) | miss on C1p, E3 |
+| R5-2 | R5-E GPU T2 0.85-1.00 of run 4's on every set | 0.971-1.018 (C2, E2 1.018) | miss on C2, E2 |
+| R5-3 | R5-S: at least 20 of 28 blocks keep a tuned epoch | 28 of 28 | right, vacuous: S equals E |
+| R5-4 | R5-S T2 within 0.05 of R5-E's | 1.000 on every set | right, vacuous: the scales never moved |
+| R5-5 | neither arm lowers T2 by 10% or more on all sets | lowest 0.971 | right |
+
+Tally: 1 right, 2 vacuous, 2 misses. The misses are on the side of "six epochs help a little"; they did not help in
+llama.cpp. R5-3 and R5-4 were written assuming the scales would move; at `--lr-s 1e-3` they could not (Adam's
+drift over 336 steps, about 0.34, is below the 0.5 that changes a rounded scale), which the plan did not check.

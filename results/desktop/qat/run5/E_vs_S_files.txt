@@ -1,0 +1,3 @@
+kblocks files 196 differ 0
+288d63c7a96f94198ea37ae537b2ad54ac7a1a216f4148b575b217af52ac9835  ~/compression/mixed-precision-quantization/work/r4_gguf/q_m_l_Q6_K-def_k-only_emb-qat-r5s.gguf
+288d63c7a96f94198ea37ae537b2ad54ac7a1a216f4148b575b217af52ac9835  ~/compression/mixed-precision-quantization/work/r4_gguf/q_m_l_Q6_K-def_k-only_emb-qat-r5e.gguf

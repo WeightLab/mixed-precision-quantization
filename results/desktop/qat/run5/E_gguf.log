@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 110.99it/s]
+{
+ "source": "m_l_Q6_K-def_k-only_emb.gguf",
+ "file": "q_m_l_Q6_K-def_k-only_emb-qat-r5e.gguf",
+ "bytes": 495098880,
+ "source_bytes": 495098880,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "tuned_blocks": 2867200
+}

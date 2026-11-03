@@ -425,3 +425,10 @@ X-M1 and X-M2 were first caught by that check ("stream does not match its index"
 | X-M1 | LUT jump to table `255 - v` | 197 differ (index check); without it 197 differ, token_embd 102,148,728 values, first at 98 |
 | X-M2 | every block starts at its superblock's offset | 197 differ (index check); without it 197 differ, token_embd 119,739,310 values, first at 64 |
 | X-M3 | sign bit dropped | 197 differ, token_embd 78,041,949 values, first at 0 |
+
+## QAT run 5 analysis (scripts/analyze_qat_run5.py, tests/test_analyze_qat_run5.py), 2026-11-03
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-R5a | `kept_tuned` counts epoch 0 | test_kept_tuned, test_analyse | 2 failed (3, not 2) |
+| M-R5b | the run-4 ratio inverted | test_analyse | 1 failed (1.25, not 0.8) |
