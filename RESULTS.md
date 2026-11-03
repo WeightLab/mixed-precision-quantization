@@ -1629,6 +1629,9 @@ re-score (§ Review 2026-10-28 cheap checks, `a1/r4/h2_kld.json`). Measured.
   from arm D (0) from block 0 on, and its block 2 ends at held-out MSE 0.0183 against D's 0.0053. The plan's 1e-3
   was below the rate that can change a scale at these step counts (about 0.5 / 336 = 1.5e-3), which the plan did
   not check; a scale test would sit between that and the 1e-2 that degraded block 2 at Q4_K.
+  *Note 2026-11-03, after run 5b*: 0.34 is an upper bound (every step the same sign), not the drift. At 3e-3 and
+  1e-2 (bounds 1.0 and 3.4) 24 and 16,805 of 24.9 M integer scales changed: the steps mostly cancel. The
+  conclusion for R5-S (inert) stands; the 1.5e-3 threshold above does not (§ QAT run 5b).
 - **What it decides** (plan): neither knob lowered the T2 ratio by 10%; for six epochs this is measured, for the
   integer scales it is not (the arm was inert). Block-wise tuning of these tiers with latent weights alone is near
   its limit at T2 2.06-2.77 on the GPU.
@@ -1637,3 +1640,41 @@ re-score (§ Review 2026-10-28 cheap checks, `a1/r4/h2_kld.json`). Measured.
 - Times (`chain.log`): chain 1 h 29 min (18:23-19:52 UTC).
 - Predictions: R5-1 missed on C1p and E3 (0.633, 0.654 above 0.62); R5-2 missed on C2 and E2 (1.018 above 1.00);
   R5-3, R5-4 held only vacuously (S is E); R5-5 held (details in `PREDICTIONS.md`).
+
+## QAT run 5b: the integer scales at --lr-s 3e-3 and 1e-2 (Qwen3-0.6B-Base, desktop GPU, 2026-11-03)
+
+Plan `research/QAT_PLAN.md` § Run 5b; predictions `PREDICTIONS.md` § QAT run 5b (S0-S6, commit 1567290); script
+`results/desktop/review_checks/run_r5b.sh` (code 95b95d6); data `results/desktop/qat/run5b/` (`S3/`, `S10/`,
+`S3_gguf/`, `S10_gguf/`, `scale_diff_{S,S3,S10}.json` from `scripts/qat_scale_diff.py`, `chain.log`,
+`conditions.txt`; table `analysis_r5b.{json,md}` from `scripts/analyze_qat_run5.py --arms S3 S10 --e-dir run5`).
+As R5-S (6 epochs, keep-best, d/dmin frozen, C3) with `--lr-s 3e-3` (S3) and `1e-2` (S10). Measured.
+
+| integer scales changed against R5-E | Q6_K (20,119,552) | Q5_K (4,784,128) | largest change | fp16 scales changed |
+|---|---|---|---|---|
+| R5-S (1e-3, control) | 0 | 0 | 0 | 0 |
+| R5-S3 (3e-3) | 24 | 0 | 1 | 0 |
+| R5-S10 (1e-2) | 15,966 (0.079%) | 839 (0.018%) | 3 | 0 |
+
+| T2 on the GPU | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| R5-E | 2.376 | 2.195 | 2.284 | 2.102 | 2.760 |
+| R5-S3 | 2.347 | 2.223 | 2.270 | 2.108 | 2.724 |
+| R5-S10 | 2.392 | 2.140 | 2.360 | 2.100 | 2.801 |
+| R5-S3 / R5-E | 0.988 | 1.012 | 0.994 | 1.003 | 0.987 |
+| R5-S10 / R5-E | 1.007 | 0.975 | 1.033 | 0.999 | 1.015 |
+
+- **The scales barely move, even at 1e-2.** Over 336 steps the bounds are 1.0 and 3.4 units, but 24 (S3) and 16,805
+  (S10, 0.067%) of the 24.9 M integer scales end up changed: Adam's steps on the scales mostly cancel. *Hypothesis*,
+  not tested: the scale gradients, with the latent weights moving under them, have no steady sign.
+- **No gain in llama.cpp.** T2 is 0.987-1.012 (S3) and 0.975-1.033 (S10) of R5-E's, in both directions. S3 changed
+  24 scales and still moves T2 by up to 1.3%: the trajectories part (1,078,476 Q6_K codes differ from R5-E's), so
+  differences of this size between arms are noise of the training path, not an effect of the scales.
+- Harness KL tuned / untuned: S3 0.626, 0.567, 0.602, 0.584, 0.644; S10 0.638, 0.573, 0.621, 0.588, 0.676 (R5-E
+  0.633, 0.565, 0.612, 0.581, 0.654). Kept epochs: tuned in 28 of 28 blocks in both arms.
+- **What it decides** (plan): neither arm lowers T2 by 5% on four of five sets (on none), so trained integer scales
+  are dropped for these tiers. With run 5, block-wise tuning at Q6_K size stays at T2 2.06-2.80 on the GPU; T2
+  needs a different tier or method.
+- Files: both GGUFs 495,098,880 B, same layout, 196 of 196 linears equal to the harness tensors. Chain 1 h 30 min
+  (21:06-22:36 UTC).
+- Predictions: S0, S3, S4, S5, S6 held; S1 and S2 missed (2-40% and 10-80% of scales predicted to change; 0.0001%
+  and 0.067% did): they used the drift bound as the drift.

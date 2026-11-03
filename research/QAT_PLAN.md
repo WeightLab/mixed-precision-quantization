@@ -130,3 +130,6 @@ against R5-E as a control (0 expected). Each arm then: harness eval, GGUF, GPU K
 `results/desktop/qat/run5b/`. Cost (estimate, run 5's times): about 45 min per arm, 1.5 h.
 What it decides: whether trained integer scales add to latent-weight tuning at Q6_K size on the GPU; if neither
 lowers T2 by 5% against R5-E on at least four of five sets, they are dropped for these tiers.
+
+*Note 2026-11-03, after run 5b*: neither rate helped (T2 0.975-1.033 of R5-E's); at most 0.067% of the scales
+moved. Integer scales are dropped for these tiers. Results: `RESULTS.md` § QAT run 5b.

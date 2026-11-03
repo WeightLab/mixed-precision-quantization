@@ -1,0 +1,14 @@
+[23:34:28 +      5s] === stage h2
+[23:34:30 +      7s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[23:34:49 +     26s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s10 C1p {'mean_kld': [0.005853, 9e-05], 'median_kld': 0.004748, 'same_top_p': [95.711, 0.317], 'ppl_q': [20.815505, 0.987179], 'ppl_base': [20.69383, 0.980423], 'seconds': 18.96671485900879}
+[23:34:49 +     26s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[23:35:07 +     45s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s10 C2 {'mean_kld': [0.005404, 0.000113], 'median_kld': 0.004135, 'same_top_p': [94.877, 0.345], 'ppl_q': [14.502456, 0.648746], 'ppl_base': [14.362781, 0.638908], 'seconds': 18.416865825653076}
+[23:35:07 +     45s] SESSION H DONE
+[23:35:14 +      5s] === stage h2
+[23:35:15 +      6s] h2 base E1 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[23:35:48 +     38s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s10 E1 {'mean_kld': [0.005141, 7.3e-05], 'median_kld': 0.003782, 'same_top_p': [95.478, 0.23], 'ppl_q': [12.028771, 0.374186], 'ppl_base': [11.965762, 0.371415], 'seconds': 32.435529947280884}
+[23:35:48 +     38s] h2 base E2 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[23:36:12 +     62s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s10 E2 {'mean_kld': [0.005354, 7.3e-05], 'median_kld': 0.00424, 'same_top_p': [94.902, 0.244], 'ppl_q': [17.848405, 0.583389], 'ppl_base': [17.702284, 0.577603], 'seconds': 23.723309755325317}
+[23:36:12 +     63s] h2 base E3 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16380, 'prefix_match': 14792}
+[23:36:30 +     80s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s10 E3 {'mean_kld': [0.003908, 8.1e-05], 'median_kld': 0.001645, 'same_top_p': [97.279, 0.18], 'ppl_q': [3.864755, 0.094723], 'ppl_base': [3.857152, 0.094549], 'seconds': 17.407015800476074}
+[23:36:30 +     80s] SESSION H DONE

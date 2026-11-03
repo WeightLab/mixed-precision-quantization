@@ -1,0 +1,18 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 965.81it/s]
+[22:50:20 +      5s] === stage h2
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1151.62it/s]
+[22:50:21 +      6s] h2 base C1p {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[22:50:44 +     28s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s3 C1p {'mean_kld': [0.005742, 8.8e-05], 'median_kld': 0.004794, 'same_top_p': [95.735, 0.316], 'ppl_q': [20.846157, 0.98863], 'ppl_base': [20.69383, 0.980423], 'seconds': 22.120675325393677}
+[22:50:44 +     29s] h2 base C2 {'tokens': 8192, 'n_orig': 8192, 'n_llama': 8192, 'prefix_match': 8192}
+[22:51:02 +     47s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s3 C2 {'mean_kld': [0.005612, 0.000201], 'median_kld': 0.00413, 'same_top_p': [95.147, 0.336], 'ppl_q': [14.453122, 0.646224], 'ppl_base': [14.362781, 0.638908], 'seconds': 18.19466471672058}
+[22:51:02 +     47s] SESSION H DONE
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 807.31it/s]
+[22:51:09 +      5s] === stage h2
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1246.30it/s]
+[22:51:10 +      5s] h2 base E1 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[22:51:41 +     37s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s3 E1 {'mean_kld': [0.004945, 7e-05], 'median_kld': 0.003528, 'same_top_p': [95.809, 0.222], 'ppl_q': [12.008365, 0.373639], 'ppl_base': [11.965762, 0.371415], 'seconds': 31.377753734588623}
+[22:51:42 +     37s] h2 base E2 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16384, 'prefix_match': 16384}
+[22:52:02 +     57s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s3 E2 {'mean_kld': [0.005374, 8.4e-05], 'median_kld': 0.004149, 'same_top_p': [95.123, 0.238], 'ppl_q': [17.849496, 0.583397], 'ppl_base': [17.702284, 0.577603], 'seconds': 20.140379428863525}
+[22:52:02 +     58s] h2 base E3 {'tokens': 16384, 'n_orig': 16384, 'n_llama': 16380, 'prefix_match': 14792}
+[22:52:24 +     79s] h2 q/m/l/Q6_K-def/k-only/emb-qat-r5s3 E3 {'mean_kld': [0.0038, 8.1e-05], 'median_kld': 0.001533, 'same_top_p': [97.39, 0.177], 'ppl_q': [3.865253, 0.09471], 'ppl_base': [3.857152, 0.094549], 'seconds': 21.540220260620117}
+[22:52:24 +     79s] SESSION H DONE

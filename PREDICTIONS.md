@@ -1309,3 +1309,18 @@ changed" = `scripts/qat_scale_diff.py` against R5-E, over the Q5_K and Q6_K tens
 - S4. R5-S3 T2 / R5-E T2 in 0.96-1.02 on every set.
 - S5. R5-S10 T2 / R5-E T2 in 0.90-1.05 on every set.
 - S6. Neither arm lowers T2 by 5% or more against R5-E on four or more of the five sets.
+
+### Check of S0-S6, 2026-11-03 (`results/desktop/qat/run5b/analysis_r5b.md`, `scale_diff_*.json`; `RESULTS.md` § QAT run 5b)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| S0 | control R5-S: 0 integer, 0 fp16 scales changed | 0, 0 | right |
+| S1 | S3: 2-40% changed; largest at most 2; 0 fp16 | 24 of 24.9 M (0.0001%); 1; 0 | miss on the share |
+| S2 | S10: more than S3, 10-80%; largest at most 5; 0 fp16 | 16,805 (0.067%); 3; 0 | miss on the share |
+| S3 | both: at least 20 of 28 blocks keep a tuned epoch | 28, 28 | right |
+| S4 | S3 / E T2 in 0.96-1.02 | 0.987-1.012 | right |
+| S5 | S10 / E T2 in 0.90-1.05 | 0.975-1.033 | right |
+| S6 | neither lowers T2 by 5% on four or more sets | none on any set | right |
+
+Tally: 5 right, 2 misses. The wrong assumption (S1, S2): that the scales drift near Adam's bound (lr per step); the
+steps mostly cancel.

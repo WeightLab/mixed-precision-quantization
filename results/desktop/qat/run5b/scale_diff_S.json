@@ -1,0 +1,30 @@
+{
+ "ref": "r5_E",
+ "arm": "r5_S",
+ "types": {
+  "Q6_K": {
+   "tensors": 141,
+   "int_total": 20119552,
+   "int_changed": 0,
+   "int_max_abs": 0,
+   "fp16_changed": 0,
+   "codes_changed": 0
+  },
+  "Q8_0": {
+   "tensors": 23,
+   "int_total": 0,
+   "int_changed": 0,
+   "int_max_abs": 0,
+   "fp16_changed": 0,
+   "codes_changed": 0
+  },
+  "Q5_K": {
+   "tensors": 32,
+   "int_total": 4784128,
+   "int_changed": 0,
+   "int_max_abs": 0,
+   "fp16_changed": 0,
+   "codes_changed": 0
+  }
+ }
+}
