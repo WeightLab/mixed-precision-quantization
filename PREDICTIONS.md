@@ -1165,3 +1165,43 @@ From `results/desktop/act_floor_gpu/analysis.md`; all measured.
 
 G5's miss: the reasoning took block length as the only difference between back-ends; at Q4_K/Q5_K the GPU kernels'
 min term uses the unquantized activation sum, which the S tests then isolated.
+
+## Review 2026-10-28 cheap checks 1, 2 and 4 (written 2026-11-03 before any run; committed on their own)
+
+Checks from `research/REVIEW_2026-10-28.md` § Direction, "Cheapest next checks". Desktop (GTX 1050 Ti, CPU), llama.cpp
+b11727 (8f97d82), files and texts unchanged since 2026-10-25/26. KLD is llama.cpp's mean over positions 256-510 as in
+the source sections; ratios are ours / llama.cpp's. Code: `scripts/session_h.py --gpu` (new), `scripts/qat_blockwise.py
+--seed` (new; default 0 as before).
+
+**Check 1, GPU re-score** of QAT run 4 (`work/r4_gguf`) and session M (`work/m_gguf`, B arm) with llama.cpp's CUDA build,
+every layer on the GPU, base logits from the BF16 file on the GPU, same texts. Basis: the act-floor GPU study (Q6_K's
+activation gap 0.0012 on the GPU against 0.0070 on the CPU; Q8_0's unchanged; Q4_K/Q5_K's larger on the GPU).
+
+- A1-1. llama.cpp's Q8_0 (C3 imatrix dir): GPU KLD / CPU KLD in 0.90-1.10 on every set.
+- A1-2. llama.cpp's Q6_K-imat-defemb (C3): GPU / CPU in 0.50-0.80 on every set.
+- A1-3. The tuned Q6_K-size file (`q/m/l/Q6_K-def/k-only/emb-qat`): GPU / CPU in 0.40-0.85 on every set.
+- A1-4. T2 on the GPU (tuned Q6_K-size file / llama.cpp Q8_0) is below the CPU's (3.53-4.47) on every set, and in
+  1.3-3.0.
+- A1-5. T3 on the GPU (session M's tuned Q4_K_M-size file / llama.cpp Q6_K-imat-defemb, both C3) is above the CPU's
+  (1.69-2.11) on every set.
+- A1-6. The tuned Q8_0-size file over llama.cpp Q8_0: GPU ratio within 0.05 of the CPU ratio on every set.
+
+**Check 2, QAT seed repeat**: session M's pure Q4_K tuning (`qat_blockwise.py --gguf work/llamacpp_m3/Q4_K_S-imat-pure.gguf
+--blocks 0-27 --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --calib C3`) run again with seed 0 and with seed 1; each
+evaluated in the harness (`qat_eval.py`) and as a GGUF in llama.cpp on the CPU (`session_h.py --stages h2`).
+
+- A2-1. Seed 0 again does not reproduce session M's tuned codes bit for bit (*hypothesis*: non-deterministic CUDA
+  reductions in the backward pass); fewer than 0.5% of the codes differ.
+- A2-2. Seed 1: harness KL tuned / untuned within 0.02 of seed 0's on the probe (0.524) and within 0.03 on each set
+  (C1p 0.550, C2 0.504, E1 0.546, E2 0.501, E3 0.620).
+- A2-3. Seed 1: llama.cpp ratio tuned / Q4_K_S-imat-pure within 0.03 of seed 0's on each set (0.599, 0.543, 0.569,
+  0.524, 0.663).
+
+**Check 4, session N against C3-imatrix references**: llama.cpp's Q3_K_S, Q3_K_M and IQ4_XS with default embedding,
+quantized with the C3 imatrix (`work/llamacpp_m3/imatrix-C3.gguf`), scored on the CPU with session N run 2's texts and
+base logits; session N's arms are not re-scored (their KLDs are those of run 2, same base files).
+
+- A4-1. Each C3 reference's KLD / the C1 reference's in 0.75-1.05 on every set; the lowest ratios on C2 or E2 (Catalan).
+- A4-2. Session N's 4.00 arm over the C3 Q3_K_S (at the larger Q3_K_S file) stays below 0.60 on every set (0.39-0.49
+  against the C1 reference).
+- A4-3. Every allocated arm (`k-only/emb`) stays below its C3 reference on every set.
