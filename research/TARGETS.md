@@ -1,5 +1,9 @@
 # Targets (author, 2026-10-24)
 
+> **Update 2026-11-03**: on the desktop GPU (llama.cpp CUDA, GTX 1050 Ti) T2 is 2.06-2.77 (CPU 3.53-4.47) and T3
+> 2.63-3.44 (CPU 1.69-2.11): the back end moves both, in opposite directions (`RESULTS.md` § Review 2026-10-28
+> cheap checks 1-5). Both remain not met on either back end; the CPU figures below are unchanged as CPU figures.
+
 > **Status 2026-10-28** (the text below is as written 2026-10-24/26, with superseded lines marked): T1 met (session L
 > run 2: 0.699-0.732 of Q8_0's KLD at 9 bits per linear weight, measured). T2 not met: the Q6_K-size file with Q6_K
 > and Q8_0 tuned is 3.53-4.47 times Q8_0's KLD (QAT run 4; 4.52-5.90 untuned). T3 not met: the default Q4_K_M-size

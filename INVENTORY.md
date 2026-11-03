@@ -69,6 +69,8 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | 2026-10-25 | **session N run 1**: IQ4_XS and Q3_K tiers, plan near 4 bpw | desktop GPU | b32b405 | `results/desktop/session_n/` | current | § Session N run 1 |
 | 2026-10-25/26 | **session N run 2**: files near 4 bpw in the harness and llama.cpp | desktop GPU, CPU | 7f1a191 | `session_n/run2/` | current; calibration asymmetry stated (2026-10-28) | 4.00-bpw file 0.39-0.49 of Q3_K_S's KLD; § Session N run 2 |
 | 2026-10-26 | **act floor on GPU** and min-term test | desktop GTX 1050 Ti, CPU | 822464c, c7f1088 | `results/desktop/act_floor_gpu/` | current; one GPU | Q6_K floor 0.0012; CUDA DP4A min term causes the Q4_K/Q5_K gap; § Act floor on GPU |
+| 2026-11-03 | **review 2026-10-28 cheap checks 1-5**: GPU re-score, QAT seed repeat, C3 costs, C3 references, sha256 | desktop GPU, CPU | ea5ad0e | `results/desktop/review_checks/` | current | T2 GPU 2.06-2.77, T3 GPU 2.63-3.44; tuning deterministic; § Review 2026-10-28 cheap checks 1-5 |
+| 2026-11-03 | **idx8 tensors in a GGUF** decoded at load in llama.cpp | dev box CPU | 0ec8f1f | `results/devbox/idx8_gguf/` | current; CPU only | 197 of 197 lossless, file 0.677 of BF16, load +1.5 s; § idx8 tensors in a GGUF |
 
 ## 3. Superseded, wrong or failed: where each is labelled
 
@@ -150,4 +152,4 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 Data that git does not track (`.gitignore`): the Hessians (`results/**/proxies/**/H*/`), the adapter study's reference
 log-probs and fits (`results/**/adapter/**/ref_*/`, `fits/**/*.npz`), `data/raw/`, `work/`; and on the desktop the
 llama.cpp files, dequantized tiers and logit bases under `work/`. Their list, sizes, checksums and the archive that holds
-them: `ARCHIVE_INDEX.md` (covers data up to 2026-10-24; later files are listed there as not yet archived). The originals were left in place.
+them: `ARCHIVE_INDEX.md` (covers data up to 2026-10-24; later files have sha256 since 2026-11-03 but are not archived). The originals were left in place.
