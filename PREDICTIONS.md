@@ -1205,3 +1205,17 @@ base logits; session N's arms are not re-scored (their KLDs are those of run 2, 
 - A4-2. Session N's 4.00 arm over the C3 Q3_K_S (at the larger Q3_K_S file) stays below 0.60 on every set (0.39-0.49
   against the C1 reference).
 - A4-3. Every allocated arm (`k-only/emb`) stays below its C3 reference on every set.
+
+## Review 2026-10-28 cheap check 3 predictions: IQ4_XS costs on C3 windows, session N's 4.00 arm re-planned (written 2026-11-03 before the run; committed on their own)
+
+`scripts/c3_costs.py`: the bg16 cost of each of the 196 linears at IQ4_XS (tier 42, session N's C1-imatrix tier file)
+measured on C3[:30] (ten English, ten Catalan, ten code sequences), harness KL over positions 1-510, desktop GPU; the
+4.00 arm re-planned with every tier's cost of matrix m scaled by (C3 cost / old C1p+C2 cost) at tier 42 (*hypothesis*:
+the factor is the same at every tier); built and scored as session N run 2 (`session_h.py` h0, h1 with the C1 imatrix;
+h2 on the CPU against the C3-imatrix references of check 4).
+
+- C3-1. Spearman correlation of the old and the C3 costs over the 196 linears at least 0.85.
+- C3-2. At least 14 of the 20 costliest matrices are the same on both.
+- C3-3. The re-planned arm gives a different tier to at most 30 of the 196 linears; its embedding tier is unchanged.
+- C3-4. llama.cpp KLD of the re-planned arm / the old 4.00 arm in 0.92-1.05 on every set, the lowest ratio on E3 (code).
+- C3-5. h1: 196 of 196 linears and the embedding bit-exact to the harness tensors.
