@@ -432,3 +432,12 @@ X-M1 and X-M2 were first caught by that check ("stream does not match its index"
 |---|---|---|---|
 | M-R5a | `kept_tuned` counts epoch 0 | test_kept_tuned, test_analyse | 2 failed (3, not 2) |
 | M-R5b | the run-4 ratio inverted | test_analyse | 1 failed (1.25, not 0.8) |
+| M-R5c | R5-E from `--e-dir` read as run 4's T2 instead of R5-E's (run 5b path; added 2026-11-03, M-R5a/b rerun after the change: both still fail) | test_analyse | 1 failed |
+
+## QAT scale diff (scripts/qat_scale_diff.py, tests/test_qat_scale_diff.py), 2026-11-03
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-SDa | Q5_K minimums `m` not counted as integer scales | test_q5k_scales_and_mins | 1 failed, 1 passed |
+| M-SDb | a change of 1 not counted (`dx > 1`) | test_q6k_counts | 1 failed, 1 passed |
+| M-SDc | difference taken in uint8 (wraps) | test_q5k_scales_and_mins | 1 failed, 1 passed |

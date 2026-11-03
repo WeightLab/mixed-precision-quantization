@@ -1,8 +1,9 @@
 """Tests of scripts/analyze_qat_run5.py on synthetic records (no model, no llama.cpp).
 
-Mutants (tests/MUTANTS.md, M-R5a..M-R5b):
+Mutants (tests/MUTANTS.md, M-R5a..M-R5c):
 - M-R5a: ``kept_tuned`` counts epoch 0 as tuned; test_kept_tuned fails.
 - M-R5b: ``analyse`` divides the arm by run 4 the other way; test_analyse fails.
+- M-R5c: R5-E from ``e_dir`` taken as run 4's T2; test_analyse fails.
 """
 
 from __future__ import annotations
@@ -24,16 +25,18 @@ def test_kept_tuned():
 
 
 def test_analyse(tmp_path):
-    for v, key in a5.ARMS.items():
+    for v in a5.ARMS:
         (tmp_path / v).mkdir()
         (tmp_path / f"{v}_gguf").mkdir()
         (tmp_path / v / "blocks.jsonl").write_text("\n".join(json.dumps({"kept_epoch": e}) for e in (0, 2, 6)) + "\n")
         h = {"ratios": {s: [0.6, 0.5, 0.7] for s in a5.SETS} | {"probe": 0.6}}
         (tmp_path / v / "analysis.json").write_text(json.dumps(h))
-        arms = {a5.Q8: rec(0.002), a5.R4: rec(0.005), key: rec(0.004 if v == "E" else 0.003)}
+        arms = {a5.Q8: rec(0.002), a5.R4: rec(0.005), a5.key(v): rec(0.004 if v == "E" else 0.003)}
         (tmp_path / f"{v}_gguf" / "h2_kld.json").write_text(json.dumps({"arms": arms}))
     A = a5.analyse(tmp_path)
     assert abs(A["E"]["t2_gpu"]["C1p"] - 2.0) < 1e-12 and abs(A["E"]["t2_gpu_run4"]["E3"] - 2.5) < 1e-12
     assert abs(A["E"]["t2_over_run4"]["C2"] - 0.8) < 1e-12
-    assert abs(A["S_over_E_t2"]["E1"] - 0.75) < 1e-12
+    assert abs(A["over_E_t2"]["S"]["E1"] - 0.75) < 1e-12
     assert A["S"]["kept_tuned_epoch"] == 2
+    B = a5.analyse(tmp_path, ("S",), e_dir=tmp_path)  # R5-E read from another run's directory (run 5b)
+    assert "E" not in B and abs(B["over_E_t2"]["S"]["C2"] - 0.75) < 1e-12

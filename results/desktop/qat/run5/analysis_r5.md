@@ -1,4 +1,4 @@
-# QAT run 5: tables
+# QAT run 5: tables (arms E, S)
 
 From `scripts/analyze_qat_run5.py`. T2 = arm / llama.cpp Q8_0, GPU, positions 256-510.
 
