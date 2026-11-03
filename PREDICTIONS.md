@@ -1230,3 +1230,20 @@ tuned arm on the GPU: 2.06-2.77 (C1p 2.377, C2 2.157, E1 2.352, E2 2.064, E3 2.7
 - R5-3. R5-S: at least 20 of 28 blocks keep a tuned epoch (not epoch 0).
 - R5-4. R5-S: GPU T2 ratio within 0.05 (relative) of R5-E's on every set; no set lower by more than 10%.
 - R5-5. Neither arm lowers the T2 ratio by 10% or more against run 4 on all five sets.
+
+## idx8 in a GGUF, decoded at load in llama.cpp (written 2026-11-03 before any code of it; committed on their own)
+
+Plan `research/IDX8_GGUF_PLAN.md`. Dev box (i5-3470T, 4 cores), CPU build, Qwen3-0.6B-Base, the BF16 GGUF of sessions
+F-N (1,198,182,176 B). Basis for the size: the 196 linears at the measured 10.8348 bits per weight
+(`results/devbox/idx8_sizes/qwen3-0.6b-base.json`); the embedding not measured, assumed 10.4-11.2 (*estimate*).
+
+- X1. idx8 file / BF16 file in 0.665-0.690 (estimate 0.672-0.685 plus blob headers); the linears' blobs within 0.5% of
+  the measured idx8 sizes.
+- X2. `llama-idx8-check`: 197 of 197 tensors equal to the source BF16 tensors; each of the three decoder mutants
+  makes at least one tensor differ.
+- X3. The C1p logit files written from the BF16 and the idx8 file are byte-identical; KLD 0 (llama.cpp prints
+  0.000000) and same top token 100%.
+- X4. Decode time of the 197 tensors with 4 threads in 1-15 s (scalar LUT walk, *estimate* 50-150 M symbols/s per
+  core); load with `--no-mmap` slower than the BF16 file's by about the decode time.
+- X5. Peak RSS of `llama-perplexity` with the idx8 file within 10% of the BF16 file's (both `--no-mmap`): the
+  decoded model is BF16, the blob buffer is one tensor at a time.
