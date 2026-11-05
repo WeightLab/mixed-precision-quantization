@@ -71,6 +71,7 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | 2026-10-26 | **act floor on GPU** and min-term test | desktop GTX 1050 Ti, CPU | 822464c, c7f1088 | `results/desktop/act_floor_gpu/` | current; one GPU | Q6_K floor 0.0012; CUDA DP4A min term causes the Q4_K/Q5_K gap; § Act floor on GPU |
 | 2026-11-03 | **review 2026-10-28 cheap checks 1-5**: GPU re-score, QAT seed repeat, C3 costs, C3 references, sha256 | desktop GPU, CPU | ea5ad0e | `results/desktop/review_checks/` | current | T2 GPU 2.06-2.77, T3 GPU 2.63-3.44; tuning deterministic; § Review 2026-10-28 cheap checks 1-5 |
 | 2026-11-03 | **idx8 tensors in a GGUF** decoded at load in llama.cpp | dev box CPU | 0ec8f1f | `results/devbox/idx8_gguf/` | current; CPU only | 197 of 197 lossless, file 0.677 of BF16, load +1.5 s; § idx8 tensors in a GGUF |
+| 2026-11-05 | **idx8 of F16 tensors** (`scripts/idx8_gguf.py`, `scripts/f16_low3.py`) | desktop GTX 1050 Ti | gguf-compression 90cbf3c | gguf-compression `results/generation/round11/` | current | 197 of 197 lossless on two files, 0.677 and 0.863 of F16; gguf-compression `RESULTS.md` section 35 |
 
 ## 3. Superseded, wrong or failed: where each is labelled
 

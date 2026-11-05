@@ -18,3 +18,5 @@ Files are written by `scripts/idx8_gguf.py` (blob layout in its docstring). Plan
     cmake -S work/llama.cpp-idx8 -B work/llama.cpp-idx8/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DGGML_NATIVE=ON
     cmake --build work/llama.cpp-idx8/build -j4 --target llama-perplexity llama-idx8-check
+
+`scripts/idx8_gguf.py` also writes F16 tensors since 2026-11-05: sign, exponent and mantissa bits moved so the BF16 coder applies, a header word marks them. This patch's CPU loader does not read that word; `gguf-compression/llamacpp_gqz/gqz_stream.patch` does (`RESULTS.md` section 35 there).
