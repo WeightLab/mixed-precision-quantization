@@ -66,3 +66,12 @@ Desktop only (no rental). *Estimates*: part A 6-11 h (two CPU imatrices 1-2.5 h;
 scaled from session M's 10.8-11.0 min on Qwen3-0.6B-Base by the 3.2x weights per block; about 95 KLD runs of about
 20 s); part B 1-2 h. Disk: about 45 GB at the peak (the runner refuses with less than 60 GB free). Logs are fetched
 with home paths stripped.
+
+## Run log
+
+- 2026-11-09 20:3x UTC, first launch: detached in WSL, killed when WSL shut down after the ssh session closed (no job had
+  finished). Relaunched in the foreground of a held ssh session.
+- 2026-11-09 21:22 UTC: `imatrix C3` exit 127, `llama-imatrix` not built in the CUDA tree; its three quantizations
+  failed after it. Chain stopped by hand; `llama-imatrix` built from the same tree (8f97d82da, build 11727); resumed
+  with `jobs_a_resume1.txt` (part A from `imatrix C3`, without the finished `quant Q8_0`). The bases, Q8_0, texts
+  and checks of the first try stand.

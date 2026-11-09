@@ -15,7 +15,7 @@
 #   ngl                               scripts/autoquant.py ngl (unit bytes, -ngl per budget)
 #   bench <name> <tag> <args..>       llama-bench -p 0 -n 64 -t 4 --repack 0 -o jsonl <args>
 #   env REPO=<repo checkout> PY=<python with torch> SRC=<llama.cpp tree with build-cuda> W=<work dir>
-#       P2=<step 2 plan dir> O=<output dir> COMMIT=<repo commit> bash autoquant.sh
+#       P2=<step 2 plan dir> O=<output dir> COMMIT=<repo commit> [JOBS_A=<part A job list, to resume>] bash autoquant.sh
 set -uo pipefail
 pgrep -f "llama-perplexity|llama-bench|llama-quantize|llama-imatrix|qat_blockwise" > /dev/null && { echo "another run is active"; exit 1; }
 REPO=${REPO:?}; PY=${PY:?}; SRC=${SRC:?}; W=${W:?}; P2=${P2:?}; O=${O:?}; COMMIT=${COMMIT:?}
@@ -66,8 +66,9 @@ run_jobs() {
 }
 
 { echo "$(ts) repo commit $COMMIT, llama.cpp $(git -C $SRC rev-parse --short HEAD 2>/dev/null); $(nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader); $(nproc) x $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2); $($PY -c 'import torch, transformers; print("torch", torch.__version__, "transformers", transformers.__version__)'); free $free bytes"
-  echo "$(ts) part A: $(wc -l < $REPO/results/desktop/autoquant/plan/jobs_a.txt) jobs"
-  run_jobs $REPO/results/desktop/autoquant/plan/jobs_a.txt
+  JA=${JOBS_A:-$REPO/results/desktop/autoquant/plan/jobs_a.txt}
+  echo "$(ts) part A: $(wc -l < $JA) jobs from $(basename $JA)"
+  run_jobs $JA
   (cd $REPO && $PY scripts/autoquant.py bench-jobs $O/ngl.json $O); rc=$?
   echo "$(ts) bench-jobs: exit $rc"
   [ $rc = 0 ] && { echo "$(ts) part B: $(wc -l < $O/jobs_b.txt) jobs"; run_jobs $O/jobs_b.txt; }
