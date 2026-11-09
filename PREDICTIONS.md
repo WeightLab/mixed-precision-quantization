@@ -1396,3 +1396,11 @@ Units: the 28 layers and the output matrix; types Q8_0, Q6_K, Q5_K, Q4_K (`llama
   its baseline's time.
 - PS6. Planned time is within 10% of measured for every arm.
 - PS7. `-ngl 99 -ot` with the baseline's placement matches `-ngl n` within 5% for every baseline.
+
+### Note before the step 2 evaluation run (2026-11-09)
+
+The sensitivity stage ran (`results/desktop/placement/placement2_sens/`, every job exit 0) and the plan is
+`results/desktop/placement/placement2_plan/` (`plan.json`, `plan.txt`, `jobs.txt`), committed before the evaluation run: its planned
+times and KLDs are the arms' predictions. Q4_K is the lowest and the fastest type of the four, so for the Q4_K baseline every arm plans the
+same types as the baseline (eqkld and eqtime differ only in which units sit on the GPU, at equal planned time); PS3-PS5 are then judged on
+the other four baselines and the Q4_K arms are reported as a check of placement alone.

@@ -1,0 +1,276 @@
+base C1p
+base E1
+quant u_Q8_0 q8_0 u_Q8_0.types.txt
+kld u_Q8_0 C1p
+kld u_Q8_0 E1
+quant u_Q6_K q6_k u_Q6_K.types.txt
+kld u_Q6_K C1p
+kld u_Q6_K E1
+quant u_Q5_K q5_k u_Q5_K.types.txt
+kld u_Q5_K C1p
+kld u_Q5_K E1
+quant u_Q4_K q4_k u_Q4_K.types.txt
+kld u_Q4_K C1p
+kld u_Q4_K E1
+kld u_Q8_0 C1p r2
+quant s_blk0_Q6_K q8_0 s_blk0_Q6_K.types.txt
+kld s_blk0_Q6_K C1p
+rm s_blk0_Q6_K
+quant s_blk0_Q5_K q8_0 s_blk0_Q5_K.types.txt
+kld s_blk0_Q5_K C1p
+rm s_blk0_Q5_K
+quant s_blk0_Q4_K q8_0 s_blk0_Q4_K.types.txt
+kld s_blk0_Q4_K C1p
+rm s_blk0_Q4_K
+quant s_blk1_Q6_K q8_0 s_blk1_Q6_K.types.txt
+kld s_blk1_Q6_K C1p
+rm s_blk1_Q6_K
+quant s_blk1_Q5_K q8_0 s_blk1_Q5_K.types.txt
+kld s_blk1_Q5_K C1p
+rm s_blk1_Q5_K
+quant s_blk1_Q4_K q8_0 s_blk1_Q4_K.types.txt
+kld s_blk1_Q4_K C1p
+rm s_blk1_Q4_K
+quant s_blk2_Q6_K q8_0 s_blk2_Q6_K.types.txt
+kld s_blk2_Q6_K C1p
+rm s_blk2_Q6_K
+quant s_blk2_Q5_K q8_0 s_blk2_Q5_K.types.txt
+kld s_blk2_Q5_K C1p
+rm s_blk2_Q5_K
+quant s_blk2_Q4_K q8_0 s_blk2_Q4_K.types.txt
+kld s_blk2_Q4_K C1p
+rm s_blk2_Q4_K
+quant s_blk3_Q6_K q8_0 s_blk3_Q6_K.types.txt
+kld s_blk3_Q6_K C1p
+rm s_blk3_Q6_K
+quant s_blk3_Q5_K q8_0 s_blk3_Q5_K.types.txt
+kld s_blk3_Q5_K C1p
+rm s_blk3_Q5_K
+quant s_blk3_Q4_K q8_0 s_blk3_Q4_K.types.txt
+kld s_blk3_Q4_K C1p
+rm s_blk3_Q4_K
+quant s_blk4_Q6_K q8_0 s_blk4_Q6_K.types.txt
+kld s_blk4_Q6_K C1p
+rm s_blk4_Q6_K
+quant s_blk4_Q5_K q8_0 s_blk4_Q5_K.types.txt
+kld s_blk4_Q5_K C1p
+rm s_blk4_Q5_K
+quant s_blk4_Q4_K q8_0 s_blk4_Q4_K.types.txt
+kld s_blk4_Q4_K C1p
+rm s_blk4_Q4_K
+quant s_blk5_Q6_K q8_0 s_blk5_Q6_K.types.txt
+kld s_blk5_Q6_K C1p
+rm s_blk5_Q6_K
+quant s_blk5_Q5_K q8_0 s_blk5_Q5_K.types.txt
+kld s_blk5_Q5_K C1p
+rm s_blk5_Q5_K
+quant s_blk5_Q4_K q8_0 s_blk5_Q4_K.types.txt
+kld s_blk5_Q4_K C1p
+rm s_blk5_Q4_K
+quant s_blk6_Q6_K q8_0 s_blk6_Q6_K.types.txt
+kld s_blk6_Q6_K C1p
+rm s_blk6_Q6_K
+quant s_blk6_Q5_K q8_0 s_blk6_Q5_K.types.txt
+kld s_blk6_Q5_K C1p
+rm s_blk6_Q5_K
+quant s_blk6_Q4_K q8_0 s_blk6_Q4_K.types.txt
+kld s_blk6_Q4_K C1p
+rm s_blk6_Q4_K
+quant s_blk7_Q6_K q8_0 s_blk7_Q6_K.types.txt
+kld s_blk7_Q6_K C1p
+rm s_blk7_Q6_K
+quant s_blk7_Q5_K q8_0 s_blk7_Q5_K.types.txt
+kld s_blk7_Q5_K C1p
+rm s_blk7_Q5_K
+quant s_blk7_Q4_K q8_0 s_blk7_Q4_K.types.txt
+kld s_blk7_Q4_K C1p
+rm s_blk7_Q4_K
+quant s_blk8_Q6_K q8_0 s_blk8_Q6_K.types.txt
+kld s_blk8_Q6_K C1p
+rm s_blk8_Q6_K
+quant s_blk8_Q5_K q8_0 s_blk8_Q5_K.types.txt
+kld s_blk8_Q5_K C1p
+rm s_blk8_Q5_K
+quant s_blk8_Q4_K q8_0 s_blk8_Q4_K.types.txt
+kld s_blk8_Q4_K C1p
+rm s_blk8_Q4_K
+quant s_blk9_Q6_K q8_0 s_blk9_Q6_K.types.txt
+kld s_blk9_Q6_K C1p
+rm s_blk9_Q6_K
+quant s_blk9_Q5_K q8_0 s_blk9_Q5_K.types.txt
+kld s_blk9_Q5_K C1p
+rm s_blk9_Q5_K
+quant s_blk9_Q4_K q8_0 s_blk9_Q4_K.types.txt
+kld s_blk9_Q4_K C1p
+rm s_blk9_Q4_K
+quant s_blk10_Q6_K q8_0 s_blk10_Q6_K.types.txt
+kld s_blk10_Q6_K C1p
+rm s_blk10_Q6_K
+quant s_blk10_Q5_K q8_0 s_blk10_Q5_K.types.txt
+kld s_blk10_Q5_K C1p
+rm s_blk10_Q5_K
+quant s_blk10_Q4_K q8_0 s_blk10_Q4_K.types.txt
+kld s_blk10_Q4_K C1p
+rm s_blk10_Q4_K
+quant s_blk11_Q6_K q8_0 s_blk11_Q6_K.types.txt
+kld s_blk11_Q6_K C1p
+rm s_blk11_Q6_K
+quant s_blk11_Q5_K q8_0 s_blk11_Q5_K.types.txt
+kld s_blk11_Q5_K C1p
+rm s_blk11_Q5_K
+quant s_blk11_Q4_K q8_0 s_blk11_Q4_K.types.txt
+kld s_blk11_Q4_K C1p
+rm s_blk11_Q4_K
+quant s_blk12_Q6_K q8_0 s_blk12_Q6_K.types.txt
+kld s_blk12_Q6_K C1p
+rm s_blk12_Q6_K
+quant s_blk12_Q5_K q8_0 s_blk12_Q5_K.types.txt
+kld s_blk12_Q5_K C1p
+rm s_blk12_Q5_K
+quant s_blk12_Q4_K q8_0 s_blk12_Q4_K.types.txt
+kld s_blk12_Q4_K C1p
+rm s_blk12_Q4_K
+quant s_blk13_Q6_K q8_0 s_blk13_Q6_K.types.txt
+kld s_blk13_Q6_K C1p
+rm s_blk13_Q6_K
+quant s_blk13_Q5_K q8_0 s_blk13_Q5_K.types.txt
+kld s_blk13_Q5_K C1p
+rm s_blk13_Q5_K
+quant s_blk13_Q4_K q8_0 s_blk13_Q4_K.types.txt
+kld s_blk13_Q4_K C1p
+rm s_blk13_Q4_K
+quant s_blk14_Q6_K q8_0 s_blk14_Q6_K.types.txt
+kld s_blk14_Q6_K C1p
+rm s_blk14_Q6_K
+quant s_blk14_Q5_K q8_0 s_blk14_Q5_K.types.txt
+kld s_blk14_Q5_K C1p
+rm s_blk14_Q5_K
+quant s_blk14_Q4_K q8_0 s_blk14_Q4_K.types.txt
+kld s_blk14_Q4_K C1p
+rm s_blk14_Q4_K
+quant s_blk15_Q6_K q8_0 s_blk15_Q6_K.types.txt
+kld s_blk15_Q6_K C1p
+rm s_blk15_Q6_K
+quant s_blk15_Q5_K q8_0 s_blk15_Q5_K.types.txt
+kld s_blk15_Q5_K C1p
+rm s_blk15_Q5_K
+quant s_blk15_Q4_K q8_0 s_blk15_Q4_K.types.txt
+kld s_blk15_Q4_K C1p
+rm s_blk15_Q4_K
+quant s_blk16_Q6_K q8_0 s_blk16_Q6_K.types.txt
+kld s_blk16_Q6_K C1p
+rm s_blk16_Q6_K
+quant s_blk16_Q5_K q8_0 s_blk16_Q5_K.types.txt
+kld s_blk16_Q5_K C1p
+rm s_blk16_Q5_K
+quant s_blk16_Q4_K q8_0 s_blk16_Q4_K.types.txt
+kld s_blk16_Q4_K C1p
+rm s_blk16_Q4_K
+quant s_blk17_Q6_K q8_0 s_blk17_Q6_K.types.txt
+kld s_blk17_Q6_K C1p
+rm s_blk17_Q6_K
+quant s_blk17_Q5_K q8_0 s_blk17_Q5_K.types.txt
+kld s_blk17_Q5_K C1p
+rm s_blk17_Q5_K
+quant s_blk17_Q4_K q8_0 s_blk17_Q4_K.types.txt
+kld s_blk17_Q4_K C1p
+rm s_blk17_Q4_K
+quant s_blk18_Q6_K q8_0 s_blk18_Q6_K.types.txt
+kld s_blk18_Q6_K C1p
+rm s_blk18_Q6_K
+quant s_blk18_Q5_K q8_0 s_blk18_Q5_K.types.txt
+kld s_blk18_Q5_K C1p
+rm s_blk18_Q5_K
+quant s_blk18_Q4_K q8_0 s_blk18_Q4_K.types.txt
+kld s_blk18_Q4_K C1p
+rm s_blk18_Q4_K
+quant s_blk19_Q6_K q8_0 s_blk19_Q6_K.types.txt
+kld s_blk19_Q6_K C1p
+rm s_blk19_Q6_K
+quant s_blk19_Q5_K q8_0 s_blk19_Q5_K.types.txt
+kld s_blk19_Q5_K C1p
+rm s_blk19_Q5_K
+quant s_blk19_Q4_K q8_0 s_blk19_Q4_K.types.txt
+kld s_blk19_Q4_K C1p
+rm s_blk19_Q4_K
+quant s_blk20_Q6_K q8_0 s_blk20_Q6_K.types.txt
+kld s_blk20_Q6_K C1p
+rm s_blk20_Q6_K
+quant s_blk20_Q5_K q8_0 s_blk20_Q5_K.types.txt
+kld s_blk20_Q5_K C1p
+rm s_blk20_Q5_K
+quant s_blk20_Q4_K q8_0 s_blk20_Q4_K.types.txt
+kld s_blk20_Q4_K C1p
+rm s_blk20_Q4_K
+quant s_blk21_Q6_K q8_0 s_blk21_Q6_K.types.txt
+kld s_blk21_Q6_K C1p
+rm s_blk21_Q6_K
+quant s_blk21_Q5_K q8_0 s_blk21_Q5_K.types.txt
+kld s_blk21_Q5_K C1p
+rm s_blk21_Q5_K
+quant s_blk21_Q4_K q8_0 s_blk21_Q4_K.types.txt
+kld s_blk21_Q4_K C1p
+rm s_blk21_Q4_K
+quant s_blk22_Q6_K q8_0 s_blk22_Q6_K.types.txt
+kld s_blk22_Q6_K C1p
+rm s_blk22_Q6_K
+quant s_blk22_Q5_K q8_0 s_blk22_Q5_K.types.txt
+kld s_blk22_Q5_K C1p
+rm s_blk22_Q5_K
+quant s_blk22_Q4_K q8_0 s_blk22_Q4_K.types.txt
+kld s_blk22_Q4_K C1p
+rm s_blk22_Q4_K
+quant s_blk23_Q6_K q8_0 s_blk23_Q6_K.types.txt
+kld s_blk23_Q6_K C1p
+rm s_blk23_Q6_K
+quant s_blk23_Q5_K q8_0 s_blk23_Q5_K.types.txt
+kld s_blk23_Q5_K C1p
+rm s_blk23_Q5_K
+quant s_blk23_Q4_K q8_0 s_blk23_Q4_K.types.txt
+kld s_blk23_Q4_K C1p
+rm s_blk23_Q4_K
+quant s_blk24_Q6_K q8_0 s_blk24_Q6_K.types.txt
+kld s_blk24_Q6_K C1p
+rm s_blk24_Q6_K
+quant s_blk24_Q5_K q8_0 s_blk24_Q5_K.types.txt
+kld s_blk24_Q5_K C1p
+rm s_blk24_Q5_K
+quant s_blk24_Q4_K q8_0 s_blk24_Q4_K.types.txt
+kld s_blk24_Q4_K C1p
+rm s_blk24_Q4_K
+quant s_blk25_Q6_K q8_0 s_blk25_Q6_K.types.txt
+kld s_blk25_Q6_K C1p
+rm s_blk25_Q6_K
+quant s_blk25_Q5_K q8_0 s_blk25_Q5_K.types.txt
+kld s_blk25_Q5_K C1p
+rm s_blk25_Q5_K
+quant s_blk25_Q4_K q8_0 s_blk25_Q4_K.types.txt
+kld s_blk25_Q4_K C1p
+rm s_blk25_Q4_K
+quant s_blk26_Q6_K q8_0 s_blk26_Q6_K.types.txt
+kld s_blk26_Q6_K C1p
+rm s_blk26_Q6_K
+quant s_blk26_Q5_K q8_0 s_blk26_Q5_K.types.txt
+kld s_blk26_Q5_K C1p
+rm s_blk26_Q5_K
+quant s_blk26_Q4_K q8_0 s_blk26_Q4_K.types.txt
+kld s_blk26_Q4_K C1p
+rm s_blk26_Q4_K
+quant s_blk27_Q6_K q8_0 s_blk27_Q6_K.types.txt
+kld s_blk27_Q6_K C1p
+rm s_blk27_Q6_K
+quant s_blk27_Q5_K q8_0 s_blk27_Q5_K.types.txt
+kld s_blk27_Q5_K C1p
+rm s_blk27_Q5_K
+quant s_blk27_Q4_K q8_0 s_blk27_Q4_K.types.txt
+kld s_blk27_Q4_K C1p
+rm s_blk27_Q4_K
+quant s_output_Q6_K q6_k s_output_Q6_K.types.txt
+kld s_output_Q6_K C1p
+rm s_output_Q6_K
+quant s_output_Q5_K q5_k s_output_Q5_K.types.txt
+kld s_output_Q5_K C1p
+rm s_output_Q5_K
+quant s_output_Q4_K q4_k s_output_Q4_K.types.txt
+kld s_output_Q4_K C1p
+rm s_output_Q4_K
