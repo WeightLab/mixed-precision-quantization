@@ -1431,3 +1431,21 @@ at 0.5 and 1.0 GB, interleaved over 5 rounds of `-r 3`; the ratio is the median 
 - PS3c. eqkld / base time at most 0.90 for both Q5_K budgets (planned 0.900, 0.833), between 0.93 and 1.00 for both Q6_K (planned 0.962,
   0.973).
 - PS4c. eqtime / base time between 0.95 and 1.05 for all four (planned 1.000, 1.000, 0.999, 0.991).
+
+### Check of PS1-PS7, PS3b-PS6b, PS3c-PS4c, 2026-11-09 (`RESULTS.md` § Placement step 2)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| PS1 | uniform files within 30% of planned; sum underestimates Q4_K | 7.5%, 3.4%, 9.3% under | right |
+| PS2 | output the largest increase at Q4_K; max / median layer at least 3x | layer 2 largest (0.191; output 0.014); 44.9x | half |
+| PS3 | eqkld at least 15% faster for 4 of 5 (run 2a, -ot) | 1.14-3.32x slower | miss |
+| PS4 | eqtime KLD at most 0.8x C1p, 0.9x E1, time at most 1.05x, 4 of 5 | KLD 0.51-0.86x C1p (Q4_K 1.0); time 1.37-3.24x | miss |
+| PS5 | eqtime KLD below ctrl for 4 of 5; ctrl within 5% of base time | 4 of 5 (Q4_K equal); 0.975-1.009 | right |
+| PS6 | planned time within 10% for every arm | -ot arms 32-245% off | miss |
+| PS7 | -ot placement = -ngl within 5% | 1.44-3.09x slower (medians) | miss |
+| PS3b | eqkld at least 10% faster for Q5_K; Q6_K within 5% | run 2b medians 0.864, 0.846; 0.958, 0.959 | right on run 2b (noisy; see PS3c) |
+| PS4b | eqtime KLD at most 0.8x C1p and 0.9x E1 for 3 of 4 | 0.71, 0.58, 0.55 / 0.75, 0.56, 0.54 (Q6_K 1.0 GB 0.91, 0.84) | right |
+| PS5b | eqtime KLD below ctrl for at least 3 of 4 | 4 of 4 | right |
+| PS6b | planned time within 10% for every arm of run 2b | two arms 13.5% and 17% off | miss |
+| PS3c | eqkld / base at most 0.90 for Q5_K; 0.93-1.00 for Q6_K | 0.904, 0.853; 0.960, 0.974 | 3 of 4 |
+| PS4c | eqtime / base 0.95-1.05 | 1.002, 0.999, 1.006, 0.987 | right |

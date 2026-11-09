@@ -1732,3 +1732,71 @@ are cheaper per weight to read (they are not below Q4_K here, on either side), a
 
 Next (step 2): the allocation itself, under a VRAM budget and a time budget, with these prices and the per-tensor sensitivities of the
 earlier sessions, against `-ngl` at equal KLD on Qwen3-1.7B.
+
+## Placement step 2: type and side chosen together under a VRAM budget, against -ngl (Qwen3-1.7B, desktop, 2026-11-09)
+
+Predictions PS1-PS7, PS3b-PS6b, PS3c-PS4c (PREDICTIONS.md, each committed before its run). Same machine, build and model as step 1.
+`scripts/placement_step2.py` (header: units, types, error, time and VRAM models; tests and mutants M-PS1..M-PS7), runner
+`scripts/placement_step2.sh`. Units: the 28 layers and the output matrix, each Q8_0, Q6_K, Q5_K or Q4_K (`--pure`, no imatrix; embedding
+Q8_0 on the CPU). KLD from `llama-perplexity` against BF16 logits (C1p: the set the costs came from; E1: held out). VRAM = weight bytes of
+the GPU units (KV cache and buffers not counted); budgets 0.5 and 1.0 GB stand for a model larger than the card. Baseline = llama.cpp's
+way: a uniform file with the largest `-ngl` under the budget. Data: `results/desktop/placement/placement2_sens/` (costs),
+`placement2{,b,c}_plan/`, `placement2{a,b,c}_eval/`.
+
+**Costs** (each unit alone below Q8_0, C1p; all-Q8_0 KLD 0.003187, two runs identical): layer 2 dominates, +0.191 at Q4_K (60% of the sum
+of all 29 units; 44.9x the median layer per weight), then the output (+0.014) and layer 27 (+0.009). The sum of the units' increases
+underestimates the uniform files by 7.5% (Q6_K), 3.4% (Q5_K) and 9.3% (Q4_K).
+
+**Run 2a** placed the joint arms with `-ngl 99 -ot <units>=CPU`. For the baselines' own splits that path is 1.44-3.09x slower than `-ngl`
+(`placement2a_eval/analysis_step2.json`, medians): with `-ngl 99` the CPU layers' attention and KV cache stay on the GPU, so each token crosses
+devices several times per CPU layer (hypothesis: a synchronisation per crossing, 1.5-3.4 ms per CPU layer per token in the baselines' splits;
+run 2a's joint arms, with CPU layers not contiguous, lost more). Run 2b planned the joint arms only over placements `-ngl` expresses (the output and the last n - 1 layers on the GPU,
+n chosen with the types); planned gains changed little. Run 2c timed run 2b's files interleaved over 5 rounds (run 2b's single
+repetitions fell to half the median; the same baseline differed 9% between runs 2a and 2b).
+
+**Results** (KLD: run 2b; time: run 2c, median of 15 repetitions; ratios: median of the 5 per-round ratios against the baseline):
+
+| baseline | arm | -ngl | Q8_0/Q6_K/Q5_K/Q4_K units | weights GB | ms/token (planned) | time / base | KLD C1p | KLD E1 | KLD / base, C1p, E1 |
+|---|---|---|---|---|---|---|---|---|---|
+| Q6_K, 0.5 GB | base | 6 | 0/29/0/0 | 1.411 | 45.45 (44.30) | 1 | 0.01255 | 0.01418 | 1, 1 |
+| | eqkld | 8 | 7/20/2/0 | 1.449 | 43.53 (42.62) | 0.960 | 0.01242 | 0.01317 | 0.99, 0.93 |
+| | eqtime | 7 | 8/20/1/0 | 1.502 | 45.69 (44.27) | 1.006 | 0.00890 | 0.01061 | 0.71, 0.75 |
+| | ctrl | 7 | 1/26/2/0 | 1.410 | 50.57 (43.23)\* | — | 0.01168 | 0.01335 | 0.93, 0.94 |
+| Q5_K, 0.5 GB | base | 9 | 0/0/29/0 | 1.183 | 37.72 (37.00) | 1 | 0.06823 | 0.07579 | 1, 1 |
+| | eqkld | 11 | 1/5/12/11 | 1.133 | 33.93 (33.28) | 0.904 | 0.06902 | 0.07135 | 1.01, 0.94 |
+| | eqtime | 9 | 1/6/19/3 | 1.223 | 37.90 (37.00) | 1.002 | 0.03941 | 0.04274 | 0.58, 0.56 |
+| | ctrl | 9 | 0/3/22/4 | 1.178 | 40.55 (37.08)\* | — | 0.04576 | 0.04911 | 0.67, 0.65 |
+| Q6_K, 1.0 GB | base | 19 | 0/29/0/0 | 1.411 | 29.03 (30.38) | 1 | 0.01255 | 0.01418 | 1, 1 |
+| | eqkld | 20 | 5/23/1/0 | 1.431 | 28.48 (29.57) | 0.974 | 0.01237 | 0.01311 | 0.99, 0.92 |
+| | eqtime | 20 | 9/19/1/0 | 1.480 | 28.82 (30.12) | 0.987 | 0.01148 | 0.01187 | 0.91, 0.84 |
+| | ctrl | 19 | 1/26/2/0 | 1.410 | 30.71 (30.38)\* | — | 0.01168 | 0.01335 | 0.93, 0.94 |
+| Q5_K, 1.0 GB | base | 23 | 0/0/29/0 | 1.183 | 22.42 (23.16) | 1 | 0.06823 | 0.07579 | 1, 1 |
+| | eqkld | 26 | 1/3/14/11 | 1.120 | 19.07 (19.29) | 0.853 | 0.06765 | 0.06784 | 0.99, 0.90 |
+| | eqtime | 24 | 2/4/20/3 | 1.228 | 22.43 (23.07) | 0.999 | 0.03721 | 0.04069 | 0.55, 0.54 |
+| | ctrl | 24 | 0/3/22/4 | 1.178 | 21.74 (22.26)\* | — | 0.04576 | 0.04911 | 0.67, 0.65 |
+
+\* ctrl not in run 2c; its time is run 2b's (noisy). Weights GB: the 29 units (file minus embedding, norms and metadata). For Q4_K at
+0.5 GB every arm plans the baseline's types (Q4_K is the lowest and fastest type of the four): nothing to gain, all arms at 0.35552 KLD.
+
+Findings (measured, one desktop, one model, one token at a time, these budgets):
+- At the baseline's time, choosing types with the placement in view cuts KLD to 0.54-0.58 of the uniform Q5_K file and 0.71-0.91 of the
+  uniform Q6_K, on the held-out set as on C1p. At the baseline's KLD it cuts time by 9.6-14.7% (Q5_K) and 2.6-4.0% (Q6_K).
+- Most of the error removed is layer 2 kept at Q8_0. The placement-blind control (types chosen for KLD at the baseline's file size, then
+  `-ngl`) gets 0.67 (Q5_K) and 0.93 (Q6_K) of the baseline's KLD; eqtime gets lower, but its files are 3.4-6.4% larger than the
+  baseline's (bytes spent on the CPU side, where memory is not the limit), so its gain over the control is not placement alone. The eqkld
+  files are 4.2-5.3% smaller than the baseline's for Q5_K, 1.4-2.6% larger for Q6_K.
+- Planned time from the step-1 rates is within -4.5% to +3.2% of run 2c's medians for the 12 timed arms.
+- Placing by tensor with `-ot` while the layers stay offloaded costs far more than it saves on this machine; an allocator should keep
+  llama.cpp's contiguous split.
+- The baselines are weak: uniform `--pure` files without imatrix (Q4_K: KLD 0.356). Not compared: llama.cpp's own mixes (Q5_K_M, Q4_K_M)
+  and imatrix, which also protect sensitive tensors.
+
+Predictions: PS1 right (sum within 3.4-9.3%, underestimates Q4_K). PS2 half (largest single increase is layer 2, not the output; max /
+median layer 44.9x, held). Run 2a (`-ot`): PS3 missed, PS4 missed (KLD 0.51-0.86x where types could change, time 1.37-3.24x), PS5 right (4 of 5; ctrl within 2.5% of
+base time), PS6 missed (the -ot arms 32-245% off), PS7 missed (1.44-3.09x). Run 2b: PS3b held on its medians (0.86, 0.85; Q6_K 0.96, 0.96)
+but run 2c is the judge below; PS4b right (0.71, 0.58, 0.55 on C1p; 0.75, 0.56, 0.54 on E1); PS5b right (4 of 4; Q6_K at 1.0 GB by 1.7%);
+PS6b missed (ctrl Q6_K 0.5 GB 17% and base Q5_K 0.5 GB 13.5% off, in run 2b's noise). Run 2c: PS3c 3 of 4 (Q5_K at 0.5 GB 0.904 against
+at most 0.90); PS4c right (0.987-1.006). The wrong assumptions: that the output matrix would be the most sensitive unit (one layer is, by
+far), and that per-tensor placement through `-ot` costs nothing beyond the bytes it moves.
+
+Next (not started): the same against llama.cpp's own mixes with imatrix, and a model that does not fit the card.
