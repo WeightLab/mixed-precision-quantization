@@ -466,3 +466,12 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-PS5 | `solve_ngl` keeps the first feasible n, not the best | test_solve_ngl_matches_brute_force | 1 failed, 6 passed |
 | M-PS6 | `solve_ngl` never tries all layers on the GPU (n up to N_LAYER only) | test_solve_ngl_matches_brute_force | survived at first (7 passed): the test had no case where all-GPU is the only feasible placement; a case with a large budget and the all-GPU time added, then 1 failed, 6 passed |
 | M-PS7 | `timing` divides base by arm the wrong way (time base / time arm) | test_timing | 1 failed, 7 passed |
+
+## Session AQ (scripts/autoquant.py, tests/test_autoquant.py), 2026-11-09
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-AQ1 | `max_ngl` puts n layers with the output on the GPU, not n - 1 | test_max_ngl, test_max_ngl_matches_step2 | 2 failed, 4 passed |
+| M-AQ2 | `unit_bytes` counts every tensor of a layer (norms too) | test_unit_bytes | 1 failed, 5 passed |
+| M-AQ3 | `timing` divides every round by round 0's reference | test_timing_rounds | 1 failed, 5 passed |
+| M-AQ4 | `jobs` puts the KLD jobs before the tuning | test_jobs_order | 1 failed, 5 passed |

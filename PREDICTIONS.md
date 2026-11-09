@@ -1449,3 +1449,24 @@ at 0.5 and 1.0 GB, interleaved over 5 rounds of `-r 3`; the ratio is the median 
 | PS6b | planned time within 10% for every arm of run 2b | two arms 13.5% and 17% off | miss |
 | PS3c | eqkld / base at most 0.90 for Q5_K; 0.93-1.00 for Q6_K | 0.904, 0.853; 0.960, 0.974 | 3 of 4 |
 | PS4c | eqtime / base 0.95-1.05 | 1.002, 0.999, 1.006, 0.987 | right |
+
+## Session AQ: automatic imatrix and tuning pipeline, Qwen3-1.7B (written 2026-11-09, before the run)
+
+Plan `research/AUTOQUANT_PLAN.md`; code `scripts/autoquant.{py,sh}`. KLD on the first 16 sequences of C1p, C2, E1, E2,
+E3, positions 256-510, every layer on the GPU. Ranges from session G and M (Qwen3-0.6B-Base) widened for a different,
+post-trained model. Known before writing: the tokenizer check on the dev box (all 832 rows equal), and step 2's KLDs.
+
+- AQ1. Step 2's files rebuilt from the new BF16 conversion reproduce step 2's KLD on C1p and E1 within 0.5% (same
+  llama.cpp tree, deterministic CPU base logits).
+- AQ2. imatrix C3 / no imatrix, KLD on every text: Q4_K_M 0.65-0.95, Q5_K_M 0.70-0.95, Q6_K 0.75-0.97.
+- AQ3. Q4_K_M, imatrix C3 / C1: C1p and E1 1.00-1.10; E2 and C2 0.85-1.02; E3 0.80-1.00 (session M: 1.067, 0.938,
+  1.031, 0.964, 0.850).
+- AQ4. Tuned / untuned (same file, same C3 imatrix), every text: Q4_K_M 0.45-0.80, Q5_K_M 0.45-0.85, Q6_K 0.50-0.90.
+- AQ5. Size ladder: Q4_K_M tuned / Q5_K_M untuned 0.70-1.40; Q5_K_M tuned / Q6_K untuned 0.80-1.60, on every text.
+- AQ6. Every tuned file: same bytes and layout as its source, all 196 linears equal to the tuned tensors; median
+  held-out block MSE after / before 0.80-0.95 for each tuning.
+- AQ7. Each tuning 25-70 min; part A 6-11 h; part B 1-2 h.
+- AQ8. Part B, at both budgets: Q5_K_M-C3 time / step 2's uniform Q5_K 1.00-1.10 (a larger file, fewer GPU layers);
+  step 2's eqtime Q5_K arm KLD / Q5_K_M-C3 KLD 0.65-1.00 on C1p and E1, its time / Q5_K_M-C3 0.90-1.02.
+- AQ9. Part B, at both budgets: Q5_K_M-C3-tuned KLD / step 2's eqtime Q5_K arm KLD 0.50-0.90 on C1p and E1 (the tuning
+  gains more than step 2's placement-aware types, at a time within 10%).
