@@ -1,0 +1,21 @@
+KLD all Q8_0 on C1p: 0.003187 (repeats [0.003187, 0.003187])
+base_Q6_K_0.5GB        time  44.30 ms  KLD pred 0.01161  VRAM 0.462 GB  total 1.411 GB  ngl 6  GPU units 6  Q8_0:0 Q6_K:29 Q5_K:0 Q4_K:0
+eqkld_Q6_K_0.5GB       time  42.62 ms  KLD pred 0.01159  VRAM 0.496 GB  total 1.449 GB  ngl 8  GPU units 8  Q8_0:7 Q6_K:20 Q5_K:2 Q4_K:0
+eqtime_Q6_K_0.5GB      time  44.27 ms  KLD pred 0.00821  VRAM 0.496 GB  total 1.502 GB  ngl 7  GPU units 7  Q8_0:8 Q6_K:20 Q5_K:1 Q4_K:0
+ctrl_Q6_K_0.5GB        time  43.23 ms  KLD pred 0.01090  VRAM 0.490 GB  total 1.410 GB  ngl 7  GPU units 7  Q8_0:1 Q6_K:26 Q5_K:2 Q4_K:0
+base_Q5_K_0.5GB        time  37.00 ms  KLD pred 0.06590  VRAM 0.491 GB  total 1.183 GB  ngl 9  GPU units 9  Q8_0:0 Q6_K:0 Q5_K:29 Q4_K:0
+eqkld_Q5_K_0.5GB       time  33.28 ms  KLD pred 0.06590  VRAM 0.496 GB  total 1.133 GB  ngl 11  GPU units 11  Q8_0:1 Q6_K:5 Q5_K:12 Q4_K:11
+eqtime_Q5_K_0.5GB      time  37.00 ms  KLD pred 0.03769  VRAM 0.497 GB  total 1.223 GB  ngl 9  GPU units 9  Q8_0:1 Q6_K:6 Q5_K:19 Q4_K:3
+ctrl_Q5_K_0.5GB        time  37.08 ms  KLD pred 0.04375  VRAM 0.472 GB  total 1.178 GB  ngl 9  GPU units 9  Q8_0:0 Q6_K:3 Q5_K:22 Q4_K:4
+base_Q4_K_0.5GB        time  26.33 ms  KLD pred 0.32238  VRAM 0.486 GB  total 0.968 GB  ngl 12  GPU units 12  Q8_0:0 Q6_K:0 Q5_K:0 Q4_K:29
+eqkld_Q4_K_0.5GB       time  26.33 ms  KLD pred 0.32238  VRAM 0.486 GB  total 0.968 GB  ngl 12  GPU units 12  Q8_0:0 Q6_K:0 Q5_K:0 Q4_K:29
+eqtime_Q4_K_0.5GB      time  26.33 ms  KLD pred 0.32238  VRAM 0.486 GB  total 0.968 GB  ngl 12  GPU units 12  Q8_0:0 Q6_K:0 Q5_K:0 Q4_K:29
+ctrl_Q4_K_0.5GB        time  26.33 ms  KLD pred 0.32238  VRAM 0.486 GB  total 0.968 GB  ngl 12  GPU units 12  Q8_0:0 Q6_K:0 Q5_K:0 Q4_K:29
+base_Q6_K_1.0GB        time  30.38 ms  KLD pred 0.01161  VRAM 0.998 GB  total 1.411 GB  ngl 19  GPU units 19  Q8_0:0 Q6_K:29 Q5_K:0 Q4_K:0
+eqkld_Q6_K_1.0GB       time  29.57 ms  KLD pred 0.01157  VRAM 0.998 GB  total 1.431 GB  ngl 20  GPU units 20  Q8_0:5 Q6_K:23 Q5_K:1 Q4_K:0
+eqtime_Q6_K_1.0GB      time  30.12 ms  KLD pred 0.01063  VRAM 0.998 GB  total 1.480 GB  ngl 20  GPU units 20  Q8_0:9 Q6_K:19 Q5_K:1 Q4_K:0
+ctrl_Q6_K_1.0GB        time  30.38 ms  KLD pred 0.01090  VRAM 0.985 GB  total 1.410 GB  ngl 19  GPU units 19  Q8_0:1 Q6_K:26 Q5_K:2 Q4_K:0
+base_Q5_K_1.0GB        time  23.16 ms  KLD pred 0.06590  VRAM 0.975 GB  total 1.183 GB  ngl 23  GPU units 23  Q8_0:0 Q6_K:0 Q5_K:29 Q4_K:0
+eqkld_Q5_K_1.0GB       time  19.29 ms  KLD pred 0.06574  VRAM 0.997 GB  total 1.120 GB  ngl 26  GPU units 26  Q8_0:1 Q6_K:3 Q5_K:14 Q4_K:11
+eqtime_Q5_K_1.0GB      time  23.07 ms  KLD pred 0.03594  VRAM 0.998 GB  total 1.228 GB  ngl 24  GPU units 24  Q8_0:2 Q6_K:4 Q5_K:20 Q4_K:3
+ctrl_Q5_K_1.0GB        time  22.26 ms  KLD pred 0.04375  VRAM 0.991 GB  total 1.178 GB  ngl 24  GPU units 24  Q8_0:0 Q6_K:3 Q5_K:22 Q4_K:4

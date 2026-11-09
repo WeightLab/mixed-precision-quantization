@@ -1,0 +1,59 @@
+quant a_base_Q6_K_0.5GB q6_k a_base_Q6_K_0.5GB.types.txt
+kld a_base_Q6_K_0.5GB C1p
+kld a_base_Q6_K_0.5GB E1
+bench a_base_Q6_K_0.5GB base_Q6_K_0.5GB -ngl 6
+quant a_eqkld_Q6_K_0.5GB q5_k a_eqkld_Q6_K_0.5GB.types.txt
+kld a_eqkld_Q6_K_0.5GB C1p
+kld a_eqkld_Q6_K_0.5GB E1
+bench a_eqkld_Q6_K_0.5GB eqkld_Q6_K_0.5GB -ngl 8
+quant a_eqtime_Q6_K_0.5GB q6_k a_eqtime_Q6_K_0.5GB.types.txt
+kld a_eqtime_Q6_K_0.5GB C1p
+kld a_eqtime_Q6_K_0.5GB E1
+bench a_eqtime_Q6_K_0.5GB eqtime_Q6_K_0.5GB -ngl 7
+quant a_ctrl_Q6_K_0.5GB q6_k a_ctrl_Q6_K_0.5GB.types.txt
+kld a_ctrl_Q6_K_0.5GB C1p
+kld a_ctrl_Q6_K_0.5GB E1
+bench a_ctrl_Q6_K_0.5GB ctrl_Q6_K_0.5GB -ngl 7
+quant a_base_Q5_K_0.5GB q5_k a_base_Q5_K_0.5GB.types.txt
+kld a_base_Q5_K_0.5GB C1p
+kld a_base_Q5_K_0.5GB E1
+bench a_base_Q5_K_0.5GB base_Q5_K_0.5GB -ngl 9
+quant a_eqkld_Q5_K_0.5GB q4_k a_eqkld_Q5_K_0.5GB.types.txt
+kld a_eqkld_Q5_K_0.5GB C1p
+kld a_eqkld_Q5_K_0.5GB E1
+bench a_eqkld_Q5_K_0.5GB eqkld_Q5_K_0.5GB -ngl 11
+quant a_eqtime_Q5_K_0.5GB q5_k a_eqtime_Q5_K_0.5GB.types.txt
+kld a_eqtime_Q5_K_0.5GB C1p
+kld a_eqtime_Q5_K_0.5GB E1
+bench a_eqtime_Q5_K_0.5GB eqtime_Q5_K_0.5GB -ngl 9
+quant a_ctrl_Q5_K_0.5GB q5_k a_ctrl_Q5_K_0.5GB.types.txt
+kld a_ctrl_Q5_K_0.5GB C1p
+kld a_ctrl_Q5_K_0.5GB E1
+bench a_ctrl_Q5_K_0.5GB ctrl_Q5_K_0.5GB -ngl 9
+quant a_base_Q4_K_0.5GB q4_k a_base_Q4_K_0.5GB.types.txt
+kld a_base_Q4_K_0.5GB C1p
+kld a_base_Q4_K_0.5GB E1
+bench a_base_Q4_K_0.5GB base_Q4_K_0.5GB -ngl 12
+bench a_base_Q4_K_0.5GB eqkld_Q4_K_0.5GB -ngl 12
+bench a_base_Q4_K_0.5GB eqtime_Q4_K_0.5GB -ngl 12
+bench a_base_Q4_K_0.5GB ctrl_Q4_K_0.5GB -ngl 12
+bench a_base_Q6_K_0.5GB base_Q6_K_1.0GB -ngl 19
+quant a_eqkld_Q6_K_1.0GB q5_k a_eqkld_Q6_K_1.0GB.types.txt
+kld a_eqkld_Q6_K_1.0GB C1p
+kld a_eqkld_Q6_K_1.0GB E1
+bench a_eqkld_Q6_K_1.0GB eqkld_Q6_K_1.0GB -ngl 20
+quant a_eqtime_Q6_K_1.0GB q5_k a_eqtime_Q6_K_1.0GB.types.txt
+kld a_eqtime_Q6_K_1.0GB C1p
+kld a_eqtime_Q6_K_1.0GB E1
+bench a_eqtime_Q6_K_1.0GB eqtime_Q6_K_1.0GB -ngl 20
+bench a_ctrl_Q6_K_0.5GB ctrl_Q6_K_1.0GB -ngl 19
+bench a_base_Q5_K_0.5GB base_Q5_K_1.0GB -ngl 23
+quant a_eqkld_Q5_K_1.0GB q4_k a_eqkld_Q5_K_1.0GB.types.txt
+kld a_eqkld_Q5_K_1.0GB C1p
+kld a_eqkld_Q5_K_1.0GB E1
+bench a_eqkld_Q5_K_1.0GB eqkld_Q5_K_1.0GB -ngl 26
+quant a_eqtime_Q5_K_1.0GB q5_k a_eqtime_Q5_K_1.0GB.types.txt
+kld a_eqtime_Q5_K_1.0GB C1p
+kld a_eqtime_Q5_K_1.0GB E1
+bench a_eqtime_Q5_K_1.0GB eqtime_Q5_K_1.0GB -ngl 24
+bench a_ctrl_Q5_K_0.5GB ctrl_Q5_K_1.0GB -ngl 24

@@ -140,3 +140,30 @@ def test_plan_on_synthetic(tmp_path):
     assert sum(j.startswith("quant ") for j in jobs) == len(
         {j.split()[1] for j in jobs if j.startswith("quant ")}
     )
+
+
+def test_solve_ngl_matches_brute_force(monkeypatch):
+    units = ["blk.0", "blk.1", "output"]
+    monkeypatch.setattr(p2, "UNITS", units)
+    monkeypatch.setattr(p2, "N_LAYER", 2)
+    delta = {}
+    for i, u in enumerate(units):
+        for j, t in enumerate(p2.TYPES):
+            delta[(u, t)] = j * (i + 1) * 1e-3 * (3 if u == "output" else 1)
+    # the second budget holds everything: at the tightest time only -ngl 3 (all on the GPU) is feasible
+    all_gpu = p2.time_ms(dict.fromkeys(units, "Q8_0"), units, RATES)
+    for budget, time_max in [(0.25e9, x) for x in (8.0, 9.0, 10.0, 12.0)] + [
+        (10e9, all_gpu)
+    ]:
+        best = None
+        for n in range(4):
+            gpu = p2.ngl_gpu_units(n)
+            for ty in itertools.product(p2.TYPES, repeat=3):
+                t = dict(zip(units, ty))
+                if p2.vram(t, gpu) > budget or p2.time_ms(t, gpu, RATES) > time_max:
+                    continue
+                d = sum(delta[(u, t[u])] for u in units)
+                best = d if best is None else min(best, d)
+        ty, gpu, n = p2.solve_ngl(delta, RATES, budget, time_max=time_max)
+        assert gpu == p2.ngl_gpu_units(n)
+        assert sum(delta[(u, ty[u])] for u in units) == pytest.approx(best, abs=1e-12)

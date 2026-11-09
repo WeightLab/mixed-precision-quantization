@@ -1404,3 +1404,20 @@ The sensitivity stage ran (`results/desktop/placement/placement2_sens/`, every j
 times and KLDs are the arms' predictions. Q4_K is the lowest and the fastest type of the four, so for the Q4_K baseline every arm plans the
 same types as the baseline (eqkld and eqtime differ only in which units sit on the GPU, at equal planned time); PS3-PS5 are then judged on
 the other four baselines and the Q4_K arms are reported as a check of placement alone.
+
+### Note during the step 2 evaluation (run 2a), and predictions for run 2b (2026-11-09)
+
+Run 2a's first timings: the Q6_K baseline at 0.5 GB ran at 20.40 tokens/s with `-ngl 6` and at 8.63 with the same units on the CPU through
+`-ngl 99 -ot` (llama-bench means, 2.4x slower): PS7 fails, and every joint arm of run 2a, placed through `-ot`, is timed on that slower
+path. Hypothesis: with `-ngl 99` the CPU layers' attention and KV cache stay on the GPU, so each token crosses between devices several times
+per CPU layer, and each crossing costs a synchronisation (slow under WSL2). Run 2a continues (its KLDs and the `-ot` timings stay in the
+record). Seen before writing this: only that baseline's KLD and its two timings (49.0 ms with `-ngl 6` against 44.30 ms planned).
+
+Run 2b: `placement_step2.py plan-ngl` (tests and mutants M-PS5, M-PS6) plans the joint arms only over placements `-ngl` expresses (the
+output and the last n - 1 layers on the GPU), choosing types and n together; baselines and controls as run 2a. Planned (C1p, `plan.txt` of
+run 2b): eqkld 3.8% and 2.7% less time than the Q6_K baselines (0.5, 1.0 GB), 10.1% and 16.7% less than the Q5_K ones; eqtime planned KLD
+0.71, 0.92, 0.57, 0.55 of the baseline's (Q6_K 0.5, Q6_K 1.0, Q5_K 0.5, Q5_K 1.0).
+- PS3b. eqkld at least 10% faster (median tokens/s) than its baseline for both Q5_K baselines; for the Q6_K baselines within 5% of it.
+- PS4b. eqtime measured KLD on C1p at most 0.8x the baseline's for 3 of the 4 (all but Q6_K at 1.0 GB), at most 0.9x on E1 for the same 3.
+- PS5b. eqtime measured KLD on C1p below ctrl's for at least 3 of the 4.
+- PS6b. Planned time within 10% of measured for every arm of run 2b.

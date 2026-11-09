@@ -12,6 +12,7 @@ Types: Q8_0, Q6_K, Q5_K, Q4_K (llama-quantize --pure, no imatrix, as step 1).
 
     python scripts/placement_step2.py sens-jobs  <out dir>                      # jobs for the desktop runner
     python scripts/placement_step2.py plan       <sens dir> <out dir>          # arms, predictions, eval jobs
+    python scripts/placement_step2.py plan-ngl   <sens dir> <out dir>          # the same, placements -ngl can express
     python scripts/placement_step2.py analyze    <plan.json> <eval dir>        # measured against planned
 """
 
@@ -132,15 +133,21 @@ def solve(
     time_max=None,
     bytes_max=None,
     placement=True,
+    gpu_fixed=None,
 ):
     """MILP over x[u, t, s]: one (type, side) per unit, GPU bytes <= budget.
     kld_max set: minimise time subject to the summed increase <= kld_max (increases over all-Q8_0).
     time_max set: minimise the summed increase subject to time <= time_max.
-    bytes_max set (placement False): minimise the increase subject to total bytes <= bytes_max, types only."""
+    bytes_max set (placement False): minimise the increase subject to total bytes <= bytes_max, types only.
+    gpu_fixed set: the sides are given (those units on the GPU), only the types are chosen."""
     from scipy.optimize import Bounds, LinearConstraint, milp
 
-    sides = SIDES if placement else ("cpu",)
-    var = [(u, t, s) for u in UNITS for t in TYPES for s in sides]
+    if gpu_fixed is not None:
+        g = set(gpu_fixed)
+        var = [(u, t, "gpu" if u in g else "cpu") for u in UNITS for t in TYPES]
+    else:
+        sides = SIDES if placement else ("cpu",)
+        var = [(u, t, s) for u in UNITS for t in TYPES for s in sides]
     nv = len(var)
     one = np.zeros((len(UNITS), nv))
     for j, (u, _, _) in enumerate(var):
@@ -182,6 +189,27 @@ def solve(
             if s == "gpu":
                 gpu.append(u)
     return types, gpu
+
+
+def solve_ngl(delta: dict, rates: dict, budget: float, **kw):
+    """Placements -ngl can express (the output and the last n - 1 layers on the GPU; run 2a found -ot splits 2.4x
+    slower): for each n, the best types under the budget; the best n. Returns (types, gpu, n)."""
+    best = None
+    for n in range(N_LAYER + 2):
+        try:
+            ty, g = solve(delta, rates, budget, gpu_fixed=ngl_gpu_units(n), **kw)
+        except RuntimeError:  # infeasible at this n
+            continue
+        obj = (
+            time_ms(ty, g, rates)
+            if "kld_max" in kw
+            else sum(delta[(u, ty[u])] for u in UNITS)
+        )
+        if best is None or obj < best[0] - 1e-12:
+            best = (obj, ty, g, n)
+    if best is None:
+        raise RuntimeError("no feasible -ngl")
+    return best[1], best[2], best[3]
 
 
 def parse_kld(log: Path) -> float:
@@ -242,7 +270,9 @@ def arm(name, types, gpu, rates, base, delta, budget, ngl=None):
     return a
 
 
-def plan(sens: Path, out: Path, rates: dict | None = None) -> dict:
+def plan(
+    sens: Path, out: Path, rates: dict | None = None, ngl_only: bool = False
+) -> dict:
     rates = rates or load_rates()
     base, raw, extra = read_sens(sens)
     delta = {
@@ -256,10 +286,16 @@ def plan(sens: Path, out: Path, rates: dict | None = None) -> dict:
         b = arm(key, bt, ngl_gpu_units(n), rates, base, delta, budget, ngl=n)
         arms[f"base_{key}"] = b
         inc = b["kld_pred"] - base
-        ty, g = solve(delta, rates, budget, kld_max=inc + 1e-12)
-        arms[f"eqkld_{key}"] = arm(key, ty, g, rates, base, delta, budget)
-        ty, g = solve(delta, rates, budget, time_max=b["time_ms"])
-        arms[f"eqtime_{key}"] = arm(key, ty, g, rates, base, delta, budget)
+        if ngl_only:
+            ty, g, m = solve_ngl(delta, rates, budget, kld_max=inc + 1e-12)
+            arms[f"eqkld_{key}"] = arm(key, ty, g, rates, base, delta, budget, ngl=m)
+            ty, g, m = solve_ngl(delta, rates, budget, time_max=b["time_ms"])
+            arms[f"eqtime_{key}"] = arm(key, ty, g, rates, base, delta, budget, ngl=m)
+        else:
+            ty, g = solve(delta, rates, budget, kld_max=inc + 1e-12)
+            arms[f"eqkld_{key}"] = arm(key, ty, g, rates, base, delta, budget)
+            ty, g = solve(delta, rates, budget, time_max=b["time_ms"])
+            arms[f"eqtime_{key}"] = arm(key, ty, g, rates, base, delta, budget)
         ty, _ = solve(delta, rates, budget, bytes_max=b["total_bytes"], placement=False)
         n = max_ngl(ty, budget)
         arms[f"ctrl_{key}"] = arm(
@@ -294,7 +330,9 @@ def plan(sens: Path, out: Path, rates: dict | None = None) -> dict:
             else "-ngl 99" + (f" -ot {a['ot']}" if a["ot"] else "")
         )
         jobs.append(f"bench {tag} {name} {bench}")
-        if name.startswith("base_"):  # the same placement through -ot (PS7)
+        if (
+            name.startswith("base_") and not ngl_only
+        ):  # the same placement through -ot (PS7)
             jobs.append(f"bench {tag} {name}_ot -ngl 99 -ot {ot_regex(a['gpu'])}")
     (out / "plan.json").write_text(json.dumps(res, indent=1))
     (out / "jobs.txt").write_text("\n".join(jobs) + "\n")
@@ -350,8 +388,8 @@ def main() -> None:
     cmd = sys.argv[1]
     if cmd == "sens-jobs":
         sens_jobs(Path(sys.argv[2]))
-    elif cmd == "plan":
-        res = plan(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif cmd in ("plan", "plan-ngl"):
+        res = plan(Path(sys.argv[2]), Path(sys.argv[3]), ngl_only=cmd == "plan-ngl")
         print(
             f"KLD all Q8_0 on C1p: {res['kld_q8_C1p']:.6f} (repeats {res['q8_repeats']})"
         )
