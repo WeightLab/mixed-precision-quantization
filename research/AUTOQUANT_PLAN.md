@@ -19,7 +19,8 @@ the run.
   (English WikiText) for one imatrix, to measure the language effect on a second model.
 - Evaluation: KLD(BF16 || file) with `llama-perplexity`, every layer on the GPU, base logits from BF16 on the CPU,
   positions 256-510 of the first 16 sequences of C1p (English), C2 (Catalan), E1 (English, held out), E2 (Catalan,
-  held out), E3 (code, held out): the same 16 x 512 tokens as step 2's C1p and E1. C3 shares no 32-token window with
+  held out), E3 (code, held out): the same 16 x 512 tokens as step 2's C1p (step 2's E1 text was the first 32 sequences, found 2026-11-09
+  during the run: its E1 numbers are not comparable with these). C3 shares no 32-token window with
   them.
 
 ## Part A: the pipeline

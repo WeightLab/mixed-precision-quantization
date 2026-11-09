@@ -1470,3 +1470,8 @@ post-trained model. Known before writing: the tokenizer check on the dev box (al
   step 2's eqtime Q5_K arm KLD / Q5_K_M-C3 KLD 0.65-1.00 on C1p and E1, its time / Q5_K_M-C3 0.90-1.02.
 - AQ9. Part B, at both budgets: Q5_K_M-C3-tuned KLD / step 2's eqtime Q5_K arm KLD 0.50-0.90 on C1p and E1 (the tuning
   gains more than step 2's placement-aware types, at a time within 10%).
+
+Note 2026-11-09, during the run, before any KLD of session AQ: AQ1's E1 half is void. Step 2's `E1.txt` held the first
+32 sequences of E1 (its `base_E1.log`: 32 chunks), this run's the first 16, so the KLDs differ by text, not by file.
+Seen before writing: the BF16 perplexities only (C1p 27.0533 in both runs; E1 15.3459 on 32 chunks, 16.2782 on 16).
+AQ1 is judged on C1p alone.
