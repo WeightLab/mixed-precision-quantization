@@ -454,3 +454,12 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-PL3 | the read bytes count the embedding too | test_analyze_recovers_rates | 1 failed, 2 passed |
 | M-PL4 | the sweep fit without the intercept | test_analyze_recovers_rates | 1 failed, 2 passed |
 | M-PL5 | time per 1e9 weights without the bytes per weight | test_analyze_recovers_rates | 1 failed, 2 passed |
+
+## Placement step 2 (scripts/placement_step2.py, tests/test_placement_step2.py), 2026-11-09
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-PS1 | `ngl_gpu_units` puts n layers on the GPU, not n - 1 with the output | test_ngl_units, test_baseline_numbers | 2 failed, 4 passed |
+| M-PS2 | `solve` without the VRAM row | test_solve_matches_brute_force, test_plan_on_synthetic | 2 failed, 4 passed |
+| M-PS3 | `ot_regex` leaves the output out | test_ot_regex | 1 failed, 5 passed |
+| M-PS4 | `time_ms` prices every unit at the CPU rate | test_baseline_numbers, test_plan_on_synthetic | 2 failed, 4 passed |

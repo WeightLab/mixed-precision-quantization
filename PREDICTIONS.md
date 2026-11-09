@@ -1368,3 +1368,31 @@ judged, by medians: CPU-only with `--repack 0` and `1` for all types, all layers
 | PL4 | CPU half in Q4_0 cuts at least 30% | 11% (estimate from the rates) | miss |
 | PL5 | CPU-only repack 0 = -ngl 0 with GPU within 5% | 0.2-0.8% (three types) | right |
 | PL6 | repack +10% Q4_0 and Q8_0, slower Q4_K | +14.3%, -0.9%, x0.661 | half |
+
+## Placement step 2: type and side chosen together under a VRAM budget, against -ngl (written 2026-11-09 before any run; committed on their own)
+
+Plan: `scripts/placement_step2.py` (header), runner `scripts/placement_step2.sh`. Qwen3-1.7B on the desktop, llama.cpp 8f97d82da (CUDA build).
+Units: the 28 layers and the output matrix; types Q8_0, Q6_K, Q5_K, Q4_K (`llama-quantize --pure`, no imatrix, embedding Q8_0 on the CPU).
+- Error: KLD(BF16 || file) in `llama-perplexity` (`-c 512`, scored on the second half of each chunk), BF16 base logits on the CPU, files on
+  the GPU. Stage `sens`: all Q8_0 (twice on C1p), the uniform Q6_K, Q5_K, Q4_K files, and each unit alone at each lower type on C1p
+  (87 files). Planned KLD = KLD(all Q8_0) + the sum of the units' increases (negative increases set to 0).
+- Time: the step-1 cost per weight of (type, side) (run 1c), summed over units. VRAM: the GPU units' weight bytes, budgets 0.5 and 1.0 GB
+  (the model fits the 4 GB card; the budgets stand for a model that does not).
+- Baselines (llama.cpp's way): a uniform file with the largest `-ngl` under the budget: Q6_K, Q5_K, Q4_K at 0.5 GB; Q6_K, Q5_K at 1.0 GB
+  (uniform Q8_0 leaves the allocator nothing: Q8_0 is the top type here; Q4_K at 1.0 GB fits whole).
+- Arms per baseline: `eqkld` (least planned time, planned KLD at most the baseline's), `eqtime` (least planned KLD, planned time at most the
+  baseline's), `ctrl` (types chosen for KLD at the baseline's total bytes, blind to placement, then the largest `-ngl` under the budget).
+  Joint arms are placed with `-ngl 99 -ot <pattern>=CPU`. Measured: KLD on C1p (the set the costs came from) and E1 (held out), tokens/s
+  by `llama-bench -p 0 -n 64 -r 9 --repack 0` (medians).
+
+- PS1. Additivity: the uniform Q6_K, Q5_K and Q4_K files' KLD on C1p is within 30% of the planned KLD; the sum underestimates Q4_K.
+- PS2. The output matrix has the largest single increase at Q4_K of the 29 units; the largest per-weight increase among layers is at least
+  3x the median layer's.
+- PS3. Equal KLD: `eqkld` is at least 15% faster (measured tokens/s) than its baseline for at least 4 of the 5 baselines, with measured KLD
+  on C1p at most 1.15x the baseline's.
+- PS4. Equal time: `eqtime` has measured KLD at most 0.8x the baseline's on C1p and at most 0.9x on E1, for at least 4 of the 5, with
+  measured time at most 1.05x the baseline's.
+- PS5. Placement matters beyond types: `eqtime` has lower measured KLD on C1p than `ctrl` for at least 4 of the 5; `ctrl` is within 5% of
+  its baseline's time.
+- PS6. Planned time is within 10% of measured for every arm.
+- PS7. `-ngl 99 -ot` with the baseline's placement matches `-ngl n` within 5% for every baseline.
