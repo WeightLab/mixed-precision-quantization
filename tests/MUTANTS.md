@@ -441,3 +441,15 @@ X-M1 and X-M2 were first caught by that check ("stream does not match its index"
 | M-SDa | Q5_K minimums `m` not counted as integer scales | test_q5k_scales_and_mins | 1 failed, 1 passed |
 | M-SDb | a change of 1 not counted (`dx > 1`) | test_q6k_counts | 1 failed, 1 passed |
 | M-SDc | difference taken in uint8 (wraps) | test_q5k_scales_and_mins | 1 failed, 1 passed |
+
+## Placement step 1 analysis (scripts/analyze_placement_step1.py, tests/test_analyze_placement_step1.py), 2026-11-09
+
+The first version of the script fitted t = fixed + CPU bytes + GPU bytes; the test of the fit failed because CPU + GPU bytes are the same at
+every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that version are void; the script now fits t = a + b x CPU bytes (PL3).
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-PL1 | `split` puts n layers on the GPU, not n - 1 with the output | test_split | 1 failed, 2 passed |
+| M-PL2 | `bench` takes the mean of the jsonl repetitions | test_bench_median | 1 failed, 2 passed |
+| M-PL3 | the read bytes count the embedding too | test_analyze_recovers_rates | 1 failed, 2 passed |
+| M-PL4 | the sweep fit without the intercept | test_analyze_recovers_rates | 1 failed, 2 passed |

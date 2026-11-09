@@ -1,0 +1,20 @@
+[  0%] Built target llama-common-base
+[  0%] Built target cpp-httplib
+[  4%] Built target ggml-base
+[ 10%] Built target ggml-cpu
+[ 61%] Built target ggml-cuda
+[ 61%] Built target ggml
+[ 77%] Built target llama
+[ 97%] Built target llama-common
+[100%] Built target llama-quantize-impl
+[100%] Built target llama-quantize
+[  0%] Built target llama-common-base
+[  0%] Built target cpp-httplib
+[  4%] Built target ggml-base
+[ 10%] Built target ggml-cpu
+[ 62%] Built target ggml-cuda
+[ 62%] Built target ggml
+[ 79%] Built target llama
+[100%] Built target llama-common
+[100%] Built target llama-bench-impl
+[100%] Built target llama-bench

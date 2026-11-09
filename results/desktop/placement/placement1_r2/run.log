@@ -1,0 +1,39 @@
+2026-11-09T14:15:25Z repo commit 718d357, llama.cpp 8f97d82da (+ gqz_stream.patch, unused here); NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor
+build exit 0
+size Q8_0 2165038976
+size Q6_K 1673006976
+size Q5_K 1403182976
+size Q4_K 1149230976
+size Q4_0 1149230976
+size IQ4_XS 1085742976
+size Q3_K 879406976
+size Q2_K 673070976
+bench cpu_Q8_0: exit 0, "13.192434" "2.543128"
+bench cpu_Q6_K: exit 0, "17.761802" "0.069559"
+bench cpu_Q5_K: exit 0, "19.808394" "0.311184"
+bench cpu_Q4_K: exit 0, "17.301924" "0.130116"
+bench cpu_Q4_0: exit 0, "21.407333" "1.253090"
+bench cpu_IQ4_XS: exit 0, "21.740708" "4.388457"
+bench cpu_Q3_K: exit 0, "19.583457" "3.709167"
+bench cpu_Q2_K: exit 0, "24.887725" "0.720354"
+bench gpu_Q8_0: exit 0, "40.510833" "11.308885"
+bench gpu_Q6_K: exit 0, "49.250437" "0.150606"
+bench gpu_Q5_K: exit 0, "57.881792" "0.624057"
+bench gpu_Q4_K: exit 0, "66.952720" "0.557949"
+bench gpu_Q4_0: exit 0, "52.166744" "16.197070"
+bench gpu_IQ4_XS: exit 0, "74.561551" "0.599539"
+bench gpu_Q3_K: exit 0, "41.631901" "0.557182"
+bench gpu_Q2_K: exit 0, "60.274103" "0.771852"
+bench ngl0_Q8_0: exit 0, "15.402444" "2.502787"
+bench ngl7_Q8_0: exit 0, "19.168543" "3.551862"
+bench ngl14_Q8_0: exit 0, "27.114191" "0.267280"
+bench ngl21_Q8_0: exit 0, "31.694610" "2.853060"
+bench ngl28_Q8_0: exit 0, "42.413087" "0.352414"
+bench ngl99_Q8_0: exit 0, "46.077013" "0.379524"
+bench ngl0_Q4_K: exit 0, "24.052602" "5.207294"
+bench ngl7_Q4_K: exit 0, "31.054858" "0.702922"
+bench ngl14_Q4_K: exit 0, "39.342503" "0.822746"
+bench ngl21_Q4_K: exit 0, "43.280239" "12.820798"
+bench ngl28_Q4_K: exit 0, "64.448475" "0.217162"
+bench ngl99_Q4_K: exit 0, "67.541506" "0.491588"
+PL_DONE
