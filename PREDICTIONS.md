@@ -1324,3 +1324,19 @@ changed" = `scripts/qat_scale_diff.py` against R5-E, over the Q5_K and Q6_K tens
 
 Tally: 5 right, 2 misses. The wrong assumption (S1, S2): that the scales drift near Adam's bound (lr per step); the
 steps mostly cancel.
+
+## Placement step 1: time per byte by type on CPU and GPU, and the cost of a split (written 2026-11-09 before any run; committed on their own)
+
+The author's idea (2026-11-09, compression/TODO.md "Placement-aware allocation"): when a model does not fit the GPU, choose each tensor's type and
+where it runs together, under a VRAM budget and a time budget. Before any allocation, the cost model needs three numbers per type: bytes per
+second on the CPU, on the GPU, and what a GPU/CPU split costs. Step 1 measures them.
+
+Setup: desktop (Ryzen 3 1300X, 4 cores; GTX 1050 Ti 4 GB), llama.cpp 8f97d82da (the gguf-compression build), Qwen3-1.7B BF16 quantized with
+`llama-quantize --pure` to Q8_0, Q6_K, Q5_K, Q4_K, Q4_0, IQ4_XS, Q3_K, Q2_K (no imatrix). `llama-bench -p 0 -n 64 -r 3`, 4 threads.
+Rate = file bytes x tokens/s (all weights read once per token; ties the output to the embedding). CPU runs with `CUDA_VISIBLE_DEVICES=`
+(section 36 of gguf-compression: `-ngl 0` still offloads large ops). Split sweep: `-ngl 0, 7, 14, 21, 28, 99` on Q8_0 and Q4_K.
+
+- PL1. CPU: Q4_0 and Q8_0 have the two highest rates; Q2_K, Q3_K and IQ4_XS the three lowest; highest / lowest at least 1.5x.
+- PL2. GPU (all layers): highest / lowest rate at most 1.5x.
+- PL3. Split sweep: time per token fits t = a + b x (bytes on the CPU) within 5% at every point, per type (the split itself costs little at one token).
+- PL4. Consequence, from the fits: with half the Q8_0 bytes on the GPU, putting the CPU half in Q4_0 instead of Q8_0 cuts the time per token by at least 30%.
