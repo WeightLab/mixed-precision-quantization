@@ -1340,3 +1340,13 @@ Rate = file bytes x tokens/s (all weights read once per token; ties the output t
 - PL2. GPU (all layers): highest / lowest rate at most 1.5x.
 - PL3. Split sweep: time per token fits t = a + b x (bytes on the CPU) within 5% at every point, per type (the split itself costs little at one token).
 - PL4. Consequence, from the fits: with half the Q8_0 bytes on the GPU, putting the CPU half in Q4_0 instead of Q8_0 cuts the time per token by at least 30%.
+
+### Note on PL1-PL4 after run 1 (2026-11-09, before run 1b)
+
+Run 1 (`results/desktop/placement/placement1/`) found Q4_K at `-ngl 0` with the GPU visible at 26.25 tokens/s, against 17.25 with
+`CUDA_VISIBLE_DEVICES=`. Hypothesis: with a GPU present, llama.cpp keeps CPU weights in the CUDA host buffer and skips the CPU repacked
+formats (`--repack`, `use_extra_bufts`; `--no-host 1` lifts that), so the CPU-only rates measure another layout than the CPU part of a
+split. Run 1b (`placement_step1b.sh`, same files, `-r 6`): CPU-only with `--repack 0` and `1`; `-ngl 0` with the GPU visible and
+`--no-host 0` and `1`; the -ngl sweep with `--no-host 1`.
+- PL5. CPU-only `--repack 0` matches `-ngl 0` with the GPU visible (`--no-host 0`) within 5% for every type.
+- PL6. Repacking: at least 10% faster for Q4_0 and Q8_0, slower for Q4_K, on this CPU.
