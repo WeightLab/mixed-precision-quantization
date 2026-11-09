@@ -1350,3 +1350,10 @@ split. Run 1b (`placement_step1b.sh`, same files, `-r 6`): CPU-only with `--repa
 `--no-host 0` and `1`; the -ngl sweep with `--no-host 1`.
 - PL5. CPU-only `--repack 0` matches `-ngl 0` with the GPU visible (`--no-host 0`) within 5% for every type.
 - PL6. Repacking: at least 10% faster for Q4_0 and Q8_0, slower for Q4_K, on this CPU.
+
+### Note before run 1c (2026-11-09)
+
+Runs 1, 2 and 1b report llama-bench's mean and standard deviation only, and on this desktop single repetitions fall far off (deviations
+up to 17 tokens/s at `-r 6`). Run 1c (`placement_step1c.sh`, `-r 9 -o jsonl`, every repetition kept) is the run on which PL1-PL6 are
+judged, by medians: CPU-only with `--repack 0` and `1` for all types, all layers on the GPU for all types, and the -ngl sweep (default
+`--no-host 0`) on Q8_0, Q4_K and Q4_0. Runs 1, 2 and 1b stay in the record.
