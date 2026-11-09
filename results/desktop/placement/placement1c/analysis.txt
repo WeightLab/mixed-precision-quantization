@@ -1,0 +1,32 @@
+== results/desktop/placement/placement1c (medians of repetitions; CPU = --repack 0)
+type     B/w     read GB  CPU t/s (sd)    CPU GB/s  GPU t/s (sd)    GPU GB/s
+Q8_0    1.0625  1.8280    16.39 ( 2.67)   29.96     45.60 ( 0.33)   83.35   repack 1:  16.24 t/s,  29.69 GB/s, x0.991
+Q6_K    0.8203  1.4113    17.77 ( 1.98)   25.08     50.81 ( 0.40)   71.71   repack 1:  17.78 t/s,  25.10 GB/s, x1.001
+Q5_K    0.6875  1.1828    19.60 ( 2.68)   23.19     58.02 (13.21)   68.63   repack 1:  19.59 t/s,  23.17 GB/s, x0.999
+Q4_K    0.5625  0.9678    26.26 ( 4.57)   25.41     68.00 ( 2.35)   65.81   repack 1:  17.35 t/s,  16.80 GB/s, x0.661
+Q4_0    0.5625  0.9678    19.37 ( 2.75)   18.74     60.44 ( 0.58)   58.49   repack 1:  22.13 t/s,  21.42 GB/s, x1.143
+IQ4_XS  0.5312  0.9140    23.15 ( 0.53)   21.16     77.23 ( 0.72)   70.59   repack 1:  23.61 t/s,  21.58 GB/s, x1.020
+Q3_K    0.4297  0.7393    20.59 ( 1.00)   15.22     39.74 ( 1.70)   29.38   repack 1:  20.88 t/s,  15.43 GB/s, x1.014
+Q2_K    0.3281  0.5645    25.49 ( 3.74)   14.39     57.54 (12.93)   32.48   repack 1:  25.40 t/s,  14.34 GB/s, x0.996
+ms per token per 1e9 weights: Q8_0 CPU 35.5 GPU 12.7, Q6_K CPU 32.7 GPU 11.4, Q5_K CPU 29.7 GPU 10.0, Q4_K CPU 22.1 GPU 8.5, Q4_0 CPU 30.0 GPU 9.6, IQ4_XS CPU 25.1 GPU 7.5, Q3_K CPU 28.2 GPU 14.6, Q2_K CPU 22.8 GPU 10.1
+fit Q8_0: t = 21.51 ms + 21.32 ms per GB on the CPU; largest error 4.5%
+  ngl   0: CPU 1.828 GB, GPU 0.000 GB,  60.67 ms (sd 1.84 t/s), fit  60.48 (-0.3%), additive  61.02
+  ngl   7: CPU 1.177 GB, GPU 0.651 GB,  47.44 ms (sd 2.99 t/s), fit  46.59 (-1.8%), additive  47.09
+  ngl  14: CPU 0.802 GB, GPU 1.026 GB,  36.95 ms (sd 0.33 t/s), fit  38.61 (+4.5%), additive  39.08
+  ngl  21: CPU 0.428 GB, GPU 1.400 GB,  30.60 ms (sd 6.58 t/s), fit  30.63 (+0.1%), additive  31.08
+  ngl  28: CPU 0.053 GB, GPU 1.775 GB,  22.83 ms (sd 0.17 t/s), fit  22.65 (-0.8%), additive  23.07
+  ngl  99: CPU 0.000 GB, GPU 1.828 GB,  21.99 ms (sd 9.94 t/s), fit  21.51 (-2.2%), additive  21.93
+fit Q4_K: t = 14.83 ms + 25.38 ms per GB on the CPU; largest error 6.0%
+  ngl   0: CPU 0.968 GB, GPU 0.000 GB,  38.34 ms (sd 4.49 t/s), fit  39.39 (+2.7%), additive  38.08
+  ngl   7: CPU 0.623 GB, GPU 0.345 GB,  32.60 ms (sd 0.75 t/s), fit  30.64 (-6.0%), additive  29.75
+  ngl  14: CPU 0.425 GB, GPU 0.543 GB,  25.73 ms (sd 7.87 t/s), fit  25.60 (-0.5%), additive  24.96
+  ngl  21: CPU 0.226 GB, GPU 0.741 GB,  19.43 ms (sd 4.20 t/s), fit  20.57 (+5.9%), additive  20.18
+  ngl  28: CPU 0.028 GB, GPU 0.939 GB,  15.51 ms (sd 0.50 t/s), fit  15.54 (+0.2%), additive  15.39
+  ngl  99: CPU 0.000 GB, GPU 0.968 GB,  14.97 ms (sd 16.06 t/s), fit  14.83 (-0.9%), additive  14.71
+fit Q4_0: t = 16.57 ms + 37.60 ms per GB on the CPU; largest error 4.9%
+  ngl   0: CPU 0.968 GB, GPU 0.000 GB,  52.03 ms (sd 2.86 t/s), fit  52.96 (+1.8%), additive  51.63
+  ngl   7: CPU 0.623 GB, GPU 0.345 GB,  42.03 ms (sd 0.55 t/s), fit  39.99 (-4.9%), additive  39.13
+  ngl  14: CPU 0.425 GB, GPU 0.543 GB,  32.13 ms (sd 5.83 t/s), fit  32.54 (+1.3%), additive  31.94
+  ngl  21: CPU 0.226 GB, GPU 0.741 GB,  24.19 ms (sd 2.46 t/s), fit  25.09 (+3.7%), additive  24.76
+  ngl  28: CPU 0.028 GB, GPU 0.939 GB,  17.74 ms (sd 13.19 t/s), fit  17.64 (-0.6%), additive  17.57
+  ngl  99: CPU 0.000 GB, GPU 0.968 GB,  16.66 ms (sd 0.15 t/s), fit  16.57 (-0.5%), additive  16.55

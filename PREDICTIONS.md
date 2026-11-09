@@ -1357,3 +1357,14 @@ Runs 1, 2 and 1b report llama-bench's mean and standard deviation only, and on t
 up to 17 tokens/s at `-r 6`). Run 1c (`placement_step1c.sh`, `-r 9 -o jsonl`, every repetition kept) is the run on which PL1-PL6 are
 judged, by medians: CPU-only with `--repack 0` and `1` for all types, all layers on the GPU for all types, and the -ngl sweep (default
 `--no-host 0`) on Q8_0, Q4_K and Q4_0. Runs 1, 2 and 1b stay in the record.
+
+### Check of PL1-PL6, 2026-11-09 (run 1c medians; `RESULTS.md` § Placement step 1)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| PL1 | CPU top two Q4_0, Q8_0; bottom three Q2_K, Q3_K, IQ4_XS; ratio at least 1.5 | top Q8_0, Q4_K (repack 0) or Q8_0, Q6_K (1); bottom Q2_K, Q3_K, Q4_0 or Q4_K; ratio 2.08 | miss |
+| PL2 | GPU ratio at most 1.5 | 2.84 | miss |
+| PL3 | t = a + b x CPU bytes within 5% | Q8_0 4.5%, Q4_0 4.9%, Q4_K 6.0% | 2 of 3 |
+| PL4 | CPU half in Q4_0 cuts at least 30% | 11% (estimate from the rates) | miss |
+| PL5 | CPU-only repack 0 = -ngl 0 with GPU within 5% | 0.2-0.8% (three types) | right |
+| PL6 | repack +10% Q4_0 and Q8_0, slower Q4_K | +14.3%, -0.9%, x0.661 | half |

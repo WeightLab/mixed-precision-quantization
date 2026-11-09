@@ -82,6 +82,9 @@ def analyze(d: Path) -> dict:
             "gpu_ts": g["ts"],
             "gpu_sd": g["sd"],
             "gpu_GBps": read * g["ts"] / 1e9,
+            # time per token per 1e9 weights read, the cost an allocation pays per tensor on each side
+            "cpu_ms_per_Gw": 1e3 * bpw / (read * c["ts"] / 1e9),
+            "gpu_ms_per_Gw": 1e3 * bpw / (read * g["ts"] / 1e9),
         }
         if c1:
             r1 = bench(d, f"cpu_rp1_{t}")
@@ -152,6 +155,13 @@ def main() -> None:
                     else ""
                 )
             )
+        print(
+            "ms per token per 1e9 weights: "
+            + ", ".join(
+                f"{t} CPU {r['cpu_ms_per_Gw']:.1f} GPU {r['gpu_ms_per_Gw']:.1f}"
+                for t, r in res["rates"].items()
+            )
+        )
         for t, f in res["fits"].items():
             print(
                 f"fit {t}: t = {f['a_ms']:.2f} ms + {f['ms_per_cpu_GB']:.2f} ms per GB on the CPU; largest error {100 * f['max_abs_rel_err']:.1f}%"

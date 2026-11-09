@@ -69,6 +69,7 @@ def test_analyze_recovers_rates(tmp_path):
     res = ap.analyze(tmp_path)
     assert res["rates"]["Q8_0"]["cpu_GBps"] == pytest.approx(20.0)
     assert res["rates"]["Q4_K"]["gpu_GBps"] == pytest.approx(80.0)
+    assert res["rates"]["Q8_0"]["cpu_ms_per_Gw"] == pytest.approx(1e3 * 1.0625 / 20.0)
     f = res["fits"]["Q4_K"]
     # t = fixed + read / gpu + cpu_bytes * (1 / cpu - 1 / gpu): 50 - 12.5 ms per GB
     assert f["ms_per_cpu_GB"] == pytest.approx(37.5, rel=1e-6)

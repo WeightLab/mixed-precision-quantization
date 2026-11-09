@@ -453,3 +453,4 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-PL2 | `bench` takes the mean of the jsonl repetitions | test_bench_median | 1 failed, 2 passed |
 | M-PL3 | the read bytes count the embedding too | test_analyze_recovers_rates | 1 failed, 2 passed |
 | M-PL4 | the sweep fit without the intercept | test_analyze_recovers_rates | 1 failed, 2 passed |
+| M-PL5 | time per 1e9 weights without the bytes per weight | test_analyze_recovers_rates | 1 failed, 2 passed |

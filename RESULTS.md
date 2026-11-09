@@ -1678,3 +1678,57 @@ As R5-S (6 epochs, keep-best, d/dmin frozen, C3) with `--lr-s 3e-3` (S3) and `1e
   (21:06-22:36 UTC).
 - Predictions: S0, S3, S4, S5, S6 held; S1 and S2 missed (2-40% and 10-80% of scales predicted to change; 0.0001%
   and 0.067% did): they used the drift bound as the drift.
+
+## Placement step 1: time per byte by type on CPU and GPU, and the cost of a split (Qwen3-1.7B, desktop, 2026-11-09)
+
+The author's idea (2026-11-09): when a model does not fit the GPU, choose each tensor's type and where it runs together. Step 1 measures
+what such an allocator needs. Predictions PL1-PL6 (PREDICTIONS.md, committed before each run). Desktop: Ryzen 3 1300X (4 cores), GTX 1050 Ti
+4 GB, WSL2; llama.cpp 8f97d82da (the gguf-compression CUDA build; its patch does not touch these paths). Qwen3-1.7B BF16 quantized with
+`llama-quantize --pure` to eight types, no imatrix. `llama-bench -p 0 -n 64 -t 4`. Bytes read per token: the 28 layers and the output
+matrix (the embedding is only looked up), from llama-bench's `model_size`. Scripts `scripts/placement_step1{,b,c}.sh`, analysis
+`scripts/analyze_placement_step1.py` (tests and mutants M-PL1..M-PL5). Data `results/desktop/placement/placement1{,_r2,b,c}/`.
+
+Runs 1, 2 and 1b report llama-bench's means; single repetitions on this desktop fall far off (deviations up to 17 tokens/s with 6
+repetitions), and runs 1 and 2 differ by up to 25% on the same file. Run 1c (9 repetitions, every one kept, medians) is the run the
+predictions are judged on, as declared before it. Two findings from the earlier runs: (a) with a GPU visible, llama.cpp keeps CPU weights in
+the CUDA host buffer and does not use its repacked CPU formats (`--repack`; `--no-host 1` lifts it); (b) the first analysis fitted
+fixed + CPU + GPU terms to the -ngl sweep, which is not identifiable (CPU + GPU bytes are constant); its test caught it, and the printed
+fits of runs 1 and 2 from that version are void.
+
+**Rates, run 1c** (medians; CPU = CPU-only with `--repack 0`, the layout of CPU layers in a split; GPU = all layers):
+
+| type | bytes/weight | CPU GB/s | CPU, repack 1 / repack 0 rate | GPU GB/s | ms per token per 1e9 weights, CPU | GPU |
+|---|---|---|---|---|---|---|
+| Q8_0 | 1.0625 | 29.96 | 0.991 | 83.35 | 35.5 | 12.7 |
+| Q6_K | 0.8203 | 25.08 | 1.001 | 71.71 | 32.7 | 11.4 |
+| Q5_K | 0.6875 | 23.19 | 0.999 | 68.63 | 29.7 | 10.0 |
+| Q4_K | 0.5625 | 25.41 | 0.661 | 65.81 | 22.1 | 8.5 |
+| Q4_0 | 0.5625 | 18.74 | 1.143 | 58.49 | 30.0 | 9.6 |
+| IQ4_XS | 0.5312 | 21.16 | 1.020 | 70.59 | 25.1 | 7.5 |
+| Q3_K | 0.4297 | 15.22 | 1.014 | 29.38 | 28.2 | 14.6 |
+| Q2_K | 0.3281 | 14.39 | 0.996 | 32.48 | 22.8 | 10.1 |
+
+**Split sweep, run 1c** (-ngl 0, 7, 14, 21, 28, 99; with -ngl n llama.cpp puts the output and the last n - 1 layers on the GPU). Time per
+token against the sum of the two rates above taken separately (CPU bytes / CPU rate + GPU bytes / GPU rate, no fitted term): within
+-6.0% to +2.7% at every point for Q8_0, Q4_K and Q4_0. Fit t = a + b x CPU bytes: largest error 4.5% (Q8_0), 6.0% (Q4_K), 4.9% (Q4_0).
+`-ngl 0` with the GPU visible matches CPU-only `--repack 0` within 0.8% (Q8_0, Q4_K, Q4_0).
+
+Findings (measured on one desktop, one model, one token at a time):
+- A split costs no measurable time of its own at one token: the time is the CPU part at the CPU rate plus the GPU part at the GPU rate.
+  An allocator can price each tensor by its type and side from the table.
+- The rate per byte depends on the type, more than 2x on each side. Per weight, below about 4.5 bits time stops falling: on the CPU Q4_K
+  (22.1 ms per 1e9 weights) is as cheap as Q2_K (22.8) and cheaper than Q3_K (28.2); on the GPU IQ4_XS (7.5) and Q4_K (8.5) are the
+  cheapest and Q3_K (14.6) the dearest of all eight. Fewer bits below Q4_K buy memory, not time, on this machine.
+- llama.cpp's repacked CPU format makes Q4_K 1.5x slower here (repack 1 / repack 0 rate 0.661) and Q4_0 1.14x faster; in a split it is off
+  by default.
+- Estimate (additive model, not run): with half the Q8_0 bytes on the GPU, the CPU half in Q4_0 instead of Q8_0 cuts the time per token
+  from 41.5 to 36.8 ms (11%), in Q4_K to 30.0 ms (28%).
+
+Predictions: PL1 missed (CPU top two Q8_0 and Q4_K with repack 0, Q8_0 and Q6_K with repack 1, not Q4_0; bottom three Q2_K, Q3_K and
+Q4_0 or Q4_K, not IQ4_XS; ratio 2.08, held). PL2 missed (GPU 83.35 / 29.38 = 2.84x). PL3 held for Q8_0 and Q4_0, missed for Q4_K (6.0%).
+PL4 missed (11% with Q4_0; 28% even with Q4_K). PL5 held for the three types run 1c measured (within 0.8%); run 1b's means, for all eight,
+differ by up to 10%, at its noise. PL6 half: Q4_0 +14.3% and Q4_K slower held, Q8_0 (-0.9%) missed. The wrong assumptions: that lower bits
+are cheaper per weight to read (they are not below Q4_K here, on either side), and that Q4_0 is the CPU's fast type (it is only with repack).
+
+Next (step 2): the allocation itself, under a VRAM budget and a time budget, with these prices and the per-tensor sensitivities of the
+earlier sessions, against `-ngl` at equal KLD on Qwen3-1.7B.
