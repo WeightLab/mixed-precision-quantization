@@ -14,6 +14,8 @@ Types: Q8_0, Q6_K, Q5_K, Q4_K (llama-quantize --pure, no imatrix, as step 1).
     python scripts/placement_step2.py plan       <sens dir> <out dir>          # arms, predictions, eval jobs
     python scripts/placement_step2.py plan-ngl   <sens dir> <out dir>          # the same, placements -ngl can express
     python scripts/placement_step2.py analyze    <plan.json> <eval dir>        # measured against planned
+    python scripts/placement_step2.py timing-jobs <plan.json> <out dir>        # run 2c: interleaved timing rounds
+    python scripts/placement_step2.py timing     <eval dir>                    # run 2c analysis
 """
 
 from __future__ import annotations
@@ -384,6 +386,59 @@ def analyze(plan_path: Path, ev: Path) -> dict:
     return out
 
 
+TIMING_KEYS = ("Q5_K_0.5GB", "Q5_K_1.0GB", "Q6_K_0.5GB", "Q6_K_1.0GB")
+
+
+def timing_jobs(plan_path: Path, out: Path, rounds: int = 5) -> None:
+    """Run 2c: base, eqkld and eqtime of each key interleaved over rounds of -r 3 (run 2b's files, kept on the desktop),
+    so drift and outside load fall on all three alike."""
+    arms = json.loads(plan_path.read_text())["arms"]
+    jobs = []
+    for r in range(rounds):
+        for key in TIMING_KEYS:
+            for k in ("base", "eqkld", "eqtime"):
+                a = arms[f"{k}_{key}"]
+                jobs.append(
+                    f"bench {a['file_tag']} {k}_{key}_r{r} -ngl {a['ngl']} -r 3"
+                )
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "jobs.txt").write_text("\n".join(jobs) + "\n")
+
+
+def timing(ev: Path, rounds: int = 5) -> dict:
+    """Run 2c: per arm the median over all rounds' repetitions; per round the arm / base ratio of the round medians,
+    and their median."""
+    out = {}
+    for key in TIMING_KEYS:
+        samples = {k: [] for k in ("base", "eqkld", "eqtime")}
+        per_round = {k: [] for k in samples}
+        for r in range(rounds):
+            for k in samples:
+                rec = [
+                    json.loads(x)
+                    for x in (ev / f"bench_{k}_{key}_r{r}.jsonl")
+                    .read_text()
+                    .splitlines()
+                    if x.strip()
+                ][-1]
+                samples[k] += rec["samples_ts"]
+                per_round[k].append(float(np.median(rec["samples_ts"])))
+        o = {
+            k: {"median_ts": float(np.median(v)), "n": len(v)}
+            for k, v in samples.items()
+        }
+        for k in ("eqkld", "eqtime"):
+            ratios = [
+                b / a for a, b in zip(per_round[k], per_round["base"])
+            ]  # time arm / time base = ts base / ts arm
+            o[k]["time_over_base_rounds"] = ratios
+            o[k]["time_over_base"] = float(np.median(ratios))
+            o[k]["time_over_base_pooled"] = o["base"]["median_ts"] / o[k]["median_ts"]
+        out[key] = o
+    (ev / "timing_2c.json").write_text(json.dumps(out, indent=1))
+    return out
+
+
 def main() -> None:
     cmd = sys.argv[1]
     if cmd == "sens-jobs":
@@ -401,6 +456,21 @@ def main() -> None:
                     f"{t}:{sum(1 for v in a['types'].values() if v == t)}"
                     for t in TYPES
                 )
+            )
+    elif cmd == "timing-jobs":
+        timing_jobs(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif cmd == "timing":
+        for key, o in timing(Path(sys.argv[2])).items():
+            print(
+                key,
+                {k: round(v["median_ts"], 2) for k, v in o.items()},
+                {
+                    k: (
+                        round(o[k]["time_over_base"], 4),
+                        round(o[k]["time_over_base_pooled"], 4),
+                    )
+                    for k in ("eqkld", "eqtime")
+                },
             )
     elif cmd == "analyze":
         out = analyze(Path(sys.argv[2]), Path(sys.argv[3]))

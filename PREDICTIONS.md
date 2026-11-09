@@ -1421,3 +1421,13 @@ run 2b): eqkld 3.8% and 2.7% less time than the Q6_K baselines (0.5, 1.0 GB), 10
 - PS4b. eqtime measured KLD on C1p at most 0.8x the baseline's for 3 of the 4 (all but Q6_K at 1.0 GB), at most 0.9x on E1 for the same 3.
 - PS5b. eqtime measured KLD on C1p below ctrl's for at least 3 of the 4.
 - PS6b. Planned time within 10% of measured for every arm of run 2b.
+
+### Predictions for run 2c, interleaved timing (2026-11-09, after run 2b, before run 2c)
+
+Run 2b's timings are noisy: single repetitions down to half the median, the same baseline 9% apart between runs 2a and 2b (Q5_K at 0.5 GB:
+38.38 and 42.00 ms). Its medians (seen before writing this) put eqkld at 0.86 and 0.85 of the Q5_K baselines' time, within that noise. Run 2c
+(`placement_step2.py timing-jobs`, tests and mutant M-PS7) times run 2b's files only: base, eqkld and eqtime of the Q5_K and Q6_K baselines
+at 0.5 and 1.0 GB, interleaved over 5 rounds of `-r 3`; the ratio is the median of the 5 per-round arm / base time ratios.
+- PS3c. eqkld / base time at most 0.90 for both Q5_K budgets (planned 0.900, 0.833), between 0.93 and 1.00 for both Q6_K (planned 0.962,
+  0.973).
+- PS4c. eqtime / base time between 0.95 and 1.05 for all four (planned 1.000, 1.000, 0.999, 0.991).

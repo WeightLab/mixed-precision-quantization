@@ -465,3 +465,4 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-PS4 | `time_ms` prices every unit at the CPU rate | test_baseline_numbers, test_plan_on_synthetic | 2 failed, 4 passed |
 | M-PS5 | `solve_ngl` keeps the first feasible n, not the best | test_solve_ngl_matches_brute_force | 1 failed, 6 passed |
 | M-PS6 | `solve_ngl` never tries all layers on the GPU (n up to N_LAYER only) | test_solve_ngl_matches_brute_force | survived at first (7 passed): the test had no case where all-GPU is the only feasible placement; a case with a large budget and the all-GPU time added, then 1 failed, 6 passed |
+| M-PS7 | `timing` divides base by arm the wrong way (time base / time arm) | test_timing | 1 failed, 7 passed |

@@ -11,6 +11,7 @@ Mutants (tests/MUTANTS.md, M-PS1..M-PS4):
 from __future__ import annotations
 
 import itertools
+import json
 import re
 import sys
 from pathlib import Path
@@ -167,3 +168,20 @@ def test_solve_ngl_matches_brute_force(monkeypatch):
         ty, gpu, n = p2.solve_ngl(delta, RATES, budget, time_max=time_max)
         assert gpu == p2.ngl_gpu_units(n)
         assert sum(delta[(u, ty[u])] for u in units) == pytest.approx(best, abs=1e-12)
+
+
+def test_timing(tmp_path):
+    # base 20 tokens/s, eqkld 25 (time 0.8 of base), eqtime 20; one round with an outside slowdown on all three
+    for r in range(5):
+        slow = 0.5 if r == 2 else 1.0
+        for key in p2.TIMING_KEYS:
+            for k, ts in (("base", 20.0), ("eqkld", 25.0), ("eqtime", 20.0)):
+                rec = {"samples_ts": [ts * slow] * 3}
+                (tmp_path / f"bench_{k}_{key}_r{r}.jsonl").write_text(
+                    json.dumps(rec) + "\n"
+                )
+    out = p2.timing(tmp_path)
+    for key in p2.TIMING_KEYS:
+        assert out[key]["eqkld"]["time_over_base"] == pytest.approx(0.8)
+        assert out[key]["eqtime"]["time_over_base"] == pytest.approx(1.0)
+        assert out[key]["base"]["n"] == 15
