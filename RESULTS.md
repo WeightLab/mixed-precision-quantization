@@ -1735,6 +1735,8 @@ earlier sessions, against `-ngl` at equal KLD on Qwen3-1.7B.
 
 ## Placement step 2: type and side chosen together under a VRAM budget, against -ngl (Qwen3-1.7B, desktop, 2026-11-09)
 
+> Status 2026-11-10: against llama.cpp's own mixes with an imatrix, and the tuned files, these joint arms lose at the same budget (§ Session AQ). The gains below are against uniform `--pure` files without an imatrix.
+
 Predictions PS1-PS7, PS3b-PS6b, PS3c-PS4c (PREDICTIONS.md, each committed before its run). Same machine, build and model as step 1.
 `scripts/placement_step2.py` (header: units, types, error, time and VRAM models; tests and mutants M-PS1..M-PS7), runner
 `scripts/placement_step2.sh`. Units: the 28 layers and the output matrix, each Q8_0, Q6_K, Q5_K or Q4_K (`--pure`, no imatrix; embedding
