@@ -25,6 +25,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from prep_baselines import KNOWN_REVISIONS, LINEAR_SUFFIXES
@@ -36,31 +37,56 @@ from mpq import kquant as kq
 def permute_rows(w: torch.Tensor, n_head: int) -> torch.Tensor:
     """HF row order -> GGUF row order of attn_q / attn_k in a permuted architecture (``LlamaModel.permute``)."""
     r = w.shape[0]
-    return w.reshape(n_head, 2, r // n_head // 2, *w.shape[1:]).transpose(1, 2).reshape(w.shape)
+    return (
+        w.reshape(n_head, 2, r // n_head // 2, *w.shape[1:])
+        .transpose(1, 2)
+        .reshape(w.shape)
+    )
 
 
 def unpermute_rows(w: torch.Tensor, n_head: int) -> torch.Tensor:
     """Inverse of permute_rows (mpq.baselines.llamacpp._unpermute)."""
     r = w.shape[0]
-    return w.reshape(n_head, r // n_head // 2, 2, *w.shape[1:]).transpose(1, 2).reshape(w.shape)
+    return (
+        w.reshape(n_head, r // n_head // 2, 2, *w.shape[1:])
+        .transpose(1, 2)
+        .reshape(w.shape)
+    )
 
 
 class FakeLinear(torch.nn.Module):
     """A linear whose weight is a fake-quantized GGUF tensor. The fake holds the tensor in GGUF row order; ``heads``
     set (attn_q / attn_k of a permuted architecture) puts the rows back in HF order. The HF bias, if any, is kept."""
 
-    def __init__(self, fake: kq.Q4KFake, bias: torch.Tensor | None = None, heads: int | None = None):
+    def __init__(
+        self,
+        fake: kq.Q4KFake,
+        bias: torch.Tensor | None = None,
+        heads: int | None = None,
+        checkpoint: bool = False,
+    ):
         super().__init__()
         self.fake = fake
         self.bias = bias
         self.heads = heads
+        self.checkpoint = checkpoint
 
     def hf_weight(self) -> torch.Tensor:
-        w = self.fake()
+        if self.checkpoint and torch.is_grad_enabled():
+            # recompute the quantizer in the backward pass instead of keeping its intermediates (several tensors of
+            # the weight's size per linear): same values and gradients, less memory
+            from torch.utils.checkpoint import checkpoint
+
+            w = checkpoint(self.fake, use_reentrant=False)
+        else:
+            w = self.fake()
         return unpermute_rows(w, self.heads) if self.heads else w
 
     def forward(self, x):
         return torch.nn.functional.linear(x, self.hf_weight(), self.bias)
+
+
+CKPT_AUTO_WEIGHTS = 80e6
 
 
 def parse_blocks(s: str, n: int) -> list[int]:
@@ -69,7 +95,9 @@ def parse_blocks(s: str, n: int) -> list[int]:
         a, _, b = part.partition("-")
         out += list(range(int(a), int(b or a) + 1))
     if out != list(range(out[-1] + 1)) or out[-1] >= n:
-        raise ValueError(f"blocks {s!r}: must be 0..k with k < {n} (each block takes the tuned blocks before it)")
+        raise ValueError(
+            f"blocks {s!r}: must be 0..k with k < {n} (each block takes the tuned blocks before it)"
+        )
     return out
 
 
@@ -81,7 +109,12 @@ def param_groups(fakes: dict, lr_w: float, lr_d_rel: float, lr_s: float) -> list
     for f in fakes.values():
         groups.append({"params": [f.w], "lr": lr_w})
         for p in f.scale_params():
-            groups.append({"params": [p], "lr": lr_d_rel * float(p.detach().abs().mean().clamp_min(1e-8))})
+            groups.append(
+                {
+                    "params": [p],
+                    "lr": lr_d_rel * float(p.detach().abs().mean().clamp_min(1e-8)),
+                }
+            )
         if f.int_params():
             groups.append({"params": f.int_params(), "lr": lr_s})
     return groups
@@ -123,7 +156,10 @@ def sources(lin: list[str], a) -> dict[str, tuple[str | None, str | None]]:
             out[m] = (None, None)
         else:
             d = sg.TIERS[t][0]
-            out[m] = (str(Path(a.llama_dir) / f"{d}.gguf"), str(Path(a.llama_dir) / d / f"{m}.npy"))
+            out[m] = (
+                str(Path(a.llama_dir) / f"{d}.gguf"),
+                str(Path(a.llama_dir) / d / f"{m}.npy"),
+            )
     return out
 
 
@@ -137,7 +173,9 @@ def block_mse(layer, X, Y, pos, batch, dev) -> float:
     with torch.no_grad():
         for s in range(0, X.shape[0], batch):
             y = Y[s : s + batch].to(dev)
-            tot += float((forward(layer, X[s : s + batch].to(dev), pos) - y).pow(2).sum())
+            tot += float(
+                (forward(layer, X[s : s + batch].to(dev), pos) - y).pow(2).sum()
+            )
             n += y.numel()
     return tot / n
 
@@ -163,20 +201,56 @@ def main():
     ap.add_argument("--lr-w", type=float, default=1e-5)
     ap.add_argument("--lr-d-rel", type=float, default=1e-3)
     ap.add_argument("--lr-s", type=float, default=1e-2)
-    ap.add_argument("--grad-clip", type=float, default=0.0, help="max gradient norm per step (0: none)")
+    ap.add_argument(
+        "--grad-clip",
+        type=float,
+        default=0.0,
+        help="max gradient norm per step (0: none)",
+    )
     ap.add_argument(
         "--keep-best",
         action="store_true",
         help="after each epoch, keep the parameters with the lowest held-out block MSE, the initial ones included",
     )
-    ap.add_argument("--plan", help="session L plan (l_plan.json): tune the linears of --arm at their own tiers")
+    ap.add_argument(
+        "--plan",
+        help="session L plan (l_plan.json): tune the linears of --arm at their own tiers",
+    )
     ap.add_argument("--arm", help="arm key in --plan")
-    ap.add_argument("--llama-dir", default="work/llamacpp_f", help="session G's tier files (with --plan)")
-    ap.add_argument("--tune-types", nargs="+", default=["Q4_K", "Q5_K"], help="GGUF types tuned; others frozen")
-    ap.add_argument("--student-emb", help=".npy embedding for the student's input (default: the BF16 embedding)")
-    ap.add_argument("--calib", default="C1", help="calibration set (C1: English; C3: English, Catalan, code)")
+    ap.add_argument(
+        "--llama-dir",
+        default="work/llamacpp_f",
+        help="session G's tier files (with --plan)",
+    )
+    ap.add_argument(
+        "--tune-types",
+        nargs="+",
+        default=["Q4_K", "Q5_K"],
+        help="GGUF types tuned; others frozen",
+    )
+    ap.add_argument(
+        "--student-emb",
+        help=".npy embedding for the student's input (default: the BF16 embedding)",
+    )
+    ap.add_argument(
+        "--calib",
+        default="C1",
+        help="calibration set (C1: English; C3: English, Catalan, code)",
+    )
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--seed", type=int, default=0, help="torch seed (the order of the training sequences)")
+    ap.add_argument(
+        "--checkpoint",
+        choices=("auto", "on", "off"),
+        default="auto",
+        help="recompute each fake-quantized weight in the backward pass; auto: on when a block's tuned linears hold "
+        f"more than {CKPT_AUTO_WEIGHTS / 1e6:.0f} M weights (a GTX 1050 Ti peaked at 2.81 GB with 67 M without it)",
+    )
+    ap.add_argument(
+        "--seed",
+        type=int,
+        default=0,
+        help="torch seed (the order of the training sequences)",
+    )
     ap.add_argument("--model", default="Qwen/Qwen3-0.6B-Base")
     ap.add_argument("--data-tag", default="qwen3-0.6b-base")
     a = ap.parse_args()
@@ -202,19 +276,27 @@ def main():
 
     arch = gguf_arch(a.gguf)
     tmap = gguf.get_tensor_name_map(arch["enum"], len(layers))
-    heads = {"q_proj": arch["n_head"], "k_proj": arch["n_head_kv"]} if arch["permuted"] else {}
+    heads = (
+        {"q_proj": arch["n_head"], "k_proj": arch["n_head_kv"]}
+        if arch["permuted"]
+        else {}
+    )
     lin = linear_order(model)
     src = sources(lin, a)
     readers: dict[str, dict] = {}
     ids = data.load_set(a.calib, a.data_tag)
     if a.train_seqs + a.val_seqs > ids.shape[0]:
         raise SystemExit("train + val sequences exceed C1")
-    va = slice(ids.shape[0] - a.val_seqs, ids.shape[0])  # training uses sequences 0..train_seqs-1
+    va = slice(
+        ids.shape[0] - a.val_seqs, ids.shape[0]
+    )  # training uses sequences 0..train_seqs-1
     with torch.no_grad():
         X_t = model.model.embed_tokens(torch.from_numpy(ids.astype(np.int64))).float()
         if a.student_emb:
             E = torch.from_numpy(np.load(a.student_emb).astype(np.float32))
-            X_s = torch.nn.functional.embedding(torch.from_numpy(ids.astype(np.int64)), E)
+            X_s = torch.nn.functional.embedding(
+                torch.from_numpy(ids.astype(np.int64)), E
+            )
         else:
             X_s = X_t.clone()
     T = ids.shape[1]
@@ -242,22 +324,37 @@ def main():
         for p in student.parameters():
             p.requires_grad_(False)
         fakes, lins, frozen = {}, {}, 0
+        n_lin = sum(
+            m.weight.numel()
+            for n, m in student.named_modules()
+            if n.split(".")[-1] in LINEAR_SUFFIXES
+        )
+        ckpt = a.checkpoint == "on" or (
+            a.checkpoint == "auto" and n_lin > CKPT_AUTO_WEIGHTS
+        )
         for name, mod in list(student.named_modules()):
             if name.split(".")[-1] in LINEAR_SUFFIXES:
                 hf = f"model.layers.{i}.{name}"
                 gfile, npy = src[hf]
                 if gfile is None:  # exact (BF16): the original weight, frozen
-                    np.save(save / f"{hf}.npy", mod.weight.detach().cpu().numpy().astype(np.float32))
+                    np.save(
+                        save / f"{hf}.npy",
+                        mod.weight.detach().cpu().numpy().astype(np.float32),
+                    )
                     frozen += 1
                     continue
                 if gfile not in readers:
                     readers[gfile] = {t.name: t for t in gguf.GGUFReader(gfile).tensors}
-                t = readers[gfile][tmap.get_name(hf + ".weight", try_suffixes=(".weight",))]
+                t = readers[gfile][
+                    tmap.get_name(hf + ".weight", try_suffixes=(".weight",))
+                ]
                 ty = t.tensor_type.name
                 if ty not in a.tune_types:
                     if a.plan is None:
                         raise SystemExit(f"{hf}: {ty}, not in --tune-types")
-                    w = np.load(npy).astype(np.float32)  # the tier tensor the harness evaluates
+                    w = np.load(npy).astype(
+                        np.float32
+                    )  # the tier tensor the harness evaluates
                     with torch.no_grad():
                         mod.weight.copy_(torch.from_numpy(w))
                     np.save(save / f"{hf}.npy", w)
@@ -266,14 +363,21 @@ def main():
                 cls = kq.FAKE[ty]
                 nh = heads.get(name.split(".")[-1])
                 w = mod.weight.detach().cpu()
-                f = cls(permute_rows(w, nh) if nh else w, np.asarray(t.data, np.uint8).reshape(-1, cls.BYTES)).to(dev)
+                f = cls(
+                    permute_rows(w, nh) if nh else w,
+                    np.asarray(t.data, np.uint8).reshape(-1, cls.BYTES),
+                ).to(dev)
                 fakes[hf] = f
-                lins[hf] = FakeLinear(f, mod.bias, nh)
+                lins[hf] = FakeLinear(f, mod.bias, nh, ckpt)
                 parent = student.get_submodule(name.rsplit(".", 1)[0])
                 setattr(parent, name.rsplit(".", 1)[1], lins[hf])
         init_q = {k: f.export()["q"] for k, f in fakes.items()}
         val_before = block_mse(student, X_s[va], Y[va], pos, a.batch, dev)
-        opt = torch.optim.Adam(param_groups(fakes, a.lr_w, a.lr_d_rel, a.lr_s)) if fakes else None
+        opt = (
+            torch.optim.Adam(param_groups(fakes, a.lr_w, a.lr_d_rel, a.lr_s))
+            if fakes
+            else None
+        )
         losses = []
         n_tr = a.train_seqs
         params = [p for f in fakes.values() for p in f.parameters()]
@@ -306,10 +410,15 @@ def main():
             changed += int((e["q"] != init_q[hf]).sum())
             total += e["q"].size
             np.save(save / f"{hf}.kblocks.npy", f.PACK(**e))
-            np.save(save / f"{hf}.npy", lins[hf].hf_weight().detach().cpu().numpy().astype(np.float32))
+            np.save(
+                save / f"{hf}.npy",
+                lins[hf].hf_weight().detach().cpu().numpy().astype(np.float32),
+            )
         X_s = run_layer(student, X_s, pos, a.batch, dev)
         X_t = run_layer(teacher.to(dev), X_t, pos, a.batch, dev)
-        teacher.to("cpu", dtype0)  # back to the checkpoint dtype: exact, its values came from it
+        teacher.to(
+            "cpu", dtype0
+        )  # back to the checkpoint dtype: exact, its values came from it
         n_tuned = len(fakes)
         peak = torch.cuda.max_memory_allocated(dev) if dev.type == "cuda" else 0
         del student, fakes, lins, opt
@@ -323,12 +432,17 @@ def main():
             "val_mse_epochs": val_epochs,
             "kept_epoch": best[2] if a.keep_best else a.epochs,
             "train_loss_first": losses[0] if losses else None,
-            "train_loss_last_epoch_mean": float(np.mean(losses[-max(1, n_tr // a.batch) :])) if losses else None,
+            "train_loss_last_epoch_mean": float(
+                np.mean(losses[-max(1, n_tr // a.batch) :])
+            )
+            if losses
+            else None,
             "codes_changed": changed,
             "codes_total": total,
             "tuned": n_tuned,
             "frozen": frozen,
             "cuda_peak_bytes": peak,
+            "checkpoint": ckpt,
         }
         with open(out / "blocks.jsonl", "a") as fh:
             fh.write(json.dumps(rec) + "\n")

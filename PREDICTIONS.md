@@ -1555,3 +1555,8 @@ Plan `research/PLACEMENT_TIERS_PLAN.md` § Session PB. Known before writing: ses
 - PB3. At most 4 of the 24 arms take BF16 for any unit.
 - PB4. An arm that takes BF16 has measured E-mean KLD within 0.97-1.03 of phase 2's arm of the same name (the gain
   is small), at a time within 3% of its ref.
+
+Note 2026-11-10, before session AQ4's tuning (after AX's first tuning, before any AQ4 result): AQ4 runs the tuning with
+`--checkpoint auto` (on for Qwen3-4B's blocks), added because AX's peak memory scaled to Qwen3-4B exceeds the card
+(`research/AUTOQUANT_MODELS_PLAN.md` run log). Q4D's memory half now tests the run with checkpointing; its time half
+gains the recomputation (Q4D's 50-110 min range is kept).

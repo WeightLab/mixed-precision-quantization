@@ -94,7 +94,7 @@ def write_gguf(arch: str, md: Path, out: Path) -> None:
     w.close()
 
 
-def run(md: Path, g: Path, out: Path, epochs: int = 1) -> list[dict]:
+def run(md: Path, g: Path, out: Path, epochs: int = 1, extra: tuple = ()) -> list[dict]:
     argv = sys.argv
     sys.argv = [
         "qat_blockwise.py",
@@ -110,6 +110,7 @@ def run(md: Path, g: Path, out: Path, epochs: int = 1) -> list[dict]:
         "--data-tag", "smollm2-135m",
         "--model", str(md),
         "--device", "cpu",
+        *extra,
     ]  # fmt: skip
     try:
         qb.main()
@@ -182,3 +183,58 @@ def test_bf16_equals_fp32(tuned, tmp_path):
     r32 = run(m32, d / "m.gguf", tmp_path / "run32", epochs=0)
     # block 0 only: block 1's input is the tuned block 0's output in the 1-epoch run
     assert r32[0]["val_mse_before"] == recs[0]["val_mse_before"]
+
+
+def test_checkpoint_same_result(tuned, tmp_path):
+    """--checkpoint on recomputes the quantizer in backward: the same tuning, value for value (CPU)."""
+    arch, md, d, _recs = tuned
+    if arch != "llama":
+        pytest.skip("one architecture is enough")
+    r_on = run(md, d / "m.gguf", tmp_path / "on", extra=("--checkpoint", "on"))
+    r_off = run(md, d / "m.gguf", tmp_path / "off", extra=("--checkpoint", "off"))
+    assert [r["checkpoint"] for r in r_on] == [True, True] and not any(
+        r["checkpoint"] for r in r_off
+    )
+    keys = (
+        "val_mse_before",
+        "val_mse_after",
+        "train_loss_last_epoch_mean",
+        "codes_changed",
+    )
+    assert [[r[k] for k in keys] for r in r_on] == [[r[k] for k in keys] for r in r_off]
+    for m in (tmp_path / "on" / "save").glob("*.kblocks.npy"):
+        assert np.array_equal(
+            np.load(m), np.load(tmp_path / "off" / "save" / m.name)
+        ), m.name
+
+
+def saved_bytes(lin, x) -> int:
+    """Bytes autograd keeps for the backward pass of one forward of lin."""
+    tot = 0
+
+    def pack(t):
+        nonlocal tot
+        tot += t.numel() * t.element_size()
+        return t
+
+    with torch.autograd.graph.saved_tensors_hooks(pack, lambda t: t):
+        lin(x).sum()
+    return tot
+
+
+def test_checkpoint_saves_memory():
+    """With checkpoint the quantizer's intermediates are not kept (M-AX4: hf_weight ignores the flag)."""
+    from mpq import kquant as kq
+
+    torch.manual_seed(0)
+    w = torch.randn(64, 256) * 0.05
+    import gguf
+    from gguf.quants import quantize
+
+    blocks = quantize(w.numpy(), gguf.GGMLQuantizationType.Q8_0).reshape(
+        -1, kq.Q8_0Fake.BYTES
+    )
+    x = torch.randn(4, 256)
+    on = saved_bytes(qb.FakeLinear(kq.Q8_0Fake(w, blocks), checkpoint=True), x)
+    off = saved_bytes(qb.FakeLinear(kq.Q8_0Fake(w, blocks), checkpoint=False), x)
+    assert on < off / 2, (on, off)

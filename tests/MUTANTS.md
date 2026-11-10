@@ -495,3 +495,4 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-AX3 | the block runs in the checkpoint dtype (no cast to fp32) | every test using the tuning run | 1 passed, 6 errors (dtype mismatch between the fp32 input and the bf16 block) |
 | M-PT6 | (session PB) BF16's KLD decrease clipped to 0 like a quantized type's noise | test_plan_bf16 | 1 failed, 1 passed (no arm takes BF16) |
 | M-PT7 | (session PB) `bf16_rates` takes the GPU rate from the split time alone, its CPU layers not removed | test_bf16_rates | 1 failed, 1 passed |
+| M-AX4 | `FakeLinear.hf_weight` ignores the checkpoint flag | test_checkpoint_saves_memory | 1 failed (bytes kept for backward not below half) |

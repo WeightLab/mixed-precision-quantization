@@ -57,3 +57,11 @@ Desktop only, after session PT. *Estimates* (from session AQ's times scaled by w
   Windows itself not rebooted) during `imatrix C3`; both held queues and the run died. Done before it and kept:
   fetch, convert, texts, tokcheck, base logits of the five texts. Resumed with `jobs_a_resume1.txt` (from
   `imatrix C3`) by the same queue with `SKIP_PT=1` (session PT was finished).
+- 2026-11-10 16:3x UTC, before session AQ4's tuning: AX's first tuning (SmolLM2 Q4_K_M, 67 M weights per block) peaked
+  at 2.81 GB of CUDA memory; scaled to Qwen3-4B's 101 M weights per block, about 4.2 GB (*estimate*), more than the
+  card. `qat_blockwise.py --checkpoint` (default `auto`: on above 80 M weights per block, so off for SmolLM2 and
+  Qwen3-1.7B, on for Qwen3-4B) recomputes each fake-quantized weight in the backward pass instead of keeping its
+  intermediates; the same tuning value for value (`tests/test_qat_arch.py::test_checkpoint_same_result`, CPU), less
+  memory kept (`test_checkpoint_saves_memory`, mutant M-AX4). On the dev box (Ivy Bridge CPU) importing
+  `torch.utils.checkpoint` at module level made the next rotary-embedding call die with an illegal instruction
+  (reproduced twice); imported where used, it runs.
