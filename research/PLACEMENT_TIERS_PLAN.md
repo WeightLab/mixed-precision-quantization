@@ -60,3 +60,10 @@ Desktop only. *Estimates*: phase 1 about 5.5 h (tuning 1.5 h; 146 cost files at 
 Disk: the three tuned files and one cost file at a time, about 7 GB beyond session AQ's files.
 
 ## Run log
+
+- 2026-11-10 06:48 UTC: phase 1 started (commit 9b31c33), held ssh session; queue `scripts/queue_pt_ax_aq4.sh` started
+  after it (commit fe01a93) to run phase 2, then sessions AX and AQ4.
+- Phase 1 ended 11:42 UTC (4 h 54 min): tunings 42, 30, 30 min (Q6_K, Q5_K, Q4_K); 140 cost files about 62-67 s each.
+  All 140 splices found every untuned tensor equal to the uniform file's (`pt1/splice.jsonl`). Logs `pt1/`.
+- Phase 2 planned on the desktop 11:43 UTC (`plan2/plan.json`, `plan2/plan.txt`; the same arms as a plan run on the
+  dev box); 306 jobs started 11:43 UTC.

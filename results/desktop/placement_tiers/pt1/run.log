@@ -1,0 +1,736 @@
+2026-11-10T06:48:31Z repo commit 9b31c33, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 383317319680 bytes
+2026-11-10T06:49:16Z part A: 733 jobs from jobs_pt1.txt
+2026-11-10T06:50:11Z pquant pt_u_Q8_0: exit 0, size 2165039712
+2026-11-10T06:50:34Z pquant pt_u_Q6_K: exit 0, size 1748367968
+2026-11-10T06:51:41Z pquant pt_u_Q5_K: exit 0, size 1519870560
+2026-11-10T06:52:47Z pquant pt_u_Q4_K: exit 0, size 1304814176
+2026-11-10T07:34:57Z qat pt_u_Q6_K-tuned: exit 0, 28 blocks
+2026-11-10T07:37:15Z qatgguf pt_u_Q6_K-tuned: exit 0, size 1748367968
+2026-11-10T07:37:15Z rmqat pt_u_Q6_K-tuned
+2026-11-10T08:07:33Z qat pt_u_Q5_K-tuned: exit 0, 28 blocks
+2026-11-10T08:10:16Z qatgguf pt_u_Q5_K-tuned: exit 0, size 1519870560
+2026-11-10T08:10:16Z rmqat pt_u_Q5_K-tuned
+2026-11-10T08:40:14Z qat pt_u_Q4_K-tuned: exit 0, 28 blocks
+2026-11-10T08:42:06Z qatgguf pt_u_Q4_K-tuned: exit 0, size 1304814176
+2026-11-10T08:42:06Z rmqat pt_u_Q4_K-tuned
+2026-11-10T08:42:37Z kld pt_u_Q8_0 C1p: exit 0, Mean    KLD:   0.003187 ±   0.000135
+2026-11-10T08:42:49Z kld pt_u_Q8_0 C1p_r2: exit 0, Mean    KLD:   0.003187 ±   0.000135
+2026-11-10T08:43:24Z pquant s_blk0_Q6_K: exit 0, size 2152850016
+2026-11-10T08:43:34Z kld s_blk0_Q6_K C1p: exit 0, Mean    KLD:   0.003612 ±   0.000226
+2026-11-10T08:44:13Z splice s_blk0_Q6_K blk.0: exit 0, {"name": "s_blk0_Q6_K", "unit": "blk.0", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:44:23Z kld s_blk0_Q6_K C1p_t: exit 0, Mean    KLD:   0.003262 ±   0.000126
+2026-11-10T08:44:23Z rm s_blk0_Q6_K
+2026-11-10T08:44:32Z pquant s_blk0_Q5_Kp: exit 0, size 2148115040
+2026-11-10T08:44:43Z kld s_blk0_Q5_Kp C1p: exit 0, Mean    KLD:   0.003807 ±   0.000188
+2026-11-10T08:45:33Z splice s_blk0_Q5_Kp blk.0: exit 0, {"name": "s_blk0_Q5_Kp", "unit": "blk.0", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:45:45Z kld s_blk0_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003550 ±   0.000191
+2026-11-10T08:45:45Z rm s_blk0_Q5_Kp
+2026-11-10T08:45:53Z pquant s_blk0_Q5_K: exit 0, size 2146165344
+2026-11-10T08:46:03Z kld s_blk0_Q5_K C1p: exit 0, Mean    KLD:   0.004346 ±   0.000207
+2026-11-10T08:46:35Z splice s_blk0_Q5_K blk.0: exit 0, {"name": "s_blk0_Q5_K", "unit": "blk.0", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:46:48Z kld s_blk0_Q5_K C1p_t: exit 0, Mean    KLD:   0.003932 ±   0.000214
+2026-11-10T08:46:48Z rm s_blk0_Q5_K
+2026-11-10T08:46:55Z pquant s_blk0_Q4_Kp: exit 0, size 2143658592
+2026-11-10T08:47:06Z kld s_blk0_Q4_Kp C1p: exit 0, Mean    KLD:   0.005465 ±   0.000432
+2026-11-10T08:47:58Z splice s_blk0_Q4_Kp blk.0: exit 0, {"name": "s_blk0_Q4_Kp", "unit": "blk.0", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:48:09Z kld s_blk0_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.005450 ±   0.000466
+2026-11-10T08:48:09Z rm s_blk0_Q4_Kp
+2026-11-10T08:48:16Z pquant s_blk0_Q4_K: exit 0, size 2139873888
+2026-11-10T08:48:29Z kld s_blk0_Q4_K C1p: exit 0, Mean    KLD:   0.007300 ±   0.000524
+2026-11-10T08:49:07Z splice s_blk0_Q4_K blk.0: exit 0, {"name": "s_blk0_Q4_K", "unit": "blk.0", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:49:18Z kld s_blk0_Q4_K C1p_t: exit 0, Mean    KLD:   0.006150 ±   0.000417
+2026-11-10T08:49:18Z rm s_blk0_Q4_K
+2026-11-10T08:49:24Z pquant s_blk1_Q6_K: exit 0, size 2152850016
+2026-11-10T08:49:36Z kld s_blk1_Q6_K C1p: exit 0, Mean    KLD:   0.003194 ±   0.000118
+2026-11-10T08:50:07Z splice s_blk1_Q6_K blk.1: exit 0, {"name": "s_blk1_Q6_K", "unit": "blk.1", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:50:19Z kld s_blk1_Q6_K C1p_t: exit 0, Mean    KLD:   0.003168 ±   0.000100
+2026-11-10T08:50:19Z rm s_blk1_Q6_K
+2026-11-10T08:50:26Z pquant s_blk1_Q5_Kp: exit 0, size 2148115040
+2026-11-10T08:50:37Z kld s_blk1_Q5_Kp C1p: exit 0, Mean    KLD:   0.003825 ±   0.000174
+2026-11-10T08:51:29Z splice s_blk1_Q5_Kp blk.1: exit 0, {"name": "s_blk1_Q5_Kp", "unit": "blk.1", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:51:41Z kld s_blk1_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003563 ±   0.000156
+2026-11-10T08:51:41Z rm s_blk1_Q5_Kp
+2026-11-10T08:51:48Z pquant s_blk1_Q5_K: exit 0, size 2146165344
+2026-11-10T08:51:59Z kld s_blk1_Q5_K C1p: exit 0, Mean    KLD:   0.004014 ±   0.000217
+2026-11-10T08:52:31Z splice s_blk1_Q5_K blk.1: exit 0, {"name": "s_blk1_Q5_K", "unit": "blk.1", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:52:43Z kld s_blk1_Q5_K C1p_t: exit 0, Mean    KLD:   0.003738 ±   0.000162
+2026-11-10T08:52:43Z rm s_blk1_Q5_K
+2026-11-10T08:52:51Z pquant s_blk1_Q4_Kp: exit 0, size 2143658592
+2026-11-10T08:53:01Z kld s_blk1_Q4_Kp C1p: exit 0, Mean    KLD:   0.004465 ±   0.000198
+2026-11-10T08:53:53Z splice s_blk1_Q4_Kp blk.1: exit 0, {"name": "s_blk1_Q4_Kp", "unit": "blk.1", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:54:03Z kld s_blk1_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004140 ±   0.000139
+2026-11-10T08:54:03Z rm s_blk1_Q4_Kp
+2026-11-10T08:54:11Z pquant s_blk1_Q4_K: exit 0, size 2139873888
+2026-11-10T08:54:25Z kld s_blk1_Q4_K C1p: exit 0, Mean    KLD:   0.005211 ±   0.000287
+2026-11-10T08:55:02Z splice s_blk1_Q4_K blk.1: exit 0, {"name": "s_blk1_Q4_K", "unit": "blk.1", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:55:13Z kld s_blk1_Q4_K C1p_t: exit 0, Mean    KLD:   0.005037 ±   0.000286
+2026-11-10T08:55:13Z rm s_blk1_Q4_K
+2026-11-10T08:55:19Z pquant s_blk2_Q6_K: exit 0, size 2152850016
+2026-11-10T08:55:31Z kld s_blk2_Q6_K C1p: exit 0, Mean    KLD:   0.004735 ±   0.000194
+2026-11-10T08:56:17Z splice s_blk2_Q6_K blk.2: exit 0, {"name": "s_blk2_Q6_K", "unit": "blk.2", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:56:28Z kld s_blk2_Q6_K C1p_t: exit 0, Mean    KLD:   0.004735 ±   0.000194
+2026-11-10T08:56:28Z rm s_blk2_Q6_K
+2026-11-10T08:56:37Z pquant s_blk2_Q5_Kp: exit 0, size 2148115040
+2026-11-10T08:56:48Z kld s_blk2_Q5_Kp C1p: exit 0, Mean    KLD:   0.004947 ±   0.000164
+2026-11-10T08:57:42Z splice s_blk2_Q5_Kp blk.2: exit 0, {"name": "s_blk2_Q5_Kp", "unit": "blk.2", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:57:52Z kld s_blk2_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.004983 ±   0.000172
+2026-11-10T08:57:53Z rm s_blk2_Q5_Kp
+2026-11-10T08:58:00Z pquant s_blk2_Q5_K: exit 0, size 2146165344
+2026-11-10T08:58:11Z kld s_blk2_Q5_K C1p: exit 0, Mean    KLD:   0.003804 ±   0.000168
+2026-11-10T08:58:43Z splice s_blk2_Q5_K blk.2: exit 0, {"name": "s_blk2_Q5_K", "unit": "blk.2", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T08:58:55Z kld s_blk2_Q5_K C1p_t: exit 0, Mean    KLD:   0.003479 ±   0.000135
+2026-11-10T08:58:55Z rm s_blk2_Q5_K
+2026-11-10T08:59:02Z pquant s_blk2_Q4_Kp: exit 0, size 2143658592
+2026-11-10T08:59:13Z kld s_blk2_Q4_Kp C1p: exit 0, Mean    KLD:   0.006198 ±   0.000249
+2026-11-10T09:00:05Z splice s_blk2_Q4_Kp blk.2: exit 0, {"name": "s_blk2_Q4_Kp", "unit": "blk.2", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:00:15Z kld s_blk2_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.005905 ±   0.000220
+2026-11-10T09:00:15Z rm s_blk2_Q4_Kp
+2026-11-10T09:00:23Z pquant s_blk2_Q4_K: exit 0, size 2139873888
+2026-11-10T09:00:35Z kld s_blk2_Q4_K C1p: exit 0, Mean    KLD:   0.006040 ±   0.000464
+2026-11-10T09:01:17Z splice s_blk2_Q4_K blk.2: exit 0, {"name": "s_blk2_Q4_K", "unit": "blk.2", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:01:28Z kld s_blk2_Q4_K C1p_t: exit 0, Mean    KLD:   0.004920 ±   0.000335
+2026-11-10T09:01:28Z rm s_blk2_Q4_K
+2026-11-10T09:01:35Z pquant s_blk3_Q6_K: exit 0, size 2152850016
+2026-11-10T09:01:46Z kld s_blk3_Q6_K C1p: exit 0, Mean    KLD:   0.003430 ±   0.000159
+2026-11-10T09:02:24Z splice s_blk3_Q6_K blk.3: exit 0, {"name": "s_blk3_Q6_K", "unit": "blk.3", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:02:35Z kld s_blk3_Q6_K C1p_t: exit 0, Mean    KLD:   0.003750 ±   0.000175
+2026-11-10T09:02:35Z rm s_blk3_Q6_K
+2026-11-10T09:02:44Z pquant s_blk3_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:02:54Z kld s_blk3_Q5_Kp C1p: exit 0, Mean    KLD:   0.003780 ±   0.000190
+2026-11-10T09:03:46Z splice s_blk3_Q5_Kp blk.3: exit 0, {"name": "s_blk3_Q5_Kp", "unit": "blk.3", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:03:58Z kld s_blk3_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.004062 ±   0.000282
+2026-11-10T09:03:58Z rm s_blk3_Q5_Kp
+2026-11-10T09:04:06Z pquant s_blk3_Q5_K: exit 0, size 2146165344
+2026-11-10T09:04:17Z kld s_blk3_Q5_K C1p: exit 0, Mean    KLD:   0.004412 ±   0.000242
+2026-11-10T09:05:03Z splice s_blk3_Q5_K blk.3: exit 0, {"name": "s_blk3_Q5_K", "unit": "blk.3", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:05:14Z kld s_blk3_Q5_K C1p_t: exit 0, Mean    KLD:   0.004273 ±   0.000357
+2026-11-10T09:05:14Z rm s_blk3_Q5_K
+2026-11-10T09:05:23Z pquant s_blk3_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:05:36Z kld s_blk3_Q4_Kp C1p: exit 0, Mean    KLD:   0.004987 ±   0.000288
+2026-11-10T09:06:34Z splice s_blk3_Q4_Kp blk.3: exit 0, {"name": "s_blk3_Q4_Kp", "unit": "blk.3", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:06:46Z kld s_blk3_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004809 ±   0.000188
+2026-11-10T09:06:46Z rm s_blk3_Q4_Kp
+2026-11-10T09:06:55Z pquant s_blk3_Q4_K: exit 0, size 2139873888
+2026-11-10T09:07:06Z kld s_blk3_Q4_K C1p: exit 0, Mean    KLD:   0.006967 ±   0.000721
+2026-11-10T09:07:41Z splice s_blk3_Q4_K blk.3: exit 0, {"name": "s_blk3_Q4_K", "unit": "blk.3", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:07:54Z kld s_blk3_Q4_K C1p_t: exit 0, Mean    KLD:   0.006056 ±   0.000508
+2026-11-10T09:07:54Z rm s_blk3_Q4_K
+2026-11-10T09:08:01Z pquant s_blk4_Q6_K: exit 0, size 2152850016
+2026-11-10T09:08:12Z kld s_blk4_Q6_K C1p: exit 0, Mean    KLD:   0.003473 ±   0.000156
+2026-11-10T09:08:45Z splice s_blk4_Q6_K blk.4: exit 0, {"name": "s_blk4_Q6_K", "unit": "blk.4", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:08:57Z kld s_blk4_Q6_K C1p_t: exit 0, Mean    KLD:   0.003500 ±   0.000146
+2026-11-10T09:08:57Z rm s_blk4_Q6_K
+2026-11-10T09:09:05Z pquant s_blk4_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:09:15Z kld s_blk4_Q5_Kp C1p: exit 0, Mean    KLD:   0.003995 ±   0.000175
+2026-11-10T09:10:09Z splice s_blk4_Q5_Kp blk.4: exit 0, {"name": "s_blk4_Q5_Kp", "unit": "blk.4", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:10:19Z kld s_blk4_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003935 ±   0.000168
+2026-11-10T09:10:19Z rm s_blk4_Q5_Kp
+2026-11-10T09:10:28Z pquant s_blk4_Q5_K: exit 0, size 2146165344
+2026-11-10T09:10:40Z kld s_blk4_Q5_K C1p: exit 0, Mean    KLD:   0.004085 ±   0.000144
+2026-11-10T09:11:19Z splice s_blk4_Q5_K blk.4: exit 0, {"name": "s_blk4_Q5_K", "unit": "blk.4", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:11:30Z kld s_blk4_Q5_K C1p_t: exit 0, Mean    KLD:   0.004065 ±   0.000155
+2026-11-10T09:11:30Z rm s_blk4_Q5_K
+2026-11-10T09:11:38Z pquant s_blk4_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:11:51Z kld s_blk4_Q4_Kp C1p: exit 0, Mean    KLD:   0.005149 ±   0.000239
+2026-11-10T09:12:44Z splice s_blk4_Q4_Kp blk.4: exit 0, {"name": "s_blk4_Q4_Kp", "unit": "blk.4", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:12:56Z kld s_blk4_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.005093 ±   0.000252
+2026-11-10T09:12:56Z rm s_blk4_Q4_Kp
+2026-11-10T09:13:08Z pquant s_blk4_Q4_K: exit 0, size 2139873888
+2026-11-10T09:13:20Z kld s_blk4_Q4_K C1p: exit 0, Mean    KLD:   0.006337 ±   0.000310
+2026-11-10T09:14:06Z splice s_blk4_Q4_K blk.4: exit 0, {"name": "s_blk4_Q4_K", "unit": "blk.4", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:14:16Z kld s_blk4_Q4_K C1p_t: exit 0, Mean    KLD:   0.005985 ±   0.000275
+2026-11-10T09:14:16Z rm s_blk4_Q4_K
+2026-11-10T09:14:23Z pquant s_blk5_Q6_K: exit 0, size 2152850016
+2026-11-10T09:14:35Z kld s_blk5_Q6_K C1p: exit 0, Mean    KLD:   0.003392 ±   0.000159
+2026-11-10T09:15:20Z splice s_blk5_Q6_K blk.5: exit 0, {"name": "s_blk5_Q6_K", "unit": "blk.5", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:15:31Z kld s_blk5_Q6_K C1p_t: exit 0, Mean    KLD:   0.003459 ±   0.000146
+2026-11-10T09:15:31Z rm s_blk5_Q6_K
+2026-11-10T09:15:39Z pquant s_blk5_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:15:52Z kld s_blk5_Q5_Kp C1p: exit 0, Mean    KLD:   0.003864 ±   0.000185
+2026-11-10T09:16:46Z splice s_blk5_Q5_Kp blk.5: exit 0, {"name": "s_blk5_Q5_Kp", "unit": "blk.5", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:17:00Z kld s_blk5_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003597 ±   0.000151
+2026-11-10T09:17:00Z rm s_blk5_Q5_Kp
+2026-11-10T09:17:09Z pquant s_blk5_Q5_K: exit 0, size 2146165344
+2026-11-10T09:17:20Z kld s_blk5_Q5_K C1p: exit 0, Mean    KLD:   0.004125 ±   0.000255
+2026-11-10T09:17:53Z splice s_blk5_Q5_K blk.5: exit 0, {"name": "s_blk5_Q5_K", "unit": "blk.5", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:18:05Z kld s_blk5_Q5_K C1p_t: exit 0, Mean    KLD:   0.003913 ±   0.000192
+2026-11-10T09:18:05Z rm s_blk5_Q5_K
+2026-11-10T09:18:13Z pquant s_blk5_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:18:24Z kld s_blk5_Q4_Kp C1p: exit 0, Mean    KLD:   0.005027 ±   0.000218
+2026-11-10T09:19:21Z splice s_blk5_Q4_Kp blk.5: exit 0, {"name": "s_blk5_Q4_Kp", "unit": "blk.5", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:19:32Z kld s_blk5_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004754 ±   0.000205
+2026-11-10T09:19:32Z rm s_blk5_Q4_Kp
+2026-11-10T09:19:44Z pquant s_blk5_Q4_K: exit 0, size 2139873888
+2026-11-10T09:19:56Z kld s_blk5_Q4_K C1p: exit 0, Mean    KLD:   0.006044 ±   0.000225
+2026-11-10T09:20:34Z splice s_blk5_Q4_K blk.5: exit 0, {"name": "s_blk5_Q4_K", "unit": "blk.5", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:20:45Z kld s_blk5_Q4_K C1p_t: exit 0, Mean    KLD:   0.005476 ±   0.000223
+2026-11-10T09:20:45Z rm s_blk5_Q4_K
+2026-11-10T09:20:54Z pquant s_blk6_Q6_K: exit 0, size 2152850016
+2026-11-10T09:21:05Z kld s_blk6_Q6_K C1p: exit 0, Mean    KLD:   0.003445 ±   0.000151
+2026-11-10T09:21:41Z splice s_blk6_Q6_K blk.6: exit 0, {"name": "s_blk6_Q6_K", "unit": "blk.6", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:21:53Z kld s_blk6_Q6_K C1p_t: exit 0, Mean    KLD:   0.003450 ±   0.000163
+2026-11-10T09:21:53Z rm s_blk6_Q6_K
+2026-11-10T09:22:06Z pquant s_blk6_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:22:18Z kld s_blk6_Q5_Kp C1p: exit 0, Mean    KLD:   0.003658 ±   0.000160
+2026-11-10T09:23:20Z splice s_blk6_Q5_Kp blk.6: exit 0, {"name": "s_blk6_Q5_Kp", "unit": "blk.6", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:23:32Z kld s_blk6_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003650 ±   0.000150
+2026-11-10T09:23:32Z rm s_blk6_Q5_Kp
+2026-11-10T09:23:45Z pquant s_blk6_Q5_K: exit 0, size 2146165344
+2026-11-10T09:23:57Z kld s_blk6_Q5_K C1p: exit 0, Mean    KLD:   0.003874 ±   0.000158
+2026-11-10T09:24:38Z splice s_blk6_Q5_K blk.6: exit 0, {"name": "s_blk6_Q5_K", "unit": "blk.6", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:24:51Z kld s_blk6_Q5_K C1p_t: exit 0, Mean    KLD:   0.003821 ±   0.000182
+2026-11-10T09:24:51Z rm s_blk6_Q5_K
+2026-11-10T09:25:00Z pquant s_blk6_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:25:12Z kld s_blk6_Q4_Kp C1p: exit 0, Mean    KLD:   0.004989 ±   0.000218
+2026-11-10T09:26:09Z splice s_blk6_Q4_Kp blk.6: exit 0, {"name": "s_blk6_Q4_Kp", "unit": "blk.6", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:26:20Z kld s_blk6_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004606 ±   0.000172
+2026-11-10T09:26:20Z rm s_blk6_Q4_Kp
+2026-11-10T09:26:33Z pquant s_blk6_Q4_K: exit 0, size 2139873888
+2026-11-10T09:26:45Z kld s_blk6_Q4_K C1p: exit 0, Mean    KLD:   0.005829 ±   0.000223
+2026-11-10T09:27:29Z splice s_blk6_Q4_K blk.6: exit 0, {"name": "s_blk6_Q4_K", "unit": "blk.6", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:27:42Z kld s_blk6_Q4_K C1p_t: exit 0, Mean    KLD:   0.005378 ±   0.000215
+2026-11-10T09:27:42Z rm s_blk6_Q4_K
+2026-11-10T09:27:49Z pquant s_blk7_Q6_K: exit 0, size 2152850016
+2026-11-10T09:28:00Z kld s_blk7_Q6_K C1p: exit 0, Mean    KLD:   0.003329 ±   0.000145
+2026-11-10T09:28:35Z splice s_blk7_Q6_K blk.7: exit 0, {"name": "s_blk7_Q6_K", "unit": "blk.7", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:28:49Z kld s_blk7_Q6_K C1p_t: exit 0, Mean    KLD:   0.003543 ±   0.000184
+2026-11-10T09:28:49Z rm s_blk7_Q6_K
+2026-11-10T09:28:58Z pquant s_blk7_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:29:09Z kld s_blk7_Q5_Kp C1p: exit 0, Mean    KLD:   0.003665 ±   0.000131
+2026-11-10T09:30:05Z splice s_blk7_Q5_Kp blk.7: exit 0, {"name": "s_blk7_Q5_Kp", "unit": "blk.7", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:30:16Z kld s_blk7_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003692 ±   0.000133
+2026-11-10T09:30:16Z rm s_blk7_Q5_Kp
+2026-11-10T09:30:24Z pquant s_blk7_Q5_K: exit 0, size 2146165344
+2026-11-10T09:30:37Z kld s_blk7_Q5_K C1p: exit 0, Mean    KLD:   0.003965 ±   0.000171
+2026-11-10T09:31:19Z splice s_blk7_Q5_K blk.7: exit 0, {"name": "s_blk7_Q5_K", "unit": "blk.7", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:31:30Z kld s_blk7_Q5_K C1p_t: exit 0, Mean    KLD:   0.003754 ±   0.000140
+2026-11-10T09:31:30Z rm s_blk7_Q5_K
+2026-11-10T09:31:41Z pquant s_blk7_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:31:52Z kld s_blk7_Q4_Kp C1p: exit 0, Mean    KLD:   0.005245 ±   0.000344
+2026-11-10T09:32:44Z splice s_blk7_Q4_Kp blk.7: exit 0, {"name": "s_blk7_Q4_Kp", "unit": "blk.7", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:32:57Z kld s_blk7_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.005016 ±   0.000455
+2026-11-10T09:32:57Z rm s_blk7_Q4_Kp
+2026-11-10T09:33:05Z pquant s_blk7_Q4_K: exit 0, size 2139873888
+2026-11-10T09:33:15Z kld s_blk7_Q4_K C1p: exit 0, Mean    KLD:   0.006402 ±   0.000489
+2026-11-10T09:33:47Z splice s_blk7_Q4_K blk.7: exit 0, {"name": "s_blk7_Q4_K", "unit": "blk.7", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:34:00Z kld s_blk7_Q4_K C1p_t: exit 0, Mean    KLD:   0.005703 ±   0.000598
+2026-11-10T09:34:00Z rm s_blk7_Q4_K
+2026-11-10T09:34:07Z pquant s_blk8_Q6_K: exit 0, size 2152850016
+2026-11-10T09:34:17Z kld s_blk8_Q6_K C1p: exit 0, Mean    KLD:   0.003375 ±   0.000147
+2026-11-10T09:34:50Z splice s_blk8_Q6_K blk.8: exit 0, {"name": "s_blk8_Q6_K", "unit": "blk.8", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:35:00Z kld s_blk8_Q6_K C1p_t: exit 0, Mean    KLD:   0.003492 ±   0.000156
+2026-11-10T09:35:00Z rm s_blk8_Q6_K
+2026-11-10T09:35:10Z pquant s_blk8_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:35:21Z kld s_blk8_Q5_Kp C1p: exit 0, Mean    KLD:   0.003695 ±   0.000149
+2026-11-10T09:36:16Z splice s_blk8_Q5_Kp blk.8: exit 0, {"name": "s_blk8_Q5_Kp", "unit": "blk.8", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:36:27Z kld s_blk8_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003695 ±   0.000156
+2026-11-10T09:36:27Z rm s_blk8_Q5_Kp
+2026-11-10T09:36:36Z pquant s_blk8_Q5_K: exit 0, size 2146165344
+2026-11-10T09:36:49Z kld s_blk8_Q5_K C1p: exit 0, Mean    KLD:   0.003986 ±   0.000159
+2026-11-10T09:37:27Z splice s_blk8_Q5_K blk.8: exit 0, {"name": "s_blk8_Q5_K", "unit": "blk.8", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:37:38Z kld s_blk8_Q5_K C1p_t: exit 0, Mean    KLD:   0.003902 ±   0.000176
+2026-11-10T09:37:38Z rm s_blk8_Q5_K
+2026-11-10T09:37:45Z pquant s_blk8_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:38:04Z kld s_blk8_Q4_Kp C1p: exit 0, Mean    KLD:   0.004699 ±   0.000190
+2026-11-10T09:38:55Z splice s_blk8_Q4_Kp blk.8: exit 0, {"name": "s_blk8_Q4_Kp", "unit": "blk.8", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:39:08Z kld s_blk8_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004442 ±   0.000162
+2026-11-10T09:39:08Z rm s_blk8_Q4_Kp
+2026-11-10T09:39:17Z pquant s_blk8_Q4_K: exit 0, size 2139873888
+2026-11-10T09:39:27Z kld s_blk8_Q4_K C1p: exit 0, Mean    KLD:   0.005222 ±   0.000181
+2026-11-10T09:39:59Z splice s_blk8_Q4_K blk.8: exit 0, {"name": "s_blk8_Q4_K", "unit": "blk.8", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:40:09Z kld s_blk8_Q4_K C1p_t: exit 0, Mean    KLD:   0.004872 ±   0.000176
+2026-11-10T09:40:09Z rm s_blk8_Q4_K
+2026-11-10T09:40:18Z pquant s_blk9_Q6_K: exit 0, size 2152850016
+2026-11-10T09:40:28Z kld s_blk9_Q6_K C1p: exit 0, Mean    KLD:   0.003489 ±   0.000142
+2026-11-10T09:41:03Z splice s_blk9_Q6_K blk.9: exit 0, {"name": "s_blk9_Q6_K", "unit": "blk.9", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:41:13Z kld s_blk9_Q6_K C1p_t: exit 0, Mean    KLD:   0.003305 ±   0.000135
+2026-11-10T09:41:13Z rm s_blk9_Q6_K
+2026-11-10T09:41:21Z pquant s_blk9_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:41:33Z kld s_blk9_Q5_Kp C1p: exit 0, Mean    KLD:   0.003746 ±   0.000146
+2026-11-10T09:42:24Z splice s_blk9_Q5_Kp blk.9: exit 0, {"name": "s_blk9_Q5_Kp", "unit": "blk.9", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:42:36Z kld s_blk9_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003763 ±   0.000160
+2026-11-10T09:42:36Z rm s_blk9_Q5_Kp
+2026-11-10T09:42:45Z pquant s_blk9_Q5_K: exit 0, size 2146165344
+2026-11-10T09:42:55Z kld s_blk9_Q5_K C1p: exit 0, Mean    KLD:   0.003924 ±   0.000150
+2026-11-10T09:43:29Z splice s_blk9_Q5_K blk.9: exit 0, {"name": "s_blk9_Q5_K", "unit": "blk.9", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:43:42Z kld s_blk9_Q5_K C1p_t: exit 0, Mean    KLD:   0.003689 ±   0.000135
+2026-11-10T09:43:42Z rm s_blk9_Q5_K
+2026-11-10T09:43:50Z pquant s_blk9_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:44:00Z kld s_blk9_Q4_Kp C1p: exit 0, Mean    KLD:   0.004762 ±   0.000168
+2026-11-10T09:44:54Z splice s_blk9_Q4_Kp blk.9: exit 0, {"name": "s_blk9_Q4_Kp", "unit": "blk.9", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:45:05Z kld s_blk9_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004499 ±   0.000153
+2026-11-10T09:45:05Z rm s_blk9_Q4_Kp
+2026-11-10T09:45:13Z pquant s_blk9_Q4_K: exit 0, size 2139873888
+2026-11-10T09:45:25Z kld s_blk9_Q4_K C1p: exit 0, Mean    KLD:   0.005303 ±   0.000179
+2026-11-10T09:45:56Z splice s_blk9_Q4_K blk.9: exit 0, {"name": "s_blk9_Q4_K", "unit": "blk.9", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:46:08Z kld s_blk9_Q4_K C1p_t: exit 0, Mean    KLD:   0.004693 ±   0.000150
+2026-11-10T09:46:08Z rm s_blk9_Q4_K
+2026-11-10T09:46:15Z pquant s_blk10_Q6_K: exit 0, size 2152850016
+2026-11-10T09:46:25Z kld s_blk10_Q6_K C1p: exit 0, Mean    KLD:   0.003196 ±   0.000129
+2026-11-10T09:46:58Z splice s_blk10_Q6_K blk.10: exit 0, {"name": "s_blk10_Q6_K", "unit": "blk.10", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:47:10Z kld s_blk10_Q6_K C1p_t: exit 0, Mean    KLD:   0.003217 ±   0.000131
+2026-11-10T09:47:10Z rm s_blk10_Q6_K
+2026-11-10T09:47:18Z pquant s_blk10_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:47:28Z kld s_blk10_Q5_Kp C1p: exit 0, Mean    KLD:   0.003585 ±   0.000161
+2026-11-10T09:48:21Z splice s_blk10_Q5_Kp blk.10: exit 0, {"name": "s_blk10_Q5_Kp", "unit": "blk.10", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:48:31Z kld s_blk10_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003685 ±   0.000158
+2026-11-10T09:48:31Z rm s_blk10_Q5_Kp
+2026-11-10T09:48:39Z pquant s_blk10_Q5_K: exit 0, size 2146165344
+2026-11-10T09:48:52Z kld s_blk10_Q5_K C1p: exit 0, Mean    KLD:   0.003834 ±   0.000145
+2026-11-10T09:49:31Z splice s_blk10_Q5_K blk.10: exit 0, {"name": "s_blk10_Q5_K", "unit": "blk.10", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:49:42Z kld s_blk10_Q5_K C1p_t: exit 0, Mean    KLD:   0.003712 ±   0.000146
+2026-11-10T09:49:42Z rm s_blk10_Q5_K
+2026-11-10T09:49:49Z pquant s_blk10_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:50:04Z kld s_blk10_Q4_Kp C1p: exit 0, Mean    KLD:   0.004597 ±   0.000187
+2026-11-10T09:50:55Z splice s_blk10_Q4_Kp blk.10: exit 0, {"name": "s_blk10_Q4_Kp", "unit": "blk.10", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:51:05Z kld s_blk10_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004414 ±   0.000187
+2026-11-10T09:51:05Z rm s_blk10_Q4_Kp
+2026-11-10T09:51:16Z pquant s_blk10_Q4_K: exit 0, size 2139873888
+2026-11-10T09:51:26Z kld s_blk10_Q4_K C1p: exit 0, Mean    KLD:   0.005314 ±   0.000184
+2026-11-10T09:51:58Z splice s_blk10_Q4_K blk.10: exit 0, {"name": "s_blk10_Q4_K", "unit": "blk.10", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:52:08Z kld s_blk10_Q4_K C1p_t: exit 0, Mean    KLD:   0.004930 ±   0.000186
+2026-11-10T09:52:09Z rm s_blk10_Q4_K
+2026-11-10T09:52:15Z pquant s_blk11_Q6_K: exit 0, size 2152850016
+2026-11-10T09:52:28Z kld s_blk11_Q6_K C1p: exit 0, Mean    KLD:   0.003373 ±   0.000134
+2026-11-10T09:53:15Z splice s_blk11_Q6_K blk.11: exit 0, {"name": "s_blk11_Q6_K", "unit": "blk.11", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:53:28Z kld s_blk11_Q6_K C1p_t: exit 0, Mean    KLD:   0.003334 ±   0.000137
+2026-11-10T09:53:28Z rm s_blk11_Q6_K
+2026-11-10T09:53:35Z pquant s_blk11_Q5_Kp: exit 0, size 2148115040
+2026-11-10T09:53:45Z kld s_blk11_Q5_Kp C1p: exit 0, Mean    KLD:   0.003691 ±   0.000144
+2026-11-10T09:54:38Z splice s_blk11_Q5_Kp blk.11: exit 0, {"name": "s_blk11_Q5_Kp", "unit": "blk.11", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:54:49Z kld s_blk11_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003782 ±   0.000158
+2026-11-10T09:54:49Z rm s_blk11_Q5_Kp
+2026-11-10T09:54:57Z pquant s_blk11_Q5_K: exit 0, size 2146165344
+2026-11-10T09:55:07Z kld s_blk11_Q5_K C1p: exit 0, Mean    KLD:   0.003767 ±   0.000138
+2026-11-10T09:55:53Z splice s_blk11_Q5_K blk.11: exit 0, {"name": "s_blk11_Q5_K", "unit": "blk.11", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:56:03Z kld s_blk11_Q5_K C1p_t: exit 0, Mean    KLD:   0.003746 ±   0.000156
+2026-11-10T09:56:03Z rm s_blk11_Q5_K
+2026-11-10T09:56:10Z pquant s_blk11_Q4_Kp: exit 0, size 2143658592
+2026-11-10T09:56:25Z kld s_blk11_Q4_Kp C1p: exit 0, Mean    KLD:   0.004813 ±   0.000195
+2026-11-10T09:57:15Z splice s_blk11_Q4_Kp blk.11: exit 0, {"name": "s_blk11_Q4_Kp", "unit": "blk.11", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:57:28Z kld s_blk11_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004591 ±   0.000187
+2026-11-10T09:57:28Z rm s_blk11_Q4_Kp
+2026-11-10T09:57:37Z pquant s_blk11_Q4_K: exit 0, size 2139873888
+2026-11-10T09:57:47Z kld s_blk11_Q4_K C1p: exit 0, Mean    KLD:   0.005677 ±   0.000241
+2026-11-10T09:58:25Z splice s_blk11_Q4_K blk.11: exit 0, {"name": "s_blk11_Q4_K", "unit": "blk.11", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:58:37Z kld s_blk11_Q4_K C1p_t: exit 0, Mean    KLD:   0.005094 ±   0.000230
+2026-11-10T09:58:37Z rm s_blk11_Q4_K
+2026-11-10T09:58:44Z pquant s_blk12_Q6_K: exit 0, size 2152850016
+2026-11-10T09:58:54Z kld s_blk12_Q6_K C1p: exit 0, Mean    KLD:   0.003293 ±   0.000137
+2026-11-10T09:59:30Z splice s_blk12_Q6_K blk.12: exit 0, {"name": "s_blk12_Q6_K", "unit": "blk.12", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T09:59:41Z kld s_blk12_Q6_K C1p_t: exit 0, Mean    KLD:   0.003359 ±   0.000142
+2026-11-10T09:59:41Z rm s_blk12_Q6_K
+2026-11-10T09:59:51Z pquant s_blk12_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:00:01Z kld s_blk12_Q5_Kp C1p: exit 0, Mean    KLD:   0.003568 ±   0.000142
+2026-11-10T10:00:57Z splice s_blk12_Q5_Kp blk.12: exit 0, {"name": "s_blk12_Q5_Kp", "unit": "blk.12", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:01:07Z kld s_blk12_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003458 ±   0.000132
+2026-11-10T10:01:07Z rm s_blk12_Q5_Kp
+2026-11-10T10:01:15Z pquant s_blk12_Q5_K: exit 0, size 2146165344
+2026-11-10T10:01:26Z kld s_blk12_Q5_K C1p: exit 0, Mean    KLD:   0.003647 ±   0.000145
+2026-11-10T10:01:58Z splice s_blk12_Q5_K blk.12: exit 0, {"name": "s_blk12_Q5_K", "unit": "blk.12", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:02:11Z kld s_blk12_Q5_K C1p_t: exit 0, Mean    KLD:   0.003570 ±   0.000136
+2026-11-10T10:02:12Z rm s_blk12_Q5_K
+2026-11-10T10:02:19Z pquant s_blk12_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:02:29Z kld s_blk12_Q4_Kp C1p: exit 0, Mean    KLD:   0.004452 ±   0.000160
+2026-11-10T10:03:22Z splice s_blk12_Q4_Kp blk.12: exit 0, {"name": "s_blk12_Q4_Kp", "unit": "blk.12", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:03:32Z kld s_blk12_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004129 ±   0.000144
+2026-11-10T10:03:32Z rm s_blk12_Q4_Kp
+2026-11-10T10:03:40Z pquant s_blk12_Q4_K: exit 0, size 2139873888
+2026-11-10T10:03:53Z kld s_blk12_Q4_K C1p: exit 0, Mean    KLD:   0.005041 ±   0.000198
+2026-11-10T10:04:31Z splice s_blk12_Q4_K blk.12: exit 0, {"name": "s_blk12_Q4_K", "unit": "blk.12", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:04:41Z kld s_blk12_Q4_K C1p_t: exit 0, Mean    KLD:   0.004723 ±   0.000190
+2026-11-10T10:04:41Z rm s_blk12_Q4_K
+2026-11-10T10:04:48Z pquant s_blk13_Q6_K: exit 0, size 2152850016
+2026-11-10T10:05:00Z kld s_blk13_Q6_K C1p: exit 0, Mean    KLD:   0.003262 ±   0.000127
+2026-11-10T10:05:48Z splice s_blk13_Q6_K blk.13: exit 0, {"name": "s_blk13_Q6_K", "unit": "blk.13", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:05:58Z kld s_blk13_Q6_K C1p_t: exit 0, Mean    KLD:   0.003200 ±   0.000130
+2026-11-10T10:05:58Z rm s_blk13_Q6_K
+2026-11-10T10:06:08Z pquant s_blk13_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:06:19Z kld s_blk13_Q5_Kp C1p: exit 0, Mean    KLD:   0.003507 ±   0.000137
+2026-11-10T10:07:10Z splice s_blk13_Q5_Kp blk.13: exit 0, {"name": "s_blk13_Q5_Kp", "unit": "blk.13", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:07:22Z kld s_blk13_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003485 ±   0.000144
+2026-11-10T10:07:22Z rm s_blk13_Q5_Kp
+2026-11-10T10:07:30Z pquant s_blk13_Q5_K: exit 0, size 2146165344
+2026-11-10T10:07:41Z kld s_blk13_Q5_K C1p: exit 0, Mean    KLD:   0.003686 ±   0.000142
+2026-11-10T10:08:15Z splice s_blk13_Q5_K blk.13: exit 0, {"name": "s_blk13_Q5_K", "unit": "blk.13", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:08:28Z kld s_blk13_Q5_K C1p_t: exit 0, Mean    KLD:   0.003533 ±   0.000138
+2026-11-10T10:08:28Z rm s_blk13_Q5_K
+2026-11-10T10:08:35Z pquant s_blk13_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:08:46Z kld s_blk13_Q4_Kp C1p: exit 0, Mean    KLD:   0.004398 ±   0.000144
+2026-11-10T10:09:39Z splice s_blk13_Q4_Kp blk.13: exit 0, {"name": "s_blk13_Q4_Kp", "unit": "blk.13", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:09:49Z kld s_blk13_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004169 ±   0.000146
+2026-11-10T10:09:50Z rm s_blk13_Q4_Kp
+2026-11-10T10:09:58Z pquant s_blk13_Q4_K: exit 0, size 2139873888
+2026-11-10T10:10:11Z kld s_blk13_Q4_K C1p: exit 0, Mean    KLD:   0.004891 ±   0.000157
+2026-11-10T10:10:49Z splice s_blk13_Q4_K blk.13: exit 0, {"name": "s_blk13_Q4_K", "unit": "blk.13", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:10:59Z kld s_blk13_Q4_K C1p_t: exit 0, Mean    KLD:   0.004556 ±   0.000151
+2026-11-10T10:10:59Z rm s_blk13_Q4_K
+2026-11-10T10:11:06Z pquant s_blk14_Q6_K: exit 0, size 2152850016
+2026-11-10T10:11:19Z kld s_blk14_Q6_K C1p: exit 0, Mean    KLD:   0.003345 ±   0.000132
+2026-11-10T10:12:07Z splice s_blk14_Q6_K blk.14: exit 0, {"name": "s_blk14_Q6_K", "unit": "blk.14", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:12:17Z kld s_blk14_Q6_K C1p_t: exit 0, Mean    KLD:   0.003276 ±   0.000134
+2026-11-10T10:12:17Z rm s_blk14_Q6_K
+2026-11-10T10:12:27Z pquant s_blk14_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:12:38Z kld s_blk14_Q5_Kp C1p: exit 0, Mean    KLD:   0.003662 ±   0.000142
+2026-11-10T10:13:28Z splice s_blk14_Q5_Kp blk.14: exit 0, {"name": "s_blk14_Q5_Kp", "unit": "blk.14", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:13:41Z kld s_blk14_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003491 ±   0.000134
+2026-11-10T10:13:41Z rm s_blk14_Q5_Kp
+2026-11-10T10:13:49Z pquant s_blk14_Q5_K: exit 0, size 2146165344
+2026-11-10T10:14:00Z kld s_blk14_Q5_K C1p: exit 0, Mean    KLD:   0.003675 ±   0.000133
+2026-11-10T10:14:51Z splice s_blk14_Q5_K blk.14: exit 0, {"name": "s_blk14_Q5_K", "unit": "blk.14", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:15:01Z kld s_blk14_Q5_K C1p_t: exit 0, Mean    KLD:   0.003576 ±   0.000138
+2026-11-10T10:15:01Z rm s_blk14_Q5_K
+2026-11-10T10:15:09Z pquant s_blk14_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:15:21Z kld s_blk14_Q4_Kp C1p: exit 0, Mean    KLD:   0.004282 ±   0.000158
+2026-11-10T10:16:12Z splice s_blk14_Q4_Kp blk.14: exit 0, {"name": "s_blk14_Q4_Kp", "unit": "blk.14", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:16:25Z kld s_blk14_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004058 ±   0.000148
+2026-11-10T10:16:25Z rm s_blk14_Q4_Kp
+2026-11-10T10:16:33Z pquant s_blk14_Q4_K: exit 0, size 2139873888
+2026-11-10T10:16:43Z kld s_blk14_Q4_K C1p: exit 0, Mean    KLD:   0.004906 ±   0.000230
+2026-11-10T10:17:15Z splice s_blk14_Q4_K blk.14: exit 0, {"name": "s_blk14_Q4_K", "unit": "blk.14", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:17:26Z kld s_blk14_Q4_K C1p_t: exit 0, Mean    KLD:   0.004529 ±   0.000185
+2026-11-10T10:17:26Z rm s_blk14_Q4_K
+2026-11-10T10:17:34Z pquant s_blk15_Q6_K: exit 0, size 2152850016
+2026-11-10T10:17:45Z kld s_blk15_Q6_K C1p: exit 0, Mean    KLD:   0.003387 ±   0.000143
+2026-11-10T10:18:22Z splice s_blk15_Q6_K blk.15: exit 0, {"name": "s_blk15_Q6_K", "unit": "blk.15", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:18:32Z kld s_blk15_Q6_K C1p_t: exit 0, Mean    KLD:   0.003358 ±   0.000138
+2026-11-10T10:18:32Z rm s_blk15_Q6_K
+2026-11-10T10:18:40Z pquant s_blk15_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:18:52Z kld s_blk15_Q5_Kp C1p: exit 0, Mean    KLD:   0.003637 ±   0.000137
+2026-11-10T10:19:43Z splice s_blk15_Q5_Kp blk.15: exit 0, {"name": "s_blk15_Q5_Kp", "unit": "blk.15", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:19:56Z kld s_blk15_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003435 ±   0.000134
+2026-11-10T10:19:56Z rm s_blk15_Q5_Kp
+2026-11-10T10:20:04Z pquant s_blk15_Q5_K: exit 0, size 2146165344
+2026-11-10T10:20:14Z kld s_blk15_Q5_K C1p: exit 0, Mean    KLD:   0.003632 ±   0.000133
+2026-11-10T10:20:55Z splice s_blk15_Q5_K blk.15: exit 0, {"name": "s_blk15_Q5_K", "unit": "blk.15", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:21:08Z kld s_blk15_Q5_K C1p_t: exit 0, Mean    KLD:   0.003464 ±   0.000133
+2026-11-10T10:21:08Z rm s_blk15_Q5_K
+2026-11-10T10:21:16Z pquant s_blk15_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:21:26Z kld s_blk15_Q4_Kp C1p: exit 0, Mean    KLD:   0.004299 ±   0.000146
+2026-11-10T10:22:19Z splice s_blk15_Q4_Kp blk.15: exit 0, {"name": "s_blk15_Q4_Kp", "unit": "blk.15", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:22:29Z kld s_blk15_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004097 ±   0.000150
+2026-11-10T10:22:29Z rm s_blk15_Q4_Kp
+2026-11-10T10:22:37Z pquant s_blk15_Q4_K: exit 0, size 2139873888
+2026-11-10T10:22:51Z kld s_blk15_Q4_K C1p: exit 0, Mean    KLD:   0.004985 ±   0.000210
+2026-11-10T10:23:28Z splice s_blk15_Q4_K blk.15: exit 0, {"name": "s_blk15_Q4_K", "unit": "blk.15", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:23:38Z kld s_blk15_Q4_K C1p_t: exit 0, Mean    KLD:   0.004378 ±   0.000165
+2026-11-10T10:23:38Z rm s_blk15_Q4_K
+2026-11-10T10:23:44Z pquant s_blk16_Q6_K: exit 0, size 2152850016
+2026-11-10T10:23:57Z kld s_blk16_Q6_K C1p: exit 0, Mean    KLD:   0.003335 ±   0.000137
+2026-11-10T10:24:45Z splice s_blk16_Q6_K blk.16: exit 0, {"name": "s_blk16_Q6_K", "unit": "blk.16", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:24:56Z kld s_blk16_Q6_K C1p_t: exit 0, Mean    KLD:   0.003345 ±   0.000137
+2026-11-10T10:24:56Z rm s_blk16_Q6_K
+2026-11-10T10:25:05Z pquant s_blk16_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:25:16Z kld s_blk16_Q5_Kp C1p: exit 0, Mean    KLD:   0.003571 ±   0.000138
+2026-11-10T10:26:08Z splice s_blk16_Q5_Kp blk.16: exit 0, {"name": "s_blk16_Q5_Kp", "unit": "blk.16", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:26:21Z kld s_blk16_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003524 ±   0.000141
+2026-11-10T10:26:21Z rm s_blk16_Q5_Kp
+2026-11-10T10:26:29Z pquant s_blk16_Q5_K: exit 0, size 2146165344
+2026-11-10T10:26:39Z kld s_blk16_Q5_K C1p: exit 0, Mean    KLD:   0.003718 ±   0.000136
+2026-11-10T10:27:25Z splice s_blk16_Q5_K blk.16: exit 0, {"name": "s_blk16_Q5_K", "unit": "blk.16", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:27:35Z kld s_blk16_Q5_K C1p_t: exit 0, Mean    KLD:   0.003574 ±   0.000132
+2026-11-10T10:27:35Z rm s_blk16_Q5_K
+2026-11-10T10:27:42Z pquant s_blk16_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:27:52Z kld s_blk16_Q4_Kp C1p: exit 0, Mean    KLD:   0.004373 ±   0.000190
+2026-11-10T10:28:46Z splice s_blk16_Q4_Kp blk.16: exit 0, {"name": "s_blk16_Q4_Kp", "unit": "blk.16", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:28:56Z kld s_blk16_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004193 ±   0.000161
+2026-11-10T10:28:56Z rm s_blk16_Q4_Kp
+2026-11-10T10:29:06Z pquant s_blk16_Q4_K: exit 0, size 2139873888
+2026-11-10T10:29:17Z kld s_blk16_Q4_K C1p: exit 0, Mean    KLD:   0.004916 ±   0.000156
+2026-11-10T10:29:49Z splice s_blk16_Q4_K blk.16: exit 0, {"name": "s_blk16_Q4_K", "unit": "blk.16", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:29:59Z kld s_blk16_Q4_K C1p_t: exit 0, Mean    KLD:   0.004596 ±   0.000172
+2026-11-10T10:29:59Z rm s_blk16_Q4_K
+2026-11-10T10:30:06Z pquant s_blk17_Q6_K: exit 0, size 2152850016
+2026-11-10T10:30:19Z kld s_blk17_Q6_K C1p: exit 0, Mean    KLD:   0.003274 ±   0.000135
+2026-11-10T10:31:05Z splice s_blk17_Q6_K blk.17: exit 0, {"name": "s_blk17_Q6_K", "unit": "blk.17", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:31:15Z kld s_blk17_Q6_K C1p_t: exit 0, Mean    KLD:   0.003330 ±   0.000140
+2026-11-10T10:31:15Z rm s_blk17_Q6_K
+2026-11-10T10:31:25Z pquant s_blk17_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:31:35Z kld s_blk17_Q5_Kp C1p: exit 0, Mean    KLD:   0.003630 ±   0.000149
+2026-11-10T10:32:25Z splice s_blk17_Q5_Kp blk.17: exit 0, {"name": "s_blk17_Q5_Kp", "unit": "blk.17", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:32:38Z kld s_blk17_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003589 ±   0.000150
+2026-11-10T10:32:38Z rm s_blk17_Q5_Kp
+2026-11-10T10:32:46Z pquant s_blk17_Q5_K: exit 0, size 2146165344
+2026-11-10T10:32:56Z kld s_blk17_Q5_K C1p: exit 0, Mean    KLD:   0.003811 ±   0.000144
+2026-11-10T10:33:35Z splice s_blk17_Q5_K blk.17: exit 0, {"name": "s_blk17_Q5_K", "unit": "blk.17", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:33:48Z kld s_blk17_Q5_K C1p_t: exit 0, Mean    KLD:   0.003641 ±   0.000150
+2026-11-10T10:33:48Z rm s_blk17_Q5_K
+2026-11-10T10:33:55Z pquant s_blk17_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:34:05Z kld s_blk17_Q4_Kp C1p: exit 0, Mean    KLD:   0.004437 ±   0.000159
+2026-11-10T10:34:59Z splice s_blk17_Q4_Kp blk.17: exit 0, {"name": "s_blk17_Q4_Kp", "unit": "blk.17", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:35:09Z kld s_blk17_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004235 ±   0.000169
+2026-11-10T10:35:09Z rm s_blk17_Q4_Kp
+2026-11-10T10:35:17Z pquant s_blk17_Q4_K: exit 0, size 2139873888
+2026-11-10T10:35:30Z kld s_blk17_Q4_K C1p: exit 0, Mean    KLD:   0.005076 ±   0.000168
+2026-11-10T10:36:10Z splice s_blk17_Q4_K blk.17: exit 0, {"name": "s_blk17_Q4_K", "unit": "blk.17", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:36:20Z kld s_blk17_Q4_K C1p_t: exit 0, Mean    KLD:   0.004562 ±   0.000164
+2026-11-10T10:36:20Z rm s_blk17_Q4_K
+2026-11-10T10:36:26Z pquant s_blk18_Q6_K: exit 0, size 2152850016
+2026-11-10T10:36:39Z kld s_blk18_Q6_K C1p: exit 0, Mean    KLD:   0.003305 ±   0.000136
+2026-11-10T10:37:32Z splice s_blk18_Q6_K blk.18: exit 0, {"name": "s_blk18_Q6_K", "unit": "blk.18", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:37:45Z kld s_blk18_Q6_K C1p_t: exit 0, Mean    KLD:   0.003331 ±   0.000143
+2026-11-10T10:37:45Z rm s_blk18_Q6_K
+2026-11-10T10:37:53Z pquant s_blk18_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:38:03Z kld s_blk18_Q5_Kp C1p: exit 0, Mean    KLD:   0.003534 ±   0.000148
+2026-11-10T10:39:01Z splice s_blk18_Q5_Kp blk.18: exit 0, {"name": "s_blk18_Q5_Kp", "unit": "blk.18", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:39:11Z kld s_blk18_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003431 ±   0.000138
+2026-11-10T10:39:11Z rm s_blk18_Q5_Kp
+2026-11-10T10:39:19Z pquant s_blk18_Q5_K: exit 0, size 2146165344
+2026-11-10T10:39:32Z kld s_blk18_Q5_K C1p: exit 0, Mean    KLD:   0.003640 ±   0.000145
+2026-11-10T10:40:04Z splice s_blk18_Q5_K blk.18: exit 0, {"name": "s_blk18_Q5_K", "unit": "blk.18", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:40:15Z kld s_blk18_Q5_K C1p_t: exit 0, Mean    KLD:   0.003498 ±   0.000147
+2026-11-10T10:40:15Z rm s_blk18_Q5_K
+2026-11-10T10:40:22Z pquant s_blk18_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:40:32Z kld s_blk18_Q4_Kp C1p: exit 0, Mean    KLD:   0.004060 ±   0.000147
+2026-11-10T10:41:26Z splice s_blk18_Q4_Kp blk.18: exit 0, {"name": "s_blk18_Q4_Kp", "unit": "blk.18", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:41:36Z kld s_blk18_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004016 ±   0.000155
+2026-11-10T10:41:36Z rm s_blk18_Q4_Kp
+2026-11-10T10:41:43Z pquant s_blk18_Q4_K: exit 0, size 2139873888
+2026-11-10T10:41:56Z kld s_blk18_Q4_K C1p: exit 0, Mean    KLD:   0.004612 ±   0.000154
+2026-11-10T10:42:37Z splice s_blk18_Q4_K blk.18: exit 0, {"name": "s_blk18_Q4_K", "unit": "blk.18", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:42:47Z kld s_blk18_Q4_K C1p_t: exit 0, Mean    KLD:   0.004393 ±   0.000157
+2026-11-10T10:42:47Z rm s_blk18_Q4_K
+2026-11-10T10:42:56Z pquant s_blk19_Q6_K: exit 0, size 2152850016
+2026-11-10T10:43:07Z kld s_blk19_Q6_K C1p: exit 0, Mean    KLD:   0.003273 ±   0.000135
+2026-11-10T10:43:46Z splice s_blk19_Q6_K blk.19: exit 0, {"name": "s_blk19_Q6_K", "unit": "blk.19", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:43:56Z kld s_blk19_Q6_K C1p_t: exit 0, Mean    KLD:   0.003368 ±   0.000138
+2026-11-10T10:43:56Z rm s_blk19_Q6_K
+2026-11-10T10:44:06Z pquant s_blk19_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:44:17Z kld s_blk19_Q5_Kp C1p: exit 0, Mean    KLD:   0.003549 ±   0.000137
+2026-11-10T10:45:15Z splice s_blk19_Q5_Kp blk.19: exit 0, {"name": "s_blk19_Q5_Kp", "unit": "blk.19", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:45:25Z kld s_blk19_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003565 ±   0.000148
+2026-11-10T10:45:25Z rm s_blk19_Q5_Kp
+2026-11-10T10:45:33Z pquant s_blk19_Q5_K: exit 0, size 2146165344
+2026-11-10T10:45:43Z kld s_blk19_Q5_K C1p: exit 0, Mean    KLD:   0.003788 ±   0.000150
+2026-11-10T10:46:15Z splice s_blk19_Q5_K blk.19: exit 0, {"name": "s_blk19_Q5_K", "unit": "blk.19", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:46:29Z kld s_blk19_Q5_K C1p_t: exit 0, Mean    KLD:   0.003698 ±   0.000148
+2026-11-10T10:46:29Z rm s_blk19_Q5_K
+2026-11-10T10:46:36Z pquant s_blk19_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:46:46Z kld s_blk19_Q4_Kp C1p: exit 0, Mean    KLD:   0.004155 ±   0.000148
+2026-11-10T10:47:39Z splice s_blk19_Q4_Kp blk.19: exit 0, {"name": "s_blk19_Q4_Kp", "unit": "blk.19", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:47:49Z kld s_blk19_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004008 ±   0.000149
+2026-11-10T10:47:50Z rm s_blk19_Q4_Kp
+2026-11-10T10:47:57Z pquant s_blk19_Q4_K: exit 0, size 2139873888
+2026-11-10T10:48:10Z kld s_blk19_Q4_K C1p: exit 0, Mean    KLD:   0.005007 ±   0.000172
+2026-11-10T10:48:53Z splice s_blk19_Q4_K blk.19: exit 0, {"name": "s_blk19_Q4_K", "unit": "blk.19", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:49:03Z kld s_blk19_Q4_K C1p_t: exit 0, Mean    KLD:   0.004575 ±   0.000165
+2026-11-10T10:49:03Z rm s_blk19_Q4_K
+2026-11-10T10:49:09Z pquant s_blk20_Q6_K: exit 0, size 2152850016
+2026-11-10T10:49:23Z kld s_blk20_Q6_K C1p: exit 0, Mean    KLD:   0.003319 ±   0.000140
+2026-11-10T10:50:09Z splice s_blk20_Q6_K blk.20: exit 0, {"name": "s_blk20_Q6_K", "unit": "blk.20", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:50:20Z kld s_blk20_Q6_K C1p_t: exit 0, Mean    KLD:   0.003346 ±   0.000144
+2026-11-10T10:50:20Z rm s_blk20_Q6_K
+2026-11-10T10:50:30Z pquant s_blk20_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:50:41Z kld s_blk20_Q5_Kp C1p: exit 0, Mean    KLD:   0.003650 ±   0.000150
+2026-11-10T10:51:32Z splice s_blk20_Q5_Kp blk.20: exit 0, {"name": "s_blk20_Q5_Kp", "unit": "blk.20", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:51:44Z kld s_blk20_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003506 ±   0.000147
+2026-11-10T10:51:44Z rm s_blk20_Q5_Kp
+2026-11-10T10:51:52Z pquant s_blk20_Q5_K: exit 0, size 2146165344
+2026-11-10T10:52:03Z kld s_blk20_Q5_K C1p: exit 0, Mean    KLD:   0.003934 ±   0.000167
+2026-11-10T10:52:50Z splice s_blk20_Q5_K blk.20: exit 0, {"name": "s_blk20_Q5_K", "unit": "blk.20", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:53:01Z kld s_blk20_Q5_K C1p_t: exit 0, Mean    KLD:   0.003723 ±   0.000162
+2026-11-10T10:53:01Z rm s_blk20_Q5_K
+2026-11-10T10:53:08Z pquant s_blk20_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:53:21Z kld s_blk20_Q4_Kp C1p: exit 0, Mean    KLD:   0.004276 ±   0.000165
+2026-11-10T10:54:12Z splice s_blk20_Q4_Kp blk.20: exit 0, {"name": "s_blk20_Q4_Kp", "unit": "blk.20", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:54:22Z kld s_blk20_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004075 ±   0.000161
+2026-11-10T10:54:22Z rm s_blk20_Q4_Kp
+2026-11-10T10:54:32Z pquant s_blk20_Q4_K: exit 0, size 2139873888
+2026-11-10T10:54:43Z kld s_blk20_Q4_K C1p: exit 0, Mean    KLD:   0.005266 ±   0.000199
+2026-11-10T10:55:16Z splice s_blk20_Q4_K blk.20: exit 0, {"name": "s_blk20_Q4_K", "unit": "blk.20", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:55:26Z kld s_blk20_Q4_K C1p_t: exit 0, Mean    KLD:   0.004796 ±   0.000196
+2026-11-10T10:55:26Z rm s_blk20_Q4_K
+2026-11-10T10:55:32Z pquant s_blk21_Q6_K: exit 0, size 2152850016
+2026-11-10T10:55:45Z kld s_blk21_Q6_K C1p: exit 0, Mean    KLD:   0.003331 ±   0.000144
+2026-11-10T10:56:28Z splice s_blk21_Q6_K blk.21: exit 0, {"name": "s_blk21_Q6_K", "unit": "blk.21", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:56:38Z kld s_blk21_Q6_K C1p_t: exit 0, Mean    KLD:   0.003298 ±   0.000138
+2026-11-10T10:56:38Z rm s_blk21_Q6_K
+2026-11-10T10:56:48Z pquant s_blk21_Q5_Kp: exit 0, size 2148115040
+2026-11-10T10:56:59Z kld s_blk21_Q5_Kp C1p: exit 0, Mean    KLD:   0.003539 ±   0.000146
+2026-11-10T10:57:50Z splice s_blk21_Q5_Kp blk.21: exit 0, {"name": "s_blk21_Q5_Kp", "unit": "blk.21", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:58:02Z kld s_blk21_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003508 ±   0.000139
+2026-11-10T10:58:02Z rm s_blk21_Q5_Kp
+2026-11-10T10:58:10Z pquant s_blk21_Q5_K: exit 0, size 2146165344
+2026-11-10T10:58:21Z kld s_blk21_Q5_K C1p: exit 0, Mean    KLD:   0.003663 ±   0.000152
+2026-11-10T10:59:03Z splice s_blk21_Q5_K blk.21: exit 0, {"name": "s_blk21_Q5_K", "unit": "blk.21", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T10:59:14Z kld s_blk21_Q5_K C1p_t: exit 0, Mean    KLD:   0.003620 ±   0.000147
+2026-11-10T10:59:14Z rm s_blk21_Q5_K
+2026-11-10T10:59:21Z pquant s_blk21_Q4_Kp: exit 0, size 2143658592
+2026-11-10T10:59:32Z kld s_blk21_Q4_Kp C1p: exit 0, Mean    KLD:   0.004186 ±   0.000165
+2026-11-10T11:00:25Z splice s_blk21_Q4_Kp blk.21: exit 0, {"name": "s_blk21_Q4_Kp", "unit": "blk.21", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:00:35Z kld s_blk21_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004118 ±   0.000167
+2026-11-10T11:00:35Z rm s_blk21_Q4_Kp
+2026-11-10T11:00:43Z pquant s_blk21_Q4_K: exit 0, size 2139873888
+2026-11-10T11:00:56Z kld s_blk21_Q4_K C1p: exit 0, Mean    KLD:   0.004890 ±   0.000202
+2026-11-10T11:01:37Z splice s_blk21_Q4_K blk.21: exit 0, {"name": "s_blk21_Q4_K", "unit": "blk.21", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:01:47Z kld s_blk21_Q4_K C1p_t: exit 0, Mean    KLD:   0.004689 ±   0.000200
+2026-11-10T11:01:47Z rm s_blk21_Q4_K
+2026-11-10T11:01:57Z pquant s_blk22_Q6_K: exit 0, size 2152850016
+2026-11-10T11:02:07Z kld s_blk22_Q6_K C1p: exit 0, Mean    KLD:   0.003314 ±   0.000139
+2026-11-10T11:02:49Z splice s_blk22_Q6_K blk.22: exit 0, {"name": "s_blk22_Q6_K", "unit": "blk.22", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:02:59Z kld s_blk22_Q6_K C1p_t: exit 0, Mean    KLD:   0.003292 ±   0.000143
+2026-11-10T11:02:59Z rm s_blk22_Q6_K
+2026-11-10T11:03:09Z pquant s_blk22_Q5_Kp: exit 0, size 2148115040
+2026-11-10T11:03:20Z kld s_blk22_Q5_Kp C1p: exit 0, Mean    KLD:   0.003492 ±   0.000141
+2026-11-10T11:04:22Z splice s_blk22_Q5_Kp blk.22: exit 0, {"name": "s_blk22_Q5_Kp", "unit": "blk.22", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:04:32Z kld s_blk22_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003437 ±   0.000140
+2026-11-10T11:04:32Z rm s_blk22_Q5_Kp
+2026-11-10T11:04:40Z pquant s_blk22_Q5_K: exit 0, size 2146165344
+2026-11-10T11:04:53Z kld s_blk22_Q5_K C1p: exit 0, Mean    KLD:   0.003641 ±   0.000144
+2026-11-10T11:05:41Z splice s_blk22_Q5_K blk.22: exit 0, {"name": "s_blk22_Q5_K", "unit": "blk.22", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:05:51Z kld s_blk22_Q5_K C1p_t: exit 0, Mean    KLD:   0.003575 ±   0.000139
+2026-11-10T11:05:51Z rm s_blk22_Q5_K
+2026-11-10T11:06:02Z pquant s_blk22_Q4_Kp: exit 0, size 2143658592
+2026-11-10T11:06:12Z kld s_blk22_Q4_Kp C1p: exit 0, Mean    KLD:   0.004068 ±   0.000155
+2026-11-10T11:07:02Z splice s_blk22_Q4_Kp blk.22: exit 0, {"name": "s_blk22_Q4_Kp", "unit": "blk.22", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:07:16Z kld s_blk22_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.003963 ±   0.000152
+2026-11-10T11:07:16Z rm s_blk22_Q4_Kp
+2026-11-10T11:07:23Z pquant s_blk22_Q4_K: exit 0, size 2139873888
+2026-11-10T11:07:33Z kld s_blk22_Q4_K C1p: exit 0, Mean    KLD:   0.004600 ±   0.000175
+2026-11-10T11:08:11Z splice s_blk22_Q4_K blk.22: exit 0, {"name": "s_blk22_Q4_K", "unit": "blk.22", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:08:24Z kld s_blk22_Q4_K C1p_t: exit 0, Mean    KLD:   0.004406 ±   0.000166
+2026-11-10T11:08:24Z rm s_blk22_Q4_K
+2026-11-10T11:08:31Z pquant s_blk23_Q6_K: exit 0, size 2152850016
+2026-11-10T11:08:40Z kld s_blk23_Q6_K C1p: exit 0, Mean    KLD:   0.003248 ±   0.000136
+2026-11-10T11:09:19Z splice s_blk23_Q6_K blk.23: exit 0, {"name": "s_blk23_Q6_K", "unit": "blk.23", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:09:32Z kld s_blk23_Q6_K C1p_t: exit 0, Mean    KLD:   0.003269 ±   0.000139
+2026-11-10T11:09:32Z rm s_blk23_Q6_K
+2026-11-10T11:09:40Z pquant s_blk23_Q5_Kp: exit 0, size 2148115040
+2026-11-10T11:09:50Z kld s_blk23_Q5_Kp C1p: exit 0, Mean    KLD:   0.003401 ±   0.000138
+2026-11-10T11:10:44Z splice s_blk23_Q5_Kp blk.23: exit 0, {"name": "s_blk23_Q5_Kp", "unit": "blk.23", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:10:53Z kld s_blk23_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003477 ±   0.000148
+2026-11-10T11:10:54Z rm s_blk23_Q5_Kp
+2026-11-10T11:11:02Z pquant s_blk23_Q5_K: exit 0, size 2146165344
+2026-11-10T11:11:15Z kld s_blk23_Q5_K C1p: exit 0, Mean    KLD:   0.003553 ±   0.000143
+2026-11-10T11:11:54Z splice s_blk23_Q5_K blk.23: exit 0, {"name": "s_blk23_Q5_K", "unit": "blk.23", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:12:04Z kld s_blk23_Q5_K C1p_t: exit 0, Mean    KLD:   0.003514 ±   0.000139
+2026-11-10T11:12:05Z rm s_blk23_Q5_K
+2026-11-10T11:12:12Z pquant s_blk23_Q4_Kp: exit 0, size 2143658592
+2026-11-10T11:12:32Z kld s_blk23_Q4_Kp C1p: exit 0, Mean    KLD:   0.003937 ±   0.000149
+2026-11-10T11:13:22Z splice s_blk23_Q4_Kp blk.23: exit 0, {"name": "s_blk23_Q4_Kp", "unit": "blk.23", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:13:35Z kld s_blk23_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.003933 ±   0.000154
+2026-11-10T11:13:35Z rm s_blk23_Q4_Kp
+2026-11-10T11:13:43Z pquant s_blk23_Q4_K: exit 0, size 2139873888
+2026-11-10T11:13:53Z kld s_blk23_Q4_K C1p: exit 0, Mean    KLD:   0.004587 ±   0.000185
+2026-11-10T11:14:25Z splice s_blk23_Q4_K blk.23: exit 0, {"name": "s_blk23_Q4_K", "unit": "blk.23", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:14:36Z kld s_blk23_Q4_K C1p_t: exit 0, Mean    KLD:   0.004419 ±   0.000180
+2026-11-10T11:14:36Z rm s_blk23_Q4_K
+2026-11-10T11:14:45Z pquant s_blk24_Q6_K: exit 0, size 2152850016
+2026-11-10T11:14:55Z kld s_blk24_Q6_K C1p: exit 0, Mean    KLD:   0.003251 ±   0.000136
+2026-11-10T11:15:33Z splice s_blk24_Q6_K blk.24: exit 0, {"name": "s_blk24_Q6_K", "unit": "blk.24", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:15:43Z kld s_blk24_Q6_K C1p_t: exit 0, Mean    KLD:   0.003260 ±   0.000139
+2026-11-10T11:15:44Z rm s_blk24_Q6_K
+2026-11-10T11:15:54Z pquant s_blk24_Q5_Kp: exit 0, size 2148115040
+2026-11-10T11:16:04Z kld s_blk24_Q5_Kp C1p: exit 0, Mean    KLD:   0.003458 ±   0.000146
+2026-11-10T11:16:54Z splice s_blk24_Q5_Kp blk.24: exit 0, {"name": "s_blk24_Q5_Kp", "unit": "blk.24", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:17:07Z kld s_blk24_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003387 ±   0.000143
+2026-11-10T11:17:07Z rm s_blk24_Q5_Kp
+2026-11-10T11:17:15Z pquant s_blk24_Q5_K: exit 0, size 2146165344
+2026-11-10T11:17:26Z kld s_blk24_Q5_K C1p: exit 0, Mean    KLD:   0.003652 ±   0.000151
+2026-11-10T11:17:58Z splice s_blk24_Q5_K blk.24: exit 0, {"name": "s_blk24_Q5_K", "unit": "blk.24", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:18:11Z kld s_blk24_Q5_K C1p_t: exit 0, Mean    KLD:   0.003556 ±   0.000148
+2026-11-10T11:18:11Z rm s_blk24_Q5_K
+2026-11-10T11:18:18Z pquant s_blk24_Q4_Kp: exit 0, size 2143658592
+2026-11-10T11:18:29Z kld s_blk24_Q4_Kp C1p: exit 0, Mean    KLD:   0.004053 ±   0.000161
+2026-11-10T11:19:32Z splice s_blk24_Q4_Kp blk.24: exit 0, {"name": "s_blk24_Q4_Kp", "unit": "blk.24", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:19:42Z kld s_blk24_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.003941 ±   0.000163
+2026-11-10T11:19:42Z rm s_blk24_Q4_Kp
+2026-11-10T11:19:50Z pquant s_blk24_Q4_K: exit 0, size 2139873888
+2026-11-10T11:20:03Z kld s_blk24_Q4_K C1p: exit 0, Mean    KLD:   0.004696 ±   0.000184
+2026-11-10T11:20:41Z splice s_blk24_Q4_K blk.24: exit 0, {"name": "s_blk24_Q4_K", "unit": "blk.24", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:20:51Z kld s_blk24_Q4_K C1p_t: exit 0, Mean    KLD:   0.004473 ±   0.000175
+2026-11-10T11:20:51Z rm s_blk24_Q4_K
+2026-11-10T11:20:58Z pquant s_blk25_Q6_K: exit 0, size 2152850016
+2026-11-10T11:21:11Z kld s_blk25_Q6_K C1p: exit 0, Mean    KLD:   0.003299 ±   0.000138
+2026-11-10T11:21:43Z splice s_blk25_Q6_K blk.25: exit 0, {"name": "s_blk25_Q6_K", "unit": "blk.25", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:21:53Z kld s_blk25_Q6_K C1p_t: exit 0, Mean    KLD:   0.003287 ±   0.000136
+2026-11-10T11:21:53Z rm s_blk25_Q6_K
+2026-11-10T11:22:01Z pquant s_blk25_Q5_Kp: exit 0, size 2148115040
+2026-11-10T11:22:14Z kld s_blk25_Q5_Kp C1p: exit 0, Mean    KLD:   0.003534 ±   0.000148
+2026-11-10T11:23:13Z splice s_blk25_Q5_Kp blk.25: exit 0, {"name": "s_blk25_Q5_Kp", "unit": "blk.25", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:23:25Z kld s_blk25_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003485 ±   0.000143
+2026-11-10T11:23:25Z rm s_blk25_Q5_Kp
+2026-11-10T11:23:33Z pquant s_blk25_Q5_K: exit 0, size 2146165344
+2026-11-10T11:23:44Z kld s_blk25_Q5_K C1p: exit 0, Mean    KLD:   0.003706 ±   0.000151
+2026-11-10T11:24:25Z splice s_blk25_Q5_K blk.25: exit 0, {"name": "s_blk25_Q5_K", "unit": "blk.25", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:24:37Z kld s_blk25_Q5_K C1p_t: exit 0, Mean    KLD:   0.003681 ±   0.000148
+2026-11-10T11:24:37Z rm s_blk25_Q5_K
+2026-11-10T11:24:45Z pquant s_blk25_Q4_Kp: exit 0, size 2143658592
+2026-11-10T11:24:55Z kld s_blk25_Q4_Kp C1p: exit 0, Mean    KLD:   0.004137 ±   0.000168
+2026-11-10T11:25:50Z splice s_blk25_Q4_Kp blk.25: exit 0, {"name": "s_blk25_Q4_Kp", "unit": "blk.25", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:26:00Z kld s_blk25_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004067 ±   0.000162
+2026-11-10T11:26:01Z rm s_blk25_Q4_Kp
+2026-11-10T11:26:08Z pquant s_blk25_Q4_K: exit 0, size 2139873888
+2026-11-10T11:26:26Z kld s_blk25_Q4_K C1p: exit 0, Mean    KLD:   0.004757 ±   0.000192
+2026-11-10T11:27:08Z splice s_blk25_Q4_K blk.25: exit 0, {"name": "s_blk25_Q4_K", "unit": "blk.25", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:27:18Z kld s_blk25_Q4_K C1p_t: exit 0, Mean    KLD:   0.004577 ±   0.000196
+2026-11-10T11:27:18Z rm s_blk25_Q4_K
+2026-11-10T11:27:28Z pquant s_blk26_Q6_K: exit 0, size 2152850016
+2026-11-10T11:27:38Z kld s_blk26_Q6_K C1p: exit 0, Mean    KLD:   0.003274 ±   0.000135
+2026-11-10T11:28:14Z splice s_blk26_Q6_K blk.26: exit 0, {"name": "s_blk26_Q6_K", "unit": "blk.26", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:28:24Z kld s_blk26_Q6_K C1p_t: exit 0, Mean    KLD:   0.003239 ±   0.000137
+2026-11-10T11:28:24Z rm s_blk26_Q6_K
+2026-11-10T11:28:32Z pquant s_blk26_Q5_Kp: exit 0, size 2148115040
+2026-11-10T11:28:45Z kld s_blk26_Q5_Kp C1p: exit 0, Mean    KLD:   0.003549 ±   0.000141
+2026-11-10T11:29:37Z splice s_blk26_Q5_Kp blk.26: exit 0, {"name": "s_blk26_Q5_Kp", "unit": "blk.26", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:29:50Z kld s_blk26_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003445 ±   0.000139
+2026-11-10T11:29:50Z rm s_blk26_Q5_Kp
+2026-11-10T11:29:58Z pquant s_blk26_Q5_K: exit 0, size 2146165344
+2026-11-10T11:30:08Z kld s_blk26_Q5_K C1p: exit 0, Mean    KLD:   0.003750 ±   0.000146
+2026-11-10T11:30:55Z splice s_blk26_Q5_K blk.26: exit 0, {"name": "s_blk26_Q5_K", "unit": "blk.26", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:31:05Z kld s_blk26_Q5_K C1p_t: exit 0, Mean    KLD:   0.003650 ±   0.000146
+2026-11-10T11:31:05Z rm s_blk26_Q5_K
+2026-11-10T11:31:13Z pquant s_blk26_Q4_Kp: exit 0, size 2143658592
+2026-11-10T11:31:23Z kld s_blk26_Q4_Kp C1p: exit 0, Mean    KLD:   0.004193 ±   0.000153
+2026-11-10T11:32:17Z splice s_blk26_Q4_Kp blk.26: exit 0, {"name": "s_blk26_Q4_Kp", "unit": "blk.26", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:32:27Z kld s_blk26_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004126 ±   0.000155
+2026-11-10T11:32:27Z rm s_blk26_Q4_Kp
+2026-11-10T11:32:35Z pquant s_blk26_Q4_K: exit 0, size 2139873888
+2026-11-10T11:32:48Z kld s_blk26_Q4_K C1p: exit 0, Mean    KLD:   0.004798 ±   0.000169
+2026-11-10T11:33:32Z splice s_blk26_Q4_K blk.26: exit 0, {"name": "s_blk26_Q4_K", "unit": "blk.26", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:33:43Z kld s_blk26_Q4_K C1p_t: exit 0, Mean    KLD:   0.004688 ±   0.000172
+2026-11-10T11:33:43Z rm s_blk26_Q4_K
+2026-11-10T11:33:52Z pquant s_blk27_Q6_K: exit 0, size 2152850016
+2026-11-10T11:34:02Z kld s_blk27_Q6_K C1p: exit 0, Mean    KLD:   0.003320 ±   0.000137
+2026-11-10T11:34:39Z splice s_blk27_Q6_K blk.27: exit 0, {"name": "s_blk27_Q6_K", "unit": "blk.27", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:34:49Z kld s_blk27_Q6_K C1p_t: exit 0, Mean    KLD:   0.003287 ±   0.000137
+2026-11-10T11:34:49Z rm s_blk27_Q6_K
+2026-11-10T11:35:00Z pquant s_blk27_Q5_Kp: exit 0, size 2148115040
+2026-11-10T11:35:10Z kld s_blk27_Q5_Kp C1p: exit 0, Mean    KLD:   0.003775 ±   0.000143
+2026-11-10T11:36:11Z splice s_blk27_Q5_Kp blk.27: exit 0, {"name": "s_blk27_Q5_Kp", "unit": "blk.27", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:36:22Z kld s_blk27_Q5_Kp C1p_t: exit 0, Mean    KLD:   0.003679 ±   0.000143
+2026-11-10T11:36:22Z rm s_blk27_Q5_Kp
+2026-11-10T11:36:31Z pquant s_blk27_Q5_K: exit 0, size 2146165344
+2026-11-10T11:36:42Z kld s_blk27_Q5_K C1p: exit 0, Mean    KLD:   0.004100 ±   0.000149
+2026-11-10T11:37:14Z splice s_blk27_Q5_K blk.27: exit 0, {"name": "s_blk27_Q5_K", "unit": "blk.27", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:37:25Z kld s_blk27_Q5_K C1p_t: exit 0, Mean    KLD:   0.003952 ±   0.000146
+2026-11-10T11:37:25Z rm s_blk27_Q5_K
+2026-11-10T11:37:33Z pquant s_blk27_Q4_Kp: exit 0, size 2143658592
+2026-11-10T11:37:43Z kld s_blk27_Q4_Kp C1p: exit 0, Mean    KLD:   0.004546 ±   0.000160
+2026-11-10T11:38:35Z splice s_blk27_Q4_Kp blk.27: exit 0, {"name": "s_blk27_Q4_Kp", "unit": "blk.27", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:38:46Z kld s_blk27_Q4_Kp C1p_t: exit 0, Mean    KLD:   0.004518 ±   0.000157
+2026-11-10T11:38:46Z rm s_blk27_Q4_Kp
+2026-11-10T11:38:54Z pquant s_blk27_Q4_K: exit 0, size 2139873888
+2026-11-10T11:39:06Z kld s_blk27_Q4_K C1p: exit 0, Mean    KLD:   0.005366 ±   0.000177
+2026-11-10T11:39:51Z splice s_blk27_Q4_K blk.27: exit 0, {"name": "s_blk27_Q4_K", "unit": "blk.27", "written": 7, "equal_before": 7, "differ_before": []}
+2026-11-10T11:40:04Z kld s_blk27_Q4_K C1p_t: exit 0, Mean    KLD:   0.005123 ±   0.000172
+2026-11-10T11:40:04Z rm s_blk27_Q4_K
+2026-11-10T11:40:15Z pquant s_output_Q6_K: exit 0, size 2089679456
+2026-11-10T11:40:25Z kld s_output_Q6_K C1p: exit 0, Mean    KLD:   0.003941 ±   0.000146
+2026-11-10T11:40:25Z rm s_output_Q6_K
+2026-11-10T11:40:41Z pquant s_output_Q5_K: exit 0, size 2048352864
+2026-11-10T11:40:52Z kld s_output_Q5_K C1p: exit 0, Mean    KLD:   0.006961 ±   0.000162
+2026-11-10T11:40:52Z rm s_output_Q5_K
+2026-11-10T11:41:07Z pquant s_output_Q4_K: exit 0, size 2009457248
+2026-11-10T11:41:20Z kld s_output_Q4_K C1p: exit 0, Mean    KLD:   0.017252 ±   0.000311
+2026-11-10T11:41:20Z rm s_output_Q4_K
+2026-11-10T11:41:30Z pquant s_embd_Q6_K: exit 0, size 2089679456
+2026-11-10T11:41:40Z kld s_embd_Q6_K C1p: exit 0, Mean    KLD:   0.003136 ±   0.000115
+2026-11-10T11:41:40Z rm s_embd_Q6_K
+2026-11-10T11:41:54Z pquant s_embd_Q5_K: exit 0, size 2048352864
+2026-11-10T11:42:05Z kld s_embd_Q5_K C1p: exit 0, Mean    KLD:   0.003659 ±   0.000157
+2026-11-10T11:42:05Z rm s_embd_Q5_K
+2026-11-10T11:42:22Z pquant s_embd_Q4_K: exit 0, size 2009457248
+2026-11-10T11:42:32Z kld s_embd_Q4_K C1p: exit 0, Mean    KLD:   0.004621 ±   0.000196
+2026-11-10T11:42:32Z rm s_embd_Q4_K
+AQ_DONE

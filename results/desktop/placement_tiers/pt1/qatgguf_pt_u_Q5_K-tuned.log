@@ -1,0 +1,11 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 824.27it/s]
+{
+ "source": "aq_pt_u_Q5_K.gguf",
+ "file": "aq_pt_u_Q5_K-tuned.gguf",
+ "bytes": 1519870560,
+ "source_bytes": 1519870560,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "tuned_blocks": 5505024
+}

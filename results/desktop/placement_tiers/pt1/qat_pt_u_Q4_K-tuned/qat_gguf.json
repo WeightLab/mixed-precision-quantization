@@ -1,0 +1,11 @@
+{
+ "source": "aq_pt_u_Q4_K.gguf",
+ "file": "aq_pt_u_Q4_K-tuned.gguf",
+ "bytes": 1304814176,
+ "source_bytes": 1304814176,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "differ": [],
+ "tuned_blocks": 5505024
+}

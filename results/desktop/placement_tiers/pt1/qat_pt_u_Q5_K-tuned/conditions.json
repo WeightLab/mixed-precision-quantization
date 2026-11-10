@@ -1,0 +1,36 @@
+{
+ "date": "2026-11-10T08:38:05+0100",
+ "command": "scripts/qat_blockwise.py --gguf ~/compression/autoquant/aq_pt_u_Q5_K.gguf --save-dir ~/compression/autoquant/qat_pt_u_Q5_K-tuned --out ~/compression/runs/pt1/qat_pt_u_Q5_K-tuned --blocks 0-27 --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib C3 --model Qwen/Qwen3-1.7B --data-tag qwen3-0.6b-base --tune-types Q4_K Q5_K Q6_K Q8_0",
+ "torch": "2.14.1+cu126",
+ "device": "NVIDIA GeForce GTX 1050 Ti",
+ "args": {
+  "gguf": "~/compression/autoquant/aq_pt_u_Q5_K.gguf",
+  "save_dir": "~/compression/autoquant/qat_pt_u_Q5_K-tuned",
+  "out": "~/compression/runs/pt1/qat_pt_u_Q5_K-tuned",
+  "blocks": "0-27",
+  "epochs": 2,
+  "batch": 2,
+  "train_seqs": 112,
+  "val_seqs": 16,
+  "lr_w": 1e-05,
+  "lr_d_rel": 0.0,
+  "lr_s": 0.0,
+  "grad_clip": 0.0,
+  "keep_best": true,
+  "plan": null,
+  "arm": null,
+  "llama_dir": "work/llamacpp_f",
+  "tune_types": [
+   "Q4_K",
+   "Q5_K",
+   "Q6_K",
+   "Q8_0"
+  ],
+  "student_emb": null,
+  "calib": "C3",
+  "device": "cuda",
+  "seed": 0,
+  "model": "Qwen/Qwen3-1.7B",
+  "data_tag": "qwen3-0.6b-base"
+ }
+}

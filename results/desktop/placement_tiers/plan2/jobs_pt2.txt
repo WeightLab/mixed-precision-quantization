@@ -1,0 +1,306 @@
+pquant pa_00 q5_k q4_k pa_00.types.txt C3
+kld pa_00 C1p
+kld pa_00 C2
+kld pa_00 E1
+kld pa_00 E2
+kld pa_00 E3
+pquant pa_01 q5_k q4_k pa_01.types.txt C3
+kld pa_01 C1p
+kld pa_01 C2
+kld pa_01 E1
+kld pa_01 E2
+kld pa_01 E3
+pquant pa_02 q5_k q4_k pa_02.types.txt C3
+kld pa_02 C1p
+kld pa_02 C2
+kld pa_02 E1
+kld pa_02 E2
+kld pa_02 E3
+pquant pa_03 q5_k q4_k pa_03.types.txt C3
+kld pa_03 C1p
+kld pa_03 C2
+kld pa_03 E1
+kld pa_03 E2
+kld pa_03 E3
+pquant pa_04 q5_k q5_k pa_04.types.txt C3
+kld pa_04 C1p
+kld pa_04 C2
+kld pa_04 E1
+kld pa_04 E2
+kld pa_04 E3
+pquant pa_05 q5_k q5_k pa_05.types.txt C3
+kld pa_05 C1p
+kld pa_05 C2
+kld pa_05 E1
+kld pa_05 E2
+kld pa_05 E3
+pquant pa_06 q5_k q5_k pa_06.types.txt C3
+kld pa_06 C1p
+kld pa_06 C2
+kld pa_06 E1
+kld pa_06 E2
+kld pa_06 E3
+pquant pa_07 q5_k q5_k pa_07.types.txt C3
+kld pa_07 C1p
+kld pa_07 C2
+kld pa_07 E1
+kld pa_07 E2
+kld pa_07 E3
+pquant pa_08 q6_k q6_k pa_08.types.txt C3
+kld pa_08 C1p
+kld pa_08 C2
+kld pa_08 E1
+kld pa_08 E2
+kld pa_08 E3
+pquant pa_09 q6_k q6_k pa_09.types.txt C3
+kld pa_09 C1p
+kld pa_09 C2
+kld pa_09 E1
+kld pa_09 E2
+kld pa_09 E3
+pquant pa_10 q6_k q6_k pa_10.types.txt C3
+kld pa_10 C1p
+kld pa_10 C2
+kld pa_10 E1
+kld pa_10 E2
+kld pa_10 E3
+pquant pa_11 q6_k q6_k pa_11.types.txt C3
+kld pa_11 C1p
+kld pa_11 C2
+kld pa_11 E1
+kld pa_11 E2
+kld pa_11 E3
+pquant pa_12 q5_k q4_k pa_12.types.txt C3
+splice pa_12 all
+kld pa_12 C1p
+kld pa_12 C2
+kld pa_12 E1
+kld pa_12 E2
+kld pa_12 E3
+pquant pa_13 q5_k q4_k pa_13.types.txt C3
+splice pa_13 all
+kld pa_13 C1p
+kld pa_13 C2
+kld pa_13 E1
+kld pa_13 E2
+kld pa_13 E3
+pquant pa_14 q5_k q4_k pa_14.types.txt C3
+splice pa_14 all
+kld pa_14 C1p
+kld pa_14 C2
+kld pa_14 E1
+kld pa_14 E2
+kld pa_14 E3
+pquant pa_15 q5_k q4_k pa_15.types.txt C3
+splice pa_15 all
+kld pa_15 C1p
+kld pa_15 C2
+kld pa_15 E1
+kld pa_15 E2
+kld pa_15 E3
+pquant pa_16 q5_k q5_k pa_16.types.txt C3
+splice pa_16 all
+kld pa_16 C1p
+kld pa_16 C2
+kld pa_16 E1
+kld pa_16 E2
+kld pa_16 E3
+pquant pa_17 q5_k q5_k pa_17.types.txt C3
+splice pa_17 all
+kld pa_17 C1p
+kld pa_17 C2
+kld pa_17 E1
+kld pa_17 E2
+kld pa_17 E3
+pquant pa_18 q6_k q5_k pa_18.types.txt C3
+splice pa_18 all
+kld pa_18 C1p
+kld pa_18 C2
+kld pa_18 E1
+kld pa_18 E2
+kld pa_18 E3
+pquant pa_19 q5_k q5_k pa_19.types.txt C3
+splice pa_19 all
+kld pa_19 C1p
+kld pa_19 C2
+kld pa_19 E1
+kld pa_19 E2
+kld pa_19 E3
+pquant pa_20 q6_k q6_k pa_20.types.txt C3
+splice pa_20 all
+kld pa_20 C1p
+kld pa_20 C2
+kld pa_20 E1
+kld pa_20 E2
+kld pa_20 E3
+pquant pa_21 q6_k q6_k pa_21.types.txt C3
+splice pa_21 all
+kld pa_21 C1p
+kld pa_21 C2
+kld pa_21 E1
+kld pa_21 E2
+kld pa_21 E3
+pquant pa_22 q6_k q6_k pa_22.types.txt C3
+splice pa_22 all
+kld pa_22 C1p
+kld pa_22 C2
+kld pa_22 E1
+kld pa_22 E2
+kld pa_22 E3
+pquant pa_23 q6_k q6_k pa_23.types.txt C3
+splice pa_23 all
+kld pa_23 C1p
+kld pa_23 C2
+kld pa_23 E1
+kld pa_23 E2
+kld pa_23 E3
+bench Q4_K_M-C3 Q4_K_M-C3_0.5GB_n8_r0 -ngl 8 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_1.0GB_n25_r0 -ngl 25 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_0.5GB_n7_r0 -ngl 7 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_1.0GB_n21_r0 -ngl 21 -r 3
+bench Q6_K-C3 Q6_K-C3_0.5GB_n6_r0 -ngl 6 -r 3
+bench Q6_K-C3 Q6_K-C3_1.0GB_n19_r0 -ngl 19 -r 3
+bench pa_00 pa_00_0.5GB_n10_r0 -ngl 10 -r 3
+bench pa_01 pa_01_0.5GB_n11_r0 -ngl 11 -r 3
+bench pa_02 pa_02_1.0GB_n26_r0 -ngl 26 -r 3
+bench pa_03 pa_03_1.0GB_n27_r0 -ngl 27 -r 3
+bench pa_04 pa_04_0.5GB_n9_r0 -ngl 9 -r 3
+bench pa_05 pa_05_0.5GB_n9_r0 -ngl 9 -r 3
+bench pa_06 pa_06_1.0GB_n22_r0 -ngl 22 -r 3
+bench pa_07 pa_07_1.0GB_n23_r0 -ngl 23 -r 3
+bench pa_08 pa_08_0.5GB_n7_r0 -ngl 7 -r 3
+bench pa_09 pa_09_0.5GB_n8_r0 -ngl 8 -r 3
+bench pa_10 pa_10_1.0GB_n20_r0 -ngl 20 -r 3
+bench pa_11 pa_11_1.0GB_n20_r0 -ngl 20 -r 3
+bench pa_12 pa_12_0.5GB_n10_r0 -ngl 10 -r 3
+bench pa_13 pa_13_0.5GB_n11_r0 -ngl 11 -r 3
+bench pa_14 pa_14_1.0GB_n26_r0 -ngl 26 -r 3
+bench pa_15 pa_15_1.0GB_n27_r0 -ngl 27 -r 3
+bench pa_16 pa_16_0.5GB_n9_r0 -ngl 9 -r 3
+bench pa_17 pa_17_0.5GB_n9_r0 -ngl 9 -r 3
+bench pa_18 pa_18_1.0GB_n22_r0 -ngl 22 -r 3
+bench pa_19 pa_19_1.0GB_n23_r0 -ngl 23 -r 3
+bench pa_20 pa_20_0.5GB_n7_r0 -ngl 7 -r 3
+bench pa_21 pa_21_0.5GB_n8_r0 -ngl 8 -r 3
+bench pa_22 pa_22_1.0GB_n20_r0 -ngl 20 -r 3
+bench pa_23 pa_23_1.0GB_n21_r0 -ngl 21 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_0.5GB_n8_r1 -ngl 8 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_1.0GB_n25_r1 -ngl 25 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_0.5GB_n7_r1 -ngl 7 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_1.0GB_n21_r1 -ngl 21 -r 3
+bench Q6_K-C3 Q6_K-C3_0.5GB_n6_r1 -ngl 6 -r 3
+bench Q6_K-C3 Q6_K-C3_1.0GB_n19_r1 -ngl 19 -r 3
+bench pa_00 pa_00_0.5GB_n10_r1 -ngl 10 -r 3
+bench pa_01 pa_01_0.5GB_n11_r1 -ngl 11 -r 3
+bench pa_02 pa_02_1.0GB_n26_r1 -ngl 26 -r 3
+bench pa_03 pa_03_1.0GB_n27_r1 -ngl 27 -r 3
+bench pa_04 pa_04_0.5GB_n9_r1 -ngl 9 -r 3
+bench pa_05 pa_05_0.5GB_n9_r1 -ngl 9 -r 3
+bench pa_06 pa_06_1.0GB_n22_r1 -ngl 22 -r 3
+bench pa_07 pa_07_1.0GB_n23_r1 -ngl 23 -r 3
+bench pa_08 pa_08_0.5GB_n7_r1 -ngl 7 -r 3
+bench pa_09 pa_09_0.5GB_n8_r1 -ngl 8 -r 3
+bench pa_10 pa_10_1.0GB_n20_r1 -ngl 20 -r 3
+bench pa_11 pa_11_1.0GB_n20_r1 -ngl 20 -r 3
+bench pa_12 pa_12_0.5GB_n10_r1 -ngl 10 -r 3
+bench pa_13 pa_13_0.5GB_n11_r1 -ngl 11 -r 3
+bench pa_14 pa_14_1.0GB_n26_r1 -ngl 26 -r 3
+bench pa_15 pa_15_1.0GB_n27_r1 -ngl 27 -r 3
+bench pa_16 pa_16_0.5GB_n9_r1 -ngl 9 -r 3
+bench pa_17 pa_17_0.5GB_n9_r1 -ngl 9 -r 3
+bench pa_18 pa_18_1.0GB_n22_r1 -ngl 22 -r 3
+bench pa_19 pa_19_1.0GB_n23_r1 -ngl 23 -r 3
+bench pa_20 pa_20_0.5GB_n7_r1 -ngl 7 -r 3
+bench pa_21 pa_21_0.5GB_n8_r1 -ngl 8 -r 3
+bench pa_22 pa_22_1.0GB_n20_r1 -ngl 20 -r 3
+bench pa_23 pa_23_1.0GB_n21_r1 -ngl 21 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_0.5GB_n8_r2 -ngl 8 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_1.0GB_n25_r2 -ngl 25 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_0.5GB_n7_r2 -ngl 7 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_1.0GB_n21_r2 -ngl 21 -r 3
+bench Q6_K-C3 Q6_K-C3_0.5GB_n6_r2 -ngl 6 -r 3
+bench Q6_K-C3 Q6_K-C3_1.0GB_n19_r2 -ngl 19 -r 3
+bench pa_00 pa_00_0.5GB_n10_r2 -ngl 10 -r 3
+bench pa_01 pa_01_0.5GB_n11_r2 -ngl 11 -r 3
+bench pa_02 pa_02_1.0GB_n26_r2 -ngl 26 -r 3
+bench pa_03 pa_03_1.0GB_n27_r2 -ngl 27 -r 3
+bench pa_04 pa_04_0.5GB_n9_r2 -ngl 9 -r 3
+bench pa_05 pa_05_0.5GB_n9_r2 -ngl 9 -r 3
+bench pa_06 pa_06_1.0GB_n22_r2 -ngl 22 -r 3
+bench pa_07 pa_07_1.0GB_n23_r2 -ngl 23 -r 3
+bench pa_08 pa_08_0.5GB_n7_r2 -ngl 7 -r 3
+bench pa_09 pa_09_0.5GB_n8_r2 -ngl 8 -r 3
+bench pa_10 pa_10_1.0GB_n20_r2 -ngl 20 -r 3
+bench pa_11 pa_11_1.0GB_n20_r2 -ngl 20 -r 3
+bench pa_12 pa_12_0.5GB_n10_r2 -ngl 10 -r 3
+bench pa_13 pa_13_0.5GB_n11_r2 -ngl 11 -r 3
+bench pa_14 pa_14_1.0GB_n26_r2 -ngl 26 -r 3
+bench pa_15 pa_15_1.0GB_n27_r2 -ngl 27 -r 3
+bench pa_16 pa_16_0.5GB_n9_r2 -ngl 9 -r 3
+bench pa_17 pa_17_0.5GB_n9_r2 -ngl 9 -r 3
+bench pa_18 pa_18_1.0GB_n22_r2 -ngl 22 -r 3
+bench pa_19 pa_19_1.0GB_n23_r2 -ngl 23 -r 3
+bench pa_20 pa_20_0.5GB_n7_r2 -ngl 7 -r 3
+bench pa_21 pa_21_0.5GB_n8_r2 -ngl 8 -r 3
+bench pa_22 pa_22_1.0GB_n20_r2 -ngl 20 -r 3
+bench pa_23 pa_23_1.0GB_n21_r2 -ngl 21 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_0.5GB_n8_r3 -ngl 8 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_1.0GB_n25_r3 -ngl 25 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_0.5GB_n7_r3 -ngl 7 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_1.0GB_n21_r3 -ngl 21 -r 3
+bench Q6_K-C3 Q6_K-C3_0.5GB_n6_r3 -ngl 6 -r 3
+bench Q6_K-C3 Q6_K-C3_1.0GB_n19_r3 -ngl 19 -r 3
+bench pa_00 pa_00_0.5GB_n10_r3 -ngl 10 -r 3
+bench pa_01 pa_01_0.5GB_n11_r3 -ngl 11 -r 3
+bench pa_02 pa_02_1.0GB_n26_r3 -ngl 26 -r 3
+bench pa_03 pa_03_1.0GB_n27_r3 -ngl 27 -r 3
+bench pa_04 pa_04_0.5GB_n9_r3 -ngl 9 -r 3
+bench pa_05 pa_05_0.5GB_n9_r3 -ngl 9 -r 3
+bench pa_06 pa_06_1.0GB_n22_r3 -ngl 22 -r 3
+bench pa_07 pa_07_1.0GB_n23_r3 -ngl 23 -r 3
+bench pa_08 pa_08_0.5GB_n7_r3 -ngl 7 -r 3
+bench pa_09 pa_09_0.5GB_n8_r3 -ngl 8 -r 3
+bench pa_10 pa_10_1.0GB_n20_r3 -ngl 20 -r 3
+bench pa_11 pa_11_1.0GB_n20_r3 -ngl 20 -r 3
+bench pa_12 pa_12_0.5GB_n10_r3 -ngl 10 -r 3
+bench pa_13 pa_13_0.5GB_n11_r3 -ngl 11 -r 3
+bench pa_14 pa_14_1.0GB_n26_r3 -ngl 26 -r 3
+bench pa_15 pa_15_1.0GB_n27_r3 -ngl 27 -r 3
+bench pa_16 pa_16_0.5GB_n9_r3 -ngl 9 -r 3
+bench pa_17 pa_17_0.5GB_n9_r3 -ngl 9 -r 3
+bench pa_18 pa_18_1.0GB_n22_r3 -ngl 22 -r 3
+bench pa_19 pa_19_1.0GB_n23_r3 -ngl 23 -r 3
+bench pa_20 pa_20_0.5GB_n7_r3 -ngl 7 -r 3
+bench pa_21 pa_21_0.5GB_n8_r3 -ngl 8 -r 3
+bench pa_22 pa_22_1.0GB_n20_r3 -ngl 20 -r 3
+bench pa_23 pa_23_1.0GB_n21_r3 -ngl 21 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_0.5GB_n8_r4 -ngl 8 -r 3
+bench Q4_K_M-C3 Q4_K_M-C3_1.0GB_n25_r4 -ngl 25 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_0.5GB_n7_r4 -ngl 7 -r 3
+bench Q5_K_M-C3 Q5_K_M-C3_1.0GB_n21_r4 -ngl 21 -r 3
+bench Q6_K-C3 Q6_K-C3_0.5GB_n6_r4 -ngl 6 -r 3
+bench Q6_K-C3 Q6_K-C3_1.0GB_n19_r4 -ngl 19 -r 3
+bench pa_00 pa_00_0.5GB_n10_r4 -ngl 10 -r 3
+bench pa_01 pa_01_0.5GB_n11_r4 -ngl 11 -r 3
+bench pa_02 pa_02_1.0GB_n26_r4 -ngl 26 -r 3
+bench pa_03 pa_03_1.0GB_n27_r4 -ngl 27 -r 3
+bench pa_04 pa_04_0.5GB_n9_r4 -ngl 9 -r 3
+bench pa_05 pa_05_0.5GB_n9_r4 -ngl 9 -r 3
+bench pa_06 pa_06_1.0GB_n22_r4 -ngl 22 -r 3
+bench pa_07 pa_07_1.0GB_n23_r4 -ngl 23 -r 3
+bench pa_08 pa_08_0.5GB_n7_r4 -ngl 7 -r 3
+bench pa_09 pa_09_0.5GB_n8_r4 -ngl 8 -r 3
+bench pa_10 pa_10_1.0GB_n20_r4 -ngl 20 -r 3
+bench pa_11 pa_11_1.0GB_n20_r4 -ngl 20 -r 3
+bench pa_12 pa_12_0.5GB_n10_r4 -ngl 10 -r 3
+bench pa_13 pa_13_0.5GB_n11_r4 -ngl 11 -r 3
+bench pa_14 pa_14_1.0GB_n26_r4 -ngl 26 -r 3
+bench pa_15 pa_15_1.0GB_n27_r4 -ngl 27 -r 3
+bench pa_16 pa_16_0.5GB_n9_r4 -ngl 9 -r 3
+bench pa_17 pa_17_0.5GB_n9_r4 -ngl 9 -r 3
+bench pa_18 pa_18_1.0GB_n22_r4 -ngl 22 -r 3
+bench pa_19 pa_19_1.0GB_n23_r4 -ngl 23 -r 3
+bench pa_20 pa_20_0.5GB_n7_r4 -ngl 7 -r 3
+bench pa_21 pa_21_0.5GB_n8_r4 -ngl 8 -r 3
+bench pa_22 pa_22_1.0GB_n20_r4 -ngl 20 -r 3
+bench pa_23 pa_23_1.0GB_n21_r4 -ngl 21 -r 3
