@@ -1,0 +1,11 @@
+{
+ "source": "aq_Q5_K_M-C3.gguf",
+ "file": "aq_Q5_K_M-C3-tuned.gguf",
+ "bytes": 1225478528,
+ "source_bytes": 1225478528,
+ "tensors_written": 168,
+ "same_layout": true,
+ "linears_equal": 168,
+ "differ": [],
+ "tuned_blocks": 6291456
+}

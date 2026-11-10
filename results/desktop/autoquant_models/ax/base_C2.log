@@ -1,0 +1,12 @@
+0.00.060.243 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.304.534 I cmn          init: llama threadpool init, n_threads = 4
+0.00.429.363 I 
+0.00.429.599 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CUDA : ARCHS = 610 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.429.694 I perplexity: saving all logits to base_C2.kld
+0.00.429.719 I perplexity: tokenizing the input ..
+0.00.442.167 I perplexity: tokenization took 12.439 ms
+0.00.442.215 I perplexity: calculating perplexity over 16 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.21.201.949 I perplexity: 20.74 seconds per pass - ETA 5.52 minutes
+[1]13.4067,[2]12.0443,[3]13.1470,[4]13.1897,[5]12.6876,[6]13.1637,[7]12.6100,[8]12.5790,[9]12.3487,[10]11.8475,[11]11.7873,[12]11.1245,[13]11.4126,[14]11.9764,[15]12.1828,[16]12.3869,
+5.10.492.509 I Final estimate: PPL = 12.3869 +/- 0.52585
+

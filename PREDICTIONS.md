@@ -1543,6 +1543,16 @@ Plan `research/AUTOQUANT_MODELS_PLAN.md`. Known before writing: session AQ's res
 - Q4D. Each Qwen3-4B tuning 50-110 min, peak CUDA memory below 3.5 GB (fits the card).
 - Q4E. Part B, both budgets: tuned Q4_K_M KLD / untuned Q5_K_M 1.3-2.0 on every text, time 0.80-0.95.
 
+### Check of AX1-AX5, 2026-11-10 (`RESULTS.md` § Session AX)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| AX1 | 3 tuned files: same layout, 168 linears equal | 3 x 168 equal, same bytes | right |
+| AX2 | tuned / untuned: Q4_K_M 0.55-0.90, Q5_K_M 0.55-0.90, Q6_K 0.55-0.95 | 0.725-0.903; 0.699-0.857; 0.636-0.798 | right on 14 of 15 (Q4_K_M E1 0.903) |
+| AX3 | imatrix / none 0.55-0.90 | Q4_K_M 0.455-0.562; Q5_K_M 0.584-0.695; Q6_K 0.747-0.839 | miss for Q4_K_M, right for the others |
+| AX4 | Catalan KLD above English for at least 80% of pairs | 20 of 20 (1.47-2.11) | right |
+| AX5 | 25-50 min per tuning; no block worse | 30.2-32.5 min; none worse | right |
+
 ## Session PB: BF16 as a type in session PT's search (written 2026-11-10, before the run)
 
 Plan `research/PLACEMENT_TIERS_PLAN.md` § Session PB. Known before writing: session PT's phase 1 costs (all-Q8_0 KLD

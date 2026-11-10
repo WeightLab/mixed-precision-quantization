@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 780.39it/s]
+{
+ "source": "aq_Q5_K_M-C3.gguf",
+ "file": "aq_Q5_K_M-C3-tuned.gguf",
+ "bytes": 1225478528,
+ "source_bytes": 1225478528,
+ "tensors_written": 168,
+ "same_layout": true,
+ "linears_equal": 168,
+ "tuned_blocks": 6291456
+}

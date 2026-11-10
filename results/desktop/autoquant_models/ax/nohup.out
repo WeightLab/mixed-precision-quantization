@@ -1,0 +1,71 @@
+2026-11-10T14:40:45Z repo commit fe01a93, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 327435829248 bytes
+2026-11-10T14:41:47Z part A: 68 jobs from jobs_a_resume1.txt
+2026-11-10T15:24:29Z imatrix C3: exit 0
+2026-11-10T15:24:37Z quant Q8_0: exit 0, size 1820414144
+2026-11-10T15:25:37Z quant Q4_K_M-C3: exit 0, size 1055609216
+2026-11-10T15:26:43Z quant Q5_K_M-C3: exit 0, size 1225478528
+2026-11-10T15:27:05Z quant Q6_K-C3: exit 0, size 1405964672
+2026-11-10T16:00:32Z qat Q4_K_M-C3-tuned: exit 0, 24 blocks
+2026-11-10T16:02:22Z qatgguf Q4_K_M-C3-tuned: exit 0, size 1055609216
+2026-11-10T16:02:23Z rmqat Q4_K_M-C3-tuned
+2026-11-10T16:35:13Z qat Q5_K_M-C3-tuned: exit 0, 24 blocks
+2026-11-10T16:37:22Z qatgguf Q5_K_M-C3-tuned: exit 0, size 1225478528
+2026-11-10T16:37:22Z rmqat Q5_K_M-C3-tuned
+2026-11-10T17:07:52Z qat Q6_K-C3-tuned: exit 0, 24 blocks
+2026-11-10T17:10:05Z qatgguf Q6_K-C3-tuned: exit 0, size 1405964672
+2026-11-10T17:10:05Z rmqat Q6_K-C3-tuned
+2026-11-10T17:11:11Z quant Q4_K_M-none: exit 0, size 1055609024
+2026-11-10T17:11:44Z quant Q5_K_M-none: exit 0, size 1225478336
+2026-11-10T17:12:13Z quant Q6_K-none: exit 0, size 1405964480
+2026-11-10T17:12:48Z kld Q8_0 C1p: exit 0, Mean    KLD:   0.002303 ±   0.000038
+2026-11-10T17:13:06Z kld Q4_K_M-C3 C1p: exit 0, Mean    KLD:   0.025867 ±   0.000782
+2026-11-10T17:13:21Z kld Q5_K_M-C3 C1p: exit 0, Mean    KLD:   0.012285 ±   0.000239
+2026-11-10T17:13:32Z kld Q6_K-C3 C1p: exit 0, Mean    KLD:   0.007467 ±   0.000120
+2026-11-10T17:13:52Z kld Q4_K_M-C3-tuned C1p: exit 0, Mean    KLD:   0.022629 ±   0.000683
+2026-11-10T17:14:04Z kld Q5_K_M-C3-tuned C1p: exit 0, Mean    KLD:   0.010534 ±   0.000213
+2026-11-10T17:14:16Z kld Q6_K-C3-tuned C1p: exit 0, Mean    KLD:   0.005960 ±   0.000092
+2026-11-10T17:14:30Z kld Q4_K_M-none C1p: exit 0, Mean    KLD:   0.056843 ±   0.001356
+2026-11-10T17:14:41Z kld Q5_K_M-none C1p: exit 0, Mean    KLD:   0.020087 ±   0.000409
+2026-11-10T17:14:53Z kld Q6_K-none C1p: exit 0, Mean    KLD:   0.008901 ±   0.000167
+2026-11-10T17:15:05Z kld Q8_0 C2: exit 0, Mean    KLD:   0.003799 ±   0.000081
+2026-11-10T17:15:16Z kld Q4_K_M-C3 C2: exit 0, Mean    KLD:   0.053676 ±   0.001120
+2026-11-10T17:15:27Z kld Q5_K_M-C3 C2: exit 0, Mean    KLD:   0.024716 ±   0.000768
+2026-11-10T17:15:42Z kld Q6_K-C3 C2: exit 0, Mean    KLD:   0.014017 ±   0.000380
+2026-11-10T17:15:52Z kld Q4_K_M-C3-tuned C2: exit 0, Mean    KLD:   0.038914 ±   0.000887
+2026-11-10T17:16:03Z kld Q5_K_M-C3-tuned C2: exit 0, Mean    KLD:   0.017266 ±   0.000474
+2026-11-10T17:16:18Z kld Q6_K-C3-tuned C2: exit 0, Mean    KLD:   0.008908 ±   0.000148
+2026-11-10T17:16:29Z kld Q4_K_M-none C2: exit 0, Mean    KLD:   0.100220 ±   0.002043
+2026-11-10T17:16:40Z kld Q5_K_M-none C2: exit 0, Mean    KLD:   0.039873 ±   0.000921
+2026-11-10T17:16:55Z kld Q6_K-none C2: exit 0, Mean    KLD:   0.018768 ±   0.000715
+2026-11-10T17:17:03Z kld Q8_0 E1: exit 0, Mean    KLD:   0.002620 ±   0.000049
+2026-11-10T17:17:14Z kld Q4_K_M-C3 E1: exit 0, Mean    KLD:   0.031777 ±   0.000846
+2026-11-10T17:17:29Z kld Q5_K_M-C3 E1: exit 0, Mean    KLD:   0.014541 ±   0.000443
+2026-11-10T17:17:40Z kld Q6_K-C3 E1: exit 0, Mean    KLD:   0.008340 ±   0.000167
+2026-11-10T17:17:50Z kld Q4_K_M-C3-tuned E1: exit 0, Mean    KLD:   0.028694 ±   0.000821
+2026-11-10T17:18:05Z kld Q5_K_M-C3-tuned E1: exit 0, Mean    KLD:   0.012396 ±   0.000290
+2026-11-10T17:18:16Z kld Q6_K-C3-tuned E1: exit 0, Mean    KLD:   0.006559 ±   0.000130
+2026-11-10T17:18:27Z kld Q4_K_M-none E1: exit 0, Mean    KLD:   0.067411 ±   0.001700
+2026-11-10T17:18:41Z kld Q5_K_M-none E1: exit 0, Mean    KLD:   0.024229 ±   0.000598
+2026-11-10T17:18:53Z kld Q6_K-none E1: exit 0, Mean    KLD:   0.010095 ±   0.000217
+2026-11-10T17:19:02Z kld Q8_0 E2: exit 0, Mean    KLD:   0.004150 ±   0.000092
+2026-11-10T17:19:16Z kld Q4_K_M-C3 E2: exit 0, Mean    KLD:   0.058266 ±   0.001390
+2026-11-10T17:19:27Z kld Q5_K_M-C3 E2: exit 0, Mean    KLD:   0.026817 ±   0.000662
+2026-11-10T17:19:38Z kld Q6_K-C3 E2: exit 0, Mean    KLD:   0.015375 ±   0.000483
+2026-11-10T17:19:52Z kld Q4_K_M-C3-tuned E2: exit 0, Mean    KLD:   0.042286 ±   0.001075
+2026-11-10T17:20:04Z kld Q5_K_M-C3-tuned E2: exit 0, Mean    KLD:   0.018897 ±   0.000450
+2026-11-10T17:20:15Z kld Q6_K-C3-tuned E2: exit 0, Mean    KLD:   0.010322 ±   0.000303
+2026-11-10T17:20:29Z kld Q4_K_M-none E2: exit 0, Mean    KLD:   0.103669 ±   0.002117
+2026-11-10T17:20:40Z kld Q5_K_M-none E2: exit 0, Mean    KLD:   0.038567 ±   0.000800
+2026-11-10T17:20:55Z kld Q6_K-none E2: exit 0, Mean    KLD:   0.018787 ±   0.000473
+2026-11-10T17:21:03Z kld Q8_0 E3: exit 0, Mean    KLD:   0.001713 ±   0.000050
+2026-11-10T17:21:13Z kld Q4_K_M-C3 E3: exit 0, Mean    KLD:   0.022191 ±   0.000770
+2026-11-10T17:21:23Z kld Q5_K_M-C3 E3: exit 0, Mean    KLD:   0.010202 ±   0.000318
+2026-11-10T17:21:37Z kld Q6_K-C3 E3: exit 0, Mean    KLD:   0.005599 ±   0.000158
+2026-11-10T17:21:47Z kld Q4_K_M-C3-tuned E3: exit 0, Mean    KLD:   0.018626 ±   0.000660
+2026-11-10T17:21:58Z kld Q5_K_M-C3-tuned E3: exit 0, Mean    KLD:   0.008425 ±   0.000257
+2026-11-10T17:22:12Z kld Q6_K-C3-tuned E3: exit 0, Mean    KLD:   0.004021 ±   0.000105
+2026-11-10T17:22:22Z kld Q4_K_M-none E3: exit 0, Mean    KLD:   0.046799 ±   0.001422
+2026-11-10T17:22:32Z kld Q5_K_M-none E3: exit 0, Mean    KLD:   0.017471 ±   0.000654
+2026-11-10T17:22:46Z kld Q6_K-none E3: exit 0, Mean    KLD:   0.006786 ±   0.000187
+2026-11-10T17:22:55Z kld Q8_0 C1p_r2: exit 0, Mean    KLD:   0.002303 ±   0.000038
+AQ_DONE

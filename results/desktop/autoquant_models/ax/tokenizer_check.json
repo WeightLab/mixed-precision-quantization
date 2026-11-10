@@ -1,0 +1,41 @@
+{
+ "source": [
+  "HuggingFaceTB/SmolLM2-135M",
+  "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+ ],
+ "model": [
+  "HuggingFaceTB/SmolLM2-1.7B",
+  "effd688a12921b4cc83e3312b6feb579f70f9c71"
+ ],
+ "sets": {
+  "C1": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "C3": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "C1p": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "C2": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "E1": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "E2": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "E3": {
+   "rows": 64,
+   "rows_differ": 0
+  }
+ },
+ "all_equal": true
+}

@@ -1935,3 +1935,38 @@ above 0.75-1.00). PT6 half (eqtime time 0.954-1.056, 9 of 12 within 0.96-1.04; e
 0.90-1.15 for the 6 plain arms and 1 of 6 tuned). PT7 right (8 of 12 with layer 2 at more bits, though layer 2 is no
 longer what the gain comes from). PT8 right (phase 1 4 h 54 min, phase 2 1 h 47 min). The wrong assumptions: that the
 imatrix would leave one layer dominant, and that single-layer tuned costs add up to a tuned file's.
+
+## Session AX: the AQ pipeline on another architecture, SmolLM2-1.7B (Llama) (desktop, 2026-11-10)
+
+Plan `research/AUTOQUANT_MODELS_PLAN.md` (code changes, run log); predictions `PREDICTIONS.md` § Sessions AX and AQ4
+(commit 64f38fa, before the run); data `results/desktop/autoquant_models/ax/` (`run.log`, every log, `qat_*/`,
+`analysis_aq.{json,md}`). HuggingFaceTB/SmolLM2-1.7B at effd688a (24 layers, 32 heads, tied embedding, Llama
+architecture: llama.cpp's converter permutes the rows of attn_q and attn_k). Token sets `data/smollm2-135m`
+(`tokenizer_check.json`: the SmolLM2-1.7B tokenizer encodes every row as the SmolLM2-135M one). KLD as session AQ
+(every layer on the GPU, 16 x 512 tokens per text). Measured unless labelled.
+
+**The tuning works on this architecture**: all three tuned files have their source's size and layout, and all 168
+linears of each, read back by the harness's loader (which undoes the permutation), equal bit for bit the tensors the
+tuning evaluated (`qat_*/qat_gguf.json`). Block-wise: median held-out block MSE after / before 0.962, 0.942, 0.925
+(Q4_K_M, Q5_K_M, Q6_K), no block worse, every block improved; 30-33 min per file; peak CUDA memory 2.81 GB.
+
+| ratio (KLD) | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| imatrix C3 / none, Q4_K_M | 0.455 | 0.536 | 0.471 | 0.562 | 0.474 |
+| imatrix C3 / none, Q5_K_M | 0.612 | 0.620 | 0.600 | 0.695 | 0.584 |
+| imatrix C3 / none, Q6_K | 0.839 | 0.747 | 0.826 | 0.818 | 0.825 |
+| tuned / untuned, Q4_K_M | 0.875 | 0.725 | 0.903 | 0.726 | 0.839 |
+| tuned / untuned, Q5_K_M | 0.857 | 0.699 | 0.852 | 0.705 | 0.826 |
+| tuned / untuned, Q6_K | 0.798 | 0.636 | 0.786 | 0.671 | 0.718 |
+| Q4_K_M tuned / Q5_K_M untuned | 1.842 | 1.574 | 1.973 | 1.577 | 1.826 |
+
+- The imatrix gains more than on Qwen3-1.7B at Q4_K_M (0.46-0.56 against 0.55-0.59), less at Q6_K.
+- **The tuning gains less on English than on Catalan** (Q4_K_M: 0.875, 0.903 on C1p, E1; 0.725, 0.726 on C2, E2),
+  unlike Qwen3-1.7B (0.65-0.75 on every text). SmolLM2 is English-centred: every file's KLD is 1.47-2.11 times higher
+  on Catalan than on English (C2 / C1p and E2 / E1, 20 of 20 pairs); the tuning, calibrated a third on Catalan,
+  narrows that gap (Q4_K_M 2.08 to 1.72 on C2 / C1p) more than it lowers the English KLD.
+- As on Qwen3-1.7B, the tuned file does not replace the next size: Q4_K_M tuned is 1.57-1.97 times Q5_K_M's KLD.
+
+Predictions: AX1 right (3 x 168 equal). AX2 right on 14 of 15 values (Q4_K_M E1 0.903 above 0.90). AX3 missed for
+Q4_K_M (0.455-0.562, below 0.55-0.90 on 4 of 5), right for Q5_K_M and Q6_K. AX4 right (20 of 20). AX5 right
+(30.2-32.5 min; no block worse).

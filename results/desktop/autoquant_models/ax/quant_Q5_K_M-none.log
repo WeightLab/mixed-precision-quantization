@@ -1,0 +1,262 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 4095 MiB):
+  Device 0: NVIDIA GeForce GTX 1050 Ti, compute capability 6.1, VMM: yes, VRAM: 4095 MiB
+version: 0.7.0-dev (build 11727, commit 8f97d82da)
+built with GNU 13.3.0 for Linux x86_64
+llama_quantize: quantizing 'aq-bf16.gguf' to 'aq_Q5_K_M-none.gguf' as Q5_K_M using 4 threads
+llama_model_loader: loaded meta data with 30 key-value pairs and 218 tensors from aq-bf16.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Effd688A12921B4Cc83E3312B6Feb579F70F9C71
+llama_model_loader: - kv   3:                         general.size_label str              = 1.7B
+llama_model_loader: - kv   4:                            general.license str              = apache-2.0
+llama_model_loader: - kv   5:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv   6:                          llama.block_count u32              = 24
+llama_model_loader: - kv   7:                       llama.context_length u32              = 8192
+llama_model_loader: - kv   8:                     llama.embedding_length u32              = 2048
+llama_model_loader: - kv   9:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv  10:                 llama.attention.head_count u32              = 32
+llama_model_loader: - kv  11:              llama.attention.head_count_kv u32              = 32
+llama_model_loader: - kv  12:                       llama.rope.freq_base f32              = 130000.000000
+llama_model_loader: - kv  13:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  14:                 llama.attention.key_length u32              = 64
+llama_model_loader: - kv  15:               llama.attention.value_length u32              = 64
+llama_model_loader: - kv  16:                          general.file_type u32              = 32
+llama_model_loader: - kv  17:                           llama.vocab_size u32              = 49152
+llama_model_loader: - kv  18:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  19:               general.quantization_version u32              = 2
+llama_model_loader: - kv  20:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  21:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  22:                         tokenizer.ggml.pre str              = smollm
+llama_model_loader: - kv  23:                      tokenizer.ggml.tokens arr[str,49152]   = ["<|endoftext|>", "<|im_start|>", "<|...
+llama_model_loader: - kv  24:                  tokenizer.ggml.token_type arr[i32,49152]   = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,48900]   = ["Ġ t", "Ġ a", "i n", "h e", "Ġ Ġ...
+llama_model_loader: - kv  26:                tokenizer.ggml.bos_token_id u32              = 0
+llama_model_loader: - kv  27:                tokenizer.ggml.eos_token_id u32              = 0
+llama_model_loader: - kv  28:            tokenizer.ggml.unknown_token_id u32              = 0
+llama_model_loader: - kv  29:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - type  f32:   49 tensors
+llama_model_loader: - type bf16:  169 tensors
+[   1/ 218] output_norm.weight                   - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[   2/ 218] token_embd.weight                    - [  2048,  49152,      1,      1], type =   bf16, converting to q6_K .. size =   192.00 MiB ->    78.75 MiB
+[   3/ 218] blk.0.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[   4/ 218] blk.0.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[   5/ 218] blk.0.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[   6/ 218] blk.0.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[   7/ 218] blk.0.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[   8/ 218] blk.0.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[   9/ 218] blk.0.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  10/ 218] blk.0.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  11/ 218] blk.0.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  12/ 218] blk.1.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  13/ 218] blk.1.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  14/ 218] blk.1.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  15/ 218] blk.1.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  16/ 218] blk.1.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[  17/ 218] blk.1.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[  18/ 218] blk.1.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  19/ 218] blk.1.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  20/ 218] blk.1.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  21/ 218] blk.2.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  22/ 218] blk.2.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  23/ 218] blk.2.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  24/ 218] blk.2.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  25/ 218] blk.2.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[  26/ 218] blk.2.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[  27/ 218] blk.2.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  28/ 218] blk.2.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  29/ 218] blk.2.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  30/ 218] blk.3.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  31/ 218] blk.3.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  32/ 218] blk.3.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  33/ 218] blk.3.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  34/ 218] blk.3.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  35/ 218] blk.3.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  36/ 218] blk.3.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  37/ 218] blk.3.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  38/ 218] blk.3.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  39/ 218] blk.4.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  40/ 218] blk.4.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  41/ 218] blk.4.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  42/ 218] blk.4.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  43/ 218] blk.4.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  44/ 218] blk.4.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  45/ 218] blk.4.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  46/ 218] blk.4.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  47/ 218] blk.4.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  48/ 218] blk.5.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  49/ 218] blk.5.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  50/ 218] blk.5.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  51/ 218] blk.5.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  52/ 218] blk.5.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[  53/ 218] blk.5.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[  54/ 218] blk.5.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  55/ 218] blk.5.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  56/ 218] blk.5.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  57/ 218] blk.6.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  58/ 218] blk.6.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  59/ 218] blk.6.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  60/ 218] blk.6.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  61/ 218] blk.6.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  62/ 218] blk.6.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  63/ 218] blk.6.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  64/ 218] blk.6.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  65/ 218] blk.6.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  66/ 218] blk.7.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  67/ 218] blk.7.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  68/ 218] blk.7.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  69/ 218] blk.7.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  70/ 218] blk.7.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  71/ 218] blk.7.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  72/ 218] blk.7.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  73/ 218] blk.7.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  74/ 218] blk.7.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  75/ 218] blk.8.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  76/ 218] blk.8.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  77/ 218] blk.8.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  78/ 218] blk.8.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  79/ 218] blk.8.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[  80/ 218] blk.8.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[  81/ 218] blk.8.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  82/ 218] blk.8.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  83/ 218] blk.8.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  84/ 218] blk.9.attn_k.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  85/ 218] blk.9.attn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  86/ 218] blk.9.attn_output.weight             - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  87/ 218] blk.9.attn_q.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  88/ 218] blk.9.attn_v.weight                  - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  89/ 218] blk.9.ffn_down.weight                - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  90/ 218] blk.9.ffn_gate.weight                - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  91/ 218] blk.9.ffn_norm.weight                - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  92/ 218] blk.9.ffn_up.weight                  - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  93/ 218] blk.10.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  94/ 218] blk.10.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[  95/ 218] blk.10.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  96/ 218] blk.10.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  97/ 218] blk.10.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[  98/ 218] blk.10.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[  99/ 218] blk.10.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 100/ 218] blk.10.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 101/ 218] blk.10.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 102/ 218] blk.11.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 103/ 218] blk.11.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 104/ 218] blk.11.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 105/ 218] blk.11.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 106/ 218] blk.11.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[ 107/ 218] blk.11.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[ 108/ 218] blk.11.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 109/ 218] blk.11.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 110/ 218] blk.11.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 111/ 218] blk.12.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 112/ 218] blk.12.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 113/ 218] blk.12.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 114/ 218] blk.12.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 115/ 218] blk.12.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 116/ 218] blk.12.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 117/ 218] blk.12.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 118/ 218] blk.12.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 119/ 218] blk.12.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 120/ 218] blk.13.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 121/ 218] blk.13.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 122/ 218] blk.13.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 123/ 218] blk.13.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 124/ 218] blk.13.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 125/ 218] blk.13.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 126/ 218] blk.13.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 127/ 218] blk.13.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 128/ 218] blk.13.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 129/ 218] blk.14.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 130/ 218] blk.14.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 131/ 218] blk.14.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 132/ 218] blk.14.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 133/ 218] blk.14.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[ 134/ 218] blk.14.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[ 135/ 218] blk.14.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 136/ 218] blk.14.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 137/ 218] blk.14.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 138/ 218] blk.15.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 139/ 218] blk.15.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 140/ 218] blk.15.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 141/ 218] blk.15.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 142/ 218] blk.15.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 143/ 218] blk.15.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 144/ 218] blk.15.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 145/ 218] blk.15.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 146/ 218] blk.15.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 147/ 218] blk.16.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 148/ 218] blk.16.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 149/ 218] blk.16.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 150/ 218] blk.16.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 151/ 218] blk.16.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 152/ 218] blk.16.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 153/ 218] blk.16.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 154/ 218] blk.16.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 155/ 218] blk.16.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 156/ 218] blk.17.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 157/ 218] blk.17.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 158/ 218] blk.17.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 159/ 218] blk.17.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 160/ 218] blk.17.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[ 161/ 218] blk.17.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[ 162/ 218] blk.17.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 163/ 218] blk.17.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 164/ 218] blk.17.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 165/ 218] blk.18.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 166/ 218] blk.18.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 167/ 218] blk.18.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 168/ 218] blk.18.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 169/ 218] blk.18.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 170/ 218] blk.18.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 171/ 218] blk.18.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 172/ 218] blk.18.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 173/ 218] blk.18.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 174/ 218] blk.19.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 175/ 218] blk.19.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 176/ 218] blk.19.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 177/ 218] blk.19.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 178/ 218] blk.19.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 179/ 218] blk.19.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 180/ 218] blk.19.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 181/ 218] blk.19.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 182/ 218] blk.19.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 183/ 218] blk.20.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 184/ 218] blk.20.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 185/ 218] blk.20.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 186/ 218] blk.20.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 187/ 218] blk.20.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[ 188/ 218] blk.20.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[ 189/ 218] blk.20.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 190/ 218] blk.20.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 191/ 218] blk.20.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 192/ 218] blk.21.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 193/ 218] blk.21.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 194/ 218] blk.21.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 195/ 218] blk.21.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 196/ 218] blk.21.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[ 197/ 218] blk.21.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[ 198/ 218] blk.21.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 199/ 218] blk.21.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 200/ 218] blk.21.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 201/ 218] blk.22.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 202/ 218] blk.22.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 203/ 218] blk.22.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 204/ 218] blk.22.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 205/ 218] blk.22.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[ 206/ 218] blk.22.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[ 207/ 218] blk.22.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 208/ 218] blk.22.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 209/ 218] blk.22.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 210/ 218] blk.23.attn_k.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 211/ 218] blk.23.attn_norm.weight              - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 212/ 218] blk.23.attn_output.weight            - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 213/ 218] blk.23.attn_q.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q5_K .. size =     8.00 MiB ->     2.75 MiB
+[ 214/ 218] blk.23.attn_v.weight                 - [  2048,   2048,      1,      1], type =   bf16, converting to q6_K .. size =     8.00 MiB ->     3.28 MiB
+[ 215/ 218] blk.23.ffn_down.weight               - [  8192,   2048,      1,      1], type =   bf16, converting to q6_K .. size =    32.00 MiB ->    13.12 MiB
+[ 216/ 218] blk.23.ffn_gate.weight               - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+[ 217/ 218] blk.23.ffn_norm.weight               - [  2048,      1,      1,      1], type =    f32, size =    0.008 MiB
+[ 218/ 218] blk.23.ffn_up.weight                 - [  2048,   8192,      1,      1], type =   bf16, converting to q5_K .. size =    32.00 MiB ->    11.00 MiB
+llama_model_quantize_impl: model size  =  3264.38 MiB (16.00 BPW)
+llama_model_quantize_impl: quant size  =  1167.01 MiB (5.72 BPW)
+
+llama_quantize: quantize time = 30122.01 ms
+llama_quantize:    total time = 30122.01 ms
