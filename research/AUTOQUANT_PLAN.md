@@ -75,3 +75,5 @@ with home paths stripped.
   failed after it. Chain stopped by hand; `llama-imatrix` built from the same tree (8f97d82da, build 11727); resumed
   with `jobs_a_resume1.txt` (part A from `imatrix C3`, without the finished `quant Q8_0`). The bases, Q8_0, texts
   and checks of the first try stand.
+- 2026-11-10 01:21 UTC: part A finished; part B 01:21-01:35 UTC; AQ_DONE. Results in `RESULTS.md` § Session AQ.
+  Desktop work files (`~/compression/autoquant`, about 30 GB) kept for now.

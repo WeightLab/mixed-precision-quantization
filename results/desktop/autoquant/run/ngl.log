@@ -1,0 +1,92 @@
+{
+ "Q8_0": {
+  "file_bytes": 2165039520,
+  "ngl_0.5GB": 4,
+  "ngl_1.0GB": 13
+ },
+ "Q4_K_M-C3": {
+  "file_bytes": 1282439776,
+  "ngl_0.5GB": 8,
+  "ngl_1.0GB": 25
+ },
+ "Q5_K_M-C3": {
+  "file_bytes": 1471806048,
+  "ngl_0.5GB": 7,
+  "ngl_1.0GB": 21
+ },
+ "Q6_K-C3": {
+  "file_bytes": 1673007712,
+  "ngl_0.5GB": 6,
+  "ngl_1.0GB": 19
+ },
+ "Q4_K_M-C1": {
+  "file_bytes": 1282439776,
+  "ngl_0.5GB": 8,
+  "ngl_1.0GB": 25
+ },
+ "Q4_K_M-none": {
+  "file_bytes": 1282439584,
+  "ngl_0.5GB": 8,
+  "ngl_1.0GB": 25
+ },
+ "Q5_K_M-none": {
+  "file_bytes": 1471805856,
+  "ngl_0.5GB": 7,
+  "ngl_1.0GB": 21
+ },
+ "Q6_K-none": {
+  "file_bytes": 1673007520,
+  "ngl_0.5GB": 6,
+  "ngl_1.0GB": 19
+ },
+ "a_eqkld_Q5_K_0.5GB": {
+  "file_bytes": 1470357920,
+  "ngl_0.5GB": 11,
+  "ngl_1.0GB": 25
+ },
+ "a_eqkld_Q5_K_1.0GB": {
+  "file_bytes": 1456988576,
+  "ngl_0.5GB": 11,
+  "ngl_1.0GB": 26
+ },
+ "a_eqkld_Q6_K_0.5GB": {
+  "file_bytes": 1785684384,
+  "ngl_0.5GB": 8,
+  "ngl_1.0GB": 19
+ },
+ "a_eqkld_Q6_K_1.0GB": {
+  "file_bytes": 1767989664,
+  "ngl_0.5GB": 7,
+  "ngl_1.0GB": 20
+ },
+ "a_eqtime_Q5_K_0.5GB": {
+  "file_bytes": 1559978400,
+  "ngl_0.5GB": 9,
+  "ngl_1.0GB": 23
+ },
+ "a_eqtime_Q5_K_1.0GB": {
+  "file_bytes": 1565483424,
+  "ngl_0.5GB": 9,
+  "ngl_1.0GB": 24
+ },
+ "a_eqtime_Q6_K_0.5GB": {
+  "file_bytes": 1839200672,
+  "ngl_0.5GB": 7,
+  "ngl_1.0GB": 18
+ },
+ "a_eqtime_Q6_K_1.0GB": {
+  "file_bytes": 1816748448,
+  "ngl_0.5GB": 7,
+  "ngl_1.0GB": 20
+ },
+ "a_base_Q5_K_0.5GB": {
+  "file_bytes": 1519870368,
+  "ngl_0.5GB": 9,
+  "ngl_1.0GB": 23
+ },
+ "a_base_Q6_K_0.5GB": {
+  "file_bytes": 1748367776,
+  "ngl_0.5GB": 6,
+  "ngl_1.0GB": 19
+ }
+}

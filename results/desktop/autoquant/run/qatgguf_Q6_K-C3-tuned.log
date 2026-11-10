@@ -1,0 +1,11 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 316.55it/s]
+{
+ "source": "aq_Q6_K-C3.gguf",
+ "file": "aq_Q6_K-C3-tuned.gguf",
+ "bytes": 1673007712,
+ "source_bytes": 1673007712,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "tuned_blocks": 5505024
+}

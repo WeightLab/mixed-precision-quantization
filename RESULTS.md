@@ -1800,3 +1800,64 @@ at most 0.90); PS4c right (0.987-1.006). The wrong assumptions: that the output 
 far), and that per-tensor placement through `-ot` costs nothing beyond the bytes it moves.
 
 Next (not started): the same against llama.cpp's own mixes with imatrix, and a model that does not fit the card.
+
+## Session AQ: automatic imatrix and tuning pipeline, and step 2's arms against it (Qwen3-1.7B, desktop, 2026-11-09/10)
+
+Plan `research/AUTOQUANT_PLAN.md` (with its run log); predictions `PREDICTIONS.md` § Session AQ (AQ1-AQ9, commit
+6f93abb, before the run); code `scripts/autoquant.{py,sh}` (tests, mutants M-AQ1..M-AQ4); data
+`results/desktop/autoquant/run/` (`run.log`, every log, `ngl.json`, `qat_*/`, `bench_*.jsonl`; tables
+`analysis_aq.{json,md}`). Qwen/Qwen3-1.7B at 70d244cc, BF16 GGUF converted by llama.cpp 8f97d82da; GTX 1050 Ti, Ryzen 3
+1300X, WSL2. KLD(BF16 || file) from `llama-perplexity`, every layer on the GPU, base logits from BF16 on the CPU,
+positions 256-510 of the first 16 sequences of C1p, C2, E1, E2, E3. imatrix C3 = English, Catalan and code (session M);
+C1 = English. Tuning: session M's settings on each of llama.cpp's own C3-imatrix files, every linear at its own type.
+Measured unless labelled.
+
+**Part A, KLD ratios** (every ratio on all five texts in `analysis_aq.md`):
+
+| ratio | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| imatrix C3 / none, Q4_K_M | 0.547 | 0.557 | 0.585 | 0.565 | 0.565 |
+| imatrix C3 / none, Q5_K_M | 0.672 | 0.678 | 0.651 | 0.641 | 0.765 |
+| imatrix C3 / none, Q6_K | 0.765 | 0.802 | 0.794 | 0.774 | 0.628 |
+| imatrix C3 / C1, Q4_K_M | 1.013 | 0.951 | 1.024 | 0.961 | 0.953 |
+| **tuned / untuned, Q4_K_M** | 0.679 | 0.716 | 0.678 | 0.655 | 0.751 |
+| **tuned / untuned, Q5_K_M** | 0.668 | 0.709 | 0.695 | 0.641 | 0.632 |
+| **tuned / untuned, Q6_K** | 0.564 | 0.551 | 0.516 | 0.513 | 0.773 |
+| Q4_K_M tuned / Q5_K_M untuned | 1.646 | 1.867 | 1.739 | 1.745 | 1.645 |
+| Q5_K_M tuned / Q6_K untuned | 1.603 | 1.597 | 1.499 | 1.443 | 1.663 |
+
+- **The imatrix** lowers llama.cpp's KLD to 0.55-0.80 of the file without one (0.63 on code at Q6_K). **Its language
+  matters little**: the English imatrix against the mixed one moves Q4_K_M by at most 5% (C2 0.951, E3 0.953; English
+  1.013, 1.024), as on Qwen3-0.6B-Base (session M).
+- **The tuning**, on top of llama.cpp's own mixes with the mixed imatrix, gives 0.51-0.77 of their KLD at the same file
+  size (files of 1,282,439,776, 1,471,806,048 and 1,673,007,712 bytes; same layout; 196 of 196 linears written bit for
+  bit, `qat_*/qat_gguf.json`). Code (E3) gains least at Q4_K_M and Q6_K. It does not replace one size step: the tuned
+  file has 1.44-1.87 times the KLD of llama.cpp's next size up.
+- Tuning: 27.0-29.1 min per file (28 blocks, about 1 min each); median held-out block MSE after / before 0.970
+  (Q4_K_M), 0.954 (Q5_K_M), 0.932 (Q6_K); 1.77%, 2.85%, 4.18% of codes changed. **Block 2 is not tuned in any of the
+  three** (keep-best kept its start): the block placement step 2 found the most sensitive (60% of the Q4_K sum).
+- Step 2's files rebuilt from this conversion give step 2 run 2b's KLD on C1p to every printed digit (10 of 10 files), and Q8_0 0.003187
+  twice: conversion, texts and base logits are the same. (Step 2's E1 text was the first 32 sequences, this run's 16:
+  E1 values of the two sessions are not comparable.)
+
+**Part B, under step 2's VRAM budgets** (each file at the largest `-ngl` whose linears and output fit; 5 interleaved
+rounds of `llama-bench -p 0 -n 64 -r 3`; time = median of per-round ratios). A tuned file has its source's layout; its
+time is taken as its source's (*estimated*: not timed itself).
+
+| at the same budget | KLD C1p | KLD E1 | time |
+|---|---|---|---|
+| 0.5 GB: Q4_K_M tuned / step 2 eqtime Q5_K | 0.989 | 0.974 | 0.861 |
+| 1.0 GB: Q4_K_M tuned / step 2 eqtime Q5_K | 1.047 | 1.030 | 0.858 |
+| 0.5 GB: Q6_K tuned / step 2 eqtime Q6_K | 0.625 | 0.595 | 1.005 |
+| 1.0 GB: Q6_K tuned / step 2 eqtime Q6_K | 0.484 | 0.482 | 1.016 |
+| 0.5 GB: Q5_K_M (llama.cpp, imatrix, untuned) / step 2 eqtime Q5_K | 0.601 | 0.560 | 1.104 |
+| 1.0 GB: Q5_K_M (llama.cpp, imatrix, untuned) / step 2 eqtime Q5_K | 0.636 | 0.592 | 1.133 |
+
+- **Step 2's joint arms lose to llama.cpp's own mixes with an imatrix**, and more to the tuned ones. The tuned Q4_K_M
+  matches step 2's best Q5_K arm in KLD (0.97-1.05) in 14% less time; the tuned Q6_K has 0.48-0.63 of step 2's Q6_K arm's
+  KLD in the same time (within 2%). Step 2's gain over uniform `--pure` files without an imatrix (§ Placement step 2)
+  came against a weak baseline, as that section said.
+- llama.cpp's files are smaller than step 2's at a similar KLD tier partly because their embedding is quantized below
+  Q8_0 (step 2 keeps it at Q8_0 on the CPU); per-budget `-ngl` and sizes in `ngl.json`.
+- Not tested: step 2's placement-aware allocation over tiers that already use an imatrix and the tuning.
+- Times: part A 4 h 26 min including the stop of 21:22 UTC (plan run log); part B 14 min.

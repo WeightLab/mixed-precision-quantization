@@ -1,0 +1,17 @@
+2026-11-09T20:55:25Z repo commit 6f93abb, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 430943465472 bytes
+2026-11-09T20:56:26Z part A: 145 jobs
+2026-11-09T20:57:12Z fetch: exit 0
+2026-11-09T20:57:56Z convert: exit 0
+2026-11-09T20:57:56Z aq-bf16.gguf 4069679520 bytes, sha256 d5aa00916758513c1a3f4808c640e52c96422a219c871391ee23779cc8635ccd
+2026-11-09T20:58:07Z texts: exit 0
+2026-11-09T20:58:13Z tokcheck: exit 0
+2026-11-09T21:03:11Z base C1p: exit 0, Final estimate: PPL = 27.0533
+2026-11-09T21:08:03Z base C2: exit 0, Final estimate: PPL = 13.2364
+2026-11-09T21:12:54Z base E1: exit 0, Final estimate: PPL = 16.2782
+2026-11-09T21:17:50Z base E2: exit 0, Final estimate: PPL = 17.3322
+2026-11-09T21:22:43Z base E3: exit 0, Final estimate: PPL = 5.2132
+2026-11-09T21:22:43Z imatrix C3: exit 127
+2026-11-09T21:22:49Z quant Q8_0: exit 0, size 2165039520
+2026-11-09T21:22:49Z quant Q4_K_M-C3: exit 1, size 
+2026-11-09T21:22:49Z quant Q5_K_M-C3: exit 1, size 
+2026-11-09T21:22:49Z quant Q6_K-C3: exit 1, size 

@@ -1475,3 +1475,20 @@ Note 2026-11-09, during the run, before any KLD of session AQ: AQ1's E1 half is 
 32 sequences of E1 (its `base_E1.log`: 32 chunks), this run's the first 16, so the KLDs differ by text, not by file.
 Seen before writing: the BF16 perplexities only (C1p 27.0533 in both runs; E1 15.3459 on 32 chunks, 16.2782 on 16).
 AQ1 is judged on C1p alone.
+
+### Check of AQ1-AQ9, 2026-11-10 (`RESULTS.md` § Session AQ)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| AQ1 | step 2's files reproduce step 2's KLD on C1p within 0.5% (E1 void, note above) | 10 of 10 equal to run 2b's to every printed digit; Q8_0 equal | right |
+| AQ2 | imatrix C3 / none: Q4_K_M 0.65-0.95, Q5_K_M 0.70-0.95, Q6_K 0.75-0.97 | 0.547-0.585; 0.641-0.765; 0.628-0.802 | miss (larger gains; Q6_K in range on 4 of 5) |
+| AQ3 | C3 / C1: English 1.00-1.10, Catalan 0.85-1.02, code 0.80-1.00 | 1.013, 1.024; 0.951, 0.961; 0.953 | right |
+| AQ4 | tuned / untuned: Q4_K_M 0.45-0.80, Q5_K_M 0.45-0.85, Q6_K 0.50-0.90 | 0.655-0.751; 0.632-0.709; 0.513-0.773 | right |
+| AQ5 | Q4_K_M tuned / Q5_K_M 0.70-1.40; Q5_K_M tuned / Q6_K 0.80-1.60 | 1.645-1.867; 1.443-1.663 | miss |
+| AQ6 | same bytes and layout, 196 linears equal; median block MSE ratio 0.80-0.95 | files right; 0.970, 0.954, 0.932 | half (MSE in range for Q6_K only) |
+| AQ7 | tuning 25-70 min; part A 6-11 h; part B 1-2 h | 27.0-29.1 min; 4 h 26 min; 14 min | tuning right, run times miss |
+| AQ8 | Q5_K_M / uniform Q5_K time 1.00-1.10; eqtime Q5_K KLD / Q5_K_M 0.65-1.00, time 0.90-1.02 | 1.132, 1.128; KLD 1.57-1.79; time 0.906, 0.882 | miss |
+| AQ9 | Q5_K_M tuned / eqtime Q5_K KLD 0.50-0.90, time within 10% | 0.389-0.425; 1.104, 1.133 | miss (larger gain, 10-13% slower) |
+
+AQ2, AQ8, AQ9 missed in the same direction: llama.cpp's imatrix and mixes are stronger on this model than predicted
+from Qwen3-0.6B-Base, and step 2's joint arms weaker against them.

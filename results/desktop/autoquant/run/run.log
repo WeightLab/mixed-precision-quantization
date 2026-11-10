@@ -1,0 +1,248 @@
+2026-11-09T20:55:25Z repo commit 6f93abb, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 430943465472 bytes
+2026-11-09T20:56:26Z part A: 145 jobs
+2026-11-09T20:57:12Z fetch: exit 0
+2026-11-09T20:57:56Z convert: exit 0
+2026-11-09T20:57:56Z aq-bf16.gguf 4069679520 bytes, sha256 d5aa00916758513c1a3f4808c640e52c96422a219c871391ee23779cc8635ccd
+2026-11-09T20:58:07Z texts: exit 0
+2026-11-09T20:58:13Z tokcheck: exit 0
+2026-11-09T21:03:11Z base C1p: exit 0, Final estimate: PPL = 27.0533
+2026-11-09T21:08:03Z base C2: exit 0, Final estimate: PPL = 13.2364
+2026-11-09T21:12:54Z base E1: exit 0, Final estimate: PPL = 16.2782
+2026-11-09T21:17:50Z base E2: exit 0, Final estimate: PPL = 17.3322
+2026-11-09T21:22:43Z base E3: exit 0, Final estimate: PPL = 5.2132
+2026-11-09T21:22:43Z imatrix C3: exit 127
+2026-11-09T21:22:49Z quant Q8_0: exit 0, size 2165039520
+2026-11-09T21:22:49Z quant Q4_K_M-C3: exit 1, size 
+2026-11-09T21:22:49Z quant Q5_K_M-C3: exit 1, size 
+2026-11-09T21:22:49Z quant Q6_K-C3: exit 1, size 
+2026-11-09T21:25:39Z repo commit 492911a, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 414428454912 bytes
+2026-11-09T21:26:17Z part A: 135 jobs from jobs_a_resume1.txt
+2026-11-09T22:10:52Z imatrix C3: exit 0
+2026-11-09T22:12:00Z quant Q4_K_M-C3: exit 0, size 1282439776
+2026-11-09T22:13:06Z quant Q5_K_M-C3: exit 0, size 1471806048
+2026-11-09T22:13:29Z quant Q6_K-C3: exit 0, size 1673007712
+2026-11-09T22:43:46Z qat Q4_K_M-C3-tuned: exit 0, 28 blocks
+2026-11-09T22:45:32Z qatgguf Q4_K_M-C3-tuned: exit 0, size 1282439776
+2026-11-09T22:45:32Z rmqat Q4_K_M-C3-tuned
+2026-11-09T23:15:23Z qat Q5_K_M-C3-tuned: exit 0, 28 blocks
+2026-11-09T23:18:11Z qatgguf Q5_K_M-C3-tuned: exit 0, size 1471806048
+2026-11-09T23:18:11Z rmqat Q5_K_M-C3-tuned
+2026-11-09T23:45:48Z qat Q6_K-C3-tuned: exit 0, 28 blocks
+2026-11-09T23:48:20Z qatgguf Q6_K-C3-tuned: exit 0, size 1673007712
+2026-11-09T23:48:20Z rmqat Q6_K-C3-tuned
+2026-11-10T00:32:10Z imatrix C1: exit 0
+2026-11-10T00:33:16Z quant Q4_K_M-C1: exit 0, size 1282439776
+2026-11-10T00:34:08Z quant Q4_K_M-none: exit 0, size 1282439584
+2026-11-10T00:34:45Z quant Q5_K_M-none: exit 0, size 1471805856
+2026-11-10T00:35:11Z quant Q6_K-none: exit 0, size 1673007520
+2026-11-10T00:35:55Z p2quant a_eqkld_Q5_K_0.5GB: exit 0, size 1470357920
+2026-11-10T00:36:38Z p2quant a_eqkld_Q5_K_1.0GB: exit 0, size 1456988576
+2026-11-10T00:36:58Z p2quant a_eqkld_Q6_K_0.5GB: exit 0, size 1785684384
+2026-11-10T00:37:23Z p2quant a_eqkld_Q6_K_1.0GB: exit 0, size 1767989664
+2026-11-10T00:37:58Z p2quant a_eqtime_Q5_K_0.5GB: exit 0, size 1559978400
+2026-11-10T00:38:32Z p2quant a_eqtime_Q5_K_1.0GB: exit 0, size 1565483424
+2026-11-10T00:38:49Z p2quant a_eqtime_Q6_K_0.5GB: exit 0, size 1839200672
+2026-11-10T00:39:11Z p2quant a_eqtime_Q6_K_1.0GB: exit 0, size 1816748448
+2026-11-10T00:39:47Z p2quant a_base_Q5_K_0.5GB: exit 0, size 1519870368
+2026-11-10T00:40:11Z p2quant a_base_Q6_K_0.5GB: exit 0, size 1748367776
+2026-11-10T00:40:41Z kld Q8_0 C1p: exit 0, Mean    KLD:   0.003187 ±   0.000135
+2026-11-10T00:41:01Z kld Q4_K_M-C3 C1p: exit 0, Mean    KLD:   0.057345 ±   0.001961
+2026-11-10T00:41:26Z kld Q5_K_M-C3 C1p: exit 0, Mean    KLD:   0.023670 ±   0.000997
+2026-11-10T00:41:39Z kld Q6_K-C3 C1p: exit 0, Mean    KLD:   0.009860 ±   0.000319
+2026-11-10T00:42:02Z kld Q4_K_M-C3-tuned C1p: exit 0, Mean    KLD:   0.038960 ±   0.001392
+2026-11-10T00:42:17Z kld Q5_K_M-C3-tuned C1p: exit 0, Mean    KLD:   0.015807 ±   0.000675
+2026-11-10T00:42:36Z kld Q6_K-C3-tuned C1p: exit 0, Mean    KLD:   0.005559 ±   0.000207
+2026-11-10T00:42:58Z kld Q4_K_M-C1 C1p: exit 0, Mean    KLD:   0.056604 ±   0.001823
+2026-11-10T00:43:22Z kld Q4_K_M-none C1p: exit 0, Mean    KLD:   0.104879 ±   0.003262
+2026-11-10T00:43:49Z kld Q5_K_M-none C1p: exit 0, Mean    KLD:   0.035207 ±   0.001643
+2026-11-10T00:44:17Z kld Q6_K-none C1p: exit 0, Mean    KLD:   0.012893 ±   0.000418
+2026-11-10T00:44:40Z kld a_eqkld_Q5_K_0.5GB C1p: exit 0, Mean    KLD:   0.069016 ±   0.001677
+2026-11-10T00:45:04Z kld a_eqkld_Q5_K_1.0GB C1p: exit 0, Mean    KLD:   0.067650 ±   0.001833
+2026-11-10T00:45:29Z kld a_eqkld_Q6_K_0.5GB C1p: exit 0, Mean    KLD:   0.012423 ±   0.000278
+2026-11-10T00:45:52Z kld a_eqkld_Q6_K_1.0GB C1p: exit 0, Mean    KLD:   0.012366 ±   0.000274
+2026-11-10T00:46:17Z kld a_eqtime_Q5_K_0.5GB C1p: exit 0, Mean    KLD:   0.039410 ±   0.001009
+2026-11-10T00:46:41Z kld a_eqtime_Q5_K_1.0GB C1p: exit 0, Mean    KLD:   0.037214 ±   0.000934
+2026-11-10T00:47:07Z kld a_eqtime_Q6_K_0.5GB C1p: exit 0, Mean    KLD:   0.008896 ±   0.000229
+2026-11-10T00:47:30Z kld a_eqtime_Q6_K_1.0GB C1p: exit 0, Mean    KLD:   0.011475 ±   0.000254
+2026-11-10T00:47:55Z kld a_base_Q5_K_0.5GB C1p: exit 0, Mean    KLD:   0.068233 ±   0.002048
+2026-11-10T00:48:21Z kld a_base_Q6_K_0.5GB C1p: exit 0, Mean    KLD:   0.012552 ±   0.000378
+2026-11-10T00:48:44Z kld Q8_0 C2: exit 0, Mean    KLD:   0.003024 ±   0.000114
+2026-11-10T00:49:03Z kld Q4_K_M-C3 C2: exit 0, Mean    KLD:   0.059731 ±   0.002685
+2026-11-10T00:49:16Z kld Q5_K_M-C3 C2: exit 0, Mean    KLD:   0.022920 ±   0.001103
+2026-11-10T00:49:31Z kld Q6_K-C3 C2: exit 0, Mean    KLD:   0.010180 ±   0.000562
+2026-11-10T00:49:46Z kld Q4_K_M-C3-tuned C2: exit 0, Mean    KLD:   0.042797 ±   0.002100
+2026-11-10T00:50:04Z kld Q5_K_M-C3-tuned C2: exit 0, Mean    KLD:   0.016259 ±   0.000701
+2026-11-10T00:50:18Z kld Q6_K-C3-tuned C2: exit 0, Mean    KLD:   0.005606 ±   0.000315
+2026-11-10T00:50:42Z kld Q4_K_M-C1 C2: exit 0, Mean    KLD:   0.062831 ±   0.002360
+2026-11-10T00:51:02Z kld Q4_K_M-none C2: exit 0, Mean    KLD:   0.107151 ±   0.003931
+2026-11-10T00:51:28Z kld Q5_K_M-none C2: exit 0, Mean    KLD:   0.033792 ±   0.001436
+2026-11-10T00:51:56Z kld Q6_K-none C2: exit 0, Mean    KLD:   0.012700 ±   0.000465
+2026-11-10T00:52:17Z kld a_eqkld_Q5_K_0.5GB C2: exit 0, Mean    KLD:   0.070610 ±   0.002240
+2026-11-10T00:52:40Z kld a_eqkld_Q5_K_1.0GB C2: exit 0, Mean    KLD:   0.073698 ±   0.002166
+2026-11-10T00:53:05Z kld a_eqkld_Q6_K_0.5GB C2: exit 0, Mean    KLD:   0.012915 ±   0.000486
+2026-11-10T00:53:25Z kld a_eqkld_Q6_K_1.0GB C2: exit 0, Mean    KLD:   0.012523 ±   0.000507
+2026-11-10T00:53:49Z kld a_eqtime_Q5_K_0.5GB C2: exit 0, Mean    KLD:   0.037169 ±   0.001151
+2026-11-10T00:54:14Z kld a_eqtime_Q5_K_1.0GB C2: exit 0, Mean    KLD:   0.036378 ±   0.001116
+2026-11-10T00:54:37Z kld a_eqtime_Q6_K_0.5GB C2: exit 0, Mean    KLD:   0.009669 ±   0.000417
+2026-11-10T00:55:02Z kld a_eqtime_Q6_K_1.0GB C2: exit 0, Mean    KLD:   0.010925 ±   0.000425
+2026-11-10T00:55:26Z kld a_base_Q5_K_0.5GB C2: exit 0, Mean    KLD:   0.069469 ±   0.002231
+2026-11-10T00:55:50Z kld a_base_Q6_K_0.5GB C2: exit 0, Mean    KLD:   0.012030 ±   0.000404
+2026-11-10T00:56:15Z kld Q8_0 E1: exit 0, Mean    KLD:   0.002907 ±   0.000109
+2026-11-10T00:56:33Z kld Q4_K_M-C3 E1: exit 0, Mean    KLD:   0.058547 ±   0.002813
+2026-11-10T00:56:48Z kld Q5_K_M-C3 E1: exit 0, Mean    KLD:   0.022838 ±   0.001087
+2026-11-10T00:57:14Z kld Q6_K-C3 E1: exit 0, Mean    KLD:   0.010581 ±   0.000513
+2026-11-10T00:57:29Z kld Q4_K_M-C3-tuned E1: exit 0, Mean    KLD:   0.039721 ±   0.001747
+2026-11-10T00:57:52Z kld Q5_K_M-C3-tuned E1: exit 0, Mean    KLD:   0.015863 ±   0.000758
+2026-11-10T00:58:18Z kld Q6_K-C3-tuned E1: exit 0, Mean    KLD:   0.005463 ±   0.000197
+2026-11-10T00:58:35Z kld Q4_K_M-C1 E1: exit 0, Mean    KLD:   0.057156 ±   0.002746
+2026-11-10T00:58:58Z kld Q4_K_M-none E1: exit 0, Mean    KLD:   0.100102 ±   0.004012
+2026-11-10T00:59:19Z kld Q5_K_M-none E1: exit 0, Mean    KLD:   0.035081 ±   0.001533
+2026-11-10T00:59:43Z kld Q6_K-none E1: exit 0, Mean    KLD:   0.013332 ±   0.000696
+2026-11-10T01:00:07Z kld a_eqkld_Q5_K_0.5GB E1: exit 0, Mean    KLD:   0.068433 ±   0.002281
+2026-11-10T01:00:26Z kld a_eqkld_Q5_K_1.0GB E1: exit 0, Mean    KLD:   0.066119 ±   0.002557
+2026-11-10T01:00:49Z kld a_eqkld_Q6_K_0.5GB E1: exit 0, Mean    KLD:   0.012408 ±   0.000407
+2026-11-10T01:01:07Z kld a_eqkld_Q6_K_1.0GB E1: exit 0, Mean    KLD:   0.012460 ±   0.000460
+2026-11-10T01:01:28Z kld a_eqtime_Q5_K_0.5GB E1: exit 0, Mean    KLD:   0.040780 ±   0.001600
+2026-11-10T01:01:49Z kld a_eqtime_Q5_K_1.0GB E1: exit 0, Mean    KLD:   0.038549 ±   0.001435
+2026-11-10T01:02:05Z kld a_eqtime_Q6_K_0.5GB E1: exit 0, Mean    KLD:   0.009180 ±   0.000383
+2026-11-10T01:02:26Z kld a_eqtime_Q6_K_1.0GB E1: exit 0, Mean    KLD:   0.011335 ±   0.000314
+2026-11-10T01:02:43Z kld a_base_Q5_K_0.5GB E1: exit 0, Mean    KLD:   0.075297 ±   0.002900
+2026-11-10T01:03:03Z kld a_base_Q6_K_0.5GB E1: exit 0, Mean    KLD:   0.013218 ±   0.000636
+2026-11-10T01:03:16Z kld Q8_0 E2: exit 0, Mean    KLD:   0.002963 ±   0.000096
+2026-11-10T01:03:37Z kld Q4_K_M-C3 E2: exit 0, Mean    KLD:   0.056733 ±   0.002020
+2026-11-10T01:03:58Z kld Q5_K_M-C3 E2: exit 0, Mean    KLD:   0.021287 ±   0.000701
+2026-11-10T01:04:15Z kld Q6_K-C3 E2: exit 0, Mean    KLD:   0.009463 ±   0.000303
+2026-11-10T01:04:35Z kld Q4_K_M-C3-tuned E2: exit 0, Mean    KLD:   0.037139 ±   0.001579
+2026-11-10T01:04:53Z kld Q5_K_M-C3-tuned E2: exit 0, Mean    KLD:   0.013655 ±   0.000470
+2026-11-10T01:05:09Z kld Q6_K-C3-tuned E2: exit 0, Mean    KLD:   0.004852 ±   0.000160
+2026-11-10T01:05:30Z kld Q4_K_M-C1 E2: exit 0, Mean    KLD:   0.059031 ±   0.002142
+2026-11-10T01:05:46Z kld Q4_K_M-none E2: exit 0, Mean    KLD:   0.100447 ±   0.003930
+2026-11-10T01:06:06Z kld Q5_K_M-none E2: exit 0, Mean    KLD:   0.033190 ±   0.001198
+2026-11-10T01:06:29Z kld Q6_K-none E2: exit 0, Mean    KLD:   0.012222 ±   0.000420
+2026-11-10T01:06:48Z kld a_eqkld_Q5_K_0.5GB E2: exit 0, Mean    KLD:   0.076775 ±   0.002364
+2026-11-10T01:07:08Z kld a_eqkld_Q5_K_1.0GB E2: exit 0, Mean    KLD:   0.079905 ±   0.002959
+2026-11-10T01:07:27Z kld a_eqkld_Q6_K_0.5GB E2: exit 0, Mean    KLD:   0.013222 ±   0.000375
+2026-11-10T01:07:48Z kld a_eqkld_Q6_K_1.0GB E2: exit 0, Mean    KLD:   0.012470 ±   0.000345
+2026-11-10T01:08:07Z kld a_eqtime_Q5_K_0.5GB E2: exit 0, Mean    KLD:   0.037521 ±   0.001149
+2026-11-10T01:08:28Z kld a_eqtime_Q5_K_1.0GB E2: exit 0, Mean    KLD:   0.039284 ±   0.001190
+2026-11-10T01:08:51Z kld a_eqtime_Q6_K_0.5GB E2: exit 0, Mean    KLD:   0.009439 ±   0.000312
+2026-11-10T01:09:11Z kld a_eqtime_Q6_K_1.0GB E2: exit 0, Mean    KLD:   0.011053 ±   0.000251
+2026-11-10T01:09:34Z kld a_base_Q5_K_0.5GB E2: exit 0, Mean    KLD:   0.071436 ±   0.002762
+2026-11-10T01:09:55Z kld a_base_Q6_K_0.5GB E2: exit 0, Mean    KLD:   0.011631 ±   0.000352
+2026-11-10T01:10:21Z kld Q8_0 E3: exit 0, Mean    KLD:   0.002843 ±   0.000263
+2026-11-10T01:10:41Z kld Q4_K_M-C3 E3: exit 0, Mean    KLD:   0.054186 ±   0.003287
+2026-11-10T01:10:59Z kld Q5_K_M-C3 E3: exit 0, Mean    KLD:   0.024743 ±   0.002962
+2026-11-10T01:11:25Z kld Q6_K-C3 E3: exit 0, Mean    KLD:   0.009407 ±   0.001249
+2026-11-10T01:11:39Z kld Q4_K_M-C3-tuned E3: exit 0, Mean    KLD:   0.040712 ±   0.003753
+2026-11-10T01:12:02Z kld Q5_K_M-C3-tuned E3: exit 0, Mean    KLD:   0.015643 ±   0.001660
+2026-11-10T01:12:26Z kld Q6_K-C3-tuned E3: exit 0, Mean    KLD:   0.007276 ±   0.002122
+2026-11-10T01:12:42Z kld Q4_K_M-C1 E3: exit 0, Mean    KLD:   0.056884 ±   0.004159
+2026-11-10T01:13:04Z kld Q4_K_M-none E3: exit 0, Mean    KLD:   0.095886 ±   0.005871
+2026-11-10T01:13:24Z kld Q5_K_M-none E3: exit 0, Mean    KLD:   0.032344 ±   0.002615
+2026-11-10T01:13:47Z kld Q6_K-none E3: exit 0, Mean    KLD:   0.014981 ±   0.002706
+2026-11-10T01:14:09Z kld a_eqkld_Q5_K_0.5GB E3: exit 0, Mean    KLD:   0.056410 ±   0.002787
+2026-11-10T01:14:26Z kld a_eqkld_Q5_K_1.0GB E3: exit 0, Mean    KLD:   0.057415 ±   0.003064
+2026-11-10T01:14:49Z kld a_eqkld_Q6_K_0.5GB E3: exit 0, Mean    KLD:   0.009985 ±   0.000712
+2026-11-10T01:15:08Z kld a_eqkld_Q6_K_1.0GB E3: exit 0, Mean    KLD:   0.010301 ±   0.000785
+2026-11-10T01:15:28Z kld a_eqtime_Q5_K_0.5GB E3: exit 0, Mean    KLD:   0.036694 ±   0.002897
+2026-11-10T01:15:46Z kld a_eqtime_Q5_K_1.0GB E3: exit 0, Mean    KLD:   0.032091 ±   0.001740
+2026-11-10T01:16:07Z kld a_eqtime_Q6_K_0.5GB E3: exit 0, Mean    KLD:   0.007855 ±   0.000719
+2026-11-10T01:16:28Z kld a_eqtime_Q6_K_1.0GB E3: exit 0, Mean    KLD:   0.008946 ±   0.000605
+2026-11-10T01:16:45Z kld a_base_Q5_K_0.5GB E3: exit 0, Mean    KLD:   0.062796 ±   0.003592
+2026-11-10T01:17:06Z kld a_base_Q6_K_0.5GB E3: exit 0, Mean    KLD:   0.014713 ±   0.002682
+2026-11-10T01:17:22Z kld Q8_0 C1p_r2: exit 0, Mean    KLD:   0.003187 ±   0.000135
+2026-11-10T01:20:58Z ngl: exit 0
+90 jobs
+2026-11-10T01:21:00Z bench-jobs: exit 0
+2026-11-10T01:21:00Z part B: 90 jobs
+2026-11-10T01:21:17Z bench Q4_K_M-C3_0.5GB_r0 (-ngl 8 -r 3): exit 0, "avg_ts": 28.963249
+2026-11-10T01:21:35Z bench Q5_K_M-C3_0.5GB_r0 (-ngl 7 -r 3): exit 0, "avg_ts": 22.686249
+2026-11-10T01:21:51Z bench Q6_K-C3_0.5GB_r0 (-ngl 6 -r 3): exit 0, "avg_ts": 17.835530
+2026-11-10T01:22:01Z bench a_base_Q5_K_0.5GB_0.5GB_r0 (-ngl 9 -r 3): exit 0, "avg_ts": 25.495221
+2026-11-10T01:22:12Z bench a_base_Q6_K_0.5GB_0.5GB_r0 (-ngl 6 -r 3): exit 0, "avg_ts": 19.595906
+2026-11-10T01:22:28Z bench a_eqkld_Q5_K_0.5GB_0.5GB_r0 (-ngl 11 -r 3): exit 0, "avg_ts": 27.779104
+2026-11-10T01:22:44Z bench a_eqkld_Q6_K_0.5GB_0.5GB_r0 (-ngl 8 -r 3): exit 0, "avg_ts": 22.034185
+2026-11-10T01:23:01Z bench a_eqtime_Q5_K_0.5GB_0.5GB_r0 (-ngl 9 -r 3): exit 0, "avg_ts": 24.800768
+2026-11-10T01:23:18Z bench a_eqtime_Q6_K_0.5GB_0.5GB_r0 (-ngl 7 -r 3): exit 0, "avg_ts": 21.418026
+2026-11-10T01:23:30Z bench Q4_K_M-C3_1.0GB_r0 (-ngl 25 -r 3): exit 0, "avg_ts": 39.153344
+2026-11-10T01:23:41Z bench Q5_K_M-C3_1.0GB_r0 (-ngl 21 -r 3): exit 0, "avg_ts": 39.025648
+2026-11-10T01:23:57Z bench Q6_K-C3_1.0GB_r0 (-ngl 19 -r 3): exit 0, "avg_ts": 33.144285
+2026-11-10T01:24:06Z bench a_base_Q5_K_0.5GB_1.0GB_r0 (-ngl 23 -r 3): exit 0, "avg_ts": 31.430408
+2026-11-10T01:24:14Z bench a_base_Q6_K_0.5GB_1.0GB_r0 (-ngl 19 -r 3): exit 0, "avg_ts": 33.501479
+2026-11-10T01:24:23Z bench a_eqkld_Q5_K_1.0GB_1.0GB_r0 (-ngl 26 -r 3): exit 0, "avg_ts": 51.799410
+2026-11-10T01:24:39Z bench a_eqkld_Q6_K_1.0GB_1.0GB_r0 (-ngl 20 -r 3): exit 0, "avg_ts": 27.715573
+2026-11-10T01:24:49Z bench a_eqtime_Q5_K_1.0GB_1.0GB_r0 (-ngl 24 -r 3): exit 0, "avg_ts": 44.298442
+2026-11-10T01:25:05Z bench a_eqtime_Q6_K_1.0GB_1.0GB_r0 (-ngl 20 -r 3): exit 0, "avg_ts": 26.953527
+2026-11-10T01:25:16Z bench Q4_K_M-C3_0.5GB_r1 (-ngl 8 -r 3): exit 0, "avg_ts": 24.150320
+2026-11-10T01:25:25Z bench Q5_K_M-C3_0.5GB_r1 (-ngl 7 -r 3): exit 0, "avg_ts": 22.904178
+2026-11-10T01:25:35Z bench Q6_K-C3_0.5GB_r1 (-ngl 6 -r 3): exit 0, "avg_ts": 21.066866
+2026-11-10T01:25:44Z bench a_base_Q5_K_0.5GB_0.5GB_r1 (-ngl 9 -r 3): exit 0, "avg_ts": 25.712658
+2026-11-10T01:25:57Z bench a_base_Q6_K_0.5GB_0.5GB_r1 (-ngl 6 -r 3): exit 0, "avg_ts": 17.659396
+2026-11-10T01:26:05Z bench a_eqkld_Q5_K_0.5GB_0.5GB_r1 (-ngl 11 -r 3): exit 0, "avg_ts": 25.660315
+2026-11-10T01:26:16Z bench a_eqkld_Q6_K_0.5GB_0.5GB_r1 (-ngl 8 -r 3): exit 0, "avg_ts": 20.546515
+2026-11-10T01:26:27Z bench a_eqtime_Q5_K_0.5GB_0.5GB_r1 (-ngl 9 -r 3): exit 0, "avg_ts": 20.901053
+2026-11-10T01:26:37Z bench a_eqtime_Q6_K_0.5GB_0.5GB_r1 (-ngl 7 -r 3): exit 0, "avg_ts": 21.481616
+2026-11-10T01:26:42Z bench Q4_K_M-C3_1.0GB_r1 (-ngl 25 -r 3): exit 0, "avg_ts": 51.320420
+2026-11-10T01:26:48Z bench Q5_K_M-C3_1.0GB_r1 (-ngl 21 -r 3): exit 0, "avg_ts": 38.978079
+2026-11-10T01:26:55Z bench Q6_K-C3_1.0GB_r1 (-ngl 19 -r 3): exit 0, "avg_ts": 33.967698
+2026-11-10T01:27:03Z bench a_base_Q5_K_0.5GB_1.0GB_r1 (-ngl 23 -r 3): exit 0, "avg_ts": 34.096854
+2026-11-10T01:27:10Z bench a_base_Q6_K_0.5GB_1.0GB_r1 (-ngl 19 -r 3): exit 0, "avg_ts": 33.291383
+2026-11-10T01:27:15Z bench a_eqkld_Q5_K_1.0GB_1.0GB_r1 (-ngl 26 -r 3): exit 0, "avg_ts": 52.238571
+2026-11-10T01:27:21Z bench a_eqkld_Q6_K_1.0GB_1.0GB_r1 (-ngl 20 -r 3): exit 0, "avg_ts": 34.951231
+2026-11-10T01:27:27Z bench a_eqtime_Q5_K_1.0GB_1.0GB_r1 (-ngl 24 -r 3): exit 0, "avg_ts": 44.070931
+2026-11-10T01:27:36Z bench a_eqtime_Q6_K_1.0GB_1.0GB_r1 (-ngl 20 -r 3): exit 0, "avg_ts": 27.327705
+2026-11-10T01:27:44Z bench Q4_K_M-C3_0.5GB_r2 (-ngl 8 -r 3): exit 0, "avg_ts": 29.164046
+2026-11-10T01:27:53Z bench Q5_K_M-C3_0.5GB_r2 (-ngl 7 -r 3): exit 0, "avg_ts": 22.847526
+2026-11-10T01:28:04Z bench Q6_K-C3_0.5GB_r2 (-ngl 6 -r 3): exit 0, "avg_ts": 20.198526
+2026-11-10T01:28:15Z bench a_base_Q5_K_0.5GB_0.5GB_r2 (-ngl 9 -r 3): exit 0, "avg_ts": 21.234254
+2026-11-10T01:28:25Z bench a_base_Q6_K_0.5GB_0.5GB_r2 (-ngl 6 -r 3): exit 0, "avg_ts": 21.167302
+2026-11-10T01:28:33Z bench a_eqkld_Q5_K_0.5GB_0.5GB_r2 (-ngl 11 -r 3): exit 0, "avg_ts": 28.538523
+2026-11-10T01:28:45Z bench a_eqkld_Q6_K_0.5GB_0.5GB_r2 (-ngl 8 -r 3): exit 0, "avg_ts": 18.455367
+2026-11-10T01:28:54Z bench a_eqtime_Q5_K_0.5GB_0.5GB_r2 (-ngl 9 -r 3): exit 0, "avg_ts": 24.820042
+2026-11-10T01:29:04Z bench a_eqtime_Q6_K_0.5GB_0.5GB_r2 (-ngl 7 -r 3): exit 0, "avg_ts": 21.071645
+2026-11-10T01:29:09Z bench Q4_K_M-C3_1.0GB_r2 (-ngl 25 -r 3): exit 0, "avg_ts": 50.888137
+2026-11-10T01:29:15Z bench Q5_K_M-C3_1.0GB_r2 (-ngl 21 -r 3): exit 0, "avg_ts": 38.996567
+2026-11-10T01:29:25Z bench Q6_K-C3_1.0GB_r2 (-ngl 19 -r 3): exit 0, "avg_ts": 26.928721
+2026-11-10T01:29:30Z bench a_base_Q5_K_0.5GB_1.0GB_r2 (-ngl 23 -r 3): exit 0, "avg_ts": 44.210030
+2026-11-10T01:29:37Z bench a_base_Q6_K_0.5GB_1.0GB_r2 (-ngl 19 -r 3): exit 0, "avg_ts": 33.768055
+2026-11-10T01:29:42Z bench a_eqkld_Q5_K_1.0GB_1.0GB_r2 (-ngl 26 -r 3): exit 0, "avg_ts": 51.819273
+2026-11-10T01:29:48Z bench a_eqkld_Q6_K_1.0GB_1.0GB_r2 (-ngl 20 -r 3): exit 0, "avg_ts": 34.735839
+2026-11-10T01:29:57Z bench a_eqtime_Q5_K_1.0GB_1.0GB_r2 (-ngl 24 -r 3): exit 0, "avg_ts": 33.733961
+2026-11-10T01:30:03Z bench a_eqtime_Q6_K_1.0GB_1.0GB_r2 (-ngl 20 -r 3): exit 0, "avg_ts": 33.871145
+2026-11-10T01:30:11Z bench Q4_K_M-C3_0.5GB_r3 (-ngl 8 -r 3): exit 0, "avg_ts": 29.063248
+2026-11-10T01:30:20Z bench Q5_K_M-C3_0.5GB_r3 (-ngl 7 -r 3): exit 0, "avg_ts": 22.703092
+2026-11-10T01:30:33Z bench Q6_K-C3_0.5GB_r3 (-ngl 6 -r 3): exit 0, "avg_ts": 17.826832
+2026-11-10T01:30:42Z bench a_base_Q5_K_0.5GB_0.5GB_r3 (-ngl 9 -r 3): exit 0, "avg_ts": 26.054264
+2026-11-10T01:30:52Z bench a_base_Q6_K_0.5GB_0.5GB_r3 (-ngl 6 -r 3): exit 0, "avg_ts": 20.672031
+2026-11-10T01:30:59Z bench a_eqkld_Q5_K_0.5GB_0.5GB_r3 (-ngl 11 -r 3): exit 0, "avg_ts": 28.884158
+2026-11-10T01:31:12Z bench a_eqkld_Q6_K_0.5GB_0.5GB_r3 (-ngl 8 -r 3): exit 0, "avg_ts": 17.985613
+2026-11-10T01:31:21Z bench a_eqtime_Q5_K_0.5GB_0.5GB_r3 (-ngl 9 -r 3): exit 0, "avg_ts": 25.502608
+2026-11-10T01:31:31Z bench a_eqtime_Q6_K_0.5GB_0.5GB_r3 (-ngl 7 -r 3): exit 0, "avg_ts": 21.423875
+2026-11-10T01:31:36Z bench Q4_K_M-C3_1.0GB_r3 (-ngl 25 -r 3): exit 0, "avg_ts": 51.736641
+2026-11-10T01:31:45Z bench Q5_K_M-C3_1.0GB_r3 (-ngl 21 -r 3): exit 0, "avg_ts": 30.288827
+2026-11-10T01:31:51Z bench Q6_K-C3_1.0GB_r3 (-ngl 19 -r 3): exit 0, "avg_ts": 33.945904
+2026-11-10T01:31:57Z bench a_base_Q5_K_0.5GB_1.0GB_r3 (-ngl 23 -r 3): exit 0, "avg_ts": 40.459058
+2026-11-10T01:32:04Z bench a_base_Q6_K_0.5GB_1.0GB_r3 (-ngl 19 -r 3): exit 0, "avg_ts": 33.369691
+2026-11-10T01:32:09Z bench a_eqkld_Q5_K_1.0GB_1.0GB_r3 (-ngl 26 -r 3): exit 0, "avg_ts": 51.537483
+2026-11-10T01:32:18Z bench a_eqkld_Q6_K_1.0GB_1.0GB_r3 (-ngl 20 -r 3): exit 0, "avg_ts": 27.639156
+2026-11-10T01:32:24Z bench a_eqtime_Q5_K_1.0GB_1.0GB_r3 (-ngl 24 -r 3): exit 0, "avg_ts": 43.644933
+2026-11-10T01:32:30Z bench a_eqtime_Q6_K_1.0GB_1.0GB_r3 (-ngl 20 -r 3): exit 0, "avg_ts": 34.293743
+2026-11-10T01:32:38Z bench Q4_K_M-C3_0.5GB_r4 (-ngl 8 -r 3): exit 0, "avg_ts": 29.026085
+2026-11-10T01:32:47Z bench Q5_K_M-C3_0.5GB_r4 (-ngl 7 -r 3): exit 0, "avg_ts": 22.681500
+2026-11-10T01:33:00Z bench Q6_K-C3_0.5GB_r4 (-ngl 6 -r 3): exit 0, "avg_ts": 17.720492
+2026-11-10T01:33:09Z bench a_base_Q5_K_0.5GB_0.5GB_r4 (-ngl 9 -r 3): exit 0, "avg_ts": 25.558619
+2026-11-10T01:33:19Z bench a_base_Q6_K_0.5GB_0.5GB_r4 (-ngl 6 -r 3): exit 0, "avg_ts": 21.079455
+2026-11-10T01:33:30Z bench a_eqkld_Q5_K_0.5GB_0.5GB_r4 (-ngl 11 -r 3): exit 0, "avg_ts": 22.922780
+2026-11-10T01:33:40Z bench a_eqkld_Q6_K_0.5GB_0.5GB_r4 (-ngl 8 -r 3): exit 0, "avg_ts": 21.304985
+2026-11-10T01:33:48Z bench a_eqtime_Q5_K_0.5GB_0.5GB_r4 (-ngl 9 -r 3): exit 0, "avg_ts": 25.270552
+2026-11-10T01:33:59Z bench a_eqtime_Q6_K_0.5GB_0.5GB_r4 (-ngl 7 -r 3): exit 0, "avg_ts": 20.505326
+2026-11-10T01:34:06Z bench Q4_K_M-C3_1.0GB_r4 (-ngl 25 -r 3): exit 0, "avg_ts": 50.862966
+2026-11-10T01:34:12Z bench Q5_K_M-C3_1.0GB_r4 (-ngl 21 -r 3): exit 0, "avg_ts": 38.766388
+2026-11-10T01:34:19Z bench Q6_K-C3_1.0GB_r4 (-ngl 19 -r 3): exit 0, "avg_ts": 33.392215
+2026-11-10T01:34:25Z bench a_base_Q5_K_0.5GB_1.0GB_r4 (-ngl 23 -r 3): exit 0, "avg_ts": 44.365759
+2026-11-10T01:34:31Z bench a_base_Q6_K_0.5GB_1.0GB_r4 (-ngl 19 -r 3): exit 0, "avg_ts": 33.626694
+2026-11-10T01:34:39Z bench a_eqkld_Q5_K_1.0GB_1.0GB_r4 (-ngl 26 -r 3): exit 0, "avg_ts": 39.640726
+2026-11-10T01:34:46Z bench a_eqkld_Q6_K_1.0GB_1.0GB_r4 (-ngl 20 -r 3): exit 0, "avg_ts": 34.646941
+2026-11-10T01:34:51Z bench a_eqtime_Q5_K_1.0GB_1.0GB_r4 (-ngl 24 -r 3): exit 0, "avg_ts": 44.111606
+2026-11-10T01:34:58Z bench a_eqtime_Q6_K_1.0GB_1.0GB_r4 (-ngl 20 -r 3): exit 0, "avg_ts": 34.118519
+AQ_DONE
