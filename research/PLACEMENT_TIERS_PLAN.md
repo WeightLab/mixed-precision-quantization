@@ -67,3 +67,20 @@ Disk: the three tuned files and one cost file at a time, about 7 GB beyond sessi
   All 140 splices found every untuned tensor equal to the uniform file's (`pt1/splice.jsonl`). Logs `pt1/`.
 - Phase 2 planned on the desktop 11:43 UTC (`plan2/plan.json`, `plan2/plan.txt`; the same arms as a plan run on the
   dev box); 306 jobs started 11:43 UTC.
+
+## Session PB: BF16 as one more type (added 2026-11-10, run after sessions AX and AQ4)
+
+Asked by the author on 2026-11-10 after phase 1: the imatrix moves which layers are sensitive, so which (if any) are
+worth keeping at BF16 should be judged after it. BF16 joins the layer and output types of session PT (2 bytes per
+weight; no tuned form).
+- Rates: step 1 did not time BF16. A uniform BF16 file (embedding Q8_0) and the all-Q8_0 file in 3 interleaved
+  rounds of `llama-bench -r 3`, GPU hidden (`-ngl 0`) and at `-ngl 15` (the BF16 file does not fit the card). Per
+  side, BF16's rate = step 1's Q8_0 rate x BF16 / Q8_0 measured here; the GPU side from the split time less its CPU
+  layers (`placement_tiers.py bf16-rates`).
+- Costs: each layer and the output alone at BF16, the rest Q8_0, KLD on C1p (29 files); all-Q8_0 again as a check of
+  phase 1's base. BF16's change is kept with its sign (a decrease), the quantized types' negative increases still
+  clipped to 0.
+- Plan: phase 2's 24 arms recomputed with BF16 allowed (`plan-bf16`); the arms that take BF16 for any unit get files,
+  KLD on the five texts and interleaved timing against their ref; arms that do not are phase 2's.
+Jobs `results/desktop/placement_tiers/plan_pb1/jobs_pb1.txt` (desktop queue `scripts/queue_pb.sh`). *Estimate*:
+1 h for phase 1, up to 1.5 h for the evaluation.

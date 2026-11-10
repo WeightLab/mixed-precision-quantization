@@ -493,3 +493,5 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-AX1 | `FakeLinear.hf_weight` does not undo the GGUF row permutation | test_student_matches_teacher[llama] | failed: block MSE 0.30 and 0.12 (correct: 4.3e-5, 2.0e-4) |
 | M-AX2 | `FakeLinear.forward` drops the bias | test_student_matches_teacher[qwen2] | failed: block MSE 1.35 and 0.59 |
 | M-AX3 | the block runs in the checkpoint dtype (no cast to fp32) | every test using the tuning run | 1 passed, 6 errors (dtype mismatch between the fp32 input and the bf16 block) |
+| M-PT6 | (session PB) BF16's KLD decrease clipped to 0 like a quantized type's noise | test_plan_bf16 | 1 failed, 1 passed (no arm takes BF16) |
+| M-PT7 | (session PB) `bf16_rates` takes the GPU rate from the split time alone, its CPU layers not removed | test_bf16_rates | 1 failed, 1 passed |

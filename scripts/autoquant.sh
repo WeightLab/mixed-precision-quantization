@@ -18,6 +18,7 @@
 #   kld <name> <text> [suffix]        llama-perplexity --kl-divergence, every layer on the GPU
 #   ngl                               scripts/autoquant.py ngl (unit bytes, -ngl per budget)
 #   bench <name> <tag> <args..>       llama-bench -p 0 -n 64 -t 4 --repack 0 -o jsonl <args>
+#   benchcpu <name> <tag> <args..>    the same with the GPU hidden (CUDA_VISIBLE_DEVICES=)
 #   env REPO=<repo checkout> PY=<python with torch> SRC=<llama.cpp tree with build-cuda> W=<work dir>
 #       P2=<step 2 plan dir> O=<output dir> COMMIT=<repo commit> [JOBS_A=<part A job list, to resume>]
 #       [PARTB=0: part A only] [TYPES_DIR=<pquant types files>] [AQ_MODEL=<HF id>] [AQ_DATA=<data tag>]
@@ -73,6 +74,8 @@ run_jobs() {
       ngl) (cd $REPO && $PY scripts/autoquant.py ngl $W $O) > $O/ngl.log 2>&1; rc=$?; echo "$(ts) ngl: exit $rc";;
       bench) $LC/llama-bench -m aq_$a.gguf -p 0 -n 64 -t 4 --repack 0 -o jsonl $c > $O/bench_$b.jsonl 2> $O/bench_$b.err; rc=$?
              echo "$(ts) bench $b ($c): exit $rc, $(grep -o '"avg_ts": [0-9.]*' $O/bench_$b.jsonl | tail -1)";;
+      benchcpu) env CUDA_VISIBLE_DEVICES= $LC/llama-bench -m aq_$a.gguf -p 0 -n 64 -t 4 --repack 0 -o jsonl $c > $O/bench_$b.jsonl 2> $O/bench_$b.err; rc=$?
+             echo "$(ts) benchcpu $b ($c): exit $rc, $(grep -o '"avg_ts": [0-9.]*' $O/bench_$b.jsonl | tail -1)";;
       *) echo "unknown job: $kind $a $b $c";;
     esac
   done < $1

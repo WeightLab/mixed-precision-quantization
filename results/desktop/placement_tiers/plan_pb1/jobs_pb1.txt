@@ -1,0 +1,101 @@
+pquant pt_u_BF16 bf16 q8_0 pt_u_BF16.types.txt C3
+benchcpu pt_u_BF16 pt_u_BF16_cpu_r0 -ngl 0 -r 3
+bench pt_u_BF16 pt_u_BF16_ngl15_r0 -ngl 15 -r 3
+benchcpu pt_u_Q8_0 pt_u_Q8_0_cpu_r0 -ngl 0 -r 3
+bench pt_u_Q8_0 pt_u_Q8_0_ngl15_r0 -ngl 15 -r 3
+benchcpu pt_u_BF16 pt_u_BF16_cpu_r1 -ngl 0 -r 3
+bench pt_u_BF16 pt_u_BF16_ngl15_r1 -ngl 15 -r 3
+benchcpu pt_u_Q8_0 pt_u_Q8_0_cpu_r1 -ngl 0 -r 3
+bench pt_u_Q8_0 pt_u_Q8_0_ngl15_r1 -ngl 15 -r 3
+benchcpu pt_u_BF16 pt_u_BF16_cpu_r2 -ngl 0 -r 3
+bench pt_u_BF16 pt_u_BF16_ngl15_r2 -ngl 15 -r 3
+benchcpu pt_u_Q8_0 pt_u_Q8_0_cpu_r2 -ngl 0 -r 3
+bench pt_u_Q8_0 pt_u_Q8_0_ngl15_r2 -ngl 15 -r 3
+kld pt_u_Q8_0 C1p r3
+pquant s_blk0_BF16 q8_0 q8_0 s_blk0_BF16.types.txt C3
+kld s_blk0_BF16 C1p
+rm s_blk0_BF16
+pquant s_blk1_BF16 q8_0 q8_0 s_blk1_BF16.types.txt C3
+kld s_blk1_BF16 C1p
+rm s_blk1_BF16
+pquant s_blk2_BF16 q8_0 q8_0 s_blk2_BF16.types.txt C3
+kld s_blk2_BF16 C1p
+rm s_blk2_BF16
+pquant s_blk3_BF16 q8_0 q8_0 s_blk3_BF16.types.txt C3
+kld s_blk3_BF16 C1p
+rm s_blk3_BF16
+pquant s_blk4_BF16 q8_0 q8_0 s_blk4_BF16.types.txt C3
+kld s_blk4_BF16 C1p
+rm s_blk4_BF16
+pquant s_blk5_BF16 q8_0 q8_0 s_blk5_BF16.types.txt C3
+kld s_blk5_BF16 C1p
+rm s_blk5_BF16
+pquant s_blk6_BF16 q8_0 q8_0 s_blk6_BF16.types.txt C3
+kld s_blk6_BF16 C1p
+rm s_blk6_BF16
+pquant s_blk7_BF16 q8_0 q8_0 s_blk7_BF16.types.txt C3
+kld s_blk7_BF16 C1p
+rm s_blk7_BF16
+pquant s_blk8_BF16 q8_0 q8_0 s_blk8_BF16.types.txt C3
+kld s_blk8_BF16 C1p
+rm s_blk8_BF16
+pquant s_blk9_BF16 q8_0 q8_0 s_blk9_BF16.types.txt C3
+kld s_blk9_BF16 C1p
+rm s_blk9_BF16
+pquant s_blk10_BF16 q8_0 q8_0 s_blk10_BF16.types.txt C3
+kld s_blk10_BF16 C1p
+rm s_blk10_BF16
+pquant s_blk11_BF16 q8_0 q8_0 s_blk11_BF16.types.txt C3
+kld s_blk11_BF16 C1p
+rm s_blk11_BF16
+pquant s_blk12_BF16 q8_0 q8_0 s_blk12_BF16.types.txt C3
+kld s_blk12_BF16 C1p
+rm s_blk12_BF16
+pquant s_blk13_BF16 q8_0 q8_0 s_blk13_BF16.types.txt C3
+kld s_blk13_BF16 C1p
+rm s_blk13_BF16
+pquant s_blk14_BF16 q8_0 q8_0 s_blk14_BF16.types.txt C3
+kld s_blk14_BF16 C1p
+rm s_blk14_BF16
+pquant s_blk15_BF16 q8_0 q8_0 s_blk15_BF16.types.txt C3
+kld s_blk15_BF16 C1p
+rm s_blk15_BF16
+pquant s_blk16_BF16 q8_0 q8_0 s_blk16_BF16.types.txt C3
+kld s_blk16_BF16 C1p
+rm s_blk16_BF16
+pquant s_blk17_BF16 q8_0 q8_0 s_blk17_BF16.types.txt C3
+kld s_blk17_BF16 C1p
+rm s_blk17_BF16
+pquant s_blk18_BF16 q8_0 q8_0 s_blk18_BF16.types.txt C3
+kld s_blk18_BF16 C1p
+rm s_blk18_BF16
+pquant s_blk19_BF16 q8_0 q8_0 s_blk19_BF16.types.txt C3
+kld s_blk19_BF16 C1p
+rm s_blk19_BF16
+pquant s_blk20_BF16 q8_0 q8_0 s_blk20_BF16.types.txt C3
+kld s_blk20_BF16 C1p
+rm s_blk20_BF16
+pquant s_blk21_BF16 q8_0 q8_0 s_blk21_BF16.types.txt C3
+kld s_blk21_BF16 C1p
+rm s_blk21_BF16
+pquant s_blk22_BF16 q8_0 q8_0 s_blk22_BF16.types.txt C3
+kld s_blk22_BF16 C1p
+rm s_blk22_BF16
+pquant s_blk23_BF16 q8_0 q8_0 s_blk23_BF16.types.txt C3
+kld s_blk23_BF16 C1p
+rm s_blk23_BF16
+pquant s_blk24_BF16 q8_0 q8_0 s_blk24_BF16.types.txt C3
+kld s_blk24_BF16 C1p
+rm s_blk24_BF16
+pquant s_blk25_BF16 q8_0 q8_0 s_blk25_BF16.types.txt C3
+kld s_blk25_BF16 C1p
+rm s_blk25_BF16
+pquant s_blk26_BF16 q8_0 q8_0 s_blk26_BF16.types.txt C3
+kld s_blk26_BF16 C1p
+rm s_blk26_BF16
+pquant s_blk27_BF16 q8_0 q8_0 s_blk27_BF16.types.txt C3
+kld s_blk27_BF16 C1p
+rm s_blk27_BF16
+pquant s_output_BF16 bf16 q8_0 s_output_BF16.types.txt C3
+kld s_output_BF16 C1p
+rm s_output_BF16

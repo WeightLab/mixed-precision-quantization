@@ -16,6 +16,9 @@ Output: Q8_0, Q6_K, Q5_K, Q4_K. The token embedding takes the reference mix's ty
     python scripts/placement_tiers.py splice   <work dir> <name> <unit|all>  # tuned blocks into aq_<name>.gguf
     python scripts/placement_tiers.py plan     <costs dir> <out dir>         # arms, eval and timing jobs
     python scripts/placement_tiers.py analyze  <plan.json> <eval dir> <AQ run dir>
+    python scripts/placement_tiers.py jobs-bf16  <out dir>                   # session PB phase 1: BF16 rates and costs
+    python scripts/placement_tiers.py bf16-rates <PB log dir>                # rates_bf16.json
+    python scripts/placement_tiers.py plan-bf16  <costs dir> <out dir> <PB log dir>  # BF16 among the types
 """
 
 from __future__ import annotations
@@ -40,7 +43,8 @@ LTYPES = ("Q8_0", "Q6_K", "Q5_K+", "Q5_K", "Q4_K+", "Q4_K")
 OTYPES = ("Q8_0", "Q6_K", "Q5_K", "Q4_K")
 ETYPES = ("Q6_K", "Q5_K", "Q4_K")  # the mixes' embedding types
 TUNED = ("Q6_K", "Q5_K", "Q4_K")  # tensor types with a tuned uniform file
-BYTES = p2.BYTES
+BYTES = dict(p2.BYTES) | {"BF16": 2.0}
+BF16_NGL = 15  # the split timed for BF16's GPU rate (a BF16 file does not fit the card)
 LAYERS = [f"blk.{i}" for i in range(N_LAYER)]
 UNITS = LAYERS + ["output"]
 MIXES = {"Q4_K_M": "aq_Q4_K_M-C3", "Q5_K_M": "aq_Q5_K_M-C3", "Q6_K": "aq_Q6_K-C3"}
@@ -74,8 +78,9 @@ def tag(t: str) -> str:
 class Costs:
     """Weights of every linear (from the layout) and the step-1 rates: bytes and time of a unit at a type and side."""
 
-    def __init__(self, layout: dict, rates: dict):
+    def __init__(self, layout: dict, rates: dict, extra: tuple[str, ...] = ()):
         q8 = layout["files"]["aq_Q8_0"]
+        self.ltypes, self.otypes = LTYPES + extra, OTYPES + extra
         self.w = {
             (u, lin): q8[f"{u}.{lin}.weight"][1] for u in LAYERS for lin in LINEARS
         }
@@ -93,9 +98,8 @@ class Costs:
     def time(self, u: str, t: str, side: str) -> float:
         return sum(n / 1e9 * self.rates[(ty, side)] for n, ty in self.parts(u, t))
 
-
-def types_of(u: str) -> tuple[str, ...]:
-    return OTYPES if u == "output" else LTYPES
+    def types_of(self, u: str) -> tuple[str, ...]:
+        return self.otypes if u == "output" else self.ltypes
 
 
 def ngl_gpu_units(n: int) -> list[str]:
@@ -128,7 +132,7 @@ def solve(
     from scipy.optimize import Bounds, LinearConstraint, milp
 
     g = set(gpu)
-    var = [(u, t) for u in UNITS for t in types_of(u)]
+    var = [(u, t) for u in UNITS for t in c.types_of(u)]
     nv = len(var)
     one = np.zeros((len(UNITS), nv))
     for j, (u, _) in enumerate(var):
@@ -246,8 +250,9 @@ def jobs(out: Path) -> list[str]:
     return j
 
 
-def read_costs(d: Path) -> dict:
-    """KLD increases over all-Q8_0 on C1p: per set (imat, tuned) {(unit, type): increase}; the embedding's."""
+def read_costs(d: Path, bf16: Path | None = None) -> dict:
+    """KLD increases over all-Q8_0 on C1p: per set (imat, tuned) {(unit, type): increase}; the embedding's. bf16: the
+    directory of session PB's logs, each unit alone at BF16 (no tuned form: the same change in both sets)."""
     k = lambda n: p2.parse_kld(d / f"kld_{n}.log")
     q8 = [k("pt_u_Q8_0_C1p"), k("pt_u_Q8_0_C1p_r2")]
     base = float(np.mean(q8))
@@ -261,17 +266,31 @@ def read_costs(d: Path) -> dict:
         for s in SETS:
             delta[s][("output", t)] = k(f"s_output_{t}_C1p") - base
     emb = {"Q8_0": 0.0} | {t: k(f"s_embd_{t}_C1p") - base for t in ETYPES}
+    if bf16 is not None:
+        for u in UNITS:
+            v = p2.parse_kld(bf16 / f"kld_s_{u.replace('.', '')}_BF16_C1p.log") - base
+            for s in SETS:
+                delta[s][(u, "BF16")] = v
     return {"base": base, "q8_repeats": q8, "delta": delta, "embd": emb}
 
 
 def plan(
-    costs_dir: Path, out: Path, layout: dict | None = None, rates: dict | None = None
+    costs_dir: Path,
+    out: Path,
+    layout: dict | None = None,
+    rates: dict | None = None,
+    bf16: tuple[Path, dict] | None = None,
 ) -> dict:
     """Per tier set, budget and mix: the mix at its largest -ngl (ref), the arm at the ref's predicted time with the
-    least predicted KLD (eqtime), and the arm at the ref's predicted KLD with the least time (eqkld)."""
+    least predicted KLD (eqtime), and the arm at the ref's predicted KLD with the least time (eqkld). bf16 (session
+    PB): (its log directory, BF16 rates {side: ms per Gw}); BF16 joins the types, and the eval jobs cover only the
+    arms that use it (the others are phase 2's)."""
     layout = layout or json.loads(LAYOUT.read_text())
-    c = Costs(layout, rates or p2.load_rates())
-    cs = read_costs(costs_dir)
+    rates = dict(rates or p2.load_rates())
+    if bf16:
+        rates |= {("BF16", s): v for s, v in bf16[1].items()}
+    c = Costs(layout, rates, ("BF16",) if bf16 else ())
+    cs = read_costs(costs_dir, bf16[0] if bf16 else None)
     res = {
         "base": cs["base"],
         "q8_repeats": cs["q8_repeats"],
@@ -281,9 +300,10 @@ def plan(
     }
     for s in SETS:
         res["costs"][s] = {f"{u}|{t}": v for (u, t), v in cs["delta"][s].items()}
+        # a negative increase of a quantized type is noise; BF16's is a decrease over Q8_0, kept with its sign
         delta = {
-            k: max(0.0, v) for k, v in cs["delta"][s].items()
-        }  # a negative increase is noise
+            k: v if k[1] == "BF16" else max(0.0, v) for k, v in cs["delta"][s].items()
+        }
         for m, f in MIXES.items():
             mt, et = mix_types(layout, f)
             for b in BUDGETS:
@@ -326,15 +346,23 @@ def plan(
                     }
     out.mkdir(parents=True, exist_ok=True)
     jobs_eval, seen = [], {}
+    used = {
+        a["mix"]
+        for n, a in res["arms"].items()
+        if not n.startswith("ref_") and "BF16" in a["types"].values()
+    }  # with bf16: the refs timed are those of the mixes some BF16 arm is compared with
     for name, a in res["arms"].items():
         if name.startswith("ref_"):
             a["file"] = MIXES[a["mix"]].removeprefix("aq_") + (
                 "-tuned" if a["set"] == "tuned" else ""
             )
             continue
+        if bf16 and "BF16" not in a["types"].values():
+            a["file"] = None  # same types as phase 2's arm
+            continue
         sig = json.dumps([a["set"], a["etype"], a["types"]], sort_keys=True)
         if sig not in seen:
-            f = seen[sig] = f"pa_{len(seen):02d}"
+            f = seen[sig] = f"{'pb' if bf16 else 'pa'}_{len(seen):02d}"
             (out / f"{f}.types.txt").write_text(
                 "\n".join(type_lines(a["types"])) + "\n"
             )
@@ -350,6 +378,8 @@ def plan(
         {
             (a["file"], a["ngl"], f"{a['budget'] / 1e9:.1f}GB")
             for a in res["arms"].values()
+            if a["file"]
+            and (not bf16 or a["file"].startswith("pb_") or a["mix"] in used)
         }
     )
     bench = [(f, n, g) for f, n, g in bench if not f.endswith("-tuned")]
@@ -359,7 +389,68 @@ def plan(
         ]
     res["bench"] = bench
     (out / "plan.json").write_text(json.dumps(res, indent=1) + "\n")
-    (out / "jobs_pt2.txt").write_text("\n".join(jobs_eval) + "\n")
+    (out / ("jobs_pb2.txt" if bf16 else "jobs_pt2.txt")).write_text(
+        "\n".join(jobs_eval) + "\n"
+    )
+    return res
+
+
+def jobs_bf16(out: Path, rounds: int = 3) -> list[str]:
+    """Session PB phase 1: a uniform BF16 file and the all-Q8_0 file timed in interleaved rounds on the CPU and at
+    -ngl BF16_NGL (BF16's rates, scaled by Q8_0's against step 1); all-Q8_0 KLD again (a check of phase 1's base);
+    each unit alone at BF16."""
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "pt_u_BF16.types.txt").write_text(
+        "\n".join(type_lines(dict.fromkeys(LAYERS, "BF16"))) + "\n"
+    )
+    j = [f"pquant pt_u_BF16 bf16 q8_0 pt_u_BF16.types.txt {CALIB}"]
+    for r in range(rounds):
+        for f in ("pt_u_BF16", "pt_u_Q8_0"):
+            j += [
+                f"benchcpu {f} {f}_cpu_r{r} -ngl 0 -r 3",
+                f"bench {f} {f}_ngl{BF16_NGL}_r{r} -ngl {BF16_NGL} -r 3",
+            ]
+    j += ["kld pt_u_Q8_0 C1p r3"]
+    q8 = dict.fromkeys(UNITS, "Q8_0")
+    for u in UNITS:
+        name = f"s_{u.replace('.', '')}_BF16"
+        types = q8 | {u: "BF16"}
+        (out / f"{name}.types.txt").write_text("\n".join(type_lines(types)) + "\n")
+        j += [
+            f"pquant {name} {types['output'].lower()} q8_0 {name}.types.txt {CALIB}",
+            f"kld {name} C1p",
+            f"rm {name}",
+        ]
+    (out / "jobs_pb1.txt").write_text("\n".join(j) + "\n")
+    return j
+
+
+def bf16_rates(
+    d: Path, layout: dict | None = None, rates: dict | None = None, rounds: int = 3
+) -> dict:
+    """BF16 ms per Gw on each side, in step 1's frame. Per round: the CPU rate from the -ngl 0 time over all unit
+    weights; the GPU rate from the -ngl BF16_NGL time less the CPU part of its CPU layers, over the GPU weights; BF16's
+    rate = step 1's Q8_0 rate x (BF16's rate / Q8_0's, both measured here). Median over rounds."""
+    c = Costs(layout or json.loads(LAYOUT.read_text()), rates or p2.load_rates())
+    w_all = sum(n for n, _ in (p for u in UNITS for p in c.parts(u, "Q8_0"))) / 1e9
+    gpu = set(ngl_gpu_units(BF16_NGL))
+    w_gpu = sum(n for u in gpu for n, _ in c.parts(u, "Q8_0")) / 1e9
+    w_cpu = w_all - w_gpu
+    out = {"cpu": [], "gpu": []}
+    for r in range(rounds):
+        now = {}
+        for f in ("pt_u_BF16", "pt_u_Q8_0"):
+            t0 = bench_ms(d / f"bench_{f}_cpu_r{r}.jsonl")
+            tn = bench_ms(d / f"bench_{f}_ngl{BF16_NGL}_r{r}.jsonl")
+            cpu = t0 / w_all
+            now[f] = {"cpu": cpu, "gpu": (tn - cpu * w_cpu) / w_gpu}
+        for s in ("cpu", "gpu"):
+            out[s].append(
+                c.rates[("Q8_0", s)] * now["pt_u_BF16"][s] / now["pt_u_Q8_0"][s]
+            )
+    res = {s: float(statistics.median(v)) for s, v in out.items()}
+    res["rounds"] = out
+    (d / "rates_bf16.json").write_text(json.dumps(res, indent=1) + "\n")
     return res
 
 
@@ -430,8 +521,8 @@ def analyze(plan_path: Path, ev: Path, aq: Path) -> dict:
     kld = lambda d, f, t: p2.parse_kld(d / f"kld_{f}_{t}.log")
     rows = {}
     for name, a in p["arms"].items():
-        if name.startswith("ref_"):
-            continue
+        if name.startswith("ref_") or not a.get("file"):
+            continue  # a ref, or (session PB) an arm without BF16, evaluated in phase 2
         ref = p["arms"]["ref_" + name.split("_", 1)[1]]
         g = f"{a['budget'] / 1e9:.1f}GB"
         refb = MIXES[a["mix"]].removeprefix("aq_")
@@ -486,12 +577,20 @@ def main() -> None:
     elif cmd == "splice":
         rec = splice(Path(args[0]), args[1], args[2])
         print(json.dumps(rec))
-    elif cmd == "plan":
-        res = plan(Path(args[0]), Path(args[1]))
+    elif cmd == "jobs-bf16":
+        print(len(jobs_bf16(Path(args[0]))), "jobs")
+    elif cmd == "bf16-rates":
+        print(json.dumps(bf16_rates(Path(args[0]))))
+    elif cmd in ("plan", "plan-bf16"):
+        bf = None
+        if cmd == "plan-bf16":  # plan-bf16 <costs dir> <out dir> <PB log dir>
+            r = json.loads((Path(args[2]) / "rates_bf16.json").read_text())
+            bf = (Path(args[2]), {"cpu": r["cpu"], "gpu": r["gpu"]})
+        res = plan(Path(args[0]), Path(args[1]), bf16=bf)
         for name, a in res["arms"].items():
             cnt = " ".join(
                 f"{t}:{sum(v == t for u, v in a['types'].items() if u != 'output')}"
-                for t in LTYPES
+                for t in (*LTYPES, "BF16")
             )
             print(
                 f"{name:26s} ngl {a['ngl']:2d} time {a['time_ms']:6.2f} KLD pred {a['kld_pred']:.5f} "

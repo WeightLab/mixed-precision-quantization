@@ -1529,3 +1529,16 @@ Plan `research/AUTOQUANT_MODELS_PLAN.md`. Known before writing: session AQ's res
 - Q4C. Qwen3-4B Q4_K_M-C3 KLD on C1p 0.020-0.055 (Qwen3-1.7B: 0.0573).
 - Q4D. Each Qwen3-4B tuning 50-110 min, peak CUDA memory below 3.5 GB (fits the card).
 - Q4E. Part B, both budgets: tuned Q4_K_M KLD / untuned Q5_K_M 1.3-2.0 on every text, time 0.80-0.95.
+
+## Session PB: BF16 as a type in session PT's search (written 2026-11-10, before the run)
+
+Plan `research/PLACEMENT_TIERS_PLAN.md` § Session PB. Known before writing: session PT's phase 1 costs (all-Q8_0 KLD
+0.003187 on C1p) and phase 2's plan; nothing of PB's own runs.
+
+- PB1. BF16 rates in step 1's frame: CPU 55-80 ms per Gw (Q8_0's 35.47 x 2 / 1.0625 = 66.8 if bound by bytes), GPU
+  18-40 ms per Gw (Q8_0's 12.75 x 1.88 = 24.0).
+- PB2. Each unit alone at BF16 changes the C1p KLD by -3e-4 to +5e-5 (one unit's share of all-Q8_0's 0.0032); the
+  sum over the 29 units is a decrease of 0.0010-0.0032.
+- PB3. At most 4 of the 24 arms take BF16 for any unit.
+- PB4. An arm that takes BF16 has measured E-mean KLD within 0.97-1.03 of phase 2's arm of the same name (the gain
+  is small), at a time within 3% of its ref.

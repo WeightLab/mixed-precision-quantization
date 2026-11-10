@@ -242,3 +242,76 @@ def test_analyze(planned):
     assert row["kld_over_ref"]["E2"] == pytest.approx(0.5)
     assert row["time_over_ref"] == pytest.approx(25.0 / 20.0)
     assert row["rounds"] == pt.ROUNDS
+
+
+# Session PB: BF16 as a type (M-PT6: the BF16 decrease clipped to 0 like a quantized type's noise; M-PT7: bf16_rates
+# takes the GPU rate from the -ngl time alone, without removing its CPU layers)
+
+
+def write_bf16(d: Path, dec: dict[str, float]) -> None:
+    for u in pt.UNITS:
+        v = 0.003 - dec.get(u, 1e-6)
+        n = f"s_{u.replace('.', '')}_BF16_C1p"
+        (d / f"kld_{n}.log").write_text(f"Mean    KLD:   {v:.9f} ±   0.000010\n")
+
+
+def test_bf16_rates(tmp_path):
+    c = pt.Costs(LAYOUT, p2.load_rates())
+    w_all = sum(n for u in pt.UNITS for n, _ in c.parts(u, "Q8_0")) / 1e9
+    gpu = set(pt.ngl_gpu_units(pt.BF16_NGL))
+    w_gpu = sum(n for u in gpu for n, _ in c.parts(u, "Q8_0")) / 1e9
+    # this machine today: Q8_0 1.1x step 1's rates; BF16 CPU 2x and GPU 3x Q8_0's per weight
+    truth = {
+        "pt_u_Q8_0": {s: 1.1 * c.rates[("Q8_0", s)] for s in ("cpu", "gpu")},
+        "pt_u_BF16": {
+            "cpu": 2.2 * c.rates[("Q8_0", "cpu")],
+            "gpu": 3.3 * c.rates[("Q8_0", "gpu")],
+        },
+    }
+    for r in range(3):
+        for f, rt in truth.items():
+            t0 = rt["cpu"] * w_all
+            tn = rt["cpu"] * (w_all - w_gpu) + rt["gpu"] * w_gpu
+            for tag_, t in (("cpu", t0), (f"ngl{pt.BF16_NGL}", tn)):
+                (tmp_path / f"bench_{f}_{tag_}_r{r}.jsonl").write_text(
+                    json.dumps({"samples_ts": [1e3 / t] * 3}) + "\n"
+                )
+    res = pt.bf16_rates(tmp_path)
+    assert res["cpu"] == pytest.approx(2 * c.rates[("Q8_0", "cpu")])
+    assert res["gpu"] == pytest.approx(3 * c.rates[("Q8_0", "gpu")])
+
+
+def test_plan_bf16(planned, tmp_path):
+    d, _ = planned
+    bf = tmp_path / "pb"
+    bf.mkdir()
+    # layer 5 at BF16 removes 2e-2 (more than most quantized layers add), everything else 1e-6: the eqtime arms pay its
+    # time with lower types elsewhere
+    write_bf16(bf, {"blk.5": 2e-2})
+    c = pt.Costs(LAYOUT, p2.load_rates())
+    rates = {
+        "cpu": 1.88 * c.rates[("Q8_0", "cpu")],
+        "gpu": 1.88 * c.rates[("Q8_0", "gpu")],
+    }
+    res = pt.plan(d, tmp_path / "plan3", bf16=(bf, rates))
+    uses = {
+        n: a
+        for n, a in res["arms"].items()
+        if not n.startswith("ref_") and "BF16" in a["types"].values()
+    }
+    assert uses, "no arm takes BF16 though the output's decrease is large"
+    assert all(
+        [u for u, t in a["types"].items() if t == "BF16"] == ["blk.5"]
+        for a in uses.values()
+    )
+    assert any(n.startswith("eqtime") for n in uses)
+    assert all(a["file"].startswith("pb_") for a in uses.values())
+    jobs = (tmp_path / "plan3" / "jobs_pb2.txt").read_text().splitlines()
+    files = {x.split()[1] for x in jobs if x.startswith("pquant ")}
+    assert files == {a["file"] for a in uses.values()}
+    for n, a in res["arms"].items():
+        if not n.startswith("ref_") and n not in uses:
+            assert a["file"] is None
+    assert (
+        tmp_path / "plan3" / f"{next(iter(uses.values()))['file']}.types.txt"
+    ).exists()
