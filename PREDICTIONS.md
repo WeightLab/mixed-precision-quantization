@@ -1492,3 +1492,22 @@ AQ1 is judged on C1p alone.
 
 AQ2, AQ8, AQ9 missed in the same direction: llama.cpp's imatrix and mixes are stronger on this model than predicted
 from Qwen3-0.6B-Base, and step 2's joint arms weaker against them.
+
+## Session PT: placement step 2 over imatrix and tuned tiers, against llama.cpp's mixes (written 2026-11-10, before the run)
+
+Plan `research/PLACEMENT_TIERS_PLAN.md`; code `scripts/placement_tiers.py`. Known before writing: session AQ's KLDs of
+the mixes (plain and tuned) and step 2's costs without an imatrix (layer 2 60% of the summed increases at Q4_K).
+
+- PT1. Every untuned Q6_K/Q5_K/Q4_K linear of a cost or arm file equals the same tensor of the uniform imatrix file of
+  its type, byte for byte (`splice.jsonl`: `differ_before` empty everywhere).
+- PT2. Median over the 140 (layer, type) costs of tuned increase / imatrix increase: 0.45-0.85.
+- PT3. With the imatrix, layer 2 is still the layer with the largest increase at Q4_K, holding 25-55% of the summed
+  increases of the 28 layers and the output at Q4_K.
+- PT4. The additive model on the six refs (3 mixes, plain and tuned): predicted KLD on C1p within -15% to +5% of the
+  measured (step 2 underestimated uniform files by 3.4-9.3%).
+- PT5. eqtime arms, mean over E1, E2, E3 of KLD / ref's KLD: imat set 0.70-0.95, tuned set 0.75-1.00; below 1 for at
+  least 10 of the 12.
+- PT6. eqtime arms' measured time / ref's 0.96-1.04 for all 12; eqkld arms' time / ref's 0.85-1.00 with E-mean KLD /
+  ref's 0.90-1.15.
+- PT7. In at least 8 of the 12 eqtime arms layer 2 is at a higher type (more bits) than in its mix.
+- PT8. Phase 1 4.5-7 h; phase 2 1-2.5 h.

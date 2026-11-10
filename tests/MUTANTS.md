@@ -475,3 +475,13 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-AQ2 | `unit_bytes` counts every tensor of a layer (norms too) | test_unit_bytes | 1 failed, 5 passed |
 | M-AQ3 | `timing` divides every round by round 0's reference | test_timing_rounds | 1 failed, 5 passed |
 | M-AQ4 | `jobs` puts the KLD jobs before the tuning | test_jobs_order | 1 failed, 5 passed |
+
+## Session PT (scripts/placement_tiers.py, tests/test_placement_tiers.py), 2026-11-10
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-PT1 | `tensor_types` puts attn_q, not attn_v, at Q6_K in a "+" layer | test_mix_types | 2 failed, 3 passed, 2 errors (the plan fixture cannot read the mixes either) |
+| M-PT2 | `splice` ignores the unit and writes every layer | test_splice | 1 failed, 6 passed |
+| M-PT3 | `Costs.time` uses the CPU rate on both sides | test_plan_arms_beat_refs | 1 failed, 6 passed |
+| M-PT4 | `read_costs` takes the tuned increase from the untuned log | test_read_costs | 1 failed, 6 passed |
+| M-PT5 | `jobs` never tunes (splices with no tuned files made) | test_jobs_order | 1 failed, 6 passed |

@@ -8,6 +8,10 @@
 #   imatrix <calib>            llama-imatrix on <calib>.txt on the CPU -> imatrix-<calib>.gguf
 #   quant <name> <type> <calib|none>   llama-quantize [--imatrix imatrix-<calib>.gguf] -> aq_<name>.gguf
 #   p2quant <name> <out type> <types file>   placement step 2's command (--pure Q8_0, embedding q8_0) -> aq_<name>.gguf
+#   pquant <name> <out type> <embd type> <types file> <calib>   the same with an imatrix and the embedding type
+#                                     (session PT; types files in $TYPES_DIR)
+#   splice <name> <unit|all>          scripts/placement_tiers.py splice: tuned uniform blocks into aq_<name>.gguf
+#   rm <name>                         delete aq_<name>.gguf
 #   qat <name> <source> <calib>       scripts/qat_blockwise.py on aq_<source>.gguf (session M's settings), every linear
 #   qatgguf <name> <source>           scripts/qat_gguf.py: the tuned blocks in a copy of aq_<source>.gguf -> aq_<name>.gguf
 #   rmqat <name>                      delete the tuning's tensor directory
@@ -15,10 +19,13 @@
 #   ngl                               scripts/autoquant.py ngl (unit bytes, -ngl per budget)
 #   bench <name> <tag> <args..>       llama-bench -p 0 -n 64 -t 4 --repack 0 -o jsonl <args>
 #   env REPO=<repo checkout> PY=<python with torch> SRC=<llama.cpp tree with build-cuda> W=<work dir>
-#       P2=<step 2 plan dir> O=<output dir> COMMIT=<repo commit> [JOBS_A=<part A job list, to resume>] bash autoquant.sh
+#       P2=<step 2 plan dir> O=<output dir> COMMIT=<repo commit> [JOBS_A=<part A job list, to resume>]
+#       [PARTB=0: part A only] [TYPES_DIR=<pquant types files>] [AQ_MODEL=<HF id>] [AQ_DATA=<data tag>]
+#       [AQ_BLOCKS=<qat blocks, 0-27>] bash autoquant.sh
 set -uo pipefail
 pgrep -f "llama-perplexity|llama-bench|llama-quantize|llama-imatrix|qat_blockwise" > /dev/null && { echo "another run is active"; exit 1; }
 REPO=${REPO:?}; PY=${PY:?}; SRC=${SRC:?}; W=${W:?}; P2=${P2:?}; O=${O:?}; COMMIT=${COMMIT:?}
+TYPES_DIR=${TYPES_DIR:-$P2}; AQ_MODEL=${AQ_MODEL:-Qwen/Qwen3-1.7B}; AQ_DATA=${AQ_DATA:-qwen3-0.6b-base}; AQ_BLOCKS=${AQ_BLOCKS:-0-27}
 LC=$SRC/build-cuda/bin; mkdir -p $W $O; cd $W
 TK=$HOME/cuda-12.6; export PATH=$TK/bin:$PATH LD_LIBRARY_PATH=$TK/lib64:${LD_LIBRARY_PATH:-}
 ts() { date -u +%FT%TZ; }
@@ -47,12 +54,18 @@ run_jobs() {
              echo "$(ts) quant $a: exit $rc, size $(stat -c %s aq_$a.gguf 2>/dev/null)";;
       p2quant) $LC/llama-quantize --pure --token-embedding-type q8_0 --output-tensor-type $b --tensor-type-file $P2/$c aq-bf16.gguf aq_$a.gguf Q8_0 4 > $O/quant_$a.log 2>&1; rc=$?
                echo "$(ts) p2quant $a: exit $rc, size $(stat -c %s aq_$a.gguf 2>/dev/null)";;
-      qat) (cd $REPO && $PY scripts/qat_blockwise.py --gguf $W/aq_$b.gguf --save-dir $W/qat_$a --out $O/qat_$a --blocks 0-27 \
-              --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib $c --model Qwen/Qwen3-1.7B --data-tag qwen3-0.6b-base \
+      pquant) read -r e tf cal <<< "$c"
+              $LC/llama-quantize --imatrix imatrix-$cal.gguf --pure --token-embedding-type $e --output-tensor-type $b --tensor-type-file $TYPES_DIR/$tf aq-bf16.gguf aq_$a.gguf Q8_0 4 > $O/quant_$a.log 2>&1; rc=$?
+              echo "$(ts) pquant $a: exit $rc, size $(stat -c %s aq_$a.gguf 2>/dev/null)";;
+      splice) (cd $REPO && $PY scripts/placement_tiers.py splice $W $a $b) >> $O/splice.jsonl 2> $O/splice_$a.err; rc=$?
+              echo "$(ts) splice $a $b: exit $rc, $(tail -1 $O/splice.jsonl | cut -c1-120)";;
+      rm) rm -f aq_$a.gguf; echo "$(ts) rm $a";;
+      qat) (cd $REPO && $PY scripts/qat_blockwise.py --gguf $W/aq_$b.gguf --save-dir $W/qat_$a --out $O/qat_$a --blocks $AQ_BLOCKS \
+              --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib $c --model $AQ_MODEL --data-tag $AQ_DATA \
               --tune-types Q4_K Q5_K Q6_K Q8_0) > $O/qat_$a.log 2>&1; rc=$?
            echo "$(ts) qat $a: exit $rc, $(grep -c '"block"' $O/qat_$a/blocks.jsonl 2>/dev/null) blocks";;
       qatgguf) (cd $REPO && $PY scripts/qat_gguf.py --gguf $W/aq_$b.gguf --qat-dir $W/qat_$a --file $W/aq_$a.gguf --out $O/qat_$a \
-                  --model Qwen/Qwen3-1.7B) > $O/qatgguf_$a.log 2>&1; rc=$?
+                  --model $AQ_MODEL) > $O/qatgguf_$a.log 2>&1; rc=$?
                echo "$(ts) qatgguf $a: exit $rc, size $(stat -c %s aq_$a.gguf 2>/dev/null)";;
       rmqat) rm -rf $W/qat_$a; echo "$(ts) rmqat $a";;
       kld) s=${c:+_$c}; $LC/llama-perplexity -m aq_$a.gguf -f $b.txt --kl-divergence-base base_$b.kld --kl-divergence -ngl 99 -t 4 -c 512 -b 512 > $O/kld_${a}_$b$s.log 2>&1; rc=$?
@@ -69,8 +82,10 @@ run_jobs() {
   JA=${JOBS_A:-$REPO/results/desktop/autoquant/plan/jobs_a.txt}
   echo "$(ts) part A: $(wc -l < $JA) jobs from $(basename $JA)"
   run_jobs $JA
-  (cd $REPO && $PY scripts/autoquant.py bench-jobs $O/ngl.json $O); rc=$?
-  echo "$(ts) bench-jobs: exit $rc"
-  [ $rc = 0 ] && { echo "$(ts) part B: $(wc -l < $O/jobs_b.txt) jobs"; run_jobs $O/jobs_b.txt; }
+  if [ "${PARTB:-1}" != 0 ]; then
+    (cd $REPO && $PY scripts/autoquant.py bench-jobs $O/ngl.json $O); rc=$?
+    echo "$(ts) bench-jobs: exit $rc"
+    [ $rc = 0 ] && { echo "$(ts) part B: $(wc -l < $O/jobs_b.txt) jobs"; run_jobs $O/jobs_b.txt; }
+  fi
   echo AQ_DONE
 } 2>&1 | tee -a $O/run.log
