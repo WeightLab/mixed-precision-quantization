@@ -51,3 +51,9 @@ Desktop only, after session PT. *Estimates* (from session AQ's times scaled by w
 1 min each). Disk about 45 GB for AQ4.
 
 ## Run log
+
+- 2026-11-10 13:30 UTC: session AX started from the queue (commit fe01a93) after session PT.
+- 2026-11-10 14:38 UTC: Windows Update restarted WSL (Windows events: WindowsUpdateClient 19, Hyper-V switch restart;
+  Windows itself not rebooted) during `imatrix C3`; both held queues and the run died. Done before it and kept:
+  fetch, convert, texts, tokcheck, base logits of the five texts. Resumed with `jobs_a_resume1.txt` (from
+  `imatrix C3`) by the same queue with `SKIP_PT=1` (session PT was finished).
