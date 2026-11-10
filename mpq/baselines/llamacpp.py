@@ -261,6 +261,29 @@ def _unpermute(w: np.ndarray, n_head: int) -> np.ndarray:
     return w.reshape(n_head, w.shape[0] // n_head // 2, 2, *w.shape[1:]).swapaxes(1, 2).reshape(w.shape)
 
 
+def _permute(w: np.ndarray, n_head: int) -> np.ndarray:
+    """``LlamaModel.permute`` (HF row order -> GGUF): reshape(n_head, 2, hd/2, in).swapaxes(1, 2)."""
+    return w.reshape(n_head, 2, w.shape[0] // n_head // 2, *w.shape[1:]).swapaxes(1, 2).reshape(w.shape)
+
+
+def gguf_arch(path: str) -> dict:
+    """Architecture of a GGUF: name, gguf.MODEL_ARCH member, block count, heads, KV heads, whether attn_q/attn_k rows
+    are permuted (PERMUTED_ARCHS)."""
+    import gguf
+
+    r = gguf.GGUFReader(path)
+    arch = _field(r, "general.architecture")
+    n_head = _field(r, f"{arch}.attention.head_count")
+    return {
+        "name": arch,
+        "enum": next(k for k, v in gguf.MODEL_ARCH_NAMES.items() if v == arch),
+        "n_block": _field(r, f"{arch}.block_count"),
+        "n_head": n_head,
+        "n_head_kv": _field(r, f"{arch}.attention.head_count_kv") or n_head,
+        "permuted": arch in PERMUTED_ARCHS,
+    }
+
+
 def _field(reader, key):
     f = reader.fields.get(key)
     if f is None:

@@ -1,0 +1,78 @@
+fetch
+convert
+texts
+tokcheck
+base C1p
+base C2
+base E1
+base E2
+base E3
+imatrix C3
+quant Q8_0 Q8_0 none
+quant Q4_K_M-C3 Q4_K_M C3
+quant Q5_K_M-C3 Q5_K_M C3
+quant Q6_K-C3 Q6_K C3
+qat Q4_K_M-C3-tuned Q4_K_M-C3 C3
+qatgguf Q4_K_M-C3-tuned Q4_K_M-C3
+rmqat Q4_K_M-C3-tuned
+qat Q5_K_M-C3-tuned Q5_K_M-C3 C3
+qatgguf Q5_K_M-C3-tuned Q5_K_M-C3
+rmqat Q5_K_M-C3-tuned
+qat Q6_K-C3-tuned Q6_K-C3 C3
+qatgguf Q6_K-C3-tuned Q6_K-C3
+rmqat Q6_K-C3-tuned
+quant Q4_K_M-none Q4_K_M none
+quant Q5_K_M-none Q5_K_M none
+quant Q6_K-none Q6_K none
+kld Q8_0 C1p
+kld Q4_K_M-C3 C1p
+kld Q5_K_M-C3 C1p
+kld Q6_K-C3 C1p
+kld Q4_K_M-C3-tuned C1p
+kld Q5_K_M-C3-tuned C1p
+kld Q6_K-C3-tuned C1p
+kld Q4_K_M-none C1p
+kld Q5_K_M-none C1p
+kld Q6_K-none C1p
+kld Q8_0 C2
+kld Q4_K_M-C3 C2
+kld Q5_K_M-C3 C2
+kld Q6_K-C3 C2
+kld Q4_K_M-C3-tuned C2
+kld Q5_K_M-C3-tuned C2
+kld Q6_K-C3-tuned C2
+kld Q4_K_M-none C2
+kld Q5_K_M-none C2
+kld Q6_K-none C2
+kld Q8_0 E1
+kld Q4_K_M-C3 E1
+kld Q5_K_M-C3 E1
+kld Q6_K-C3 E1
+kld Q4_K_M-C3-tuned E1
+kld Q5_K_M-C3-tuned E1
+kld Q6_K-C3-tuned E1
+kld Q4_K_M-none E1
+kld Q5_K_M-none E1
+kld Q6_K-none E1
+kld Q8_0 E2
+kld Q4_K_M-C3 E2
+kld Q5_K_M-C3 E2
+kld Q6_K-C3 E2
+kld Q4_K_M-C3-tuned E2
+kld Q5_K_M-C3-tuned E2
+kld Q6_K-C3-tuned E2
+kld Q4_K_M-none E2
+kld Q5_K_M-none E2
+kld Q6_K-none E2
+kld Q8_0 E3
+kld Q4_K_M-C3 E3
+kld Q5_K_M-C3 E3
+kld Q6_K-C3 E3
+kld Q4_K_M-C3-tuned E3
+kld Q5_K_M-C3-tuned E3
+kld Q6_K-C3-tuned E3
+kld Q4_K_M-none E3
+kld Q5_K_M-none E3
+kld Q6_K-none E3
+kld Q8_0 C1p r2
+ngl

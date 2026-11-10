@@ -33,13 +33,34 @@ from mpq import data
 from mpq import kquant as kq
 
 
+def permute_rows(w: torch.Tensor, n_head: int) -> torch.Tensor:
+    """HF row order -> GGUF row order of attn_q / attn_k in a permuted architecture (``LlamaModel.permute``)."""
+    r = w.shape[0]
+    return w.reshape(n_head, 2, r // n_head // 2, *w.shape[1:]).transpose(1, 2).reshape(w.shape)
+
+
+def unpermute_rows(w: torch.Tensor, n_head: int) -> torch.Tensor:
+    """Inverse of permute_rows (mpq.baselines.llamacpp._unpermute)."""
+    r = w.shape[0]
+    return w.reshape(n_head, r // n_head // 2, 2, *w.shape[1:]).transpose(1, 2).reshape(w.shape)
+
+
 class FakeLinear(torch.nn.Module):
-    def __init__(self, fake: kq.Q4KFake):
+    """A linear whose weight is a fake-quantized GGUF tensor. The fake holds the tensor in GGUF row order; ``heads``
+    set (attn_q / attn_k of a permuted architecture) puts the rows back in HF order. The HF bias, if any, is kept."""
+
+    def __init__(self, fake: kq.Q4KFake, bias: torch.Tensor | None = None, heads: int | None = None):
         super().__init__()
         self.fake = fake
+        self.bias = bias
+        self.heads = heads
+
+    def hf_weight(self) -> torch.Tensor:
+        w = self.fake()
+        return unpermute_rows(w, self.heads) if self.heads else w
 
     def forward(self, x):
-        return torch.nn.functional.linear(x, self.fake())
+        return torch.nn.functional.linear(x, self.hf_weight(), self.bias)
 
 
 def parse_blocks(s: str, n: int) -> list[int]:
@@ -170,12 +191,18 @@ def main():
     out, save = Path(a.out), Path(a.save_dir)
     out.mkdir(parents=True, exist_ok=True)
     save.mkdir(parents=True, exist_ok=True)
+    # the checkpoint's own dtype (bf16 for the models used): each block is cast to fp32 when it runs, which is exact,
+    # so the results equal those of a model loaded in fp32 at half the memory
     model = AutoModelForCausalLM.from_pretrained(
-        a.model, revision=KNOWN_REVISIONS.get(a.model), dtype=torch.float32
+        a.model, revision=KNOWN_REVISIONS.get(a.model), dtype="auto"
     ).eval()
     layers = model.model.layers
     blocks_todo = parse_blocks(a.blocks, len(layers))
-    tmap = gguf.get_tensor_name_map(gguf.MODEL_ARCH.QWEN3, len(layers))
+    from mpq.baselines.llamacpp import gguf_arch
+
+    arch = gguf_arch(a.gguf)
+    tmap = gguf.get_tensor_name_map(arch["enum"], len(layers))
+    heads = {"q_proj": arch["n_head"], "k_proj": arch["n_head_kv"]} if arch["permuted"] else {}
     lin = linear_order(model)
     src = sources(lin, a)
     readers: dict[str, dict] = {}
@@ -184,7 +211,7 @@ def main():
         raise SystemExit("train + val sequences exceed C1")
     va = slice(ids.shape[0] - a.val_seqs, ids.shape[0])  # training uses sequences 0..train_seqs-1
     with torch.no_grad():
-        X_t = model.model.embed_tokens(torch.from_numpy(ids.astype(np.int64)))
+        X_t = model.model.embed_tokens(torch.from_numpy(ids.astype(np.int64))).float()
         if a.student_emb:
             E = torch.from_numpy(np.load(a.student_emb).astype(np.float32))
             X_s = torch.nn.functional.embedding(torch.from_numpy(ids.astype(np.int64)), E)
@@ -192,7 +219,7 @@ def main():
             X_s = X_t.clone()
     T = ids.shape[1]
     pos_ids = torch.arange(T)[None]
-    rot = model.model.rotary_emb.to(dev)
+    rot = type(model.model.rotary_emb)(config=model.config).to(dev)  # built in fp32
     with torch.no_grad():
         pos = rot(X_t[:1].to(dev), pos_ids.to(dev))
     conds = {
@@ -205,13 +232,16 @@ def main():
     (out / "conditions.json").write_text(json.dumps(conds, indent=1) + "\n")
     for i in range(len(layers)):
         t0 = time.time()
-        teacher = layers[i].to(dev)
+        dtype0 = next(layers[i].parameters()).dtype
+        teacher = layers[i].to(dev, torch.float32)
+        if dev.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(dev)
         Y = run_layer(teacher, X_t, pos, a.batch, dev)
         student = copy.deepcopy(teacher)
         teacher.to("cpu")
         for p in student.parameters():
             p.requires_grad_(False)
-        fakes, frozen = {}, 0
+        fakes, lins, frozen = {}, {}, 0
         for name, mod in list(student.named_modules()):
             if name.split(".")[-1] in LINEAR_SUFFIXES:
                 hf = f"model.layers.{i}.{name}"
@@ -234,10 +264,13 @@ def main():
                     frozen += 1
                     continue
                 cls = kq.FAKE[ty]
-                f = cls(mod.weight.detach().cpu(), np.asarray(t.data, np.uint8).reshape(-1, cls.BYTES)).to(dev)
+                nh = heads.get(name.split(".")[-1])
+                w = mod.weight.detach().cpu()
+                f = cls(permute_rows(w, nh) if nh else w, np.asarray(t.data, np.uint8).reshape(-1, cls.BYTES)).to(dev)
                 fakes[hf] = f
+                lins[hf] = FakeLinear(f, mod.bias, nh)
                 parent = student.get_submodule(name.rsplit(".", 1)[0])
-                setattr(parent, name.rsplit(".", 1)[1], FakeLinear(f))
+                setattr(parent, name.rsplit(".", 1)[1], lins[hf])
         init_q = {k: f.export()["q"] for k, f in fakes.items()}
         val_before = block_mse(student, X_s[va], Y[va], pos, a.batch, dev)
         opt = torch.optim.Adam(param_groups(fakes, a.lr_w, a.lr_d_rel, a.lr_s)) if fakes else None
@@ -273,12 +306,13 @@ def main():
             changed += int((e["q"] != init_q[hf]).sum())
             total += e["q"].size
             np.save(save / f"{hf}.kblocks.npy", f.PACK(**e))
-            np.save(save / f"{hf}.npy", f().detach().cpu().numpy().astype(np.float32))
+            np.save(save / f"{hf}.npy", lins[hf].hf_weight().detach().cpu().numpy().astype(np.float32))
         X_s = run_layer(student, X_s, pos, a.batch, dev)
         X_t = run_layer(teacher.to(dev), X_t, pos, a.batch, dev)
-        teacher.to("cpu")
+        teacher.to("cpu", dtype0)  # back to the checkpoint dtype: exact, its values came from it
         n_tuned = len(fakes)
-        del student, fakes, opt
+        peak = torch.cuda.max_memory_allocated(dev) if dev.type == "cuda" else 0
+        del student, fakes, lins, opt
         if dev.type == "cuda":
             torch.cuda.empty_cache()
         rec = {
@@ -294,6 +328,7 @@ def main():
             "codes_total": total,
             "tuned": n_tuned,
             "frozen": frozen,
+            "cuda_peak_bytes": peak,
         }
         with open(out / "blocks.jsonl", "a") as fh:
             fh.write(json.dumps(rec) + "\n")

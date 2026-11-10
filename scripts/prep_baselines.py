@@ -40,8 +40,18 @@ KNOWN_REVISIONS = {
     "Qwen/Qwen3-0.6B-Base": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
     "HuggingFaceTB/SmolLM2-135M": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
     "Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",  # read 2026-11-09 (session AQ)
+    "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",  # read 2026-11-10 (session AQ4)
+    "HuggingFaceTB/SmolLM2-1.7B": "effd688a12921b4cc83e3312b6feb579f70f9c71",  # read 2026-11-10 (session AX)
 }
-LINEAR_SUFFIXES = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+LINEAR_SUFFIXES = (
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj",
+)
 EMB = "model.embed_tokens"
 T0 = time.time()
 
@@ -65,7 +75,11 @@ def save_arm(out: Path, sd: dict, names: list[str]) -> None:
 
 
 def linear_names(keys) -> list[str]:
-    return [k.removesuffix(".weight") for k in keys if k.endswith(".weight") and k.split(".")[-2] in LINEAR_SUFFIXES]
+    return [
+        k.removesuffix(".weight")
+        for k in keys
+        if k.endswith(".weight") and k.split(".")[-2] in LINEAR_SUFFIXES
+    ]
 
 
 # ------------------------------------------------------------------------------------------------------- llama.cpp
@@ -75,7 +89,9 @@ def cmd_llamacpp(a):
     from mpq.baselines import llamacpp as lc
 
     if not lc.available():
-        raise SystemExit("llama.cpp binaries missing: run scripts/build_llamacpp.sh first")
+        raise SystemExit(
+            "llama.cpp binaries missing: run scripts/build_llamacpp.sh first"
+        )
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     logf = str(out / "llamacpp_commands.log")
@@ -86,7 +102,11 @@ def cmd_llamacpp(a):
     if not Path(bf16).exists():
         lc.convert_hf(md, bf16, "bf16", log=logf)
         log("converted", bf16)
-    man = {"versions": lc.versions(), "model_dir_revision": a.revision or KNOWN_REVISIONS.get(a.model), "arms": {}}
+    man = {
+        "versions": lc.versions(),
+        "model_dir_revision": a.revision or KNOWN_REVISIONS.get(a.model),
+        "arms": {},
+    }
     if Path(a.manifest).exists():  # a later call adds arms to the same manifest
         man["arms"] = json.loads(Path(a.manifest).read_text())["arms"]
     imat = None
@@ -99,19 +119,34 @@ def cmd_llamacpp(a):
         imat = str(out / f"imatrix-{a.calib}.gguf")
         if not Path(imat).exists():
             lc.imatrix(bf16, txt, imat, ctx=a.seq, threads=a.threads, log=logf)
-        man["imatrix"] = {"calib": a.calib, "n_seq": int(ids.shape[0]), "seq": int(ids.shape[1]), "ctx": a.seq}
+        man["imatrix"] = {
+            "calib": a.calib,
+            "n_seq": int(ids.shape[0]),
+            "seq": int(ids.shape[1]),
+            "ctx": a.seq,
+        }
         log("imatrix done", man["retokenize"])
     n_nonemb = None
-    jobs = [(t, None, False) for t in a.types_plain] + [(t, imat, False) for t in (a.types if imat else [])]
-    jobs += [(t, im, True) for t in a.types_pure for im in ([None, imat] if imat else [None])]
+    jobs = [(t, None, False) for t in a.types_plain] + [
+        (t, imat, False) for t in (a.types if imat else [])
+    ]
+    jobs += [
+        (t, im, True) for t in a.types_pure for im in ([None, imat] if imat else [None])
+    ]
     for qt, im, pure in jobs:
         arm = qt + ("-imat" if im else "") + ("-pure" if pure else "")
         path = str(out / f"{arm}.gguf")
-        if arm in man["arms"] and Path(path).exists() and (out / arm / f"{EMB}.npy").exists():
+        if (
+            arm in man["arms"]
+            and Path(path).exists()
+            and (out / arm / f"{EMB}.npy").exists()
+        ):
             log(arm, "already done")
             continue
         if not Path(path).exists():
-            lc.quantize(bf16, path, qt, imatrix_path=im, pure=pure, threads=a.threads, log=logf)
+            lc.quantize(
+                bf16, path, qt, imatrix_path=im, pure=pure, threads=a.threads, log=logf
+            )
         sd = lc.load_state_dict(path, keys)
         if n_nonemb is None:
             n_nonemb = int(sum(sd[n + ".weight"].numel() for n in lin))
@@ -149,13 +184,23 @@ def cmd_hessians(a):
     torch.backends.cudnn.allow_tf32 = False
     dev = torch.device(a.device)
     rev = a.revision or KNOWN_REVISIONS.get(a.model)
-    model = AutoModelForCausalLM.from_pretrained(a.model, revision=rev, dtype=torch.float32, device_map=str(dev)).eval()
-    mods = {n: m for n, m in model.named_modules() if n.split(".")[-1] in LINEAR_SUFFIXES}
+    model = AutoModelForCausalLM.from_pretrained(
+        a.model, revision=rev, dtype=torch.float32, device_map=str(dev)
+    ).eval()
+    mods = {
+        n: m for n, m in model.named_modules() if n.split(".")[-1] in LINEAR_SUFFIXES
+    }
     # q/k/v and gate/up read the same tensor: one H per input, as mpq.proxies
     lead = {}
     for n in mods:
         p, s = n.rsplit(".", 1)
-        lead[n] = f"{p}.q_proj" if s in ("k_proj", "v_proj") else f"{p}.gate_proj" if s == "up_proj" else n
+        lead[n] = (
+            f"{p}.q_proj"
+            if s in ("k_proj", "v_proj")
+            else f"{p}.gate_proj"
+            if s == "up_proj"
+            else n
+        )
     acc = {n: None for n in set(lead.values())}
     cnt = {n: 0 for n in acc}
 
@@ -169,7 +214,11 @@ def cmd_hessians(a):
         return f
 
     hs = [mods[n].register_forward_hook(hook(n)) for n in acc]
-    ids = torch.from_numpy(np.ascontiguousarray(data.load_set(a.calib, a.data_tag)[: a.calib_seqs, : a.seq])).long()
+    ids = torch.from_numpy(
+        np.ascontiguousarray(
+            data.load_set(a.calib, a.data_tag)[: a.calib_seqs, : a.seq]
+        )
+    ).long()
     try:
         for b0 in range(0, len(ids), a.batch):
             model(input_ids=ids[b0 : b0 + a.batch].to(dev))
@@ -180,7 +229,9 @@ def cmd_hessians(a):
     out.mkdir(parents=True, exist_ok=True)
     for n, h in acc.items():
         np.save(out / f"{n}.npy", (h / cnt[n]).float().cpu().numpy())
-    (out / "map.json").write_text(json.dumps({m: f"{lead[m]}.npy" for m in mods}, indent=1, sort_keys=True))
+    (out / "map.json").write_text(
+        json.dumps({m: f"{lead[m]}.npy" for m in mods}, indent=1, sort_keys=True)
+    )
     meta = {
         "calib": a.calib,
         "n_seq": int(ids.shape[0]),
@@ -228,9 +279,19 @@ def cmd_gptq(a):
     if a.limit:
         mats = mats[: a.limit]
     jobs = [(st, a.hdir, a.out, m, a.bits) for m in mats]
-    man = {"group": 128, "sym": False, "block": 128, "damp": 0.01, "act_order": False, "bits": a.bits, "matrices": {}}
+    man = {
+        "group": 128,
+        "sym": False,
+        "block": 128,
+        "damp": 0.01,
+        "act_order": False,
+        "bits": a.bits,
+        "matrices": {},
+    }
     man["hessians"] = (
-        json.loads((Path(a.hdir) / "meta.json").read_text()) if (Path(a.hdir) / "meta.json").exists() else {}
+        json.loads((Path(a.hdir) / "meta.json").read_text())
+        if (Path(a.hdir) / "meta.json").exists()
+        else {}
     )
     t = time.time()
     with get_context("spawn").Pool(a.workers) as pool:
@@ -245,7 +306,9 @@ def cmd_gptq(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("llamacpp", "hessians", "gptq"):
         p = sub.add_parser(name)
@@ -263,12 +326,30 @@ def main():
             p.add_argument(
                 "--types",
                 nargs="*",
-                default=["Q2_K", "Q3_K_S", "Q3_K_M", "Q3_K_L", "Q4_K_S", "Q4_K_M", "Q5_K_M", "IQ3_XXS", "IQ4_XS"],
+                default=[
+                    "Q2_K",
+                    "Q3_K_S",
+                    "Q3_K_M",
+                    "Q3_K_L",
+                    "Q4_K_S",
+                    "Q4_K_M",
+                    "Q5_K_M",
+                    "IQ3_XXS",
+                    "IQ4_XS",
+                ],
                 help="quantized with the imatrix",
             )
-            p.add_argument("--types-plain", nargs="*", default=["Q3_K_M", "Q4_K_M"], help="quantized without it")
             p.add_argument(
-                "--types-pure", nargs="*", default=[], help="--pure (one type for every tensor), +/- imatrix"
+                "--types-plain",
+                nargs="*",
+                default=["Q3_K_M", "Q4_K_M"],
+                help="quantized without it",
+            )
+            p.add_argument(
+                "--types-pure",
+                nargs="*",
+                default=[],
+                help="--pure (one type for every tensor), +/- imatrix",
             )
         if name == "hessians":
             p.add_argument("--device", default="cuda")
@@ -277,8 +358,12 @@ def main():
             p.add_argument("--hdir", required=True)
             p.add_argument("--manifest", required=True)
             p.add_argument("--bits", type=int, nargs="+", default=[2, 3, 4, 6, 8])
-            p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
-            p.add_argument("--limit", type=int, default=0, help="first N matrices only (dry runs)")
+            p.add_argument(
+                "--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2)
+            )
+            p.add_argument(
+                "--limit", type=int, default=0, help="first N matrices only (dry runs)"
+            )
     a = ap.parse_args()
     {"llamacpp": cmd_llamacpp, "hessians": cmd_hessians, "gptq": cmd_gptq}[a.cmd](a)
 

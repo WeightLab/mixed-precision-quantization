@@ -1511,3 +1511,21 @@ the mixes (plain and tuned) and step 2's costs without an imatrix (layer 2 60% o
   ref's 0.90-1.15.
 - PT7. In at least 8 of the 12 eqtime arms layer 2 is at a higher type (more bits) than in its mix.
 - PT8. Phase 1 4.5-7 h; phase 2 1-2.5 h.
+
+## Sessions AX and AQ4: the AQ pipeline on SmolLM2-1.7B (Llama) and Qwen3-4B (written 2026-11-10, before the runs)
+
+Plan `research/AUTOQUANT_MODELS_PLAN.md`. Known before writing: session AQ's results on Qwen3-1.7B (imatrix / none
+0.55-0.80, tuned / untuned 0.51-0.77, tuned Q4_K_M / untuned Q5_K_M 1.64-1.87), the tiny-model tests.
+
+- AX1. `qat_gguf.py` check on all three tuned SmolLM2 files: same layout and bytes, all 168 linears equal bit for bit
+  to the tuned tensors (the permuted attn_q / attn_k included).
+- AX2. SmolLM2 tuned / untuned KLD, every text: Q4_K_M 0.55-0.90, Q5_K_M 0.55-0.90, Q6_K 0.55-0.95.
+- AX3. SmolLM2 imatrix C3 / none, every mix and text: 0.55-0.90.
+- AX4. SmolLM2's KLD is higher on Catalan than on English for the same file (C2 / C1p and E2 / E1 above 1) for at
+  least 80% of the file-pairs (an English-centred model; Qwen3-1.7B's were within about 10%).
+- AX5. Each SmolLM2 tuning 25-50 min; no tuned block worse than its start on held-out MSE (keep-best).
+- Q4A. Qwen3-4B tuned / untuned KLD, every text: 0.50-0.85 for each mix.
+- Q4B. Qwen3-4B imatrix C3 / none: 0.55-0.85 for each mix and text.
+- Q4C. Qwen3-4B Q4_K_M-C3 KLD on C1p 0.020-0.055 (Qwen3-1.7B: 0.0573).
+- Q4D. Each Qwen3-4B tuning 50-110 min, peak CUDA memory below 3.5 GB (fits the card).
+- Q4E. Part B, both budgets: tuned Q4_K_M KLD / untuned Q5_K_M 1.3-2.0 on every text, time 0.80-0.95.

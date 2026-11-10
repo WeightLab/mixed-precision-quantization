@@ -11,7 +11,8 @@ encodes their decoded text to the same ids, row by row.
     python scripts/autoquant.py fetch                                     # the pinned snapshot; prints its path
     python scripts/autoquant.py tokcheck <out.json>                        # tokenizer equality (any machine)
     python scripts/autoquant.py texts <work dir>                           # calibration and evaluation texts
-    python scripts/autoquant.py jobs <step-2 plan dir> <out dir>           # part A jobs for scripts/autoquant.sh
+    python scripts/autoquant.py jobs <step-2 plan dir | -> <out dir>       # part A jobs for scripts/autoquant.sh
+    (AQ_KEY=<key of MODELS> selects the model; default qwen3-1.7b, session AQ's)
     python scripts/autoquant.py ngl <work dir> <out dir>                   # unit bytes and -ngl per budget (desktop)
     python scripts/autoquant.py bench-jobs <ngl.json> <out dir>            # part B: interleaved timing rounds
     python scripts/autoquant.py analyze <eval dir>                         # analysis_aq.json and .md
@@ -20,6 +21,7 @@ encodes their decoded text to the same ids, row by row.
 from __future__ import annotations
 
 import json
+import os
 import re
 import statistics
 import sys
@@ -30,10 +32,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from prep_baselines import KNOWN_REVISIONS
 
-MODEL = "Qwen/Qwen3-1.7B"
+# models the pipeline has run on; AQ_KEY selects one (session AQ: qwen3-1.7b). data: the token-id sets used (tokcheck
+# shows the model's tokenizer encodes them as the source tokenizer does); budgets: VRAM budgets of part B.
+MODELS = {
+    "qwen3-1.7b": {
+        "hf": "Qwen/Qwen3-1.7B",
+        "data": "qwen3-0.6b-base",
+        "src": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
+        "n_layer": 28,
+        "budgets": (0.5e9, 1.0e9),
+    },
+    "qwen3-4b": {
+        "hf": "Qwen/Qwen3-4B",
+        "data": "qwen3-0.6b-base",
+        "src": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
+        "n_layer": 36,
+        "budgets": (1.0e9, 2.0e9),
+    },
+    "smollm2-1.7b": {
+        "hf": "HuggingFaceTB/SmolLM2-1.7B",
+        "data": "smollm2-135m",
+        "src": (
+            "HuggingFaceTB/SmolLM2-135M",
+            "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        ),
+        "n_layer": 24,
+        "budgets": (),
+    },
+}
+KEY = os.environ.get("AQ_KEY", "qwen3-1.7b")
+CFG = MODELS[KEY]
+MODEL = CFG["hf"]
 REVISION = KNOWN_REVISIONS[MODEL]
-DATA_TAG = "qwen3-0.6b-base"
-SRC_TOKENIZER = ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd")
+DATA_TAG = CFG["data"]
+SRC_TOKENIZER = CFG["src"]
 CALIB = ("C3", "C1")  # imatrix texts: all 128 sequences
 EVAL = (
     "C1p",
@@ -43,7 +75,7 @@ EVAL = (
     "E3",
 )  # KLD texts: the first 16 sequences, as placement step 2's C1p.txt and E1.txt
 EVAL_SEQS = 16
-N_LAYER = 28
+N_LAYER = CFG["n_layer"]
 LINEARS = (
     "attn_q",
     "attn_k",
@@ -53,7 +85,7 @@ LINEARS = (
     "ffn_up",
     "ffn_down",
 )
-BUDGETS = (0.5e9, 1.0e9)
+BUDGETS = CFG["budgets"]
 MIXES = ("Q4_K_M", "Q5_K_M", "Q6_K")
 TUNE_TYPES = ("Q4_K", "Q5_K", "Q6_K", "Q8_0")
 # placement step 2's files rebuilt (results/desktop/placement/placement2b_plan): the uniform --pure baselines and the
@@ -67,16 +99,21 @@ STEP2 = [
 ROUNDS = 5
 
 
-def files_a() -> list[str]:
-    """Every file part A scores, in the order of the KLD jobs."""
+def files_a(full: bool | None = None) -> list[str]:
+    """Every file part A scores, in the order of the KLD jobs. full (default: session AQ's model): also the C1
+    imatrix file and placement step 2's files."""
+    full = KEY == "qwen3-1.7b" if full is None else full
     out = ["Q8_0"]
     out += [f"{m}-C3" for m in MIXES] + [f"{m}-C3-tuned" for m in MIXES]
-    out += ["Q4_K_M-C1"] + [f"{m}-none" for m in MIXES]
-    return out + STEP2
+    out += (["Q4_K_M-C1"] if full else []) + [f"{m}-none" for m in MIXES]
+    return out + (STEP2 if full else [])
 
 
-def jobs(step2_plan: Path, out: Path) -> list[str]:
-    """Part A, in the order the runner executes it: the cheap and decisive parts first."""
+def jobs(step2_plan: Path | None, out: Path) -> list[str]:
+    """Part A, in the order the runner executes it: the cheap and decisive parts first. Without step2_plan (a model
+    other than session AQ's): no C1 imatrix and no step-2 files; the ngl job only if the model has budgets."""
+    if step2_plan is None:
+        return jobs_new(out)
     j = ["fetch", "convert", "texts", "tokcheck"]
     j += [f"base {t}" for t in EVAL]
     j += ["imatrix C3", "quant Q8_0 Q8_0 none"] + [
@@ -103,6 +140,26 @@ def jobs(step2_plan: Path, out: Path) -> list[str]:
         j.append(f"p2quant {tag} {otype} {tfile}")
     j += [f"kld {f} {t}" for t in EVAL for f in files_a()]
     j += ["kld Q8_0 C1p r2", "ngl"]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "jobs_a.txt").write_text("\n".join(j) + "\n")
+    return j
+
+
+def jobs_new(out: Path) -> list[str]:
+    j = ["fetch", "convert", "texts", "tokcheck"]
+    j += [f"base {t}" for t in EVAL]
+    j += ["imatrix C3", "quant Q8_0 Q8_0 none"] + [
+        f"quant {m}-C3 {m} C3" for m in MIXES
+    ]
+    for m in MIXES:
+        j += [
+            f"qat {m}-C3-tuned {m}-C3 C3",
+            f"qatgguf {m}-C3-tuned {m}-C3",
+            f"rmqat {m}-C3-tuned",
+        ]
+    j += [f"quant {m}-none {m} none" for m in MIXES]
+    j += [f"kld {f} {t}" for t in EVAL for f in files_a(False)]
+    j += ["kld Q8_0 C1p r2"] + (["ngl"] if BUDGETS else [])
     out.mkdir(parents=True, exist_ok=True)
     (out / "jobs_a.txt").write_text("\n".join(j) + "\n")
     return j
@@ -154,16 +211,16 @@ def ngl(work: Path, out: Path) -> dict:
 
 
 def bench_keys(ng: dict) -> list[tuple[str, str, int]]:
-    """(file, budget tag, -ngl) for part B: llama.cpp's mixes (C3 imatrix; tuned files share their timing), and
-    step 2's uniform baselines and joint arms at their own budget."""
+    """(file, budget tag, -ngl) for part B: llama.cpp's mixes (C3 imatrix; tuned files share their timing), and, for
+    session AQ's model, step 2's uniform baselines and joint arms at their own budget."""
+    full = KEY == "qwen3-1.7b"
     keys = []
-    for g in ("0.5GB", "1.0GB"):
-        for f in [f"{m}-C3" for m in MIXES] + [
-            "a_base_Q5_K_0.5GB",
-            "a_base_Q6_K_0.5GB",
-        ]:
+    for g in (f"{b / 1e9:.1f}GB" for b in BUDGETS):
+        base = [f"{m}-C3" for m in MIXES]
+        base += ["a_base_Q5_K_0.5GB", "a_base_Q6_K_0.5GB"] if full else []
+        for f in base:
             keys.append((f, g, ng[f][f"ngl_{g}"]))
-        for f in STEP2:
+        for f in STEP2 if full else []:
             if f.endswith(g) and not f.startswith("a_base"):
                 keys.append((f, g, ng[f][f"ngl_{g}"]))
     return keys
@@ -374,7 +431,8 @@ def main() -> None:
     elif cmd == "texts":
         print(json.dumps(texts(Path(args[0]))))
     elif cmd == "jobs":
-        print("\n".join(jobs(Path(args[0]), Path(args[1]))))
+        plan = None if args[0] == "-" else Path(args[0])
+        print("\n".join(jobs(plan, Path(args[1]))))
     elif cmd == "ngl":
         print(
             json.dumps(

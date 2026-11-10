@@ -21,7 +21,7 @@
 #   env REPO=<repo checkout> PY=<python with torch> SRC=<llama.cpp tree with build-cuda> W=<work dir>
 #       P2=<step 2 plan dir> O=<output dir> COMMIT=<repo commit> [JOBS_A=<part A job list, to resume>]
 #       [PARTB=0: part A only] [TYPES_DIR=<pquant types files>] [AQ_MODEL=<HF id>] [AQ_DATA=<data tag>]
-#       [AQ_BLOCKS=<qat blocks, 0-27>] bash autoquant.sh
+#       [AQ_BLOCKS=<qat blocks, 0-27>] [AQ_KLD_NGL=<-ngl of the KLD runs, 99>] bash autoquant.sh
 set -uo pipefail
 pgrep -f "llama-perplexity|llama-bench|llama-quantize|llama-imatrix|qat_blockwise" > /dev/null && { echo "another run is active"; exit 1; }
 REPO=${REPO:?}; PY=${PY:?}; SRC=${SRC:?}; W=${W:?}; P2=${P2:?}; O=${O:?}; COMMIT=${COMMIT:?}
@@ -68,7 +68,7 @@ run_jobs() {
                   --model $AQ_MODEL) > $O/qatgguf_$a.log 2>&1; rc=$?
                echo "$(ts) qatgguf $a: exit $rc, size $(stat -c %s aq_$a.gguf 2>/dev/null)";;
       rmqat) rm -rf $W/qat_$a; echo "$(ts) rmqat $a";;
-      kld) s=${c:+_$c}; $LC/llama-perplexity -m aq_$a.gguf -f $b.txt --kl-divergence-base base_$b.kld --kl-divergence -ngl 99 -t 4 -c 512 -b 512 > $O/kld_${a}_$b$s.log 2>&1; rc=$?
+      kld) s=${c:+_$c}; $LC/llama-perplexity -m aq_$a.gguf -f $b.txt --kl-divergence-base base_$b.kld --kl-divergence -ngl ${AQ_KLD_NGL:-99} -t 4 -c 512 -b 512 > $O/kld_${a}_$b$s.log 2>&1; rc=$?
            echo "$(ts) kld $a $b$s: exit $rc, $(grep -E 'Mean +KLD' $O/kld_${a}_$b$s.log)";;
       ngl) (cd $REPO && $PY scripts/autoquant.py ngl $W $O) > $O/ngl.log 2>&1; rc=$?; echo "$(ts) ngl: exit $rc";;
       bench) $LC/llama-bench -m aq_$a.gguf -p 0 -n 64 -t 4 --repack 0 -o jsonl $c > $O/bench_$b.jsonl 2> $O/bench_$b.err; rc=$?

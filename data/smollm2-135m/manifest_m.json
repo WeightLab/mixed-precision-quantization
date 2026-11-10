@@ -1,0 +1,744 @@
+{
+ "created": "2026-11-10",
+ "command": "scripts/make_data_m.py --tag smollm2-135m",
+ "window": 32,
+ "sets": {
+  "C3": {
+   "shape": [
+    128,
+    512
+   ],
+   "role": "calibration (mixed)",
+   "order": "sequence i: en if i % 3 == 0, ca if 1, code if 2",
+   "domains": {
+    "en": 43,
+    "ca": 43,
+    "code": 42
+   },
+   "en": {
+    "source": "wikitext-2-raw-v1 train",
+    "token_offset": 65536,
+    "stride_windows": 40,
+    "kept": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "dropped": []
+   },
+   "ca": {
+    "source": "wikipedia 20231101.ca",
+    "article_index_range_fetched": [
+     10000,
+     10400
+    ],
+    "stride_windows": 32,
+    "kept": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "dropped": []
+   },
+   "code": {
+    "source": "CPython stdlib subpackages, first half of the joined text",
+    "files": 119,
+    "stride_windows": 10,
+    "kept": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ],
+    "dropped": []
+   },
+   "sha256": "9546b7016650249fabd7387149503a0e38d6acac685c0c246b19c2f14cadee22"
+  },
+  "L1": {
+   "shape": [
+    16,
+    2048
+   ],
+   "role": "evaluation (long context)",
+   "kept": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "dropped": [],
+   "source": "wikitext-2-raw-v1 test",
+   "token_offset": 69632,
+   "sha256": "4005079d44bf6d08af5434c8aad84d47522bd922c4aec4fa96f9c3ba7bf754e6"
+  },
+  "L2": {
+   "shape": [
+    16,
+    2048
+   ],
+   "role": "evaluation (long context)",
+   "kept": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "dropped": [],
+   "source": "wikipedia 20231101.ca",
+   "article_index_range_fetched": [
+    30000,
+    30400
+   ],
+   "sha256": "7d59b4f2c5ffe0db3eb3efb2b7254775aaabe5b0b47d5a4c94b52dc00b25fed8"
+  },
+  "L3": {
+   "shape": [
+    16,
+    2048
+   ],
+   "role": "evaluation (long context)",
+   "kept": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "dropped": [],
+   "source": "CPython stdlib subpackages",
+   "token_offset": 233161,
+   "sha256": "fbb261ddf7b97d9596b38a664d07ff091725b5e16b00c7845008d99a9c80eb44"
+  }
+ },
+ "code_files_sha256": [
+  {
+   "file": "python3.12/__phello__/__init__.py",
+   "sha256": "56f7ed595e767c558ded05def14b682893105daf504500c3443b458ca2431bc6"
+  },
+  {
+   "file": "python3.12/__phello__/spam.py",
+   "sha256": "56f7ed595e767c558ded05def14b682893105daf504500c3443b458ca2431bc6"
+  },
+  {
+   "file": "python3.12/asyncio/__init__.py",
+   "sha256": "61102f2b5f8fb832f0558cb66391f227970b3dd34ea2a621455587b4295e89a1"
+  },
+  {
+   "file": "python3.12/asyncio/__main__.py",
+   "sha256": "c1e67c3b5f5d964029b407e71397d9d93d8b545abde482ffb0eab02dd16ad820"
+  },
+  {
+   "file": "python3.12/asyncio/base_events.py",
+   "sha256": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795"
+  },
+  {
+   "file": "python3.12/asyncio/base_futures.py",
+   "sha256": "2f3798c4b82f5ac77647908b157c924f734f36871d98970e72849ea9a9a07856"
+  },
+  {
+   "file": "python3.12/asyncio/base_subprocess.py",
+   "sha256": "d69ba8f97bf8c89564cadce49427574ddb98103a5db6f04b98798240332e7adf"
+  },
+  {
+   "file": "python3.12/asyncio/base_tasks.py",
+   "sha256": "56efac65b63db927af336fa55eb5bda93c97a2defa4734ea8d695ed20fd6712a"
+  },
+  {
+   "file": "python3.12/asyncio/constants.py",
+   "sha256": "873fc2f9e66313c3c19c337269e704f204b59f9e91d6ecbec59f68335484d338"
+  },
+  {
+   "file": "python3.12/asyncio/coroutines.py",
+   "sha256": "2feec17557c230a80cc2a6391bbb1c44b9f3341820b05667e36a4eb12b749436"
+  },
+  {
+   "file": "python3.12/asyncio/events.py",
+   "sha256": "6a18b7eee5926622c146e61a7eb39726b4656e07ca41d36b06936ffb2354f0ed"
+  },
+  {
+   "file": "python3.12/asyncio/exceptions.py",
+   "sha256": "a5971f88be14cd1417d59adf539ae48c5d818f95362a4e0eb00017e3690ab37b"
+  },
+  {
+   "file": "python3.12/asyncio/format_helpers.py",
+   "sha256": "6377b672b3f4ba8b6f0f7a5f0ea00cde24c8cddc0ca764e3329f302763477f59"
+  },
+  {
+   "file": "python3.12/asyncio/futures.py",
+   "sha256": "f6daaf2a051fc61ea146811d7d4b4db1cac31d7f4777aa4d10617812d78bd943"
+  },
+  {
+   "file": "python3.12/asyncio/locks.py",
+   "sha256": "5234295a0456e9a6ba2e80446848b602cd9195bca4fca2c711c6e3f41989cd86"
+  },
+  {
+   "file": "python3.12/asyncio/log.py",
+   "sha256": "80e4cc3ded4b138baba486519e7444801a23d6ac35f229d336a407a96af7e8d2"
+  },
+  {
+   "file": "python3.12/asyncio/mixins.py",
+   "sha256": "8f4a3e16eca845ebfba422550cbcee7340ec8166d2bff6b750a8ed0de6b9ae3c"
+  },
+  {
+   "file": "python3.12/asyncio/proactor_events.py",
+   "sha256": "62d15e99315cae52e8548f487391ae6c46827bf8e5b4bcf3382c777a494a759b"
+  },
+  {
+   "file": "python3.12/asyncio/protocols.py",
+   "sha256": "1d1b49988c338b4ef06e30f9e92d9db2e00080c341f0a3f573bb8312deb8aff6"
+  },
+  {
+   "file": "python3.12/asyncio/queues.py",
+   "sha256": "8f020744ebd1f557dcb051a1530b504447660df906c2127a94bbcc8450ea7ef9"
+  },
+  {
+   "file": "python3.12/asyncio/runners.py",
+   "sha256": "739e0ecbb335cfec821a39f9e225583b5911bb6e3894ef93782005f852c54263"
+  },
+  {
+   "file": "python3.12/asyncio/selector_events.py",
+   "sha256": "b77c4b8a85f1e1e2882a2bf3bd85a4b1c1fcfd7cb37ed0d8d8eb5f9a2ea44231"
+  },
+  {
+   "file": "python3.12/asyncio/sslproto.py",
+   "sha256": "6c7fa1b81dc41850281cbf284c99ca18e824939fa5778860327040f3a80f6218"
+  },
+  {
+   "file": "python3.12/asyncio/staggered.py",
+   "sha256": "3998d04fcff2c8052af03f3f34dbd3bd510b2dadddd5f2629a2c1cccbecd136d"
+  },
+  {
+   "file": "python3.12/asyncio/streams.py",
+   "sha256": "6ec5c70fd95b0d51cc1e81cd21e8abe8c1b69650148d6bb75ab4aa4797319bd4"
+  },
+  {
+   "file": "python3.12/asyncio/subprocess.py",
+   "sha256": "7b70605716334f63cc482123b2aaa3b7c5bb7138eeab63a037bd8068d43307c1"
+  },
+  {
+   "file": "python3.12/asyncio/taskgroups.py",
+   "sha256": "1d2bcd2da66524b45024841b94100cd6e7a7825a1b8f8ee125bf16b4ad0ca9bc"
+  },
+  {
+   "file": "python3.12/asyncio/tasks.py",
+   "sha256": "6f6aad82d597fea1800004075b9a2481604da0035f1143af1eb267823ec460e3"
+  },
+  {
+   "file": "python3.12/asyncio/threads.py",
+   "sha256": "39d37295383641565f0c08bd992e2f661dc8051eb17e890b834fce96bde0910e"
+  },
+  {
+   "file": "python3.12/asyncio/timeouts.py",
+   "sha256": "3e40ca0dca3e54776579797837cd4936d73d04aae09fe0cf83ce1e5449d00163"
+  },
+  {
+   "file": "python3.12/asyncio/transports.py",
+   "sha256": "940108bc133de399f38928cad3274f463096168d8a3ee5148f2478d3cb636f1c"
+  },
+  {
+   "file": "python3.12/asyncio/trsock.py",
+   "sha256": "c0eac37debcc51b702b808f6b7ed3e417343f5ff5f57125dad600a27eb082328"
+  },
+  {
+   "file": "python3.12/asyncio/unix_events.py",
+   "sha256": "1fff06cce78763800f05f4d2bebfcdbc07ebf9564ca7e7222e0d91e39dee08c9"
+  },
+  {
+   "file": "python3.12/asyncio/windows_events.py",
+   "sha256": "163927e5834c10c6c106d81cf3cfd568fd1ced7fa34d857836447d3c4cc7a9d3"
+  },
+  {
+   "file": "python3.12/asyncio/windows_utils.py",
+   "sha256": "e6fcffefa2521666bc2aed0f5caf8e862c1c1014ad12d2ab5fbce09c2df9c6f0"
+  },
+  {
+   "file": "python3.12/collections/__init__.py",
+   "sha256": "7fdb04dd248ab37909f46d2085bfee56b32d7e91e49ad3a2fad99c453295659b"
+  },
+  {
+   "file": "python3.12/collections/abc.py",
+   "sha256": "9cb4208f99128a0489b6c8e6c61637617dd7d4250c59e065491957eda084dd10"
+  },
+  {
+   "file": "python3.12/concurrent/__init__.py",
+   "sha256": "87ad5c8954dd56fbbca04517bf87477ff4dce575170c7dd1281d7ef1f4214ac8"
+  },
+  {
+   "file": "python3.12/concurrent/futures/__init__.py",
+   "sha256": "9b597f6de7da771109ca7bf96a1af5ea4d5fda69b27b39312d34966d987f73cd"
+  },
+  {
+   "file": "python3.12/concurrent/futures/_base.py",
+   "sha256": "8c6d5f09f7c535d40fa1c30ebfcb35e0601c2abf32286a82cf151af7ddf72473"
+  },
+  {
+   "file": "python3.12/concurrent/futures/process.py",
+   "sha256": "66b4fe880563a604ac4a094b72c6535b56b3bb8b14f4b6025705d53d28816fba"
+  },
+  {
+   "file": "python3.12/concurrent/futures/thread.py",
+   "sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d"
+  },
+  {
+   "file": "python3.12/config-3.12-x86_64-linux-gnu/python-config.py",
+   "sha256": "2b10c2f47d035259835eab4c68c34b026184d52b548dbe6886911fa548648948"
+  },
+  {
+   "file": "python3.12/ctypes/__init__.py",
+   "sha256": "e048845f8f5c14a5fc873526a27da4a19d4eed25ab2f2a01fa6e0b79faca78d0"
+  },
+  {
+   "file": "python3.12/ctypes/_aix.py",
+   "sha256": "540e2821fa36981bde5c6ffb8f972474b06db4a37c1854c0e0e379b75d2b0fa3"
+  },
+  {
+   "file": "python3.12/ctypes/_endian.py",
+   "sha256": "c5d692bdce10dfee242752620061bab684633bc72445a3def484961ef1bdbf3a"
+  },
+  {
+   "file": "python3.12/ctypes/macholib/__init__.py",
+   "sha256": "1e77c01eec8f167ed10b754f153c0c743c8e5196ae9c81dffc08f129ab56dbfd"
+  },
+  {
+   "file": "python3.12/ctypes/macholib/dyld.py",
+   "sha256": "eb8e7b17f1533bc3e86e23e8695f7a5e4b7a99ef1b1575d10af54f389161b655"
+  },
+  {
+   "file": "python3.12/ctypes/macholib/dylib.py",
+   "sha256": "f19ee056b18165cc6735efab0b4ca3508be9405b9646c38113316c15e8278a6f"
+  },
+  {
+   "file": "python3.12/ctypes/macholib/framework.py",
+   "sha256": "302439e40d9cbdd61b8b7cffd0b7e1278a6811b635044ee366a36e0d991f62da"
+  },
+  {
+   "file": "python3.12/ctypes/util.py",
+   "sha256": "a54310b64a080b0103f3de5df86b21d884bc2985760f3596ab85d458eae8cba5"
+  },
+  {
+   "file": "python3.12/ctypes/wintypes.py",
+   "sha256": "5c4d9ba1a21683838ed1d1f007b6038304e42aacf34c576e820311d26cb243f3"
+  },
+  {
+   "file": "python3.12/curses/__init__.py",
+   "sha256": "d8730e360dd00ec046bdd85cae41fe83c907c6ae3716a964158fce8f31ab28b0"
+  },
+  {
+   "file": "python3.12/curses/ascii.py",
+   "sha256": "780dd8bbaf0ee7e832f164c1772953e694a9cd1031d1ab1471af65344d3645e6"
+  },
+  {
+   "file": "python3.12/curses/has_key.py",
+   "sha256": "15a052812d9ae80124bb25b3f5b9ffae38e2b03073774e163abf3d773140cfb3"
+  },
+  {
+   "file": "python3.12/curses/panel.py",
+   "sha256": "13ef404a30da1825a612ca3e453db88c305d45deef4441c4c9e2ef7ee0ef50c7"
+  },
+  {
+   "file": "python3.12/curses/textpad.py",
+   "sha256": "6fd91c3fd9f4a6f213979a2c1df6b737c49c95d9c3acf22cf40cfdb1f88fb737"
+  },
+  {
+   "file": "python3.12/dbm/__init__.py",
+   "sha256": "389407b292f30c38a334599d2546ca1fea316b038a5252f985bbccfce6c8453b"
+  },
+  {
+   "file": "python3.12/dbm/dumb.py",
+   "sha256": "c99202d9eb4e25a023715a1b804c886fdb7d9f957730959bb071a57d607443b5"
+  },
+  {
+   "file": "python3.12/dbm/gnu.py",
+   "sha256": "36cd4904f50e00c4df4ad9d450b3970e150957425f47c00cf979ba73eff49778"
+  },
+  {
+   "file": "python3.12/dbm/ndbm.py",
+   "sha256": "1bcc2d9b2fad1901f3421a174eeecb5b8ccc6763283b87bbe0705b404c71904b"
+  },
+  {
+   "file": "python3.12/email/__init__.py",
+   "sha256": "e4f46e3414c4602c9abb8b404a45e84412fc49dbe38a3d163f9575132dc7c93e"
+  },
+  {
+   "file": "python3.12/email/_encoded_words.py",
+   "sha256": "4178321600c0a19ca04cfe8542ce44487f339d15d89a473b58cea63c0b230217"
+  },
+  {
+   "file": "python3.12/email/_header_value_parser.py",
+   "sha256": "328e1e7c70032605e17a44440a3401a8b5577c15ff98200b55de99b5db948353"
+  },
+  {
+   "file": "python3.12/email/_parseaddr.py",
+   "sha256": "4308932872acbf4a674312a45a49b870e48026e3dfedc878ee2f512ddf2f30ba"
+  },
+  {
+   "file": "python3.12/email/_policybase.py",
+   "sha256": "284be073d7fe99d1021958e6dbeefe4c98a6c00021ea465d01aac71338d1579f"
+  },
+  {
+   "file": "python3.12/email/base64mime.py",
+   "sha256": "e2b4b87a5f42a8c5780e343f675513bbcc6abdd23fa14f8f1a7d4f7d72304770"
+  },
+  {
+   "file": "python3.12/email/charset.py",
+   "sha256": "a90653f13a4dc5eb3205079dda1d62561a8bf9a7b45585f5dbf90aa31a966680"
+  },
+  {
+   "file": "python3.12/email/contentmanager.py",
+   "sha256": "2d81026aef17e4786b15d9ec0629304987e3f275a0fd0a421a81b4ed87234b2c"
+  },
+  {
+   "file": "python3.12/email/encoders.py",
+   "sha256": "690b275529788cc48e8f541a2aef321dc31e92f75764ac7924896db72d8a9555"
+  },
+  {
+   "file": "python3.12/email/errors.py",
+   "sha256": "dbfb4bbfc85e9d556d3385dc6356518846d8a122bc643b171ea61b6e8dc42c8b"
+  },
+  {
+   "file": "python3.12/email/feedparser.py",
+   "sha256": "6046239fcdd6977d1c25841581cabedaeec8046cc5fedcb8ff2d6450a36442bd"
+  },
+  {
+   "file": "python3.12/email/generator.py",
+   "sha256": "1cf088e6632b61b7c428caa8b5007b18e405fba68055716a11bd3ceb55c0d4c7"
+  },
+  {
+   "file": "python3.12/email/header.py",
+   "sha256": "4d9baa908ad5288dd8fad8cf20b3802ffac77ba1642727804a633b201c56e5ca"
+  },
+  {
+   "file": "python3.12/email/headerregistry.py",
+   "sha256": "fada56c25b6a457c6a62af43f9f929bbc29424103ce65f40f114adb4fdf3d39f"
+  },
+  {
+   "file": "python3.12/email/iterators.py",
+   "sha256": "1080a2d03779176d6d45f6ecd976dbe69f5579f7e4e83b75224c3f92fd258102"
+  },
+  {
+   "file": "python3.12/email/message.py",
+   "sha256": "ba32efea2602ea52e73028a2817afddccccacc4385b9800896556d5c22db2b90"
+  },
+  {
+   "file": "python3.12/email/mime/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "file": "python3.12/email/mime/application.py",
+   "sha256": "b82a944ccba03e7e7eec46232e50ffe4ce2c32f4b0e26662e6bde30d533584ae"
+  },
+  {
+   "file": "python3.12/email/mime/audio.py",
+   "sha256": "856263b25a3384a7450a1a0b9869fb897b84f893b2e7147c7e045ae50d132cd3"
+  },
+  {
+   "file": "python3.12/email/mime/base.py",
+   "sha256": "9a7b36653b5657525a0aeeaa72d4a0b09f598e6edc29c139c2dc2612b7d29fb8"
+  },
+  {
+   "file": "python3.12/email/mime/image.py",
+   "sha256": "460be5b50cfcaab8e72a73f24f14ab062cedf1a40a775b8b0d80c13aed44bb5e"
+  },
+  {
+   "file": "python3.12/email/mime/message.py",
+   "sha256": "30fccea73b874b5ddaccbd3c64936833749ff039f08d40524c1b0b25b8e8e2b8"
+  },
+  {
+   "file": "python3.12/email/mime/multipart.py",
+   "sha256": "8bf2beca6de95d66f12968380a428d3bb0a28a8a6ea2078da521511e1ed80a38"
+  },
+  {
+   "file": "python3.12/email/mime/nonmultipart.py",
+   "sha256": "4eb9ad32603d66fc9d55aebcc4d3cf759edd9e95a591d38690659afb2e57b050"
+  },
+  {
+   "file": "python3.12/email/mime/text.py",
+   "sha256": "71c56a41675a36801259c9946f7b7bf838e6c29c453ba8c34d89401f2b972d6c"
+  },
+  {
+   "file": "python3.12/email/parser.py",
+   "sha256": "88890ea9994c55ff7d6c1fd570fece2785f51ed407ee95df4aff946e250bcd66"
+  },
+  {
+   "file": "python3.12/email/policy.py",
+   "sha256": "35fcbece24fac56fdefe15c93351eefda47c3440204746b8519e71d4633b0f3e"
+  },
+  {
+   "file": "python3.12/email/quoprimime.py",
+   "sha256": "77b454bd3ba3b5e3776be28ae3a0fd8de5d1e50d5b8ee10dd539c37c2bd68082"
+  },
+  {
+   "file": "python3.12/email/utils.py",
+   "sha256": "65d259aded3b7d29609d320decdb59cb0a0f7f0e5c453e1d3c380e8a4a5d61c9"
+  },
+  {
+   "file": "python3.12/encodings/__init__.py",
+   "sha256": "78c4744d407690f321565488710b5aaf6486b5afa8d185637aa1e7633ab59cd8"
+  },
+  {
+   "file": "python3.12/encodings/aliases.py",
+   "sha256": "6fdcc49ba23a0203ae6cf28e608f8e6297d7c4d77d52e651db3cb49b9564c6d2"
+  },
+  {
+   "file": "python3.12/encodings/ascii.py",
+   "sha256": "578aa1173f7cc60dad2895071287fe6182bd14787b3fbf47a6c7983dfe3675e3"
+  },
+  {
+   "file": "python3.12/encodings/base64_codec.py",
+   "sha256": "cf9ac7a464f541492486241d1b4bf33e37b45c6499275cc4d69c5a8e564e5976"
+  },
+  {
+   "file": "python3.12/encodings/big5.py",
+   "sha256": "98fac6f86a20dd05da197e2058176ebfd47edee7074c3248f5f48fe0fb672d7c"
+  },
+  {
+   "file": "python3.12/encodings/big5hkscs.py",
+   "sha256": "21d051a00fb5c6a86ba187e0c50e811d659ce00991fd5f5b408f71ebb2ef0f16"
+  },
+  {
+   "file": "python3.12/encodings/bz2_codec.py",
+   "sha256": "1181a2a89102a2b1d2b2f1f4473236d5d1ececdd0be8fdaa498a3dbe21a185ab"
+  },
+  {
+   "file": "python3.12/encodings/charmap.py",
+   "sha256": "1b8b5fdb36ce3becc62a6115ed904a17083949ec8aaef5a80f7078cec232f43b"
+  },
+  {
+   "file": "python3.12/encodings/cp037.py",
+   "sha256": "fda6ca994d710e4e0c760e0204c29a4273fc0f14ebe3169306d2eb54c9953f58"
+  },
+  {
+   "file": "python3.12/encodings/cp1006.py",
+   "sha256": "eaded38b427841bdf280e878f1e26da506e743eaa9429075332af60cce429473"
+  },
+  {
+   "file": "python3.12/encodings/cp1026.py",
+   "sha256": "f5227237dd7ce5005b16a8e4d8342f0d193193c878e3cf35b9305d22b3b1aaf9"
+  },
+  {
+   "file": "python3.12/encodings/cp1125.py",
+   "sha256": "f84c7d30ce222e6a50cff1a4c9737173411da108cbd2c9bb57c854480103c470"
+  },
+  {
+   "file": "python3.12/encodings/cp1140.py",
+   "sha256": "3379d78b244aa905ffe1171a968caaf41b9a0154d1ddc76c05a2abaca2b289fd"
+  },
+  {
+   "file": "python3.12/encodings/cp1250.py",
+   "sha256": "ebcec1adf9167863fb0bab29708c546300c80a77ef07838c9e0437a59e265970"
+  },
+  {
+   "file": "python3.12/encodings/cp1251.py",
+   "sha256": "d57f8cfa34494c5acb6692ddb31f616ae2dd89a075d2af6d36b0b7ec2ffe7af1"
+  },
+  {
+   "file": "python3.12/encodings/cp1252.py",
+   "sha256": "19aa5bee667f5fb387924a813aec9fa1dda47769d09e8483a748bdb202be6a84"
+  },
+  {
+   "file": "python3.12/encodings/cp1253.py",
+   "sha256": "8c27696dcfb6894b378869bc89f113703fbd1e9b13a83934463d5999b055d1e8"
+  },
+  {
+   "file": "python3.12/encodings/cp1254.py",
+   "sha256": "06517ec2f74f1c6562d0a1a500c48ba43f2e6e9d0c3d28356d747f274f1a4c8d"
+  },
+  {
+   "file": "python3.12/encodings/cp1255.py",
+   "sha256": "54a1b5087578fa78e5bdd0afa6a9e80e8c5467c1e4226cf6e586cfe7a674a653"
+  },
+  {
+   "file": "python3.12/encodings/cp1256.py",
+   "sha256": "ad3768ac2fef2a646b3301c20af705f4d4a1544f22fa8a84241bada27ab84133"
+  },
+  {
+   "file": "python3.12/encodings/cp1257.py",
+   "sha256": "d9149d2925b3f719809ef2297e541461079f15c658af207a3e498be314ab2c6b"
+  },
+  {
+   "file": "python3.12/encodings/cp1258.py",
+   "sha256": "672e05b51952a82c8dbd5603769195fcedf565e457bb86c0d5bae04955d04630"
+  },
+  {
+   "file": "python3.12/encodings/cp273.py",
+   "sha256": "6c6aec3b213ea3aebc2c526dd4d121c95d4a25a2fc928a87cd80f8448988185f"
+  },
+  {
+   "file": "python3.12/encodings/cp424.py",
+   "sha256": "30414c2186ea0802bbf3db034122ddec1f8a10061b97c50871e14b74ee36d0ca"
+  },
+  {
+   "file": "python3.12/encodings/cp437.py",
+   "sha256": "5c2a5015cd36cf7f561269f33dec4c323093d3d88b0673969accdabdcb9ce2cb"
+  },
+  {
+   "file": "python3.12/encodings/cp500.py",
+   "sha256": "630f503f9110d98ea3e1529f2f965ebc275a2f78d3de47f8e9b69d35589d764b"
+  },
+  {
+   "file": "python3.12/encodings/cp720.py",
+   "sha256": "395496001271b92efe5df07fc0ae7c3410d1dd2bdfebbd3e4d8e806c8166beb0"
+  },
+  {
+   "file": "python3.12/encodings/cp737.py",
+   "sha256": "be3ca1785a3970ec62310710eaf7de82932181b04d06fe4528f8adaba9fb8c4b"
+  },
+  {
+   "file": "python3.12/encodings/cp775.py",
+   "sha256": "e0dba85b99329d7f16907e620adada06be5216abcb964406c827b569b2cf1aeb"
+  }
+ ]
+}

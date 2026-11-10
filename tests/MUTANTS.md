@@ -485,3 +485,11 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-PT3 | `Costs.time` uses the CPU rate on both sides | test_plan_arms_beat_refs | 1 failed, 6 passed |
 | M-PT4 | `read_costs` takes the tuned increase from the untuned log | test_read_costs | 1 failed, 6 passed |
 | M-PT5 | `jobs` never tunes (splices with no tuned files made) | test_jobs_order | 1 failed, 6 passed |
+
+## Session AX (scripts/qat_blockwise.py on other architectures, tests/test_qat_arch.py), 2026-11-10
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-AX1 | `FakeLinear.hf_weight` does not undo the GGUF row permutation | test_student_matches_teacher[llama] | failed: block MSE 0.30 and 0.12 (correct: 4.3e-5, 2.0e-4) |
+| M-AX2 | `FakeLinear.forward` drops the bias | test_student_matches_teacher[qwen2] | failed: block MSE 1.35 and 0.59 |
+| M-AX3 | the block runs in the checkpoint dtype (no cast to fp32) | every test using the tuning run | 1 passed, 6 errors (dtype mismatch between the fp32 input and the bf16 block) |

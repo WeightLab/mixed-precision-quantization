@@ -38,7 +38,7 @@ def block_file(qd: Path, m: str) -> Path | None:
 
 def replace_blocks(path: Path, blocks: dict[str, np.ndarray]) -> int:
     """Overwrite, in place, the data of the GGUF tensors named in ``blocks`` (GGUF name -> [nb, bytes] uint8). Each
-    tensor must be Q4_K or Q5_K with the same block size and byte count. Returns the number of tensors written."""
+    tensor must be of a type in mpq.kquant.FAKE with the same block size and byte count. Returns the number of tensors written."""
     import gguf
 
     r = gguf.GGUFReader(str(path), "r+")
@@ -47,7 +47,7 @@ def replace_blocks(path: Path, blocks: dict[str, np.ndarray]) -> int:
         if t.name not in blocks:
             continue
         if t.tensor_type.name not in kq.FAKE:
-            raise ValueError(f"{t.name}: {t.tensor_type.name}, not Q4_K or Q5_K")
+            raise ValueError(f"{t.name}: {t.tensor_type.name}, not one of {sorted(kq.FAKE)}")
         b = np.ascontiguousarray(blocks[t.name], np.uint8)
         if b.ndim != 2 or b.shape[1] != kq.FAKE[t.tensor_type.name].BYTES or b.size != t.data.size:
             raise ValueError(f"{t.name}: {b.size} bytes, tensor has {t.data.size}")
@@ -82,7 +82,7 @@ def main():
     f.parent.mkdir(parents=True, exist_ok=True)
     md = model_dir(a.model, None)
     lin = model_order(md)
-    tmap = gguf.get_tensor_name_map(gguf.MODEL_ARCH.QWEN3, 1 + max(int(m.split(".")[2]) for m in lin))
+    tmap = gguf.get_tensor_name_map(lc.gguf_arch(a.gguf)["enum"], 1 + max(int(m.split(".")[2]) for m in lin))
     gguf_of = {m: tmap.get_name(m + ".weight", try_suffixes=(".weight",)) for m in lin}
     shutil.copyfile(a.gguf, f)
     n = replace_blocks(f, {gguf_of[m]: np.load(b) for m in lin if (b := block_file(qd, m))})
