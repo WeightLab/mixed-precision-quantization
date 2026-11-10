@@ -1863,3 +1863,75 @@ time is taken as its source's (*estimated*: not timed itself).
   Q8_0 (step 2 keeps it at Q8_0 on the CPU); per-budget `-ngl` and sizes in `ngl.json`.
 - Not tested: step 2's placement-aware allocation over tiers that already use an imatrix and the tuning.
 - Times: part A 4 h 26 min including the stop of 21:22 UTC (plan run log); part B 14 min.
+
+## Session PT: placement step 2 over imatrix and tuned tiers, against llama.cpp's mixes (Qwen3-1.7B, desktop, 2026-11-10)
+
+Plan `research/PLACEMENT_TIERS_PLAN.md` (run log); predictions `PREDICTIONS.md` § Session PT (PT1-PT8, commit 9b31c33,
+before the run); code `scripts/placement_tiers.py` (tests, mutants M-PT1..M-PT5). Data
+`results/desktop/placement_tiers/`: `pt1/` (costs: uniform imatrix files, their tuning, 140 layer-type files and 6
+output/embedding files, `splice.jsonl`), `plan2/` (arms, `plan.json`), `pt2/` (arm files: KLD, timing, `analysis_pt.json`).
+Same model, files, texts and binaries as session AQ (whose KLDs of the mixes are the refs'). Layer types Q8_0, Q6_K,
+Q5_K+, Q5_K, Q4_K+, Q4_K (+: attn_v and ffn_down at Q6_K, llama.cpp's pattern in 14 layers of Q4_K_M / Q5_K_M), so
+every mix lies in the search space; `-ngl` placements; embedding at the mix's type. Measured unless labelled.
+
+**Costs** (each unit alone, rest Q8_0, KLD on C1p; all-Q8_0 0.003187 twice): with the imatrix **layer 2 is no longer
+the sensitive layer**: +0.0029 at Q4_K (3.8% of the 29 units' sum at Q4_K, 0.0749), against +0.191 and 60% without an
+imatrix (step 2). The largest unit is now the output matrix (+0.0141 at Q4_K); the largest layer layer 0 (+0.0041).
+Sums over the 28 layers: Q6_K 0.0056, Q5_K+ 0.0141, Q5_K 0.0185, Q4_K+ 0.0390, Q4_K 0.0608. With the tuned tensors
+spliced in, a layer's increase is a median 0.848 of its imatrix increase (140 layer-types). All 152 splices (140 costs,
+12 arm files) found each untuned tensor equal byte for byte to the uniform file's.
+
+**The additive model**: on the plain mixes it underestimates C1p KLD by 2.8% (Q4_K_M), 10.5% (Q5_K_M), 3.4% (Q6_K); on
+the tuned mixes it overestimates by 21.8%, 15.5% and 75.1%. A whole file tuned block after block (each block against
+the outputs of the tuned blocks before it) gains more than the sum of single tuned layers among Q8_0 ones.
+
+**Arms** (KLD / ref's on each text; ref = the mix, plain for `imat`, tuned for `tuned`, at its largest `-ngl` under the
+budget; time: median of 5 interleaved rounds of the per-round ratio):
+
+| set | mix, budget | arm | -ngl (ref) | Q8_0/Q6_K/Q5_K+/Q5_K/Q4_K+/Q4_K layers, output | KLD / ref C1p | E1 | E2 | E3 | time / ref (planned) |
+|---|---|---|---|---|---|---|---|---|---|
+| imat | Q4_K_M, 0.5GB | eqtime | 10 (8) | 0/0/5/3/8/12, Q5_K | 0.799 | 0.843 | 0.837 | 0.831 | 0.964 (1.000) |
+| imat | Q4_K_M, 0.5GB | eqkld | 11 (8) | 0/0/2/1/4/21, Q5_K | 1.016 | 1.024 | 1.092 | 0.958 | 0.941 (0.929) |
+| imat | Q4_K_M, 1.0GB | eqtime | 26 (25) | 0/1/2/9/4/12, Q5_K | 0.712 | 0.701 | 0.841 | 0.729 | 1.034 (0.996) |
+| imat | Q4_K_M, 1.0GB | eqkld | 27 (25) | 0/0/0/5/2/21, Q5_K | 1.052 | 1.023 | 1.064 | 0.946 | 0.899 (0.881) |
+| imat | Q5_K_M, 0.5GB | eqtime | 9 (7) | 2/17/1/7/1/0, Q5_K | 0.643 | 0.666 | 0.782 | 0.603 | 1.056 (1.000) |
+| imat | Q5_K_M, 0.5GB | eqkld | 9 (7) | 0/5/12/7/4/0, Q5_K | 0.968 | 1.018 | 1.079 | 0.794 | 0.942 (0.935) |
+| imat | Q5_K_M, 1.0GB | eqtime | 22 (21) | 2/10/9/7/0/0, Q5_K | 0.686 | 0.728 | 0.767 | 0.549 | 1.002 (1.000) |
+| imat | Q5_K_M, 1.0GB | eqkld | 23 (21) | 0/3/10/14/1/0, Q5_K | 0.941 | 0.992 | 1.048 | 0.943 | 0.931 (0.908) |
+| imat | Q6_K, 0.5GB | eqtime | 7 (6) | 8/19/1/0/0/0, Q6_K | 0.710 | 0.716 | 0.741 | 0.738 | 0.954 (1.000) |
+| imat | Q6_K, 0.5GB | eqkld | 8 (6) | 6/14/1/7/0/0, Q6_K | 1.037 | 1.081 | 1.295 | 1.025 | 0.938 (0.956) |
+| imat | Q6_K, 1.0GB | eqtime | 20 (19) | 9/11/7/1/0/0, Q6_K | 0.889 | 0.910 | 0.932 | 0.949 | 0.998 (0.992) |
+| imat | Q6_K, 1.0GB | eqkld | 20 (19) | 2/17/8/1/0/0, Q6_K | 1.095 | 0.988 | 1.085 | 1.138 | 0.925 (0.956) |
+| tuned | Q4_K_M, 0.5GB | eqtime | 10 (8) | 0/0/3/8/3/14, Q5_K | 0.922 | 0.924 | 0.955 | 0.897 | 0.976 (1.000) |
+| tuned | Q4_K_M, 0.5GB | eqkld | 11 (8) | 0/0/2/1/3/22, Q5_K | 1.127 | 1.154 | 1.191 | 1.032 | 0.942 (0.924) |
+| tuned | Q4_K_M, 1.0GB | eqtime | 26 (25) | 0/1/2/9/4/12, Q5_K | 0.851 | 0.877 | 0.901 | 0.859 | 0.987 (0.996) |
+| tuned | Q4_K_M, 1.0GB | eqkld | 27 (25) | 0/0/0/5/1/22, Q5_K | 1.165 | 1.117 | 1.149 | 1.014 | 0.887 (0.879) |
+| tuned | Q5_K_M, 0.5GB | eqtime | 9 (7) | 4/10/7/7/0/0, Q5_K | 0.889 | 0.898 | 1.093 | 0.765 | 0.989 (1.000) |
+| tuned | Q5_K_M, 0.5GB | eqkld | 9 (7) | 2/5/7/10/3/1, Q5_K | 1.202 | 1.186 | 1.328 | 1.079 | 0.979 (0.940) |
+| tuned | Q5_K_M, 1.0GB | eqtime | 22 (21) | 3/3/5/17/0/0, Q6_K | 0.838 | 0.828 | 0.902 | 0.770 | 1.021 (0.999) |
+| tuned | Q5_K_M, 1.0GB | eqkld | 23 (21) | 1/3/6/17/1/0, Q5_K | 1.141 | 1.127 | 1.330 | 1.120 | 0.911 (0.912) |
+| tuned | Q6_K, 0.5GB | eqtime | 7 (6) | 11/13/2/2/0/0, Q6_K | 1.282 | 1.514 | 1.449 | 0.929 | 0.974 (1.000) |
+| tuned | Q6_K, 0.5GB | eqkld | 8 (6) | 6/8/4/10/0/0, Q6_K | 1.888 | 2.234 | 2.372 | 1.321 | 0.933 (0.938) |
+| tuned | Q6_K, 1.0GB | eqtime | 20 (19) | 8/12/7/1/0/0, Q6_K | 1.403 | 1.579 | 1.525 | 1.177 | 0.976 (0.987) |
+| tuned | Q6_K, 1.0GB | eqkld | 21 (19) | 5/7/8/8/0/0, Q6_K | 1.933 | 2.210 | 2.157 | 1.349 | 0.922 (0.918) |
+
+Findings (one model, one desktop, one token at a time, budgets 0.5 and 1.0 GB):
+- **Against llama.cpp's own mixes with the imatrix, choosing layer types and `-ngl` together still gains**: the eqtime
+  arms reach 0.68-0.93 of the mix's KLD (mean over E1-E3) at 0.95-1.06 of its time; the gain is largest against
+  Q5_K_M (0.684 and 0.681) and smallest against Q6_K at 1.0 GB (0.93). Step 2's arms lost to these mixes (session AQ) because
+  they chose among tiers without an imatrix; the gain here does not come from one protected layer but from spreading
+  types (lower output type, Q5_K/Q6_K/Q8_0 layers where cheap) and one or two more GPU layers.
+- At the mix's KLD (eqkld) the time falls to 0.90-0.94 of the mix's (plain tiers), with KLD 0.96-1.13 of it.
+- **Over tuned tiers the gain holds for Q4_K_M and Q5_K_M** (eqtime 0.83-0.93 of the tuned mix at 0.98-1.02 of its
+  time) **and fails for Q6_K** (1.30-1.43): the arms' tuned layers come from uniform tuned files
+  spliced among untuned Q8_0 layers, and lose the gain of a file tuned as a whole, which the model cannot see (its tuned
+  costs overestimate the tuned Q6_K file by 75%). A tuned arm should be tuned as a file after its types are chosen.
+- The plain-tier eqtime arms do not beat the tuned mixes (1.04-1.60 of their KLD): tuning gains more than placement.
+
+Predictions: PT1 right (152 of 152 equal). PT2 right at the edge (0.848 against 0.45-0.85). PT3 missed (layer 2 3.8%,
+not the largest). PT4 half (plain mixes -2.8% to -10.5%, in range; tuned +15.5% to +75.1%, out). PT5 half (10 of 12
+eqtime arms below 1, as predicted; E-means 0.68-0.93 plain, 2 of 6 below the 0.70-0.95 range; tuned 0.83-1.43, 2 of 6
+above 0.75-1.00). PT6 half (eqtime time 0.954-1.056, 9 of 12 within 0.96-1.04; eqkld time 0.887-0.979 in range, KLD in
+0.90-1.15 for the 6 plain arms and 1 of 6 tuned). PT7 right (8 of 12 with layer 2 at more bits, though layer 2 is no
+longer what the gain comes from). PT8 right (phase 1 4 h 54 min, phase 2 1 h 47 min). The wrong assumptions: that the
+imatrix would leave one layer dominant, and that single-layer tuned costs add up to a tuned file's.

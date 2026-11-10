@@ -1512,6 +1512,19 @@ the mixes (plain and tuned) and step 2's costs without an imatrix (layer 2 60% o
 - PT7. In at least 8 of the 12 eqtime arms layer 2 is at a higher type (more bits) than in its mix.
 - PT8. Phase 1 4.5-7 h; phase 2 1-2.5 h.
 
+### Check of PT1-PT8, 2026-11-10 (`RESULTS.md` § Session PT)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| PT1 | every untuned tensor equal to the uniform file's | 152 of 152 splices equal | right |
+| PT2 | median tuned / imatrix increase 0.45-0.85 | 0.848 | right (edge) |
+| PT3 | layer 2 largest at Q4_K, 25-55% of the sum | layer 0 largest; layer 2 3.8%; output 18.8% | miss |
+| PT4 | refs predicted within -15% to +5% | plain -2.8%, -10.5%, -3.4%; tuned +21.8%, +15.5%, +75.1% | half |
+| PT5 | eqtime E-mean: plain 0.70-0.95, tuned 0.75-1.00; at least 10 of 12 below 1 | plain 0.681-0.930; tuned 0.834-1.427; 10 of 12 below 1 | half |
+| PT6 | eqtime time 0.96-1.04 (12 of 12); eqkld time 0.85-1.00, KLD 0.90-1.15 | 0.954-1.056 (9 of 12); 0.887-0.979; KLD plain 0.963-1.134, tuned 1.094-1.976 | half |
+| PT7 | layer 2 at more bits in at least 8 of 12 eqtime arms | 8 of 12 | right |
+| PT8 | phase 1 4.5-7 h, phase 2 1-2.5 h | 4 h 54 min, 1 h 47 min | right |
+
 ## Sessions AX and AQ4: the AQ pipeline on SmolLM2-1.7B (Llama) and Qwen3-4B (written 2026-11-10, before the runs)
 
 Plan `research/AUTOQUANT_MODELS_PLAN.md`. Known before writing: session AQ's results on Qwen3-1.7B (imatrix / none
