@@ -1589,3 +1589,19 @@ gains the recomputation (Q4D's 50-110 min range is kept).
 | PB2 | each unit -3e-4 to +5e-5; sum a decrease of 0.0010-0.0032 | -1.8e-5 to -8.03e-4 (blk.2 -8.03e-4, output -4.20e-4 out of range); sum -0.00352 | right on 27 of 29 units; sum missed (larger than all-Q8_0's whole KLD) |
 | PB3 | at most 4 of 24 arms take BF16 | 0 | right |
 | PB4 | a BF16 arm within 0.97-1.03 of phase 2's | no BF16 arm | not testable |
+
+## Session TA: types and placement first, then the chosen file tuned as a whole (written 2026-11-11, before the run)
+
+Plan `research/TUNE_AFTER_PLACEMENT_PLAN.md`. Known before writing: session PT's untuned eqtime arms (E-mean KLD over
+the imatrix mix 0.837, 0.757, 0.684, 0.681, 0.732, 0.930 for pa_00, 02, 04, 06, 08, 10), session AQ's tuning of the
+mixes (tuned / untuned 0.655-0.751 Q4_K_M, 0.632-0.709 Q5_K_M, 0.513-0.773 Q6_K; block 2 kept at its start in all
+three), session PT's spliced tuned Q6_K arms (1.30, 1.43 of the tuned mix). Nothing of TA's own runs.
+
+- TA1. Rebuild: texts equal session AQ's by sha256; `pa_00` and `pa_08` have session PT's sizes in bytes and its KLD
+  on all five texts to every printed digit (10 of 10).
+- TA2. Each tuned arm / its untuned arm, E-mean: 0.60-0.85.
+- TA3. Tuned arm / tuned mix, E-mean: Q4_K_M arms 0.75-1.00, Q5_K_M 0.70-1.00, Q6_K 0.75-1.10; at least 4 of the 6
+  below 1 (the placement gain survives the tuning, smaller than before it).
+- TA4. Both Q6_K tuned arms below 1.20 of the tuned mix (better than the spliced arms of session PT).
+- TA5. Block 2 keeps its start (keep-best, epoch 0) in at least 4 of the 6 tunings.
+- TA6. Each tuning 25-40 min; the session 3-5 h.

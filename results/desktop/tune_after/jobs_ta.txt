@@ -1,0 +1,73 @@
+fetch
+convert
+texts
+tokcheck
+base C1p
+base C2
+base E1
+base E2
+base E3
+pquant pa_00 q5_k q4_k pa_00.types.txt C3
+kld pa_00 C1p
+kld pa_00 C2
+kld pa_00 E1
+kld pa_00 E2
+kld pa_00 E3
+qat pa_00-tuned pa_00 C3
+qatgguf pa_00-tuned pa_00
+rmqat pa_00-tuned
+kld pa_00-tuned C1p
+kld pa_00-tuned C2
+kld pa_00-tuned E1
+kld pa_00-tuned E2
+kld pa_00-tuned E3
+pquant pa_02 q5_k q4_k pa_02.types.txt C3
+qat pa_02-tuned pa_02 C3
+qatgguf pa_02-tuned pa_02
+rmqat pa_02-tuned
+kld pa_02-tuned C1p
+kld pa_02-tuned C2
+kld pa_02-tuned E1
+kld pa_02-tuned E2
+kld pa_02-tuned E3
+pquant pa_04 q5_k q5_k pa_04.types.txt C3
+qat pa_04-tuned pa_04 C3
+qatgguf pa_04-tuned pa_04
+rmqat pa_04-tuned
+kld pa_04-tuned C1p
+kld pa_04-tuned C2
+kld pa_04-tuned E1
+kld pa_04-tuned E2
+kld pa_04-tuned E3
+pquant pa_06 q5_k q5_k pa_06.types.txt C3
+qat pa_06-tuned pa_06 C3
+qatgguf pa_06-tuned pa_06
+rmqat pa_06-tuned
+kld pa_06-tuned C1p
+kld pa_06-tuned C2
+kld pa_06-tuned E1
+kld pa_06-tuned E2
+kld pa_06-tuned E3
+pquant pa_08 q6_k q6_k pa_08.types.txt C3
+kld pa_08 C1p
+kld pa_08 C2
+kld pa_08 E1
+kld pa_08 E2
+kld pa_08 E3
+qat pa_08-tuned pa_08 C3
+qatgguf pa_08-tuned pa_08
+rmqat pa_08-tuned
+kld pa_08-tuned C1p
+kld pa_08-tuned C2
+kld pa_08-tuned E1
+kld pa_08-tuned E2
+kld pa_08-tuned E3
+pquant pa_10 q6_k q6_k pa_10.types.txt C3
+qat pa_10-tuned pa_10 C3
+qatgguf pa_10-tuned pa_10
+rmqat pa_10-tuned
+kld pa_10-tuned C1p
+kld pa_10-tuned C2
+kld pa_10-tuned E1
+kld pa_10-tuned E2
+kld pa_10-tuned E3

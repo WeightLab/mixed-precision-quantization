@@ -498,3 +498,11 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-PT6 | (session PB) BF16's KLD decrease clipped to 0 like a quantized type's noise | test_plan_bf16 | 1 failed, 1 passed (no arm takes BF16) |
 | M-PT7 | (session PB) `bf16_rates` takes the GPU rate from the split time alone, its CPU layers not removed | test_bf16_rates | 1 failed, 1 passed |
 | M-AX4 | `FakeLinear.hf_weight` ignores the checkpoint flag | test_checkpoint_saves_memory | 1 failed (bytes kept for backward not below half) |
+
+## Session TA (scripts/tune_after.py, tests/test_tune_after.py), 2026-11-11
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-TA1 | `analyze` divides the tuned arm by the untuned mix, not the tuned mix | test_analyze | 1 failed, 2 passed |
+| M-TA2 | the held-out mean takes all five texts | test_analyze | 1 failed, 2 passed |
+| M-TA3 | `jobs` scores the controls after their tuning | test_jobs_order | 1 failed, 2 passed |
