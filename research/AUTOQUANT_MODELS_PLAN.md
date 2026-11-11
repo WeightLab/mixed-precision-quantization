@@ -65,3 +65,8 @@ Desktop only, after session PT. *Estimates* (from session AQ's times scaled by w
   memory kept (`test_checkpoint_saves_memory`, mutant M-AX4). On the dev box (Ivy Bridge CPU) importing
   `torch.utils.checkpoint` at module level made the next rotary-embedding call die with an illegal instruction
   (reproduced twice); imported where used, it runs.
+- 2026-11-10 17:23 UTC to 2026-11-11 01:22 UTC: session AQ4 part A (commit fe01a93 code with the checkpoint
+  change), every job exit 0; three tunings 74-80 min each, peak 3.03-3.04 GB. Part B stopped at `ngl`: Qwen3-4B's GGUF
+  has no output.weight (tied embedding) and `unit_bytes` required it.
+- 2026-11-11 01:43-01:56 UTC: after session PB, part B alone (`plan_qwen3-4b/jobs_a_resume_b.txt`: `ngl`, then the 30
+  bench jobs) with the fix of de6aa18; all exit 0.

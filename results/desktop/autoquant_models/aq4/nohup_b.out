@@ -1,0 +1,37 @@
+2026-11-11T01:43:35Z repo commit de6aa18, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 258093514752 bytes
+2026-11-11T01:44:39Z part A: 1 jobs from jobs_a_resume_b.txt
+2026-11-11T01:45:56Z ngl: exit 0
+30 jobs
+2026-11-11T01:45:58Z bench-jobs: exit 0
+2026-11-11T01:45:58Z part B: 30 jobs
+2026-11-11T01:46:38Z bench Q4_K_M-C3_1.0GB_r0 (-ngl 12 -r 3): exit 0, "avg_ts": 11.187548
+2026-11-11T01:47:21Z bench Q5_K_M-C3_1.0GB_r0 (-ngl 10 -r 3): exit 0, "avg_ts": 9.018636
+2026-11-11T01:48:07Z bench Q6_K-C3_1.0GB_r0 (-ngl 9 -r 3): exit 0, "avg_ts": 8.532260
+2026-11-11T01:48:19Z bench Q4_K_M-C3_2.0GB_r0 (-ngl 28 -r 3): exit 0, "avg_ts": 18.644419
+2026-11-11T01:48:34Z bench Q5_K_M-C3_2.0GB_r0 (-ngl 24 -r 3): exit 0, "avg_ts": 13.514814
+2026-11-11T01:48:52Z bench Q6_K-C3_2.0GB_r0 (-ngl 21 -r 3): exit 0, "avg_ts": 11.423294
+2026-11-11T01:49:10Z bench Q4_K_M-C3_1.0GB_r1 (-ngl 12 -r 3): exit 0, "avg_ts": 11.851331
+2026-11-11T01:49:31Z bench Q5_K_M-C3_1.0GB_r1 (-ngl 10 -r 3): exit 0, "avg_ts": 9.268270
+2026-11-11T01:49:55Z bench Q6_K-C3_1.0GB_r1 (-ngl 9 -r 3): exit 0, "avg_ts": 8.520069
+2026-11-11T01:50:07Z bench Q4_K_M-C3_2.0GB_r1 (-ngl 28 -r 3): exit 0, "avg_ts": 18.447588
+2026-11-11T01:50:23Z bench Q5_K_M-C3_2.0GB_r1 (-ngl 24 -r 3): exit 0, "avg_ts": 13.394749
+2026-11-11T01:50:41Z bench Q6_K-C3_2.0GB_r1 (-ngl 21 -r 3): exit 0, "avg_ts": 11.405320
+2026-11-11T01:50:58Z bench Q4_K_M-C3_1.0GB_r2 (-ngl 12 -r 3): exit 0, "avg_ts": 11.834766
+2026-11-11T01:51:20Z bench Q5_K_M-C3_1.0GB_r2 (-ngl 10 -r 3): exit 0, "avg_ts": 9.180245
+2026-11-11T01:51:44Z bench Q6_K-C3_1.0GB_r2 (-ngl 9 -r 3): exit 0, "avg_ts": 8.590252
+2026-11-11T01:51:56Z bench Q4_K_M-C3_2.0GB_r2 (-ngl 28 -r 3): exit 0, "avg_ts": 16.922757
+2026-11-11T01:52:12Z bench Q5_K_M-C3_2.0GB_r2 (-ngl 24 -r 3): exit 0, "avg_ts": 13.309524
+2026-11-11T01:52:30Z bench Q6_K-C3_2.0GB_r2 (-ngl 21 -r 3): exit 0, "avg_ts": 11.353657
+2026-11-11T01:52:48Z bench Q4_K_M-C3_1.0GB_r3 (-ngl 12 -r 3): exit 0, "avg_ts": 11.762501
+2026-11-11T01:53:10Z bench Q5_K_M-C3_1.0GB_r3 (-ngl 10 -r 3): exit 0, "avg_ts": 8.982159
+2026-11-11T01:53:34Z bench Q6_K-C3_1.0GB_r3 (-ngl 9 -r 3): exit 0, "avg_ts": 8.479360
+2026-11-11T01:53:46Z bench Q4_K_M-C3_2.0GB_r3 (-ngl 28 -r 3): exit 0, "avg_ts": 18.502826
+2026-11-11T01:54:02Z bench Q5_K_M-C3_2.0GB_r3 (-ngl 24 -r 3): exit 0, "avg_ts": 13.534095
+2026-11-11T01:54:20Z bench Q6_K-C3_2.0GB_r3 (-ngl 21 -r 3): exit 0, "avg_ts": 11.435182
+2026-11-11T01:54:37Z bench Q4_K_M-C3_1.0GB_r4 (-ngl 12 -r 3): exit 0, "avg_ts": 11.881884
+2026-11-11T01:54:59Z bench Q5_K_M-C3_1.0GB_r4 (-ngl 10 -r 3): exit 0, "avg_ts": 9.142272
+2026-11-11T01:55:23Z bench Q6_K-C3_1.0GB_r4 (-ngl 9 -r 3): exit 0, "avg_ts": 8.534701
+2026-11-11T01:55:35Z bench Q4_K_M-C3_2.0GB_r4 (-ngl 28 -r 3): exit 0, "avg_ts": 18.091415
+2026-11-11T01:55:50Z bench Q5_K_M-C3_2.0GB_r4 (-ngl 24 -r 3): exit 0, "avg_ts": 13.816008
+2026-11-11T01:56:08Z bench Q6_K-C3_2.0GB_r4 (-ngl 21 -r 3): exit 0, "avg_ts": 11.306735
+AQ_DONE

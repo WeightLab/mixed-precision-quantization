@@ -1,0 +1,136 @@
+2026-11-10T17:22:55Z repo commit fe01a93, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 314552971264 bytes
+2026-11-10T17:23:07Z part A: 78 jobs from jobs_a.txt
+2026-11-10T17:24:48Z fetch: exit 0
+2026-11-10T17:27:55Z convert: exit 0
+2026-11-10T17:27:55Z aq-bf16.gguf 8051285440 bytes, sha256 ec8b8d677b1415f89de4830f519a2456387e8394d0c9b27f69eb5b986cdcc862
+2026-11-10T17:29:17Z texts: exit 0
+2026-11-10T17:29:22Z tokcheck: exit 0
+2026-11-10T17:41:24Z base C1p: exit 0, Final estimate: PPL = 25.5109
+2026-11-10T17:53:20Z base C2: exit 0, Final estimate: PPL = 10.2094
+2026-11-10T18:05:22Z base E1: exit 0, Final estimate: PPL = 13.6413
+2026-11-10T18:17:23Z base E2: exit 0, Final estimate: PPL = 14.2613
+2026-11-10T18:29:21Z base E3: exit 0, Final estimate: PPL = 3.8666
+2026-11-10T20:11:06Z imatrix C3: exit 0
+2026-11-10T20:11:51Z quant Q8_0: exit 0, size 4280405440
+2026-11-10T20:14:26Z quant Q4_K_M-C3: exit 0, size 2497281152
+2026-11-10T20:17:15Z quant Q5_K_M-C3: exit 0, size 2889514112
+2026-11-10T20:18:49Z quant Q6_K-C3: exit 0, size 3306261632
+2026-11-10T21:40:54Z qat Q4_K_M-C3-tuned: exit 0, 36 blocks
+2026-11-10T21:46:25Z qatgguf Q4_K_M-C3-tuned: exit 0, size 2497281152
+2026-11-10T21:46:26Z rmqat Q4_K_M-C3-tuned
+2026-11-10T23:08:18Z qat Q5_K_M-C3-tuned: exit 0, 36 blocks
+2026-11-10T23:14:21Z qatgguf Q5_K_M-C3-tuned: exit 0, size 2889514112
+2026-11-10T23:14:21Z rmqat Q5_K_M-C3-tuned
+2026-11-11T00:30:39Z qat Q6_K-C3-tuned: exit 0, 36 blocks
+2026-11-11T00:37:02Z qatgguf Q6_K-C3-tuned: exit 0, size 3306261632
+2026-11-11T00:37:03Z rmqat Q6_K-C3-tuned
+2026-11-11T00:39:28Z quant Q4_K_M-none: exit 0, size 2497280960
+2026-11-11T00:40:47Z quant Q5_K_M-none: exit 0, size 2889513920
+2026-11-11T00:41:35Z quant Q6_K-none: exit 0, size 3306261440
+2026-11-11T00:42:50Z kld Q8_0 C1p: exit 0, Mean    KLD:   0.001804 ±   0.000063
+2026-11-11T00:43:39Z kld Q4_K_M-C3 C1p: exit 0, Mean    KLD:   0.051294 ±   0.002066
+2026-11-11T00:44:28Z kld Q5_K_M-C3 C1p: exit 0, Mean    KLD:   0.019263 ±   0.000831
+2026-11-11T00:45:25Z kld Q6_K-C3 C1p: exit 0, Mean    KLD:   0.006851 ±   0.000318
+2026-11-11T00:46:11Z kld Q4_K_M-C3-tuned C1p: exit 0, Mean    KLD:   0.037187 ±   0.001397
+2026-11-11T00:47:01Z kld Q5_K_M-C3-tuned C1p: exit 0, Mean    KLD:   0.013613 ±   0.000544
+2026-11-11T00:47:36Z kld Q6_K-C3-tuned C1p: exit 0, Mean    KLD:   0.004765 ±   0.000187
+2026-11-11T00:48:28Z kld Q4_K_M-none C1p: exit 0, Mean    KLD:   0.076677 ±   0.003705
+2026-11-11T00:49:21Z kld Q5_K_M-none C1p: exit 0, Mean    KLD:   0.026279 ±   0.003058
+2026-11-11T00:50:22Z kld Q6_K-none C1p: exit 0, Mean    KLD:   0.008091 ±   0.000282
+2026-11-11T00:51:22Z kld Q8_0 C2: exit 0, Mean    KLD:   0.001569 ±   0.000057
+2026-11-11T00:52:07Z kld Q4_K_M-C3 C2: exit 0, Mean    KLD:   0.046648 ±   0.002001
+2026-11-11T00:52:50Z kld Q5_K_M-C3 C2: exit 0, Mean    KLD:   0.017071 ±   0.000735
+2026-11-11T00:53:32Z kld Q6_K-C3 C2: exit 0, Mean    KLD:   0.006228 ±   0.000297
+2026-11-11T00:54:20Z kld Q4_K_M-C3-tuned C2: exit 0, Mean    KLD:   0.031818 ±   0.001686
+2026-11-11T00:55:00Z kld Q5_K_M-C3-tuned C2: exit 0, Mean    KLD:   0.013900 ±   0.001753
+2026-11-11T00:55:47Z kld Q6_K-C3-tuned C2: exit 0, Mean    KLD:   0.005070 ±   0.000734
+2026-11-11T00:56:34Z kld Q4_K_M-none C2: exit 0, Mean    KLD:   0.064076 ±   0.002990
+2026-11-11T00:57:31Z kld Q5_K_M-none C2: exit 0, Mean    KLD:   0.022829 ±   0.001695
+2026-11-11T00:58:25Z kld Q6_K-none C2: exit 0, Mean    KLD:   0.007684 ±   0.000491
+2026-11-11T00:58:55Z kld Q8_0 E1: exit 0, Mean    KLD:   0.001510 ±   0.000107
+2026-11-11T00:59:36Z kld Q4_K_M-C3 E1: exit 0, Mean    KLD:   0.054098 ±   0.003555
+2026-11-11T01:00:23Z kld Q5_K_M-C3 E1: exit 0, Mean    KLD:   0.016755 ±   0.000890
+2026-11-11T01:01:14Z kld Q6_K-C3 E1: exit 0, Mean    KLD:   0.006220 ±   0.000346
+2026-11-11T01:01:54Z kld Q4_K_M-C3-tuned E1: exit 0, Mean    KLD:   0.033855 ±   0.001912
+2026-11-11T01:02:43Z kld Q5_K_M-C3-tuned E1: exit 0, Mean    KLD:   0.012402 ±   0.000743
+2026-11-11T01:03:33Z kld Q6_K-C3-tuned E1: exit 0, Mean    KLD:   0.004042 ±   0.000166
+2026-11-11T01:04:07Z kld Q4_K_M-none E1: exit 0, Mean    KLD:   0.074472 ±   0.004988
+2026-11-11T01:04:48Z kld Q5_K_M-none E1: exit 0, Mean    KLD:   0.021286 ±   0.001366
+2026-11-11T01:05:29Z kld Q6_K-none E1: exit 0, Mean    KLD:   0.007237 ±   0.000356
+2026-11-11T01:06:30Z kld Q8_0 E2: exit 0, Mean    KLD:   0.001758 ±   0.000064
+2026-11-11T01:07:07Z kld Q4_K_M-C3 E2: exit 0, Mean    KLD:   0.050438 ±   0.001979
+2026-11-11T01:07:49Z kld Q5_K_M-C3 E2: exit 0, Mean    KLD:   0.016457 ±   0.000602
+2026-11-11T01:08:33Z kld Q6_K-C3 E2: exit 0, Mean    KLD:   0.006279 ±   0.000233
+2026-11-11T01:09:17Z kld Q4_K_M-C3-tuned E2: exit 0, Mean    KLD:   0.030721 ±   0.001663
+2026-11-11T01:09:57Z kld Q5_K_M-C3-tuned E2: exit 0, Mean    KLD:   0.011781 ±   0.000586
+2026-11-11T01:10:47Z kld Q6_K-C3-tuned E2: exit 0, Mean    KLD:   0.004270 ±   0.000196
+2026-11-11T01:11:33Z kld Q4_K_M-none E2: exit 0, Mean    KLD:   0.072887 ±   0.004364
+2026-11-11T01:12:24Z kld Q5_K_M-none E2: exit 0, Mean    KLD:   0.024885 ±   0.002356
+2026-11-11T01:13:16Z kld Q6_K-none E2: exit 0, Mean    KLD:   0.008273 ±   0.000363
+2026-11-11T01:13:48Z kld Q8_0 E3: exit 0, Mean    KLD:   0.001113 ±   0.000078
+2026-11-11T01:14:31Z kld Q4_K_M-C3 E3: exit 0, Mean    KLD:   0.039200 ±   0.002468
+2026-11-11T01:15:18Z kld Q5_K_M-C3 E3: exit 0, Mean    KLD:   0.013248 ±   0.000879
+2026-11-11T01:16:08Z kld Q6_K-C3 E3: exit 0, Mean    KLD:   0.004725 ±   0.000337
+2026-11-11T01:16:45Z kld Q4_K_M-C3-tuned E3: exit 0, Mean    KLD:   0.026541 ±   0.001755
+2026-11-11T01:17:31Z kld Q5_K_M-C3-tuned E3: exit 0, Mean    KLD:   0.010638 ±   0.000934
+2026-11-11T01:18:24Z kld Q6_K-C3-tuned E3: exit 0, Mean    KLD:   0.003454 ±   0.000244
+2026-11-11T01:19:00Z kld Q4_K_M-none E3: exit 0, Mean    KLD:   0.048993 ±   0.003091
+2026-11-11T01:19:41Z kld Q5_K_M-none E3: exit 0, Mean    KLD:   0.017932 ±   0.003366
+2026-11-11T01:20:25Z kld Q6_K-none E3: exit 0, Mean    KLD:   0.006058 ±   0.000437
+2026-11-11T01:21:26Z kld Q8_0 C1p_r2: exit 0, Mean    KLD:   0.001804 ±   0.000063
+2026-11-11T01:22:03Z ngl: exit 1
+Traceback (most recent call last):
+  File "~/compression/mpq-ax/scripts/autoquant.py", line 455, in <module>
+    main()
+  File "~/compression/mpq-ax/scripts/autoquant.py", line 447, in main
+    print(len(bench_jobs(Path(args[0]), Path(args[1]))), "jobs")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/mpq-ax/scripts/autoquant.py", line 231, in bench_jobs
+    keys = bench_keys(json.loads(ngl_path.read_text()))
+                                 ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/compression/runs/aq4/ngl.json'
+2026-11-11T01:22:05Z bench-jobs: exit 1
+AQ_DONE
+2026-11-11T01:43:35Z repo commit de6aa18, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 258093514752 bytes
+2026-11-11T01:44:39Z part A: 1 jobs from jobs_a_resume_b.txt
+2026-11-11T01:45:56Z ngl: exit 0
+30 jobs
+2026-11-11T01:45:58Z bench-jobs: exit 0
+2026-11-11T01:45:58Z part B: 30 jobs
+2026-11-11T01:46:38Z bench Q4_K_M-C3_1.0GB_r0 (-ngl 12 -r 3): exit 0, "avg_ts": 11.187548
+2026-11-11T01:47:21Z bench Q5_K_M-C3_1.0GB_r0 (-ngl 10 -r 3): exit 0, "avg_ts": 9.018636
+2026-11-11T01:48:07Z bench Q6_K-C3_1.0GB_r0 (-ngl 9 -r 3): exit 0, "avg_ts": 8.532260
+2026-11-11T01:48:19Z bench Q4_K_M-C3_2.0GB_r0 (-ngl 28 -r 3): exit 0, "avg_ts": 18.644419
+2026-11-11T01:48:34Z bench Q5_K_M-C3_2.0GB_r0 (-ngl 24 -r 3): exit 0, "avg_ts": 13.514814
+2026-11-11T01:48:52Z bench Q6_K-C3_2.0GB_r0 (-ngl 21 -r 3): exit 0, "avg_ts": 11.423294
+2026-11-11T01:49:10Z bench Q4_K_M-C3_1.0GB_r1 (-ngl 12 -r 3): exit 0, "avg_ts": 11.851331
+2026-11-11T01:49:31Z bench Q5_K_M-C3_1.0GB_r1 (-ngl 10 -r 3): exit 0, "avg_ts": 9.268270
+2026-11-11T01:49:55Z bench Q6_K-C3_1.0GB_r1 (-ngl 9 -r 3): exit 0, "avg_ts": 8.520069
+2026-11-11T01:50:07Z bench Q4_K_M-C3_2.0GB_r1 (-ngl 28 -r 3): exit 0, "avg_ts": 18.447588
+2026-11-11T01:50:23Z bench Q5_K_M-C3_2.0GB_r1 (-ngl 24 -r 3): exit 0, "avg_ts": 13.394749
+2026-11-11T01:50:41Z bench Q6_K-C3_2.0GB_r1 (-ngl 21 -r 3): exit 0, "avg_ts": 11.405320
+2026-11-11T01:50:58Z bench Q4_K_M-C3_1.0GB_r2 (-ngl 12 -r 3): exit 0, "avg_ts": 11.834766
+2026-11-11T01:51:20Z bench Q5_K_M-C3_1.0GB_r2 (-ngl 10 -r 3): exit 0, "avg_ts": 9.180245
+2026-11-11T01:51:44Z bench Q6_K-C3_1.0GB_r2 (-ngl 9 -r 3): exit 0, "avg_ts": 8.590252
+2026-11-11T01:51:56Z bench Q4_K_M-C3_2.0GB_r2 (-ngl 28 -r 3): exit 0, "avg_ts": 16.922757
+2026-11-11T01:52:12Z bench Q5_K_M-C3_2.0GB_r2 (-ngl 24 -r 3): exit 0, "avg_ts": 13.309524
+2026-11-11T01:52:30Z bench Q6_K-C3_2.0GB_r2 (-ngl 21 -r 3): exit 0, "avg_ts": 11.353657
+2026-11-11T01:52:48Z bench Q4_K_M-C3_1.0GB_r3 (-ngl 12 -r 3): exit 0, "avg_ts": 11.762501
+2026-11-11T01:53:10Z bench Q5_K_M-C3_1.0GB_r3 (-ngl 10 -r 3): exit 0, "avg_ts": 8.982159
+2026-11-11T01:53:34Z bench Q6_K-C3_1.0GB_r3 (-ngl 9 -r 3): exit 0, "avg_ts": 8.479360
+2026-11-11T01:53:46Z bench Q4_K_M-C3_2.0GB_r3 (-ngl 28 -r 3): exit 0, "avg_ts": 18.502826
+2026-11-11T01:54:02Z bench Q5_K_M-C3_2.0GB_r3 (-ngl 24 -r 3): exit 0, "avg_ts": 13.534095
+2026-11-11T01:54:20Z bench Q6_K-C3_2.0GB_r3 (-ngl 21 -r 3): exit 0, "avg_ts": 11.435182
+2026-11-11T01:54:37Z bench Q4_K_M-C3_1.0GB_r4 (-ngl 12 -r 3): exit 0, "avg_ts": 11.881884
+2026-11-11T01:54:59Z bench Q5_K_M-C3_1.0GB_r4 (-ngl 10 -r 3): exit 0, "avg_ts": 9.142272
+2026-11-11T01:55:23Z bench Q6_K-C3_1.0GB_r4 (-ngl 9 -r 3): exit 0, "avg_ts": 8.534701
+2026-11-11T01:55:35Z bench Q4_K_M-C3_2.0GB_r4 (-ngl 28 -r 3): exit 0, "avg_ts": 18.091415
+2026-11-11T01:55:50Z bench Q5_K_M-C3_2.0GB_r4 (-ngl 24 -r 3): exit 0, "avg_ts": 13.816008
+2026-11-11T01:56:08Z bench Q6_K-C3_2.0GB_r4 (-ngl 21 -r 3): exit 0, "avg_ts": 11.306735
+AQ_DONE

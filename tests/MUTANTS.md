@@ -475,6 +475,8 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-AQ2 | `unit_bytes` counts every tensor of a layer (norms too) | test_unit_bytes | 1 failed, 5 passed |
 | M-AQ3 | `timing` divides every round by round 0's reference | test_timing_rounds | 1 failed, 5 passed |
 | M-AQ4 | `jobs` puts the KLD jobs before the tuning | test_jobs_order | 1 failed, 5 passed |
+| M-AQ5 (2026-11-11) | `unit_bytes` gives a tied file (no output.weight) no output bytes | test_unit_bytes_tied | 1 failed, 6 passed |
+| M-AQ6 (2026-11-11) | `unit_bytes` adds token_embd.weight to the output also when output.weight exists | test_unit_bytes | 1 failed, 6 passed |
 
 ## Session PT (scripts/placement_tiers.py, tests/test_placement_tiers.py), 2026-11-10
 

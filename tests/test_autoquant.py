@@ -1,12 +1,14 @@
 """Tests of scripts/autoquant.py (no model): the -ngl rule against placement step 2's, unit bytes from a GGUF, the
 job order, the timing ratios and the analysis on synthetic logs.
 
-Mutants (tests/MUTANTS.md, M-AQ1..M-AQ4):
+Mutants (tests/MUTANTS.md, M-AQ1..M-AQ6):
 - M-AQ1: ``max_ngl`` puts n layers with the output on the GPU (not n - 1); test_max_ngl and
   test_max_ngl_matches_step2 fail.
 - M-AQ2: ``unit_bytes`` counts every tensor of a layer (norms too); test_unit_bytes fails.
 - M-AQ3: ``timing`` divides every round by round 0's reference; test_timing_rounds fails.
 - M-AQ4: ``jobs`` puts the KLD jobs before the tuning; test_jobs_order fails.
+- M-AQ5: ``unit_bytes`` gives a tied file no output bytes; test_unit_bytes_tied fails.
+- M-AQ6: ``unit_bytes`` adds token_embd.weight to the output when output.weight exists; test_unit_bytes fails.
 """
 
 from __future__ import annotations

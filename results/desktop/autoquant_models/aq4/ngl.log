@@ -1,0 +1,37 @@
+{
+ "Q8_0": {
+  "file_bytes": 4280405440,
+  "ngl_1.0GB": 6,
+  "ngl_2.0GB": 15
+ },
+ "Q4_K_M-C3": {
+  "file_bytes": 2497281152,
+  "ngl_1.0GB": 12,
+  "ngl_2.0GB": 28
+ },
+ "Q5_K_M-C3": {
+  "file_bytes": 2889514112,
+  "ngl_1.0GB": 10,
+  "ngl_2.0GB": 24
+ },
+ "Q6_K-C3": {
+  "file_bytes": 3306261632,
+  "ngl_1.0GB": 9,
+  "ngl_2.0GB": 21
+ },
+ "Q4_K_M-none": {
+  "file_bytes": 2497280960,
+  "ngl_1.0GB": 12,
+  "ngl_2.0GB": 28
+ },
+ "Q5_K_M-none": {
+  "file_bytes": 2889513920,
+  "ngl_1.0GB": 10,
+  "ngl_2.0GB": 24
+ },
+ "Q6_K-none": {
+  "file_bytes": 3306261440,
+  "ngl_1.0GB": 9,
+  "ngl_2.0GB": 21
+ }
+}

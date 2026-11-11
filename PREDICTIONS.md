@@ -1553,6 +1553,16 @@ Plan `research/AUTOQUANT_MODELS_PLAN.md`. Known before writing: session AQ's res
 | AX4 | Catalan KLD above English for at least 80% of pairs | 20 of 20 (1.47-2.11) | right |
 | AX5 | 25-50 min per tuning; no block worse | 30.2-32.5 min; none worse | right |
 
+### Check of Q4A-Q4E, 2026-11-11 (`RESULTS.md` § Session AQ4)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| Q4A | tuned / untuned 0.50-0.85, every mix and text | 0.609-0.814 | right (15 of 15) |
+| Q4B | imatrix C3 / none 0.55-0.85 | 0.661-0.859 | right on 14 of 15 (Q6_K E1 0.859) |
+| Q4C | Q4_K_M-C3 on C1p 0.020-0.055 | 0.0513 | right |
+| Q4D | 50-110 min per tuning, peak below 3.5 GB | 74.4-80.2 min, 3.03-3.04 GB | right |
+| Q4E | tuned Q4_K_M / untuned Q5_K_M KLD 1.3-2.0, time 0.80-0.95 | KLD 1.864-2.021; time 0.777 (1.0 GB), 0.744 (2.0 GB) | KLD right on 3 of 5 (E1 2.021, E3 2.003); time missed (faster) |
+
 ## Session PB: BF16 as a type in session PT's search (written 2026-11-10, before the run)
 
 Plan `research/PLACEMENT_TIERS_PLAN.md` § Session PB. Known before writing: session PT's phase 1 costs (all-Q8_0 KLD

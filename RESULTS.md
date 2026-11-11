@@ -1971,6 +1971,53 @@ Predictions: AX1 right (3 x 168 equal). AX2 right on 14 of 15 values (Q4_K_M E1 
 Q4_K_M (0.455-0.562, below 0.55-0.90 on 4 of 5), right for Q5_K_M and Q6_K. AX4 right (20 of 20). AX5 right
 (30.2-32.5 min; no block worse).
 
+## Session AQ4: the AQ pipeline on a model larger than the card, Qwen3-4B (desktop, 2026-11-10/11)
+
+Plan `research/AUTOQUANT_MODELS_PLAN.md` (run log); predictions `PREDICTIONS.md` § Sessions AX and AQ4 (commit
+64f38fa, and the dated checkpointing note, before the run). Data `results/desktop/autoquant_models/aq4/`
+(`run.log`, every log, `qat_*/`, `ngl.json`, `bench_*`, `analysis_aq.{json,md}`). Qwen/Qwen3-4B at 1cfa9a72 (36
+layers, tied embedding: the GGUF has no output.weight). BF16 8.05 GB, Q8_0 4.28 GB: neither fits the 4 GB card.
+Token sets `data/qwen3-0.6b-base` (`tokenizer_check.json`: all rows equal). KLD at `-ngl 21` for every file (20 of
+36 layers and the output on the GPU), 16 x 512 tokens per text. Measured unless labelled.
+
+**The tuning runs on the card with checkpointing**: 74-80 min per file (36 blocks), peak CUDA memory 3.03-3.04 GB
+(checkpoint on in every block); all 252 linears of each tuned file equal the tuned tensors (`qat_*/qat_gguf.json`);
+median held-out block MSE after / before 0.969, 0.973, 0.983, no block worse.
+
+| ratio (KLD) | C1p | C2 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| imatrix C3 / none, Q4_K_M | 0.669 | 0.728 | 0.726 | 0.692 | 0.800 |
+| imatrix C3 / none, Q5_K_M | 0.733 | 0.748 | 0.787 | 0.661 | 0.739 |
+| imatrix C3 / none, Q6_K | 0.847 | 0.811 | 0.859 | 0.759 | 0.780 |
+| tuned / untuned, Q4_K_M | 0.725 | 0.682 | 0.626 | 0.609 | 0.677 |
+| tuned / untuned, Q5_K_M | 0.707 | 0.814 | 0.740 | 0.716 | 0.803 |
+| tuned / untuned, Q6_K | 0.696 | 0.814 | 0.650 | 0.680 | 0.731 |
+| Q4_K_M tuned / Q5_K_M untuned | 1.930 | 1.864 | 2.021 | 1.867 | 2.003 |
+
+Part B (largest `-ngl` within 1.0 and 2.0 GB of GPU weights, 5 interleaved rounds of `llama-bench -n 64 -r 3`,
+median; tuned files share their source's timing):
+
+| budget | file | -ngl | ms/token | time / Q5_K_M-C3 |
+|---|---|---|---|---|
+| 1.0 GB | Q4_K_M-C3 | 12 | 84.17 | 0.777 |
+| 1.0 GB | Q5_K_M-C3 | 10 | 108.72 | 1.000 |
+| 1.0 GB | Q6_K-C3 | 9 | 117.25 | 1.072 |
+| 2.0 GB | Q4_K_M-C3 | 28 | 54.14 | 0.744 |
+| 2.0 GB | Q5_K_M-C3 | 24 | 72.47 | 1.000 |
+| 2.0 GB | Q6_K-C3 | 21 | 87.69 | 1.210 |
+
+- The gains are of the size measured on Qwen3-1.7B (session AQ): tuning 0.61-0.81 of the untuned KLD, imatrix
+  0.66-0.86 of no imatrix.
+- The tuned Q4_K_M has 1.86-2.02 times the KLD of the untuned Q5_K_M and takes 0.74-0.78 of its time: a point between
+  the two sizes, not a replacement for the larger one.
+- The first part B run stopped at `ngl`: `unit_bytes` required output.weight, absent in a tied GGUF. Fixed in
+  de6aa18 (llama.cpp loads token_embd.weight a second time as the output, so its bytes count as the output's; test
+  and mutants M-AQ5, M-AQ6) and part B rerun alone (`jobs_a_resume_b.txt`).
+
+Predictions: Q4A right (15 of 15). Q4B right on 14 of 15 (Q6_K E1 0.859 above 0.85). Q4C right (0.0513). Q4D right
+(74-80 min, 3.04 GB with checkpointing). Q4E: KLD right on 3 of 5 (E1 2.021, E3 2.003 above 2.0); time missed
+(0.777 and 0.744, faster than 0.80-0.95).
+
 ## Session PB: BF16 as a layer and output type in session PT's search (Qwen3-1.7B, desktop, 2026-11-11)
 
 Plan `research/PLACEMENT_TIERS_PLAN.md` § Session PB (run log); predictions `PREDICTIONS.md` § Session PB (PB1-PB4,
