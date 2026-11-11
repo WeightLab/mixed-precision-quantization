@@ -166,19 +166,26 @@ def jobs_new(out: Path) -> list[str]:
 
 
 def unit_bytes(gguf_path: Path) -> dict[str, int]:
-    """Bytes of each unit as placement step 2 counts VRAM: the seven linears of blk.i, and output.weight."""
+    """Bytes of each unit as placement step 2 counts VRAM: the seven linears of blk.i, and output.weight. A file with a
+    tied embedding and no output.weight (Qwen3-4B) gets token_embd.weight's bytes for the output: llama.cpp loads
+    that tensor a second time as the output (TENSOR_DUPLICATED, src/models/qwen3.cpp), on the output's device."""
     import gguf
 
     r = gguf.GGUFReader(str(gguf_path))
     out = {f"blk.{i}": 0 for i in range(N_LAYER)} | {"output": 0}
     lin = re.compile(r"^blk\.(\d+)\.(" + "|".join(LINEARS) + r")\.weight$")
+    embd = 0
     for t in r.tensors:
         if m := lin.match(t.name):
             out[f"blk.{m.group(1)}"] += int(t.n_bytes)
         elif t.name == "output.weight":
             out["output"] += int(t.n_bytes)
+        elif t.name == "token_embd.weight":
+            embd = int(t.n_bytes)
     if not out["output"]:
-        raise ValueError(f"{gguf_path}: no output.weight")
+        out["output"] = embd
+    if not out["output"]:
+        raise ValueError(f"{gguf_path}: no output.weight nor token_embd.weight")
     return out
 
 

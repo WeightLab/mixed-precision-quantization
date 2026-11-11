@@ -70,6 +70,22 @@ def test_unit_bytes(tmp_path):
     assert u["output"] == 3 * 8 * 4
 
 
+def test_unit_bytes_tied(tmp_path):
+    """Without output.weight, the output unit is token_embd.weight (llama.cpp duplicates it as the output)."""
+    import gguf
+
+    w = gguf.GGUFWriter(str(tmp_path / "m.gguf"), "qwen3")
+    for i in range(aq.N_LAYER):
+        for lin in aq.LINEARS:
+            w.add_tensor(f"blk.{i}.{lin}.weight", np.zeros((2, 4), np.float32))
+    w.add_tensor("token_embd.weight", np.zeros((5, 8), np.float32))
+    w.write_header_to_file()
+    w.write_kv_data_to_file()
+    w.write_tensors_to_file()
+    w.close()
+    assert aq.unit_bytes(tmp_path / "m.gguf")["output"] == 5 * 8 * 4
+
+
 def test_jobs_order(tmp_path):
     j = aq.jobs(STEP2_PLAN, tmp_path)
     made = set()
