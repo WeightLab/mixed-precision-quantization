@@ -1690,6 +1690,11 @@ As R5-S (6 epochs, keep-best, d/dmin frozen, C3) with `--lr-s 3e-3` (S3) and `1e
 > made with the same binary. KLD at batch 512 goes through `mmq`. A control against a stock build of the same commit
 > is planned (`PREDICTIONS.md` § Stock-build control); until it is done, absolute GPU times and rates here apply to
 > the patched build only.
+>
+> *Note 2026-11-11, after the control* (§ Stock-build control): the quantizer gives the same bytes; arm / mix KLD
+> moves by at most 0.044 between builds and no arm changes side; session PT's eqtime arms stay within 0.968-1.051 of
+> their refs on stock llama.cpp. The GPU rates per type differ: stock is 1.09-1.31 times slower on the GPU, by type, so
+> the rates of this step are the patched build's.
 
 The author's idea (2026-11-09): when a model does not fit the GPU, choose each tensor's type and where it runs together. Step 1 measures
 what such an allocator needs. Predictions PL1-PL6 (PREDICTIONS.md, committed before each run). Desktop: Ryzen 3 1300X (4 cores), GTX 1050 Ti
@@ -2082,3 +2087,43 @@ labelled; KLD on 16 x 512 tokens with every layer on the GPU; E-mean = mean over
 - Session 07:54-11:51 UTC (3 h 57 min); tunings 27.4-29.3 min.
 
 Predictions: TA1-TA6 right (TA5 at its limit, 4 of 6).
+
+## Stock-build control: the patched desktop build against stock llama.cpp (Qwen3-1.7B, desktop, 2026-11-11)
+
+Plan `research/STOCK_CONTROL_PLAN.md` (run log); predictions `PREDICTIONS.md` § Stock-build control (SC1-SC6, commit
+559a783, before the run). Data `results/desktop/stock_control/` (`run.log` with both builds' library sha256,
+`analysis_sc.json` from `scripts/stock_control.py results/desktop/stock_control`). Both builds are llama.cpp
+8f97d82da with the same CMake flags; the stock tree has 0 changed files and no `LLAMA_MMVQ` strings in its CUDA
+library, the patched one 32 changed files. Files from session TA's work directory. Measured unless labelled.
+
+- **Quantizer**: the three imatrix mixes quantized by each build have the same bytes (3 of 3).
+- **KLD** (batch 512, every layer on the GPU, 16 x 512 tokens), stock / patched: 0.918-1.026 over 8 files x 2 texts;
+  14 of 16 within the predicted 0.97-1.03. Largest moves on E1: tuned `pa_08` 0.918 (0.005057 to 0.004643), `pa_00` 0.961. The
+  build's arithmetic alone moves one file's KLD on one text by up to 8 %.
+- **Arm / mix KLD** (the comparisons the placement results rest on): stock minus patched -0.044 to +0.023; on stock
+  0.651-0.803 (patched 0.643-0.843). No arm changes side.
+
+| time, stock / patched (median of 5 per-round ratios) | |
+|---|---|
+| pure files, every layer on the GPU: Q4_K, Q5_K, Q6_K, Q8_0 | 1.305, 1.186, 1.090, 1.142 |
+| split runs at -ngl 6-10 (3 refs, 3 arms) | 1.007-1.035 |
+| split runs at -ngl 19-26 (3 refs, 3 arms) | 1.033-1.161 |
+
+| arm (session PT, eqtime) | arm / ref time, patched | stock | session PT (patched) |
+|---|---|---|---|
+| pa_00 Q4_K_M 0.5 GB | 0.962 | 0.992 | 0.964 |
+| pa_02 Q4_K_M 1.0 GB | 1.036 | 0.993 | 1.034 |
+| pa_04 Q5_K_M 0.5 GB | 0.977 | 0.985 | 1.056 |
+| pa_06 Q5_K_M 1.0 GB | 0.984 | 0.968 | 1.002 |
+| pa_08 Q6_K 0.5 GB | 0.954 | 0.990 | 0.954 |
+| pa_10 Q6_K 1.0 GB | 0.997 | 1.051 | 0.998 |
+
+- **On stock llama.cpp the eqtime arms stay within 0.968-1.051 of their refs' time**; the build moves the ratio by
+  -0.043 to +0.054. Session PT's equal-time comparisons hold to about 5 % on stock, as they did on the patched build.
+- The patched build is faster on the GPU by type: stock / patched 1.09 (Q6_K) to 1.31 (Q4_K). Placement step 1's GPU
+  rates per type are the patched build's; a placement made with stock rates could differ (not re-measured).
+- Repeat on the same build: this run against session PT's ratio, `pa_04` 0.977 against 1.056 (others within 0.018).
+  A difference of 0.08 between two measurements of one ratio is as large as the build's effect.
+
+Predictions: SC1 right; SC2 missed on 2 of 16 (0.918, 0.961); SC3 right on 5 of 6 (pa_00 E1 -0.044); SC4 right on 3
+of 4 (Q6_K 1.090, below 1.30); SC5 right on 9 of 12 (the three at -ngl 21-26: 1.103-1.161); SC6 right on 3 of 6.

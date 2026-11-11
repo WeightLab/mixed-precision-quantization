@@ -23,3 +23,8 @@ and sessions AQ, PT, PB that rest on them are restated for stock llama.cpp; the 
 the stock build if the pure-type ratios differ by type.
 
 ## Run log
+
+2026-11-11, desktop, repo commit 559a783. Started 11:52 UTC after session TA's `TA_DONE`, `SC_DONE` 12:31 UTC (39
+min); every step exit 0. Patched `work/llama.cpp-gqz-cuda`, stock `work/llama.cpp`, both 8f97d82da; library
+sha256 and `LLAMA_MMVQ` string counts in `run.log`. Fetched whole to `results/desktop/stock_control/`, home paths
+stripped. Results `RESULTS.md` § Stock-build control. The step-1 GPU rates were not re-measured on stock.

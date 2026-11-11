@@ -1,0 +1,209 @@
+2026-11-11T11:52:28Z repo commit 559a783; patched 8f97d82da (32 changed files), stock 8f97d82da (0 changed files); NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB
+patched: 225db1da1d80da771f50ad95152cfe42e69dcea6df2bd1b39a0ba438ce34a3e0 libggml-cuda; 6 LLAMA_MMVQ strings
+stock: 3e7259ad07be89afa5cd1c3a9404a39121bf1f97d002a5dd74b097a6a57414e0 libggml-cuda; 0 LLAMA_MMVQ strings
+2026-11-11T11:54:00Z quant patched Q4_K_M-C3: exit 0, sha256 1f99a1da656ff0ed4d0aa58773f4089796be91cdc0922920073fd0c62cd8dc7c
+2026-11-11T11:55:11Z quant patched Q5_K_M-C3: exit 0, sha256 3f8f28a938b3150e6a90590577b4c6598d8d6fbde77df7b0a051c34bcb448206
+2026-11-11T11:55:38Z quant patched Q6_K-C3: exit 0, sha256 a7d7b899ff2738c6df028f1f56fbb484a6a391564b2d12ddf9ba7add935941ad
+2026-11-11T11:56:51Z quant stock Q4_K_M-C3: exit 0, sha256 1f99a1da656ff0ed4d0aa58773f4089796be91cdc0922920073fd0c62cd8dc7c
+2026-11-11T11:58:03Z quant stock Q5_K_M-C3: exit 0, sha256 3f8f28a938b3150e6a90590577b4c6598d8d6fbde77df7b0a051c34bcb448206
+2026-11-11T11:58:31Z quant stock Q6_K-C3: exit 0, sha256 a7d7b899ff2738c6df028f1f56fbb484a6a391564b2d12ddf9ba7add935941ad
+same bytes Q4_K_M-C3
+same bytes Q5_K_M-C3
+same bytes Q6_K-C3
+2026-11-11T11:58:42Z quant pure Q8_0: exit 0
+2026-11-11T11:59:12Z quant pure Q6_K: exit 0
+2026-11-11T12:00:00Z quant pure Q5_K: exit 0
+2026-11-11T12:00:54Z quant pure Q4_K: exit 0
+2026-11-11T12:01:09Z kld patched Q4_K_M-C3 C1p: exit 0, Mean    KLD:   0.057345 ±   0.001961
+2026-11-11T12:01:22Z kld stock Q4_K_M-C3 C1p: exit 0, Mean    KLD:   0.056713 ±   0.001879
+2026-11-11T12:01:34Z kld patched Q4_K_M-C3 E1: exit 0, Mean    KLD:   0.058547 ±   0.002813
+2026-11-11T12:01:50Z kld stock Q4_K_M-C3 E1: exit 0, Mean    KLD:   0.059326 ±   0.002936
+2026-11-11T12:02:02Z kld patched Q5_K_M-C3 C1p: exit 0, Mean    KLD:   0.023670 ±   0.000997
+2026-11-11T12:02:15Z kld stock Q5_K_M-C3 C1p: exit 0, Mean    KLD:   0.023292 ±   0.001155
+2026-11-11T12:02:30Z kld patched Q5_K_M-C3 E1: exit 0, Mean    KLD:   0.022838 ±   0.001087
+2026-11-11T12:02:43Z kld stock Q5_K_M-C3 E1: exit 0, Mean    KLD:   0.022613 ±   0.001023
+2026-11-11T12:02:59Z kld patched Q6_K-C3 C1p: exit 0, Mean    KLD:   0.009860 ±   0.000319
+2026-11-11T12:03:11Z kld stock Q6_K-C3 C1p: exit 0, Mean    KLD:   0.010114 ±   0.000352
+2026-11-11T12:03:24Z kld patched Q6_K-C3 E1: exit 0, Mean    KLD:   0.010581 ±   0.000513
+2026-11-11T12:03:40Z kld stock Q6_K-C3 E1: exit 0, Mean    KLD:   0.010543 ±   0.000505
+2026-11-11T12:04:04Z kld patched pa_00 C1p: exit 0, Mean    KLD:   0.045795 ±   0.001276
+2026-11-11T12:04:17Z kld stock pa_00 C1p: exit 0, Mean    KLD:   0.045535 ±   0.001290
+2026-11-11T12:04:29Z kld patched pa_00 E1: exit 0, Mean    KLD:   0.049355 ±   0.002389
+2026-11-11T12:04:44Z kld stock pa_00 E1: exit 0, Mean    KLD:   0.047412 ±   0.001939
+2026-11-11T12:05:06Z kld patched pa_04 C1p: exit 0, Mean    KLD:   0.015213 ±   0.000360
+2026-11-11T12:05:23Z kld stock pa_04 C1p: exit 0, Mean    KLD:   0.015154 ±   0.000351
+2026-11-11T12:05:35Z kld patched pa_04 E1: exit 0, Mean    KLD:   0.015217 ±   0.000548
+2026-11-11T12:05:51Z kld stock pa_04 E1: exit 0, Mean    KLD:   0.015579 ±   0.000559
+2026-11-11T12:06:16Z kld patched pa_08 C1p: exit 0, Mean    KLD:   0.007005 ±   0.000206
+2026-11-11T12:06:32Z kld stock pa_08 C1p: exit 0, Mean    KLD:   0.006895 ±   0.000210
+2026-11-11T12:06:44Z kld patched pa_08 E1: exit 0, Mean    KLD:   0.007576 ±   0.000307
+2026-11-11T12:06:57Z kld stock pa_08 E1: exit 0, Mean    KLD:   0.007401 ±   0.000286
+2026-11-11T12:07:22Z kld patched pa_00-tuned C1p: exit 0, Mean    KLD:   0.034082 ±   0.001013
+2026-11-11T12:07:38Z kld stock pa_00-tuned C1p: exit 0, Mean    KLD:   0.033938 ±   0.001179
+2026-11-11T12:07:50Z kld patched pa_00-tuned E1: exit 0, Mean    KLD:   0.035257 ±   0.001590
+2026-11-11T12:08:03Z kld stock pa_00-tuned E1: exit 0, Mean    KLD:   0.034840 ±   0.001533
+2026-11-11T12:08:29Z kld patched pa_08-tuned C1p: exit 0, Mean    KLD:   0.004722 ±   0.000156
+2026-11-11T12:08:44Z kld stock pa_08-tuned C1p: exit 0, Mean    KLD:   0.004672 ±   0.000141
+2026-11-11T12:08:56Z kld patched pa_08-tuned E1: exit 0, Mean    KLD:   0.005057 ±   0.000286
+2026-11-11T12:09:09Z kld stock pa_08-tuned E1: exit 0, Mean    KLD:   0.004643 ±   0.000215
+2026-11-11T12:09:19Z bench patched pa_00 -ngl 10 r0: exit 0, "avg_ts": 22.793037
+2026-11-11T12:09:27Z bench stock pa_00 -ngl 10 r0: exit 0, "avg_ts": 28.109193
+2026-11-11T12:09:35Z bench patched Q4_K_M-C3 -ngl 8 r0: exit 0, "avg_ts": 28.746664
+2026-11-11T12:09:42Z bench stock Q4_K_M-C3 -ngl 8 r0: exit 0, "avg_ts": 28.198812
+2026-11-11T12:09:58Z bench patched pa_02 -ngl 26 r0: exit 0, "avg_ts": 48.582167
+2026-11-11T12:10:03Z bench stock pa_02 -ngl 26 r0: exit 0, "avg_ts": 43.691531
+2026-11-11T12:10:08Z bench patched Q4_K_M-C3 -ngl 25 r0: exit 0, "avg_ts": 51.116716
+2026-11-11T12:10:13Z bench stock Q4_K_M-C3 -ngl 25 r0: exit 0, "avg_ts": 43.956649
+2026-11-11T12:10:22Z bench patched pa_04 -ngl 9 r0: exit 0, "avg_ts": 23.654245
+2026-11-11T12:10:34Z bench stock pa_04 -ngl 9 r0: exit 0, "avg_ts": 19.637046
+2026-11-11T12:10:43Z bench patched Q5_K_M-C3 -ngl 7 r0: exit 0, "avg_ts": 23.261371
+2026-11-11T12:10:52Z bench stock Q5_K_M-C3 -ngl 7 r0: exit 0, "avg_ts": 22.604982
+2026-11-11T12:11:12Z bench patched pa_06 -ngl 22 r0: exit 0, "avg_ts": 35.920736
+2026-11-11T12:11:19Z bench stock pa_06 -ngl 22 r0: exit 0, "avg_ts": 36.574569
+2026-11-11T12:11:24Z bench patched Q5_K_M-C3 -ngl 21 r0: exit 0, "avg_ts": 38.612959
+2026-11-11T12:11:31Z bench stock Q5_K_M-C3 -ngl 21 r0: exit 0, "avg_ts": 35.526875
+2026-11-11T12:11:43Z bench patched pa_08 -ngl 7 r0: exit 0, "avg_ts": 18.247976
+2026-11-11T12:11:53Z bench stock pa_08 -ngl 7 r0: exit 0, "avg_ts": 20.884751
+2026-11-11T12:12:04Z bench patched Q6_K-C3 -ngl 6 r0: exit 0, "avg_ts": 20.872741
+2026-11-11T12:12:16Z bench stock Q6_K-C3 -ngl 6 r0: exit 0, "avg_ts": 17.629542
+2026-11-11T12:12:38Z bench patched pa_10 -ngl 20 r0: exit 0, "avg_ts": 33.669000
+2026-11-11T12:12:48Z bench stock pa_10 -ngl 20 r0: exit 0, "avg_ts": 24.362969
+2026-11-11T12:12:55Z bench patched Q6_K-C3 -ngl 19 r0: exit 0, "avg_ts": 32.322409
+2026-11-11T12:13:02Z bench stock Q6_K-C3 -ngl 19 r0: exit 0, "avg_ts": 30.799303
+2026-11-11T12:13:24Z bench patched pure_Q8_0 -ngl 99 r0: exit 0, "avg_ts": 44.040977
+2026-11-11T12:13:30Z bench stock pure_Q8_0 -ngl 99 r0: exit 0, "avg_ts": 38.504069
+2026-11-11T12:13:46Z bench patched pure_Q6_K -ngl 99 r0: exit 0, "avg_ts": 48.152693
+2026-11-11T12:13:53Z bench stock pure_Q6_K -ngl 99 r0: exit 0, "avg_ts": 36.013313
+2026-11-11T12:14:07Z bench patched pure_Q5_K -ngl 99 r0: exit 0, "avg_ts": 57.227947
+2026-11-11T12:14:13Z bench stock pure_Q5_K -ngl 99 r0: exit 0, "avg_ts": 48.235890
+2026-11-11T12:14:24Z bench patched pure_Q4_K -ngl 99 r0: exit 0, "avg_ts": 64.558467
+2026-11-11T12:14:31Z bench stock pure_Q4_K -ngl 99 r0: exit 0, "avg_ts": 49.892367
+2026-11-11T12:14:39Z bench patched pa_00 -ngl 10 r1: exit 0, "avg_ts": 30.036857
+2026-11-11T12:14:46Z bench stock pa_00 -ngl 10 r1: exit 0, "avg_ts": 29.530132
+2026-11-11T12:15:06Z bench patched Q4_K_M-C3 -ngl 8 r1: exit 0, "avg_ts": 23.479285
+2026-11-11T12:15:14Z bench stock Q4_K_M-C3 -ngl 8 r1: exit 0, "avg_ts": 28.190296
+2026-11-11T12:15:18Z bench patched pa_02 -ngl 26 r1: exit 0, "avg_ts": 51.923034
+2026-11-11T12:15:24Z bench stock pa_02 -ngl 26 r1: exit 0, "avg_ts": 43.024994
+2026-11-11T12:15:29Z bench patched Q4_K_M-C3 -ngl 25 r1: exit 0, "avg_ts": 49.626506
+2026-11-11T12:15:36Z bench stock Q4_K_M-C3 -ngl 25 r1: exit 0, "avg_ts": 34.513060
+2026-11-11T12:15:45Z bench patched pa_04 -ngl 9 r1: exit 0, "avg_ts": 23.777685
+2026-11-11T12:15:55Z bench stock pa_04 -ngl 9 r1: exit 0, "avg_ts": 22.815981
+2026-11-11T12:16:16Z bench patched Q5_K_M-C3 -ngl 7 r1: exit 0, "avg_ts": 20.145299
+2026-11-11T12:16:26Z bench stock Q5_K_M-C3 -ngl 7 r1: exit 0, "avg_ts": 22.861391
+2026-11-11T12:16:32Z bench patched pa_06 -ngl 22 r1: exit 0, "avg_ts": 38.237696
+2026-11-11T12:16:38Z bench stock pa_06 -ngl 22 r1: exit 0, "avg_ts": 35.112985
+2026-11-11T12:16:47Z bench patched Q5_K_M-C3 -ngl 21 r1: exit 0, "avg_ts": 30.824548
+2026-11-11T12:16:54Z bench stock Q5_K_M-C3 -ngl 21 r1: exit 0, "avg_ts": 31.956548
+2026-11-11T12:17:04Z bench patched pa_08 -ngl 7 r1: exit 0, "avg_ts": 20.909141
+2026-11-11T12:17:14Z bench stock pa_08 -ngl 7 r1: exit 0, "avg_ts": 20.811133
+2026-11-11T12:17:38Z bench patched Q6_K-C3 -ngl 6 r1: exit 0, "avg_ts": 20.732820
+2026-11-11T12:17:49Z bench stock Q6_K-C3 -ngl 6 r1: exit 0, "avg_ts": 20.506380
+2026-11-11T12:18:00Z bench patched pa_10 -ngl 20 r1: exit 0, "avg_ts": 33.346789
+2026-11-11T12:18:07Z bench stock pa_10 -ngl 20 r1: exit 0, "avg_ts": 31.441650
+2026-11-11T12:18:14Z bench patched Q6_K-C3 -ngl 19 r1: exit 0, "avg_ts": 33.093771
+2026-11-11T12:18:21Z bench stock Q6_K-C3 -ngl 19 r1: exit 0, "avg_ts": 31.181267
+2026-11-11T12:18:29Z bench patched pure_Q8_0 -ngl 99 r1: exit 0, "avg_ts": 34.725227
+2026-11-11T12:18:35Z bench stock pure_Q8_0 -ngl 99 r1: exit 0, "avg_ts": 39.944478
+2026-11-11T12:18:40Z bench patched pure_Q6_K -ngl 99 r1: exit 0, "avg_ts": 50.155210
+2026-11-11T12:18:46Z bench stock pure_Q6_K -ngl 99 r1: exit 0, "avg_ts": 43.912151
+2026-11-11T12:18:50Z bench patched pure_Q5_K -ngl 99 r1: exit 0, "avg_ts": 57.081083
+2026-11-11T12:18:55Z bench stock pure_Q5_K -ngl 99 r1: exit 0, "avg_ts": 47.775535
+2026-11-11T12:19:01Z bench patched pure_Q4_K -ngl 99 r1: exit 0, "avg_ts": 49.972393
+2026-11-11T12:19:06Z bench stock pure_Q4_K -ngl 99 r1: exit 0, "avg_ts": 51.291741
+2026-11-11T12:19:14Z bench patched pa_00 -ngl 10 r2: exit 0, "avg_ts": 29.380384
+2026-11-11T12:19:21Z bench stock pa_00 -ngl 10 r2: exit 0, "avg_ts": 28.243332
+2026-11-11T12:19:29Z bench patched Q4_K_M-C3 -ngl 8 r2: exit 0, "avg_ts": 28.913851
+2026-11-11T12:19:39Z bench stock Q4_K_M-C3 -ngl 8 r2: exit 0, "avg_ts": 23.886716
+2026-11-11T12:19:44Z bench patched pa_02 -ngl 26 r2: exit 0, "avg_ts": 50.475939
+2026-11-11T12:19:49Z bench stock pa_02 -ngl 26 r2: exit 0, "avg_ts": 44.723470
+2026-11-11T12:19:54Z bench patched Q4_K_M-C3 -ngl 25 r2: exit 0, "avg_ts": 49.165598
+2026-11-11T12:19:59Z bench stock Q4_K_M-C3 -ngl 25 r2: exit 0, "avg_ts": 42.443241
+2026-11-11T12:20:11Z bench patched pa_04 -ngl 9 r2: exit 0, "avg_ts": 19.689011
+2026-11-11T12:20:20Z bench stock pa_04 -ngl 9 r2: exit 0, "avg_ts": 23.445231
+2026-11-11T12:20:29Z bench patched Q5_K_M-C3 -ngl 7 r2: exit 0, "avg_ts": 23.158105
+2026-11-11T12:20:39Z bench stock Q5_K_M-C3 -ngl 7 r2: exit 0, "avg_ts": 21.056322
+2026-11-11T12:20:47Z bench patched pa_06 -ngl 22 r2: exit 0, "avg_ts": 31.988547
+2026-11-11T12:20:54Z bench stock pa_06 -ngl 22 r2: exit 0, "avg_ts": 35.586280
+2026-11-11T12:21:00Z bench patched Q5_K_M-C3 -ngl 21 r2: exit 0, "avg_ts": 37.987993
+2026-11-11T12:21:07Z bench stock Q5_K_M-C3 -ngl 21 r2: exit 0, "avg_ts": 34.559319
+2026-11-11T12:21:19Z bench patched pa_08 -ngl 7 r2: exit 0, "avg_ts": 18.602542
+2026-11-11T12:21:29Z bench stock pa_08 -ngl 7 r2: exit 0, "avg_ts": 20.953143
+2026-11-11T12:21:39Z bench patched Q6_K-C3 -ngl 6 r2: exit 0, "avg_ts": 20.552371
+2026-11-11T12:21:50Z bench stock Q6_K-C3 -ngl 6 r2: exit 0, "avg_ts": 19.794003
+2026-11-11T12:21:59Z bench patched pa_10 -ngl 20 r2: exit 0, "avg_ts": 32.453322
+2026-11-11T12:22:07Z bench stock pa_10 -ngl 20 r2: exit 0, "avg_ts": 31.189630
+2026-11-11T12:22:14Z bench patched Q6_K-C3 -ngl 19 r2: exit 0, "avg_ts": 32.306971
+2026-11-11T12:22:21Z bench stock Q6_K-C3 -ngl 19 r2: exit 0, "avg_ts": 31.517143
+2026-11-11T12:22:28Z bench patched pure_Q8_0 -ngl 99 r2: exit 0, "avg_ts": 35.712787
+2026-11-11T12:22:35Z bench stock pure_Q8_0 -ngl 99 r2: exit 0, "avg_ts": 38.912271
+2026-11-11T12:22:39Z bench patched pure_Q6_K -ngl 99 r2: exit 0, "avg_ts": 51.206451
+2026-11-11T12:22:45Z bench stock pure_Q6_K -ngl 99 r2: exit 0, "avg_ts": 46.935692
+2026-11-11T12:22:49Z bench patched pure_Q5_K -ngl 99 r2: exit 0, "avg_ts": 58.843180
+2026-11-11T12:22:54Z bench stock pure_Q5_K -ngl 99 r2: exit 0, "avg_ts": 48.214693
+2026-11-11T12:22:58Z bench patched pure_Q4_K -ngl 99 r2: exit 0, "avg_ts": 65.663358
+2026-11-11T12:23:06Z bench stock pure_Q4_K -ngl 99 r2: exit 0, "avg_ts": 37.636764
+2026-11-11T12:23:13Z bench patched pa_00 -ngl 10 r3: exit 0, "avg_ts": 30.226547
+2026-11-11T12:23:20Z bench stock pa_00 -ngl 10 r3: exit 0, "avg_ts": 29.616083
+2026-11-11T12:23:28Z bench patched Q4_K_M-C3 -ngl 8 r3: exit 0, "avg_ts": 28.927743
+2026-11-11T12:23:38Z bench stock Q4_K_M-C3 -ngl 8 r3: exit 0, "avg_ts": 23.531630
+2026-11-11T12:23:43Z bench patched pa_02 -ngl 26 r3: exit 0, "avg_ts": 49.771551
+2026-11-11T12:23:49Z bench stock pa_02 -ngl 26 r3: exit 0, "avg_ts": 44.944284
+2026-11-11T12:23:53Z bench patched Q4_K_M-C3 -ngl 25 r3: exit 0, "avg_ts": 51.584564
+2026-11-11T12:23:59Z bench stock Q4_K_M-C3 -ngl 25 r3: exit 0, "avg_ts": 45.043320
+2026-11-11T12:24:08Z bench patched pa_04 -ngl 9 r3: exit 0, "avg_ts": 23.792191
+2026-11-11T12:24:19Z bench stock pa_04 -ngl 9 r3: exit 0, "avg_ts": 19.639768
+2026-11-11T12:24:29Z bench patched Q5_K_M-C3 -ngl 7 r3: exit 0, "avg_ts": 21.713840
+2026-11-11T12:24:39Z bench stock Q5_K_M-C3 -ngl 7 r3: exit 0, "avg_ts": 22.895565
+2026-11-11T12:24:47Z bench patched pa_06 -ngl 22 r3: exit 0, "avg_ts": 30.955126
+2026-11-11T12:24:54Z bench stock pa_06 -ngl 22 r3: exit 0, "avg_ts": 34.632858
+2026-11-11T12:25:00Z bench patched Q5_K_M-C3 -ngl 21 r3: exit 0, "avg_ts": 39.646851
+2026-11-11T12:25:06Z bench stock Q5_K_M-C3 -ngl 21 r3: exit 0, "avg_ts": 35.749367
+2026-11-11T12:25:16Z bench patched pa_08 -ngl 7 r3: exit 0, "avg_ts": 21.717585
+2026-11-11T12:25:29Z bench stock pa_08 -ngl 7 r3: exit 0, "avg_ts": 17.500204
+2026-11-11T12:25:39Z bench patched Q6_K-C3 -ngl 6 r3: exit 0, "avg_ts": 20.462473
+2026-11-11T12:25:50Z bench stock Q6_K-C3 -ngl 6 r3: exit 0, "avg_ts": 20.526021
+2026-11-11T12:25:59Z bench patched pa_10 -ngl 20 r3: exit 0, "avg_ts": 26.691397
+2026-11-11T12:26:07Z bench stock pa_10 -ngl 20 r3: exit 0, "avg_ts": 30.550661
+2026-11-11T12:26:13Z bench patched Q6_K-C3 -ngl 19 r3: exit 0, "avg_ts": 33.962073
+2026-11-11T12:26:20Z bench stock Q6_K-C3 -ngl 19 r3: exit 0, "avg_ts": 32.656814
+2026-11-11T12:26:25Z bench patched pure_Q8_0 -ngl 99 r3: exit 0, "avg_ts": 46.433276
+2026-11-11T12:26:34Z bench stock pure_Q8_0 -ngl 99 r3: exit 0, "avg_ts": 31.228209
+2026-11-11T12:26:39Z bench patched pure_Q6_K -ngl 99 r3: exit 0, "avg_ts": 49.528695
+2026-11-11T12:26:45Z bench stock pure_Q6_K -ngl 99 r3: exit 0, "avg_ts": 47.035211
+2026-11-11T12:26:49Z bench patched pure_Q5_K -ngl 99 r3: exit 0, "avg_ts": 58.847621
+2026-11-11T12:26:54Z bench stock pure_Q5_K -ngl 99 r3: exit 0, "avg_ts": 49.206994
+2026-11-11T12:26:58Z bench patched pure_Q4_K -ngl 99 r3: exit 0, "avg_ts": 66.133116
+2026-11-11T12:27:03Z bench stock pure_Q4_K -ngl 99 r3: exit 0, "avg_ts": 49.947855
+2026-11-11T12:27:13Z bench patched pa_00 -ngl 10 r4: exit 0, "avg_ts": 24.405121
+2026-11-11T12:27:20Z bench stock pa_00 -ngl 10 r4: exit 0, "avg_ts": 29.358295
+2026-11-11T12:27:28Z bench patched Q4_K_M-C3 -ngl 8 r4: exit 0, "avg_ts": 28.978637
+2026-11-11T12:27:35Z bench stock Q4_K_M-C3 -ngl 8 r4: exit 0, "avg_ts": 28.729996
+2026-11-11T12:27:43Z bench patched pa_02 -ngl 26 r4: exit 0, "avg_ts": 39.279086
+2026-11-11T12:27:49Z bench stock pa_02 -ngl 26 r4: exit 0, "avg_ts": 42.156375
+2026-11-11T12:27:53Z bench patched Q4_K_M-C3 -ngl 25 r4: exit 0, "avg_ts": 52.544340
+2026-11-11T12:27:59Z bench stock Q4_K_M-C3 -ngl 25 r4: exit 0, "avg_ts": 45.365588
+2026-11-11T12:28:08Z bench patched pa_04 -ngl 9 r4: exit 0, "avg_ts": 23.456067
+2026-11-11T12:28:20Z bench stock pa_04 -ngl 9 r4: exit 0, "avg_ts": 19.063157
+2026-11-11T12:28:30Z bench patched Q5_K_M-C3 -ngl 7 r4: exit 0, "avg_ts": 23.135549
+2026-11-11T12:28:39Z bench stock Q5_K_M-C3 -ngl 7 r4: exit 0, "avg_ts": 22.977651
+2026-11-11T12:28:45Z bench patched pa_06 -ngl 22 r4: exit 0, "avg_ts": 38.381890
+2026-11-11T12:28:54Z bench stock pa_06 -ngl 22 r4: exit 0, "avg_ts": 29.298159
+2026-11-11T12:29:00Z bench patched Q5_K_M-C3 -ngl 21 r4: exit 0, "avg_ts": 38.010385
+2026-11-11T12:29:06Z bench stock Q5_K_M-C3 -ngl 21 r4: exit 0, "avg_ts": 34.506691
+2026-11-11T12:29:16Z bench patched pa_08 -ngl 7 r4: exit 0, "avg_ts": 21.529126
+2026-11-11T12:29:29Z bench stock pa_08 -ngl 7 r4: exit 0, "avg_ts": 17.574769
+2026-11-11T12:29:39Z bench patched Q6_K-C3 -ngl 6 r4: exit 0, "avg_ts": 20.577963
+2026-11-11T12:29:50Z bench stock Q6_K-C3 -ngl 6 r4: exit 0, "avg_ts": 20.448204
+2026-11-11T12:29:56Z bench patched pa_10 -ngl 20 r4: exit 0, "avg_ts": 32.981661
+2026-11-11T12:30:06Z bench stock pa_10 -ngl 20 r4: exit 0, "avg_ts": 25.416775
+2026-11-11T12:30:13Z bench patched Q6_K-C3 -ngl 19 r4: exit 0, "avg_ts": 32.875546
+2026-11-11T12:30:21Z bench stock Q6_K-C3 -ngl 19 r4: exit 0, "avg_ts": 30.128281
+2026-11-11T12:30:26Z bench patched pure_Q8_0 -ngl 99 r4: exit 0, "avg_ts": 45.405465
+2026-11-11T12:30:32Z bench stock pure_Q8_0 -ngl 99 r4: exit 0, "avg_ts": 39.709627
+2026-11-11T12:30:40Z bench patched pure_Q6_K -ngl 99 r4: exit 0, "avg_ts": 38.706196
+2026-11-11T12:30:45Z bench stock pure_Q6_K -ngl 99 r4: exit 0, "avg_ts": 45.463773
+2026-11-11T12:30:50Z bench patched pure_Q5_K -ngl 99 r4: exit 0, "avg_ts": 57.072359
+2026-11-11T12:30:55Z bench stock pure_Q5_K -ngl 99 r4: exit 0, "avg_ts": 48.213098
+2026-11-11T12:30:58Z bench patched pure_Q4_K -ngl 99 r4: exit 0, "avg_ts": 67.015479
+2026-11-11T12:31:03Z bench stock pure_Q4_K -ngl 99 r4: exit 0, "avg_ts": 51.271981
+SC_DONE

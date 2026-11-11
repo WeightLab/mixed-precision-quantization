@@ -60,7 +60,7 @@ author's targets are in `research/TARGETS.md`.
   harness on the GPU from 2026-10-23 after the GPU-CPU check (`RESULTS.md` § GPU validation).
   *Note 2026-11-11:* its llama.cpp GPU build (placement step 1 onward, 2026-11-09) is gguf-compression's patched tree,
   whose Pascal defaults change `mmvq`, `mmq` and the Q4_K min term; GPU times are that build's (`RESULTS.md` §
-  Placement step 1, correction of 2026-11-11).
+  Placement step 1, correction of 2026-11-11; control against stock llama.cpp in § Stock-build control).
 - One cloud x86 CPU: the act-floor study (`research/cloud/act_floor/`).
 - Versions per run in `env_info_*.json` and `conditions*.txt` (GPU, driver, CUDA, llama.cpp commit). The repository
   commit is in `conditions*.txt`; `env_info` leaves it empty because runs used code copies (`INVENTORY.md` § 6b).

@@ -1631,3 +1631,14 @@ section 37 (`mmq` configuration); none of this control's runs.
   on the CPU, which the patch does not change).
 - SC6. Arm / ref time: stock within 0.03 of patched for each of the 6 pairs, so session PT's eqtime arms stay within
   0.95-1.06 of their refs on stock llama.cpp.
+
+### Check of SC1-SC6, 2026-11-11 (`RESULTS.md` § Stock-build control)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| SC1 | same bytes for the 3 mixes | 3 of 3 | right |
+| SC2 | KLD stock / patched 0.97-1.03 for 8 files x 2 texts | 0.918-1.026; tuned pa_08 E1 0.918, pa_00 E1 0.961 | missed on 2 of 16 |
+| SC3 | arm / mix KLD within 0.03 between builds | -0.044 to +0.023; pa_00 E1 -0.044 | right on 5 of 6 |
+| SC4 | pure, stock / patched: Q8_0 1.10-1.25, Q6_K 1.30-1.55, Q5_K 1.15-1.45, Q4_K 1.15-1.45 | 1.142, 1.090, 1.186, 1.305 | right on 3 of 4 (Q6_K lower) |
+| SC5 | split runs 1.00-1.10 | 1.007-1.161; Q4_K_M@25 1.161, pa_02@26 1.148, Q5_K_M@21 1.103 | right on 9 of 12 (misses at high -ngl) |
+| SC6 | arm / ref time, stock within 0.03 of patched (6 pairs) | -0.043 to +0.054; pa_02, pa_08, pa_10 outside | right on 3 of 6; stock ratios 0.968-1.051 |
