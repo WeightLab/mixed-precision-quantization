@@ -1605,3 +1605,18 @@ three), session PT's spliced tuned Q6_K arms (1.30, 1.43 of the tuned mix). Noth
 - TA4. Both Q6_K tuned arms below 1.20 of the tuned mix (better than the spliced arms of session PT).
 - TA5. Block 2 keeps its start (keep-best, epoch 0) in at least 4 of the 6 tunings.
 - TA6. Each tuning 25-40 min; the session 3-5 h.
+
+## Stock-build control: the patched desktop build against stock llama.cpp (written 2026-11-11, before the run)
+
+Plan `research/STOCK_CONTROL_PLAN.md`. Known before writing: gguf-compression section 36 (1 warp: 0.69-0.89 of the
+table's time per token at batch 1 on 8 files, all layers on the GPU; KLD between the two 0.0006-0.0018 at batch 1) and
+section 37 (`mmq` configuration); none of this control's runs.
+
+- SC1. The three mixes quantized by both builds have the same bytes (3 of 3).
+- SC2. KLD at batch 512, stock / patched: within 0.97-1.03 for each of the 8 files and 2 texts.
+- SC3. Arm / mix KLD (pa_00, pa_04, pa_08): the two builds within 0.03 of each other on both texts.
+- SC4. Pure files on the GPU, time stock / patched: Q8_0 1.10-1.25, Q6_K 1.30-1.55, Q5_K 1.15-1.45, Q4_K 1.15-1.45.
+- SC5. Split runs (session PT's arms and refs at their -ngl), time stock / patched: 1.00-1.10 each (most of the time is
+  on the CPU, which the patch does not change).
+- SC6. Arm / ref time: stock within 0.03 of patched for each of the 6 pairs, so session PT's eqtime arms stay within
+  0.95-1.06 of their refs on stock llama.cpp.

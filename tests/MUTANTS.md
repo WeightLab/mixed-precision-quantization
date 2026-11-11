@@ -506,3 +506,11 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-TA1 | `analyze` divides the tuned arm by the untuned mix, not the tuned mix | test_analyze | 1 failed, 2 passed |
 | M-TA2 | the held-out mean takes all five texts | test_analyze | 1 failed, 2 passed |
 | M-TA3 | `jobs` scores the controls after their tuning | test_jobs_order | 1 failed, 2 passed |
+
+## Stock-build control (scripts/stock_control.py, tests/test_stock_control.py), 2026-11-11
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-SC1 | `analyze` divides patched by stock for the KLD | test_analyze | 1 failed, 1 passed |
+| M-SC2 | the arm / ref time uses the 1.0 GB ref's -ngl for every arm | test_analyze | 1 failed, 1 passed |
+| M-SC3 | the arm / ref time is the ratio of the medians, not the median of the per-round ratios | test_analyze | 1 failed, 1 passed |

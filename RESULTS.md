@@ -1681,6 +1681,16 @@ As R5-S (6 epochs, keep-best, d/dmin frozen, C3) with `--lr-s 3e-3` (S3) and `1e
 
 ## Placement step 1: time per byte by type on CPU and GPU, and the cost of a split (Qwen3-1.7B, desktop, 2026-11-09)
 
+> **Correction 2026-11-11.** "Its patch does not touch these paths" is wrong. The desktop CUDA build used here and
+> in every later desktop GPU session (placement step 2, sessions AQ, PT, AX, AQ4, PB, TA) is gguf-compression's patched
+> tree (`llamacpp_gqz/README.md`), built 2026-11-09 with its defaults below Volta: `mmvq` at 1 warp at one column on
+> Q8_0, Q6_K, Q5_K, Q4_K, IQ4_XS (0.69-0.89 of stock llama.cpp's time per token on 8 files, gguf-compression
+> `RESULTS.md` section 36), its `mmq` configuration for Pascal and the quantized activation sum on Q4_K at 8 columns
+> (section 37). So the GPU rates and times are this build's, not stock llama.cpp's; comparisons between files are
+> made with the same binary. KLD at batch 512 goes through `mmq`. A control against a stock build of the same commit
+> is planned (`PREDICTIONS.md` § Stock-build control); until it is done, absolute GPU times and rates here apply to
+> the patched build only.
+
 The author's idea (2026-11-09): when a model does not fit the GPU, choose each tensor's type and where it runs together. Step 1 measures
 what such an allocator needs. Predictions PL1-PL6 (PREDICTIONS.md, committed before each run). Desktop: Ryzen 3 1300X (4 cores), GTX 1050 Ti
 4 GB, WSL2; llama.cpp 8f97d82da (the gguf-compression CUDA build; its patch does not touch these paths). Qwen3-1.7B BF16 quantized with
