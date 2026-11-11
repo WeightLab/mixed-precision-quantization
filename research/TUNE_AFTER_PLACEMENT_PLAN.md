@@ -30,3 +30,9 @@ Desktop only. *Estimate* from session AQ's times: base logits 25 min, 6 tunings 
 about 4 h.
 
 ## Run log
+
+2026-11-11, desktop (GTX 1050 Ti, patched build `work/llama.cpp-gqz-cuda`, as session PT), repo checkout 641799d
+(`scripts/queue_ta.sh`). 07:54 UTC start, imatrix C3 copied from the repo (sha256 e698267d...); 73 jobs, all exit 0;
+`TA_DONE` 11:51 UTC (3 h 57 min). Fetched to `results/desktop/tune_after/` without the tuned tensors (`*.npy`),
+home paths stripped. Results `RESULTS.md` § Session TA. The tuned and source GGUFs stay on the desktop for the
+stock-build control (`research/STOCK_CONTROL_PLAN.md`), which started after `TA_DONE`.

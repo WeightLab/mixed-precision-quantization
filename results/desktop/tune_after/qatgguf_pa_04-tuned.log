@@ -1,0 +1,11 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 168.99it/s]
+{
+ "source": "aq_pa_04.gguf",
+ "file": "aq_pa_04-tuned.gguf",
+ "bytes": 1554014816,
+ "source_bytes": 1554014816,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "tuned_blocks": 8257536
+}

@@ -1,0 +1,13 @@
+0.00.060.958 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.658.371 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.797.716 I cmn          init: llama threadpool init, n_threads = 4
+0.00.925.088 I 
+0.00.925.331 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CUDA : ARCHS = 610 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.925.410 I perplexity: saving all logits to base_E3.kld
+0.00.925.437 I perplexity: tokenizing the input ..
+0.00.947.013 I perplexity: tokenization took 21.567 ms
+0.00.947.070 I perplexity: calculating perplexity over 16 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.19.634.276 I perplexity: 18.63 seconds per pass - ETA 4.97 minutes
+[1]14.4579,[2]7.1143,[3]8.0271,[4]8.7999,[5]8.2126,[6]8.3258,[7]7.9355,[8]6.9350,[9]6.3783,[10]5.8377,[11]5.6759,[12]5.6436,[13]5.4043,[14]5.4715,[15]5.3341,[16]5.2132,
+4.46.785.468 I Final estimate: PPL = 5.2132 +/- 0.25567
+

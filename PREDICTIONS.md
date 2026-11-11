@@ -1606,6 +1606,17 @@ three), session PT's spliced tuned Q6_K arms (1.30, 1.43 of the tuned mix). Noth
 - TA5. Block 2 keeps its start (keep-best, epoch 0) in at least 4 of the 6 tunings.
 - TA6. Each tuning 25-40 min; the session 3-5 h.
 
+### Check of TA1-TA6, 2026-11-11 (`RESULTS.md` § Session TA)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| TA1 | texts, sizes and KLD of `pa_00`, `pa_08` equal session AQ's and PT's (10 of 10) | texts sha256 equal; sizes equal; KLD equal on 10 of 10 | right |
+| TA2 | tuned / untuned arm 0.60-0.85 | 0.668-0.792 | right |
+| TA3 | tuned arm / tuned mix: Q4_K_M 0.75-1.00, Q5_K_M 0.70-1.00, Q6_K 0.75-1.10; at least 4 of 6 below 1 | Q4_K_M 0.837, 0.773; Q5_K_M 0.742, 0.818; Q6_K 0.937, 1.065; 5 of 6 below 1 | right |
+| TA4 | both Q6_K tuned arms below 1.20 of the tuned mix | 0.937, 1.065 | right |
+| TA5 | block 2 keeps its start in at least 4 of 6 | 4 of 6 (pa_02 and pa_06 kept epoch 1) | right, at the limit |
+| TA6 | each tuning 25-40 min; session 3-5 h | 27.4-29.3 min; 3 h 57 min | right |
+
 ## Stock-build control: the patched desktop build against stock llama.cpp (written 2026-11-11, before the run)
 
 Plan `research/STOCK_CONTROL_PLAN.md`. Known before writing: gguf-compression section 36 (1 warp: 0.69-0.89 of the

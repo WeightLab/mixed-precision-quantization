@@ -1,0 +1,11 @@
+{
+ "source": "aq_pa_08.gguf",
+ "file": "aq_pa_08-tuned.gguf",
+ "bytes": 1765790304,
+ "source_bytes": 1765790304,
+ "tensors_written": 196,
+ "same_layout": true,
+ "linears_equal": 196,
+ "differ": [],
+ "tuned_blocks": 16515072
+}

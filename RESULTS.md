@@ -2046,3 +2046,39 @@ texts and binaries as session PT. Measured unless labelled.
 
 Predictions: PB1 right. PB2 right on 27 of 29 units (blk.2 and the output below -3e-4); the sum missed (0.00352
 against 0.0010-0.0032). PB3 right (0 arms). PB4 not testable (no arm).
+
+## Session TA: types and placement first, then the chosen file tuned as a whole (Qwen3-1.7B, desktop, 2026-11-11)
+
+Plan `research/TUNE_AFTER_PLACEMENT_PLAN.md` (run log); predictions `PREDICTIONS.md` § Session TA (TA1-TA6, commit
+641799d, before the run). Data `results/desktop/tune_after/` (`analysis_ta.json` from `scripts/tune_after.py
+analyze results/desktop/tune_after results/desktop/placement_tiers/pt2 results/desktop/autoquant/run`; tuning
+records `qat_pa_*-tuned/blocks.jsonl`, no tensors). Session PT's six eqtime arms over the imatrix tiers, rebuilt and
+each tuned block-wise as session AQ tuned llama.cpp's mixes (imatrix C3, same tuning settings). Measured unless
+labelled; KLD on 16 x 512 tokens with every layer on the GPU; E-mean = mean over E1-E3 of the per-text ratios.
+
+- **Rebuild exact**: texts equal session AQ's (sha256), the BF16 GGUF has session AQ's sha256, `pa_00` and `pa_08`
+  have session PT's sizes in bytes and its KLD on all five texts to every printed digit (10 of 10). Each tuned file has
+  its source's size in bytes.
+
+| arm | file | tuned / untuned arm | tuned arm / tuned mix | untuned arm / untuned mix (PT) | time / ref (PT) | block 2 kept epoch | tuning min |
+|---|---|---|---|---|---|---|---|
+| Q4_K_M 0.5 GB | pa_00 | 0.693 | 0.837 | 0.837 | 0.964 | 0 | 29.3 |
+| Q4_K_M 1.0 GB | pa_02 | 0.710 | 0.773 | 0.757 | 1.034 | 1 | 29.1 |
+| Q5_K_M 0.5 GB | pa_04 | 0.708 | 0.742 | 0.684 | 1.056 | 0 | 28.1 |
+| Q5_K_M 1.0 GB | pa_06 | 0.792 | 0.818 | 0.681 | 1.002 | 1 | 28.3 |
+| Q6_K 0.5 GB | pa_08 | 0.771 | 0.937 | 0.732 | 0.954 | 0 | 27.4 |
+| Q6_K 1.0 GB | pa_10 | 0.668 | 1.065 | 0.930 | 0.998 | 0 | 27.7 |
+
+- **The tuning gives the arms about what it gave the mixes**: tuned / untuned 0.668-0.792 (session AQ's mixes:
+  0.513-0.773).
+- **After both are tuned, 5 of 6 arms keep a lower KLD than the tuned mix at the same time**: 0.742-0.937. The gain
+  over the mix is unchanged at Q4_K_M (0.837 and 0.773 against 0.837 and 0.757 untuned), smaller at Q5_K_M and Q6_K
+  (0.742-0.937 against 0.681-0.732). The sixth, Q6_K at 1.0 GB, loses (1.065; its per-text range 0.858-1.194).
+- Against session PT's spliced tuned Q6_K arms (1.30, 1.43 of the tuned mix), tuning the chosen file is better on
+  both budgets (0.937, 1.065).
+- Time: the tuning changes no type and no `-ngl`, so each arm's time over its reference is session PT's measurement
+  (not re-measured). Those times are the patched desktop build's (§ Placement step 1, correction 2026-11-11); the
+  stock-build control (`PREDICTIONS.md` § Stock-build control) checks them.
+- Session 07:54-11:51 UTC (3 h 57 min); tunings 27.4-29.3 min.
+
+Predictions: TA1-TA6 right (TA5 at its limit, 4 of 6).
