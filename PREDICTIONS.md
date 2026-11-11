@@ -1570,3 +1570,12 @@ Note 2026-11-10, before session AQ4's tuning (after AX's first tuning, before an
 `--checkpoint auto` (on for Qwen3-4B's blocks), added because AX's peak memory scaled to Qwen3-4B exceeds the card
 (`research/AUTOQUANT_MODELS_PLAN.md` run log). Q4D's memory half now tests the run with checkpointing; its time half
 gains the recomputation (Q4D's 50-110 min range is kept).
+
+### Check of PB1-PB4, 2026-11-11 (`RESULTS.md` § Session PB)
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| PB1 | BF16 CPU 55-80 ms per Gw, GPU 18-40 | CPU 66.4, GPU 22.2 | right |
+| PB2 | each unit -3e-4 to +5e-5; sum a decrease of 0.0010-0.0032 | -1.8e-5 to -8.03e-4 (blk.2 -8.03e-4, output -4.20e-4 out of range); sum -0.00352 | right on 27 of 29 units; sum missed (larger than all-Q8_0's whole KLD) |
+| PB3 | at most 4 of 24 arms take BF16 | 0 | right |
+| PB4 | a BF16 arm within 0.97-1.03 of phase 2's | no BF16 arm | not testable |

@@ -84,3 +84,11 @@ weight; no tuned form).
   KLD on the five texts and interleaved timing against their ref; arms that do not are phase 2's.
 Jobs `results/desktop/placement_tiers/plan_pb1/jobs_pb1.txt` (desktop queue `scripts/queue_pb.sh`). *Estimate*:
 1 h for phase 1, up to 1.5 h for the evaluation.
+
+### Session PB run log
+
+- 2026-11-11 01:22-01:37 UTC: phase 1 (`results/desktop/placement_tiers/pb1/`, commit 54ba3c9), 101 jobs, all exit
+  0 (15 min against the 1 h estimate). All-Q8_0 again: C1p KLD 0.003187, phase 1's value.
+- 01:38 UTC: rates and plan (`pb2/plan.txt`, `plan_pb2/plan.json`): no arm takes BF16, so `jobs_pb2.txt` held only
+  an empty line; the queue's `-s` test let it through and the runner logged `unknown job` for it (`pb2/run.log`),
+  nothing was run. Nothing to evaluate.

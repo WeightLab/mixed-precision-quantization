@@ -1,0 +1,104 @@
+2026-11-11T01:22:06Z repo commit 54ba3c9, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 261873676288 bytes
+2026-11-11T01:22:31Z part A: 101 jobs from jobs_pb1.txt
+2026-11-11T01:23:27Z pquant pt_u_BF16: exit 0, size 3777962592
+2026-11-11T01:24:02Z benchcpu pt_u_BF16_cpu_r0 (-ngl 0 -r 3): exit 0, "avg_ts": 8.267813
+2026-11-11T01:24:20Z bench pt_u_BF16_ngl15_r0 (-ngl 15 -r 3): exit 0, "avg_ts": 12.871575
+2026-11-11T01:24:50Z benchcpu pt_u_Q8_0_cpu_r0 (-ngl 0 -r 3): exit 0, "avg_ts": 13.068479
+2026-11-11T01:24:58Z bench pt_u_Q8_0_ngl15_r0 (-ngl 15 -r 3): exit 0, "avg_ts": 27.418398
+2026-11-11T01:25:25Z benchcpu pt_u_BF16_cpu_r1 (-ngl 0 -r 3): exit 0, "avg_ts": 7.453745
+2026-11-11T01:25:39Z bench pt_u_BF16_ngl15_r1 (-ngl 15 -r 3): exit 0, "avg_ts": 15.524195
+2026-11-11T01:25:52Z benchcpu pt_u_Q8_0_cpu_r1 (-ngl 0 -r 3): exit 0, "avg_ts": 16.000904
+2026-11-11T01:26:03Z bench pt_u_Q8_0_ngl15_r1 (-ngl 15 -r 3): exit 0, "avg_ts": 21.954067
+2026-11-11T01:26:26Z benchcpu pt_u_BF16_cpu_r2 (-ngl 0 -r 3): exit 0, "avg_ts": 8.574360
+2026-11-11T01:26:43Z bench pt_u_BF16_ngl15_r2 (-ngl 15 -r 3): exit 0, "avg_ts": 13.019005
+2026-11-11T01:26:56Z benchcpu pt_u_Q8_0_cpu_r2 (-ngl 0 -r 3): exit 0, "avg_ts": 16.009664
+2026-11-11T01:27:04Z bench pt_u_Q8_0_ngl15_r2 (-ngl 15 -r 3): exit 0, "avg_ts": 27.616919
+2026-11-11T01:27:19Z kld pt_u_Q8_0 C1p_r3: exit 0, Mean    KLD:   0.003187 ±   0.000135
+2026-11-11T01:28:09Z pquant s_blk0_BF16: exit 0, size 2212225632
+2026-11-11T01:28:36Z kld s_blk0_BF16 C1p: exit 0, Mean    KLD:   0.003081 ±   0.000150
+2026-11-11T01:28:36Z rm s_blk0_BF16
+2026-11-11T01:28:43Z pquant s_blk1_BF16: exit 0, size 2212225632
+2026-11-11T01:28:58Z kld s_blk1_BF16 C1p: exit 0, Mean    KLD:   0.003039 ±   0.000139
+2026-11-11T01:28:58Z rm s_blk1_BF16
+2026-11-11T01:29:05Z pquant s_blk2_BF16: exit 0, size 2212225632
+2026-11-11T01:29:15Z kld s_blk2_BF16 C1p: exit 0, Mean    KLD:   0.002384 ±   0.000143
+2026-11-11T01:29:15Z rm s_blk2_BF16
+2026-11-11T01:29:20Z pquant s_blk3_BF16: exit 0, size 2212225632
+2026-11-11T01:29:34Z kld s_blk3_BF16 C1p: exit 0, Mean    KLD:   0.003144 ±   0.000157
+2026-11-11T01:29:37Z rm s_blk3_BF16
+2026-11-11T01:29:43Z pquant s_blk4_BF16: exit 0, size 2212225632
+2026-11-11T01:29:53Z kld s_blk4_BF16 C1p: exit 0, Mean    KLD:   0.003086 ±   0.000140
+2026-11-11T01:29:53Z rm s_blk4_BF16
+2026-11-11T01:29:59Z pquant s_blk5_BF16: exit 0, size 2212225632
+2026-11-11T01:30:13Z kld s_blk5_BF16 C1p: exit 0, Mean    KLD:   0.003001 ±   0.000136
+2026-11-11T01:30:13Z rm s_blk5_BF16
+2026-11-11T01:30:22Z pquant s_blk6_BF16: exit 0, size 2212225632
+2026-11-11T01:30:48Z kld s_blk6_BF16 C1p: exit 0, Mean    KLD:   0.003168 ±   0.000164
+2026-11-11T01:30:48Z rm s_blk6_BF16
+2026-11-11T01:30:55Z pquant s_blk7_BF16: exit 0, size 2212225632
+2026-11-11T01:31:05Z kld s_blk7_BF16 C1p: exit 0, Mean    KLD:   0.003148 ±   0.000139
+2026-11-11T01:31:05Z rm s_blk7_BF16
+2026-11-11T01:31:11Z pquant s_blk8_BF16: exit 0, size 2212225632
+2026-11-11T01:31:24Z kld s_blk8_BF16 C1p: exit 0, Mean    KLD:   0.003099 ±   0.000145
+2026-11-11T01:31:24Z rm s_blk8_BF16
+2026-11-11T01:31:30Z pquant s_blk9_BF16: exit 0, size 2212225632
+2026-11-11T01:31:40Z kld s_blk9_BF16 C1p: exit 0, Mean    KLD:   0.003059 ±   0.000130
+2026-11-11T01:31:40Z rm s_blk9_BF16
+2026-11-11T01:31:46Z pquant s_blk10_BF16: exit 0, size 2212225632
+2026-11-11T01:32:00Z kld s_blk10_BF16 C1p: exit 0, Mean    KLD:   0.003129 ±   0.000135
+2026-11-11T01:32:00Z rm s_blk10_BF16
+2026-11-11T01:32:05Z pquant s_blk11_BF16: exit 0, size 2212225632
+2026-11-11T01:32:15Z kld s_blk11_BF16 C1p: exit 0, Mean    KLD:   0.003073 ±   0.000128
+2026-11-11T01:32:16Z rm s_blk11_BF16
+2026-11-11T01:32:21Z pquant s_blk12_BF16: exit 0, size 2212225632
+2026-11-11T01:32:35Z kld s_blk12_BF16 C1p: exit 0, Mean    KLD:   0.003083 ±   0.000127
+2026-11-11T01:32:35Z rm s_blk12_BF16
+2026-11-11T01:32:41Z pquant s_blk13_BF16: exit 0, size 2212225632
+2026-11-11T01:32:51Z kld s_blk13_BF16 C1p: exit 0, Mean    KLD:   0.003028 ±   0.000125
+2026-11-11T01:32:51Z rm s_blk13_BF16
+2026-11-11T01:32:57Z pquant s_blk14_BF16: exit 0, size 2212225632
+2026-11-11T01:33:11Z kld s_blk14_BF16 C1p: exit 0, Mean    KLD:   0.003132 ±   0.000131
+2026-11-11T01:33:11Z rm s_blk14_BF16
+2026-11-11T01:33:16Z pquant s_blk15_BF16: exit 0, size 2212225632
+2026-11-11T01:33:27Z kld s_blk15_BF16 C1p: exit 0, Mean    KLD:   0.003087 ±   0.000130
+2026-11-11T01:33:27Z rm s_blk15_BF16
+2026-11-11T01:33:32Z pquant s_blk16_BF16: exit 0, size 2212225632
+2026-11-11T01:33:46Z kld s_blk16_BF16 C1p: exit 0, Mean    KLD:   0.003108 ±   0.000138
+2026-11-11T01:33:46Z rm s_blk16_BF16
+2026-11-11T01:33:52Z pquant s_blk17_BF16: exit 0, size 2212225632
+2026-11-11T01:34:02Z kld s_blk17_BF16 C1p: exit 0, Mean    KLD:   0.003090 ±   0.000136
+2026-11-11T01:34:02Z rm s_blk17_BF16
+2026-11-11T01:34:08Z pquant s_blk18_BF16: exit 0, size 2212225632
+2026-11-11T01:34:22Z kld s_blk18_BF16 C1p: exit 0, Mean    KLD:   0.003169 ±   0.000138
+2026-11-11T01:34:22Z rm s_blk18_BF16
+2026-11-11T01:34:28Z pquant s_blk19_BF16: exit 0, size 2212225632
+2026-11-11T01:34:38Z kld s_blk19_BF16 C1p: exit 0, Mean    KLD:   0.003132 ±   0.000136
+2026-11-11T01:34:38Z rm s_blk19_BF16
+2026-11-11T01:34:44Z pquant s_blk20_BF16: exit 0, size 2212225632
+2026-11-11T01:34:58Z kld s_blk20_BF16 C1p: exit 0, Mean    KLD:   0.003131 ±   0.000139
+2026-11-11T01:34:58Z rm s_blk20_BF16
+2026-11-11T01:35:04Z pquant s_blk21_BF16: exit 0, size 2212225632
+2026-11-11T01:35:14Z kld s_blk21_BF16 C1p: exit 0, Mean    KLD:   0.003147 ±   0.000134
+2026-11-11T01:35:14Z rm s_blk21_BF16
+2026-11-11T01:35:19Z pquant s_blk22_BF16: exit 0, size 2212225632
+2026-11-11T01:35:33Z kld s_blk22_BF16 C1p: exit 0, Mean    KLD:   0.003142 ±   0.000135
+2026-11-11T01:35:33Z rm s_blk22_BF16
+2026-11-11T01:35:39Z pquant s_blk23_BF16: exit 0, size 2212225632
+2026-11-11T01:35:49Z kld s_blk23_BF16 C1p: exit 0, Mean    KLD:   0.003132 ±   0.000135
+2026-11-11T01:35:49Z rm s_blk23_BF16
+2026-11-11T01:35:55Z pquant s_blk24_BF16: exit 0, size 2212225632
+2026-11-11T01:36:09Z kld s_blk24_BF16 C1p: exit 0, Mean    KLD:   0.003146 ±   0.000138
+2026-11-11T01:36:09Z rm s_blk24_BF16
+2026-11-11T01:36:15Z pquant s_blk25_BF16: exit 0, size 2212225632
+2026-11-11T01:36:25Z kld s_blk25_BF16 C1p: exit 0, Mean    KLD:   0.003124 ±   0.000134
+2026-11-11T01:36:25Z rm s_blk25_BF16
+2026-11-11T01:36:31Z pquant s_blk26_BF16: exit 0, size 2212225632
+2026-11-11T01:36:45Z kld s_blk26_BF16 C1p: exit 0, Mean    KLD:   0.003109 ±   0.000134
+2026-11-11T01:36:45Z rm s_blk26_BF16
+2026-11-11T01:36:51Z pquant s_blk27_BF16: exit 0, size 2212225632
+2026-11-11T01:37:01Z kld s_blk27_BF16 C1p: exit 0, Mean    KLD:   0.002967 ±   0.000133
+2026-11-11T01:37:01Z rm s_blk27_BF16
+2026-11-11T01:37:07Z pquant s_output_BF16: exit 0, size 2456756832
+2026-11-11T01:37:22Z kld s_output_BF16 C1p: exit 0, Mean    KLD:   0.002767 ±   0.000132
+2026-11-11T01:37:22Z rm s_output_BF16
+AQ_DONE

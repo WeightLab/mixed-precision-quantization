@@ -1970,3 +1970,22 @@ tuning evaluated (`qat_*/qat_gguf.json`). Block-wise: median held-out block MSE 
 Predictions: AX1 right (3 x 168 equal). AX2 right on 14 of 15 values (Q4_K_M E1 0.903 above 0.90). AX3 missed for
 Q4_K_M (0.455-0.562, below 0.55-0.90 on 4 of 5), right for Q5_K_M and Q6_K. AX4 right (20 of 20). AX5 right
 (30.2-32.5 min; no block worse).
+
+## Session PB: BF16 as a layer and output type in session PT's search (Qwen3-1.7B, desktop, 2026-11-11)
+
+Plan `research/PLACEMENT_TIERS_PLAN.md` § Session PB (run log); predictions `PREDICTIONS.md` § Session PB (PB1-PB4,
+commit 54ba3c9, before the run). Data `results/desktop/placement_tiers/`: `pb1/` (timing, the 29 single-unit BF16
+files' C1p KLD, `rates_bf16.json`), `pb2/plan.txt` and `plan_pb2/plan.json` (the 24 arms recomputed). Same model,
+texts and binaries as session PT. Measured unless labelled.
+
+- **BF16 rates** (step 1's frame, 3 interleaved rounds, median): CPU 66.4 ms per Gw, GPU 22.2 ms per Gw (rounds
+  65.4-71.0 and 15.3-22.6).
+- **Every unit alone at BF16 lowers the C1p KLD below all-Q8_0's 0.003187**: by 1.8e-5 to 8.03e-4; the largest
+  are blk.2 (-8.03e-4) and the output (-4.20e-4), then blk.27 (-2.20e-4). After the imatrix, layer 2 is a small
+  share of the Q4_K cost (session PT) but still the largest at Q8_0.
+- The 29 decreases sum to 0.00352, more than all-Q8_0's whole KLD: at this level the costs do not add up (the
+  additive model would predict a negative KLD for an all-BF16 file).
+- **No arm takes BF16** (0 of 24): the plan is phase 2's, so nothing was evaluated.
+
+Predictions: PB1 right. PB2 right on 27 of 29 units (blk.2 and the output below -3e-4); the sum missed (0.00352
+against 0.0010-0.0032). PB3 right (0 arms). PB4 not testable (no arm).
