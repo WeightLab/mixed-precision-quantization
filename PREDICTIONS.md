@@ -1669,3 +1669,21 @@ Smoke results (2026-11-13, `results/desktop/session_qc/smoke15/`; the stopped 0.
 - QC1: held on Qwen2.5-Coder-1.5B-Instruct (every job exit 0; 28 blocks tuned in 28 min on the GTX 1050 Ti; tuned
   file 986,049,024 bytes as the untuned; KLD tuned / untuned 0.685 on C1p, 0.769 on E3).
 - QC2: held (tokcheck exit 0 on both smoke models).
+
+## Session QD: types and -ngl chosen together for Qwen2.5-Coder-14B on the desktop (2026-11-13, before the run)
+
+The author's choice (2026-11-13): while the pod runs session QC, the desktop chooses layer types and `-ngl` together
+for the split model (session PT's idea), with `scripts/placement_qc.py`: imatrix-weighted proxies per tensor and type,
+scaled to KLD by four groups of 12 layers and the output (all-Q4_K file with one group at Q8_0), a mixed-integer
+program per `-ngl` under the reference's GPU bytes. Reference: our Q4_K_M-C3 (imatrix from the Q8_0 file) at `-ngl 19`
+(autotune's choice for bartowski's Q4_K_M, section 90). KLD against Q8_0's logits (the BF16 file cannot run on the
+desktop: 29.5 GB against 23 GiB of RAM), 16 x 512 tokens of C1p, E1, E3. `scripts/qc_desktop.sh` phase 1 now; plan;
+phase 2 (arms, KLD), then timing and the code tests of the best arm.
+
+- QD1. The group scales differ by more than 2x between the four groups (depth matters, as session PT's costs).
+- QD2. The calibrated proxy predicts the uniform Q5_K and Q6_K files' KLD (not used to fit) within 30 %.
+- QD3. The eqtime arm's KLD is 0.70-0.95 of the reference's on E1 and E3 (session PT, eqtime against Q4_K_M:
+  0.80-0.84 at 0.5 GB, 0.70-0.84 at 1.0 GB).
+- QD4. The eqkld arm generates at least 5 % faster than the reference at its own `-ngl`, measured.
+
+Estimate: phase 1 3-4 h, phase 2 1-2 h.
