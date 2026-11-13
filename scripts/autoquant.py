@@ -60,6 +60,24 @@ MODELS = {
         "budgets": (),
     },
 }
+MODELS |= {
+    # session QC (2026-11-13): a Qwen2 architecture (q, k, v with biases); the 0.5B checks the pipeline on it, the 14B
+    # is the dense model of gguf-compression sections 90-92
+    "qwen2.5-coder-0.5b": {
+        "hf": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+        "data": "qwen3-0.6b-base",
+        "src": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
+        "n_layer": 24,
+        "budgets": (),
+    },
+    "qwen2.5-coder-14b": {
+        "hf": "Qwen/Qwen2.5-Coder-14B-Instruct",
+        "data": "qwen3-0.6b-base",
+        "src": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
+        "n_layer": 48,
+        "budgets": (),
+    },
+}
 KEY = os.environ.get("AQ_KEY", "qwen3-1.7b")
 CFG = MODELS[KEY]
 MODEL = CFG["hf"]

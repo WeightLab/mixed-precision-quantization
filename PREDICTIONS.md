@@ -1642,3 +1642,21 @@ section 37 (`mmq` configuration); none of this control's runs.
 | SC4 | pure, stock / patched: Q8_0 1.10-1.25, Q6_K 1.30-1.55, Q5_K 1.15-1.45, Q4_K 1.15-1.45 | 1.142, 1.090, 1.186, 1.305 | right on 3 of 4 (Q6_K lower) |
 | SC5 | split runs 1.00-1.10 | 1.007-1.161; Q4_K_M@25 1.161, pa_02@26 1.148, Q5_K_M@21 1.103 | right on 9 of 12 (misses at high -ngl) |
 | SC6 | arm / ref time, stock within 0.03 of patched (6 pairs) | -0.043 to +0.054; pa_02, pa_08, pa_10 outside | right on 3 of 6; stock ratios 0.968-1.051 |
+
+## Session QC: session AQ's pipeline on Qwen2.5-Coder-14B-Instruct, on a rented GPU (2026-11-13, before the run)
+
+The author's request (2026-11-13): re-quantize the dense model of gguf-compression sections 90-92 with our pipeline, on
+a pod, and compare with the file used there (bartowski's Q4_K_M, which has its own imatrix). Script
+`pod/pod_run_qc.sh` (session AQ's settings; imatrix, base logits and KLD with every layer on the GPU), AQ_KEY
+`qwen2.5-coder-14b`. First a smoke run on the desktop with Qwen2.5-Coder-0.5B-Instruct (same jobs, 24 blocks) to
+check the pipeline on the Qwen2 architecture (biases on q, k, v), which it has not run on.
+
+- QC1. Smoke run: every job exits 0; the tuned 0.5B file has the untuned one's size; its KLD on C1p is lower.
+- QC2. tokcheck: the Qwen2.5 tokenizer encodes the qwen3-0.6b-base sets as the source does (all rows equal).
+- QC3. Our Q4_K_M with imatrix C3 against bartowski's Q4_K_M: KLD within 0.85-1.15 of it on C1p, E1 and E3 (both
+  have an imatrix; session AQ: the imatrix's language moved Q4_K_M by at most 5 %).
+- QC4. Tuned / untuned (our Q4_K_M-C3): 0.60-0.85 on each text (sessions AQ, AQ4: 0.61-0.75 at Q4_K_M).
+- QC5. Tuning time 1-3 min per block on a 40-48 GB GPU (48 blocks).
+- QC6. The tuned file has the untuned file's size in bytes.
+
+Estimate: 2.5-3.5 h of pod, $1.5-2.1 at $0.59/h.
