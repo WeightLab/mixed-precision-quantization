@@ -90,13 +90,18 @@ def main():
     same_layout = {k: (v["type"], v["n_bytes"]) for k, v in src.items()} == {
         k: (v["type"], v["n_bytes"]) for k, v in dst.items()
     }
-    sd = lc.load_state_dict(str(f), lc.hf_keys_from_dir(md))
-    differ = []
-    for m in lin:
-        got = sd[m + ".weight"].to(torch.float32).numpy()
+    # one tensor at a time: the whole-model load (load_state_dict) was killed on a 14B pod (2026-11-13)
+    differ, checked = [], set()
+    for k, w in lc.iter_state_dict(str(f), lc.hf_keys_from_dir(md)):
+        m = k.removesuffix(".weight")
+        if m not in lin:
+            continue
+        got = w.to(torch.float32).numpy()
         ref = np.load(qd / f"{m}.npy").astype(np.float32)
         if got.shape != ref.shape or not np.array_equal(got.view(np.uint32), ref.view(np.uint32)):
             differ.append(m)
+        checked.add(m)
+    differ += [m for m in lin if m not in checked]
     rec = {
         "source": Path(a.gguf).name,
         "file": f.name,

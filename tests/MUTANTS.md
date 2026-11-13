@@ -514,3 +514,12 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | M-SC1 | `analyze` divides patched by stock for the KLD | test_analyze | 1 failed, 1 passed |
 | M-SC2 | the arm / ref time uses the 1.0 GB ref's -ngl for every arm | test_analyze | 1 failed, 1 passed |
 | M-SC3 | the arm / ref time is the ratio of the medians, not the median of the per-round ratios | test_analyze | 1 failed, 1 passed |
+
+## iter_state_dict (2026-11-13)
+
+`mpq.baselines.llamacpp.iter_state_dict` yields the GGUF's tensors one at a time; `load_state_dict` and
+`scripts/qat_gguf.py`'s final check use it (the whole-model load was killed on a 14B pod).
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-IS1 | no KeyError for HF keys without a GGUF tensor | test_gguf_roundtrip_bf16_tiny_qwen3 | 1 failed |

@@ -29,6 +29,7 @@ Mutants that make these tests fail (runs recorded in tests/MUTANTS.md):
 from __future__ import annotations
 
 import gc
+import inspect
 import itertools
 import os
 import shutil
@@ -408,6 +409,13 @@ def test_gguf_roundtrip_bf16_tiny_qwen3(tmp_path):
     sd = llamacpp.load_state_dict(out, list(ref))
     bad = [k for k in ref if not torch.equal(sd[k], ref[k].to(torch.float32))]
     assert not bad, bad[:5]
+    # iter_state_dict: lazy (a generator, one tensor at a time) and the same tensors; a tied lm_head is not yielded
+    it = llamacpp.iter_state_dict(out, list(ref))
+    assert inspect.isgenerator(it)
+    got = dict(it)
+    assert set(got) == set(ref) - {"lm_head.weight"} and all(torch.equal(got[k], sd[k]) for k in got)
+    with pytest.raises(KeyError):
+        dict(llamacpp.iter_state_dict(out, [*ref, "model.layers.9.mlp.up_proj.weight"]))
 
 
 @needs_llamacpp

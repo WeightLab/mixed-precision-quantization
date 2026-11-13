@@ -11,6 +11,8 @@ log() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
 MAXH=${MAXH:-4}
 [ -n "${RUNPOD_POD_ID:-}" ] && ( sleep $((MAXH * 3600)); echo "self stop after $MAXH h" >> "$LOG"; runpodctl stop pod "$RUNPOD_POD_ID" ) > /dev/null 2>&1 &
 log "gpu: $(nvidia-smi --query-gpu=name,compute_cap,driver_version,memory.total --format=csv,noheader); cpu: $(nproc) x $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2); mem $(free -g | awk '/Mem:/{print $2}') GiB; disk $(df -h $W | awk 'NR==2{print $4}') free"
+# the container's own limit (norm 8.1): free shows the host's RAM; the 2026-11-13 A40 pod killed a 59 GB load
+log "cgroup memory.max: $(cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes 2>/dev/null)"
 CC=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1 | tr -d .)
 export PATH=/usr/local/cuda/bin:$PATH HF_HOME=$W/hf
 command -v nvcc > /dev/null || { apt-get update -qq && apt-get install -y -qq cuda-toolkit-12-8 > $O/apt_cuda.log 2>&1; }
@@ -55,7 +57,8 @@ step qat bash -c "cd $R && $PY scripts/qat_blockwise.py --gguf $W/aq_Q4_K_M-C3.g
   --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib C3 --model Qwen/Qwen2.5-Coder-14B-Instruct --data-tag qwen3-0.6b-base \
   --tune-types Q4_K Q5_K Q6_K Q8_0" || exit 1
 log "qat: $(grep -c '"block"' $O/qat/blocks.jsonl) blocks"
-step qatgguf bash -c "cd $R && $PY scripts/qat_gguf.py --gguf $W/aq_Q4_K_M-C3.gguf --qat-dir $W/qat_t --file $W/aq_Q4_K_M-C3-tuned.gguf --out $O/qat --model Qwen/Qwen2.5-Coder-14B-Instruct" || exit 1
+step qatgguf bash -c "cd $R && $PY scripts/qat_gguf.py --gguf $W/aq_Q4_K_M-C3.gguf --qat-dir $W/qat_t --file $W/aq_Q4_K_M-C3-tuned.gguf --out $O/qat --model Qwen/Qwen2.5-Coder-14B-Instruct" ||
+  { [ -s $W/aq_Q4_K_M-C3-tuned.gguf ] && log "qatgguf check failed; the file was written, kept and measured" || exit 1; }
 log "tuned file $(stat -c %s aq_Q4_K_M-C3-tuned.gguf) bytes, sha256 $(sha256sum aq_Q4_K_M-C3-tuned.gguf | cut -c1-16)"
 kld Q4_K_M-C3-tuned
 mv aq_Q4_K_M-C3-tuned.gguf $O/

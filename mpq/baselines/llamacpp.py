@@ -305,13 +305,10 @@ def hf_keys_from_dir(model_dir: str) -> list[str]:
     return keys
 
 
-def load_state_dict(path: str, hf_keys: Iterable[str], undo_permute: bool | None = None) -> dict[str, torch.Tensor]:
-    """Dequantize every tensor of a GGUF to fp32 and return it under the HF names in ``hf_keys``.
-
-    ``undo_permute`` defaults to ``arch in PERMUTED_ARCHS``. If the GGUF has no ``output.weight`` (tied embedding)
-    and ``hf_keys`` contains ``lm_head.weight``, the dequantized embedding is returned under both names.
-    Raises if a GGUF tensor has no HF name or an HF key is left without a tensor.
-    """
+def iter_state_dict(path: str, hf_keys: Iterable[str], undo_permute: bool | None = None):
+    """Yield (HF name, fp32 tensor) for every tensor of a GGUF, one at a time (load_state_dict without holding the
+    model: a 14B in fp32 is 59 GB; on 2026-11-13 the whole-model load was killed on a pod). Raises as load_state_dict;
+    a tied lm_head.weight is not yielded."""
     import gguf
     from gguf.quants import dequantize
 
@@ -330,10 +327,11 @@ def load_state_dict(path: str, hf_keys: Iterable[str], undo_permute: bool | None
         g = tmap.get_name(k, try_suffixes=(".weight", ".bias"))
         if g is not None:
             to_hf[g] = k
-    sd = {}
     for t in r.tensors:
         if t.name not in to_hf:
             raise KeyError(f"GGUF tensor {t.name} has no HF name among the given keys")
+    seen = set()
+    for t in r.tensors:
         w = dequantize(t.data, t.tensor_type).astype(np.float32)
         shape = tuple(int(x) for x in reversed(t.shape.tolist()))
         w = w.reshape(shape)
@@ -341,10 +339,23 @@ def load_state_dict(path: str, hf_keys: Iterable[str], undo_permute: bool | None
             w = _unpermute(w, n_head)
         elif undo_permute and t.name.endswith("attn_k.weight"):
             w = _unpermute(w, n_head_kv)
-        sd[to_hf[t.name]] = torch.from_numpy(np.ascontiguousarray(w))
-    if "lm_head.weight" in hf_keys and "lm_head.weight" not in sd and "model.embed_tokens.weight" in sd:
-        sd["lm_head.weight"] = sd["model.embed_tokens.weight"]
-    missing = [k for k in hf_keys if k not in sd]
+        seen.add(to_hf[t.name])
+        yield to_hf[t.name], torch.from_numpy(np.ascontiguousarray(w))
+    tied = "lm_head.weight" in hf_keys and "lm_head.weight" not in seen and "model.embed_tokens.weight" in seen
+    missing = [k for k in hf_keys if k not in seen and not (tied and k == "lm_head.weight")]
     if missing:
         raise KeyError(f"HF keys without a GGUF tensor: {missing[:10]}")
+
+
+def load_state_dict(path: str, hf_keys: Iterable[str], undo_permute: bool | None = None) -> dict[str, torch.Tensor]:
+    """Dequantize every tensor of a GGUF to fp32 and return it under the HF names in ``hf_keys``.
+
+    ``undo_permute`` defaults to ``arch in PERMUTED_ARCHS``. If the GGUF has no ``output.weight`` (tied embedding)
+    and ``hf_keys`` contains ``lm_head.weight``, the dequantized embedding is returned under both names.
+    Raises if a GGUF tensor has no HF name or an HF key is left without a tensor.
+    """
+    hf_keys = list(hf_keys)
+    sd = dict(iter_state_dict(path, hf_keys, undo_permute))
+    if "lm_head.weight" in hf_keys and "lm_head.weight" not in sd and "model.embed_tokens.weight" in sd:
+        sd["lm_head.weight"] = sd["model.embed_tokens.weight"]
     return sd

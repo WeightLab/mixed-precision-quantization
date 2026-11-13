@@ -1,0 +1,24 @@
+[2026-11-13T16:18:06Z] gpu: NVIDIA A40, 8.6, 595.91.07, 46068 MiB; cpu: 96 x  Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz; mem 503 GiB; disk 160G free
+[2026-11-13T16:18:06Z] repo commit 3b11573 (pod script; mpq_qc.tar from 7723ad2); nvcc release 12.8
+[2026-11-13T16:18:23Z] python: 2.8.0+cu128 5.17.0 True
+[2026-11-13T16:18:23Z] == downloads and llama.cpp (download in the background)
+[2026-11-13T16:31:33Z] build exit 0, 769 s
+[2026-11-13T16:31:33Z] fetch exit 0 bartowski exit 0 
+[2026-11-13T16:33:49Z] convert: exit 0, 136 s
+[2026-11-13T16:34:29Z] aq-bf16.gguf 29547716704 bytes, sha256 c0d86584bb72522a
+[2026-11-13T16:34:35Z] texts: exit 0, 6 s
+[2026-11-13T16:34:40Z] tokcheck: exit 0, 5 s
+[2026-11-13T16:34:55Z] base_C1p: exit 0, 15 s
+[2026-11-13T16:35:06Z] base_E1: exit 0, 11 s
+[2026-11-13T16:35:16Z] base_E3: exit 0, 10 s
+[2026-11-13T16:38:26Z] imatrix_C3: exit 0, 190 s
+[2026-11-13T16:47:53Z] quant_Q4_K_M-C3: exit 0, 567 s
+[2026-11-13T16:47:59Z] kld_Q4_K_M-C3_C1p: exit 0, 6 s
+[2026-11-13T16:47:59Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.010460 ± 0.000312 Same top p: 94.240 ± 0.365 % 
+[2026-11-13T16:48:05Z] kld_Q4_K_M-C3_E1: exit 0, 6 s
+[2026-11-13T16:48:05Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.010975 ± 0.000366 Same top p: 94.534 ± 0.356 % 
+[2026-11-13T16:48:12Z] kld_Q4_K_M-C3_E3: exit 0, 7 s
+[2026-11-13T16:48:12Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.014289 ± 0.000844 Same top p: 96.985 ± 0.268 % 
+[2026-11-13T17:37:24Z] qat: exit 0, 2952 s
+[2026-11-13T17:37:24Z] qat: 48 blocks
+[2026-11-13T17:39:54Z] qatgguf: exit 137, 150 s

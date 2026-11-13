@@ -1,0 +1,59 @@
+[2026-11-13T16:17:41Z] start qc_VIDIAA40 on NVIDIA A40 (SECURE), max 4 h, balance $2.4319509369
+[2026-11-13T16:17:59Z] pod 782qli5e5n6e84: {'id': '782qli5e5n6e84', 'costPerHr': 0.59, 'machineId': None, 'gpuCount': 1, 'imageName': 'runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404'}
+Warning: Permanently added '[<pod ip>]:22170' (ED25519) to the list of known hosts.
+COMMIT
+mpq_qc.tar
+pod_run.sh
+Warning: Permanently added '[<pod ip>]:22170' (ED25519) to the list of known hosts.
+started
+[2026-11-13T16:19:09Z] started pod_run.sh
+[2026-11-13T16:19:09Z] watching 782qli5e5n6e84 (<pod ip>:22170), started 16:17:59, max 4 h
+[2026-11-13T16:19:14Z] t=70s size/done/state: 13783 0 up  balance $2.4144755573
+[2026-11-13T16:21:21Z] t=195s size/done/state: 20806 0 up  balance $2.4144755573
+[2026-11-13T16:23:25Z] t=322s size/done/state: 22395 0 up  balance $2.3627128193
+[2026-11-13T16:25:29Z] t=447s size/done/state: 22478 0 up  balance $2.3627128193
+[2026-11-13T16:27:32Z] t=570s size/done/state: 22478 0 up  balance $2.3627128193
+[2026-11-13T16:29:34Z] t=693s size/done/state: 22478 0 up  balance $2.3124921119
+[2026-11-13T16:31:36Z] t=815s size/done/state: 32343 0 up  balance $2.3124921119
+[2026-11-13T16:33:38Z] t=937s size/done/state: 102989 0 up  balance $2.2613896823
+[2026-11-13T16:35:40Z] t=1059s size/done/state: 111427 0 up  balance $2.2613896823
+[2026-11-13T16:37:41Z] t=1181s size/done/state: 112359 0 up  balance $2.2613896823
+[2026-11-13T16:39:43Z] t=1303s size/done/state: 17344727 0 up  balance $2.2097333082
+[2026-11-13T16:41:45Z] t=1425s size/done/state: 17363493 0 up  balance $2.2097333082
+[2026-11-13T16:43:47Z] t=1547s size/done/state: 17382417 0 up  balance $2.159395748
+[2026-11-13T16:45:49Z] t=1668s size/done/state: 17399319 0 up  balance $2.159395748
+[2026-11-13T16:47:51Z] t=1790s size/done/state: 17418521 0 up  balance $2.1076466128
+[2026-11-13T16:49:53Z] t=1912s size/done/state: 17434508 0 up  balance $2.1076466128
+[2026-11-13T16:51:55Z] t=2034s size/done/state: 17436184 0 up  balance $2.1076466128
+[2026-11-13T16:53:57Z] t=2156s size/done/state: 17437842 0 up  balance $2.0568639304
+[2026-11-13T16:55:59Z] t=2278s size/done/state: 17439498 0 up  balance $2.0568639304
+[2026-11-13T16:58:01Z] t=2400s size/done/state: 17441152 0 up  balance $2.0061959702
+[2026-11-13T17:00:03Z] t=2522s size/done/state: 17442808 0 up  balance $2.0061959702
+[2026-11-13T17:02:05Z] t=2644s size/done/state: 17444462 0 up  balance $2.0061959702
+[2026-11-13T17:04:07Z] t=2766s size/done/state: 17446108 0 up  balance $1.9551553267
+[2026-11-13T17:06:09Z] t=2888s size/done/state: 17447754 0 up  balance $1.9551553267
+[2026-11-13T17:08:11Z] t=3010s size/done/state: 17449406 0 up  balance $1.9042375998
+[2026-11-13T17:10:12Z] t=3132s size/done/state: 17451050 0 up  balance $1.9042375998
+[2026-11-13T17:12:14Z] t=3254s size/done/state: 17452690 0 up  balance $1.9042375998
+[2026-11-13T17:14:16Z] t=3375s size/done/state: 17454340 0 up  balance $1.8526031868
+[2026-11-13T17:16:18Z] t=3497s size/done/state: 17455988 0 up  balance $1.8526031868
+[2026-11-13T17:18:20Z] t=3619s size/done/state: 17457632 0 up  balance $1.8022300627
+[2026-11-13T17:20:22Z] t=3741s size/done/state: 17459272 0 up  balance $1.8022300627
+[2026-11-13T17:22:24Z] t=3863s size/done/state: 17460900 0 up  balance $1.8022300627
+[2026-11-13T17:24:26Z] t=3985s size/done/state: 17462528 0 up  balance $1.7511300914
+[2026-11-13T17:26:28Z] t=4107s size/done/state: 17464154 0 up  balance $1.7511300914
+[2026-11-13T17:28:30Z] t=4229s size/done/state: 17465772 0 up  balance $1.7002097423
+[2026-11-13T17:30:32Z] t=4351s size/done/state: 17467392 0 up  balance $1.7002097423
+[2026-11-13T17:32:34Z] t=4473s size/done/state: 17469000 0 up  balance $1.7002097423
+[2026-11-13T17:34:36Z] t=4595s size/done/state: 17470608 0 up  balance $1.6490702738
+[2026-11-13T17:36:38Z] t=4717s size/done/state: 17472212 0 up  balance $1.6490702738
+[2026-11-13T17:38:40Z] t=4839s size/done/state: 17473249 0 up  balance $1.5973003247
+[2026-11-13T17:40:42Z] t=4961s size/done/state: 17473297 0 down  balance $1.5973003247
+[2026-11-13T17:40:42Z] end: pod_run.sh stopped after 82 min
+[2026-11-13T17:40:45Z] fetched
+[2026-11-13T17:40:46Z] deleting 782qli5e5n6e84
+{
+  "deleted": true,
+  "id": "782qli5e5n6e84"
+}
+[2026-11-13T17:40:52Z] deleted

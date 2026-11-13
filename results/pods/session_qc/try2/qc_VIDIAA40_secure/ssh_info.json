@@ -1,0 +1,14 @@
+{
+  "id": "782qli5e5n6e84",
+  "ip": "<pod ip>",
+  "name": "gqz-qc_VIDIAA40",
+  "port": 22170,
+  "ssh_command": "ssh -i ~/.runpod/ssh/runpodctl-ssh-key root@<pod ip> -p 22170",
+  "ssh_key": {
+    "path": "~/.runpod/ssh/runpodctl-ssh-key",
+    "exists": true,
+    "source": "runpodctl doctor",
+    "fingerprint": "SHA256:<removed>",
+    "in_account": true
+  }
+}
