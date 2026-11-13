@@ -1664,3 +1664,8 @@ Estimate: 2.5-3.5 h of pod, $1.5-2.1 at $0.59/h.
 *Note 2026-11-13, during the smoke run:* the 0.5B's tuning stopped at its first tensor (`q_proj: Q5_0, not in
 --tune-types`): its 896-wide rows are not multiples of 256, so llama.cpp's Q4_K_M gives those tensors Q5_0. The 14B's
 rows (5120, 13824) are. The smoke run is repeated with Qwen2.5-Coder-1.5B-Instruct (1536, 8960); QC1 is judged on it.
+
+Smoke results (2026-11-13, `results/desktop/session_qc/smoke15/`; the stopped 0.5B run in `smoke05/`):
+- QC1: held on Qwen2.5-Coder-1.5B-Instruct (every job exit 0; 28 blocks tuned in 28 min on the GTX 1050 Ti; tuned
+  file 986,049,024 bytes as the untuned; KLD tuned / untuned 0.685 on C1p, 0.769 on E3).
+- QC2: held (tokcheck exit 0 on both smoke models).

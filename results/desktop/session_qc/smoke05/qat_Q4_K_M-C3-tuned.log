@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 131/290 [00:00<00:00, 1309.85it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1697.15it/s]
+model.layers.0.self_attn.q_proj: Q5_0, not in --tune-types

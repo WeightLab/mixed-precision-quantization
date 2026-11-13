@@ -1,0 +1,2 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  5.69it/s]Fetching 10 files:  60%|██████    | 6/10 [00:02<00:01,  2.15it/s]Fetching 10 files: 100%|██████████| 10/10 [00:23<00:00,  2.84s/it]Fetching 10 files: 100%|██████████| 10/10 [00:23<00:00,  2.35s/it]

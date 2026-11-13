@@ -1,0 +1,21 @@
+2026-11-13T13:23:18Z repo commit 3e9eeee, llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94, 4096 MiB; 4 x  AMD Ryzen 3 1300X Quad-Core Processor; torch 2.14.1+cu126 transformers 5.17.0; free 242464440320 bytes
+2026-11-13T13:24:16Z part A: 17 jobs from jobs_a.txt
+2026-11-13T13:24:57Z fetch: exit 0
+2026-11-13T13:25:32Z convert: exit 0
+2026-11-13T13:25:32Z aq-bf16.gguf 3093669696 bytes, sha256 bc3fe164c6a85f661d78c321f63d1dadebe4096b9a3a6f89e35dbdb8520c3c2b
+2026-11-13T13:25:42Z texts: exit 0
+2026-11-13T13:25:47Z tokcheck: exit 0
+2026-11-13T13:30:13Z base C1p: exit 0, Final estimate: PPL = 21.2513
+2026-11-13T13:34:32Z base E3: exit 0, Final estimate: PPL = 2.9512
+2026-11-13T14:13:16Z imatrix C3: exit 0
+2026-11-13T14:13:21Z quant Q8_0: exit 0, size 1646573376
+2026-11-13T14:14:11Z quant Q4_K_M-C3: exit 0, size 986049024
+2026-11-13T14:42:13Z qat Q4_K_M-C3-tuned: exit 0, 28 blocks
+2026-11-13T14:43:50Z qatgguf Q4_K_M-C3-tuned: exit 0, size 986049024
+2026-11-13T14:43:51Z rmqat Q4_K_M-C3-tuned
+2026-11-13T14:44:19Z kld Q8_0 C1p: exit 0, Mean    KLD:   0.001053 ±   0.000018
+2026-11-13T14:44:31Z kld Q4_K_M-C3 C1p: exit 0, Mean    KLD:   0.024075 ±   0.000450
+2026-11-13T14:44:42Z kld Q4_K_M-C3-tuned C1p: exit 0, Mean    KLD:   0.016493 ±   0.000326
+2026-11-13T14:44:57Z kld Q4_K_M-C3 E3: exit 0, Mean    KLD:   0.018355 ±   0.000817
+2026-11-13T14:45:08Z kld Q4_K_M-C3-tuned E3: exit 0, Mean    KLD:   0.014119 ±   0.000614
+AQ_DONE
