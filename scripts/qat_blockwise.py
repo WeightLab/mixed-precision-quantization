@@ -7,8 +7,9 @@ squared error of the block output; Adam over the latent weights, d/dmin and the 
 Calibration: the first ``--train-seqs`` sequences of ``--calib`` (C1 by default; llama.cpp's imatrix used all 128 of
 the same set); block MSE reported on the last ``--val-seqs`` (not trained on). The tied embedding stays BF16 for the student's input here (the harness then
 evaluates the tuned tensors with its usual embedding). Writes per linear the dequantized tensor
-``<save-dir>/<name>.npy`` (for the harness, as a tier directory) and the packed blocks ``<name>.q4k.npy``; per block
-a record in ``<out>/blocks.jsonl``.
+``<save-dir>/<name>.npy`` (for the harness, as a tier directory) and the packed blocks ``<name>.kblocks.npy`` (in the
+tensor's own type; ``<name>.q4k.npy`` before Q5_K, Q6_K and Q8_0 were added); per block a record in
+``<out>/blocks.jsonl``.
 
     python scripts/qat_blockwise.py --gguf work/llamacpp_f/Q4_K_S-imat-pure.gguf --save-dir work/qat/q4k \
         --out results/desktop/qat/run1 --blocks 0-27 --epochs 2 --device cuda
@@ -285,7 +286,7 @@ def main():
     readers: dict[str, dict] = {}
     ids = data.load_set(a.calib, a.data_tag)
     if a.train_seqs + a.val_seqs > ids.shape[0]:
-        raise SystemExit("train + val sequences exceed C1")
+        raise SystemExit(f"train + val sequences exceed {a.calib}'s {ids.shape[0]}")
     va = slice(
         ids.shape[0] - a.val_seqs, ids.shape[0]
     )  # training uses sequences 0..train_seqs-1

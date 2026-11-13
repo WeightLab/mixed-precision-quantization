@@ -523,3 +523,10 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 | mutant | change | test | observed failure |
 |---|---|---|---|
 | M-IS1 | no KeyError for HF keys without a GGUF tensor | test_gguf_roundtrip_bf16_tiny_qwen3 | 1 failed |
+
+## placement_qc groups (scripts/placement_qc.py, tests/test_placement_qc.py), 2026-11-13
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-QC1 | `scales` without the check for units in no group | test_scales_and_prediction | 1 failed, 7 passed |
+| M-QC2 | `inputs` without the check that `--n-layer` is a multiple of 12 | test_inputs_needs_whole_groups | 1 failed, 7 passed |

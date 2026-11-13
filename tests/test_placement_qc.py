@@ -185,6 +185,18 @@ def test_scales_and_prediction():
     assert pq.predict_kld(
         {"blk.0": "Q4_K", "blk.1": "Q4_K"}, up, sc, 0.5
     ) == pytest.approx(0.5)
+    # a unit in no group: an error, not a missing scale (mutant M-QC1)
+    with pytest.raises(SystemExit):
+        pq.scales(cal, up, {"g0": ["blk.0"]})
+
+
+def test_inputs_needs_whole_groups(tmp_path):
+    """inputs makes groups of 12 layers; 40 layers would leave 4 without a scale (mutant M-QC2)."""
+    import argparse
+
+    a = argparse.Namespace(logs=str(tmp_path), n_layer=40, ref_gguf="x", ref_name="r", ngl=1, ms=1.0, out=str(tmp_path))
+    with pytest.raises(SystemExit, match="multiple of 12"):
+        pq.inputs(a)
 
 
 def test_unit_types_and_kld_of(tmp_path):

@@ -179,6 +179,10 @@ def scales(calib: dict, up: dict, groups: dict) -> dict:
         k = (calib["base"] - calib["groups"][g]) / dp if dp > 0 else 0.0
         for u in units:
             s[u] = max(k, 0.0)
+    # a unit in no group would get no scale (a KeyError later in plan); inputs makes groups of 12 layers only
+    missing = sorted(set(up) - set(s))
+    if missing:
+        raise SystemExit(f"units in no calibration group: {missing[:5]}")
     return s
 
 
@@ -381,6 +385,10 @@ def unit_types(path: str, n_layer: int) -> dict[str, str]:
 
 def inputs(a) -> dict:
     """calib.json and ref.json for plan, from phase 1's KLD logs and the reference file."""
+    if a.n_layer % 12:
+        raise SystemExit(
+            f"--n-layer {a.n_layer}: groups of 12 layers (qc_desktop.sh's g0-g3) need a multiple of 12"
+        )
     k = lambda f: kld_of(str(Path(a.logs) / f"kld_{f}_C1p.log"))
     units = {
         f"g{g}": [f"blk.{i}" for i in range(g * 12, g * 12 + 12)]
