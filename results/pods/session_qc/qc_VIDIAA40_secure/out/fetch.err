@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/repo/scripts/autoquant.py", line 489, in <module>
+    main()
+  File "/workspace/repo/scripts/autoquant.py", line 458, in main
+    from huggingface_hub import snapshot_download
+ModuleNotFoundError: No module named 'huggingface_hub'

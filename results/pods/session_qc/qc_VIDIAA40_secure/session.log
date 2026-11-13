@@ -1,0 +1,51 @@
+[2026-11-13T14:55:35Z] start qc_VIDIAA40 on NVIDIA A40 (SECURE), max 4 h, balance $3.0120400491
+[2026-11-13T14:55:36Z] create failed (exit 1): {"error":"failed to create pod: graphql error: There are no longer any instances available with the requested specifications. Please refresh and try again.","code":"graphql_error"}
+[2026-11-13T15:05:42Z] start qc_VIDIAA40 on NVIDIA A40 (SECURE), max 4 h, balance $3.0120400491
+[2026-11-13T15:05:42Z] create failed (exit 1): {"error":"failed to create pod: graphql error: There are no longer any instances available with the requested specifications. Please refresh and try again.","code":"graphql_error"}
+[2026-11-13T15:15:49Z] start qc_VIDIAA40 on NVIDIA A40 (SECURE), max 4 h, balance $3.0120400491
+[2026-11-13T15:16:02Z] pod 0sctsbdtxlvx9d: {'id': '0sctsbdtxlvx9d', 'costPerHr': 0.59, 'machineId': None, 'gpuCount': 1, 'imageName': 'runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404'}
+Warning: Permanently added '[<pod ip>]:22145' (ED25519) to the list of known hosts.
+COMMIT
+mpq_qc.tar
+pod_run.sh
+Warning: Permanently added '[<pod ip>]:22145' (ED25519) to the list of known hosts.
+started
+[2026-11-13T15:17:11Z] started pod_run.sh
+[2026-11-13T15:17:11Z] watching 0sctsbdtxlvx9d (<pod ip>:22145), started 15:16:02, max 4 h
+[2026-11-13T15:17:16Z] t=69s size/done/state: 16103 0 up  balance $3.0120400491
+[2026-11-13T15:19:20Z] t=194s size/done/state: 22928 0 up  balance $3.0120400491
+[2026-11-13T15:21:24Z] t=318s size/done/state: 23099 0 up  balance $3.0120400491
+[2026-11-13T15:23:26Z] t=442s size/done/state: 23099 0 up  balance $2.941999275
+[2026-11-13T15:25:28Z] t=564s size/done/state: 23099 0 up  balance $2.941999275
+[2026-11-13T15:27:30Z] t=686s size/done/state: 33407 0 up  balance $2.941999275
+[2026-11-13T15:29:32Z] t=808s size/done/state: 33407 0 up  balance $2.8905280954
+[2026-11-13T15:31:34Z] t=930s size/done/state: 33407 0 up  balance $2.8905280954
+[2026-11-13T15:33:36Z] t=1052s size/done/state: 33407 0 up  balance $2.8394133741
+[2026-11-13T15:35:38Z] t=1174s size/done/state: 33407 0 up  balance $2.8394133741
+[2026-11-13T15:37:40Z] t=1296s size/done/state: 33407 0 up  balance $2.8394133741
+[2026-11-13T15:39:42Z] t=1418s size/done/state: 33407 0 up  balance $2.7890015722
+[2026-11-13T15:41:44Z] t=1540s size/done/state: 33407 0 up  balance $2.7890015722
+[2026-11-13T15:43:45Z] t=1662s size/done/state: 33407 0 up  balance $2.7380322203
+[2026-11-13T15:45:47Z] t=1783s size/done/state: 33407 0 up  balance $2.7380322203
+[2026-11-13T15:47:49Z] t=1905s size/done/state: 33407 0 up  balance $2.7380322203
+[2026-11-13T15:49:51Z] t=2027s size/done/state: 33407 0 up  balance $2.686184424
+[2026-11-13T15:51:53Z] t=2149s size/done/state: 33407 0 up  balance $2.686184424
+[2026-11-13T15:53:55Z] t=2271s size/done/state: 33407 0 up  balance $2.6360273055
+[2026-11-13T15:55:57Z] t=2393s size/done/state: 33407 0 up  balance $2.6360273055
+[2026-11-13T15:57:59Z] t=2515s size/done/state: 33407 0 up  balance $2.5849930536
+[2026-11-13T16:00:00Z] t=2637s size/done/state: 33407 0 up  balance $2.5849930536
+[2026-11-13T16:02:02Z] t=2758s size/done/state: 33407 0 up  balance $2.5849930536
+[2026-11-13T16:04:04Z] t=2880s size/done/state: 33407 0 up  balance $2.5332065517
+[2026-11-13T16:06:06Z] t=3002s size/done/state: 33407 0 up  balance $2.5332065517
+[2026-11-13T16:08:08Z] t=3124s size/done/state: 33407 0 up  balance $2.4823379915
+[2026-11-13T16:10:10Z] t=3246s size/done/state: 33407 0 up  balance $2.4823379915
+[2026-11-13T16:12:11Z] t=3368s size/done/state: 33407 0 up  balance $2.4823379915
+[2026-11-13T16:14:13Z] t=3489s size/done/state: 33407 0 up  balance $2.4319509369
+[2026-11-13T16:14:13Z] end: log still for 45 min after 58 min
+[2026-11-13T16:14:15Z] fetched
+[2026-11-13T16:14:15Z] deleting 0sctsbdtxlvx9d
+{
+  "deleted": true,
+  "id": "0sctsbdtxlvx9d"
+}
+[2026-11-13T16:14:22Z] deleted

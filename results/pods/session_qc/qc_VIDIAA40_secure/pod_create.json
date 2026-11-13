@@ -1,0 +1,50 @@
+{
+  "containerDiskInGb": 160,
+  "costPerHr": 0.59,
+  "createdAt": "2026-11-13 15:15:49.612 +0000 UTC",
+  "desiredStatus": "RUNNING",
+  "env": {
+    "MAXH": "4",
+    "PUBLIC_KEY": "<ssh public key removed>\n<ssh public key removed>"
+  },
+  "gpuCount": 1,
+  "id": "0sctsbdtxlvx9d",
+  "imageName": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "lastStatusChange": "Rented by User: Fri Nov 13 2026 15:15:49 GMT+0000 (Coordinated Universal Time)",
+  "machine": {
+    "dataCenterId": "CA-MTL-1",
+    "diskThroughputMBps": 12101,
+    "gpuId": "NVIDIA A40",
+    "location": "CA",
+    "maxDownloadSpeedMbps": 34644,
+    "maxUploadSpeedMbps": 35386,
+    "reservedCountVersion": 808055,
+    "secureCloud": true,
+    "supportPublicIp": true
+  },
+  "memoryInGb": 50,
+  "name": "gqz-qc_VIDIAA40",
+  "ports": [
+    "8888/http",
+    "22/tcp"
+  ],
+  "runtimeStatus": "running",
+  "ssh": {
+    "id": "0sctsbdtxlvx9d",
+    "ip": "<pod ip>",
+    "name": "gqz-qc_VIDIAA40",
+    "port": 22145,
+    "ssh_command": "ssh -i ~/.runpod/ssh/runpodctl-ssh-key root@<pod ip> -p 22145",
+    "ssh_key": {
+      "exists": true,
+      "fingerprint": "SHA256:<removed>",
+      "in_account": true,
+      "path": "~/.runpod/ssh/runpodctl-ssh-key",
+      "source": "runpodctl doctor"
+    }
+  },
+  "uptimeSeconds": 5,
+  "vcpuCount": 9,
+  "volumeInGb": 0,
+  "volumeMountPath": "/workspace"
+}

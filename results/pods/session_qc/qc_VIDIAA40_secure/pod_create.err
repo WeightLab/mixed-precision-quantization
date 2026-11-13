@@ -1,0 +1,2 @@
+waiting for ssh on pod 0sctsbdtxlvx9d (timeout 15m0s)
+ssh on pod 0sctsbdtxlvx9d ready after 11s: ssh reachable at <pod ip>:22145

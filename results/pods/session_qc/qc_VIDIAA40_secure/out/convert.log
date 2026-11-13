@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/llama.cpp/convert_hf_to_gguf.py", line 18, in <module>
+    from conversion import (
+  File "/workspace/llama.cpp/conversion/__init__.py", line 3, in <module>
+    from .base import (
+  File "/workspace/llama.cpp/conversion/base.py", line 18, in <module>
+    from transformers import AutoConfig
+ModuleNotFoundError: No module named 'transformers'

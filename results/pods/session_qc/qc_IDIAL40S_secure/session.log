@@ -1,0 +1,4 @@
+[2026-11-13T14:55:38Z] start qc_IDIAL40S on NVIDIA L40S (SECURE), max 4 h, balance $3.0120400491
+[2026-11-13T14:55:39Z] create failed (exit 1): {"error":"failed to create pod: graphql error: There are no longer any instances available with the requested specifications. Please refresh and try again.","code":"graphql_error"}
+[2026-11-13T15:05:45Z] start qc_IDIAL40S on NVIDIA L40S (SECURE), max 4 h, balance $3.0120400491
+[2026-11-13T15:05:46Z] create failed (exit 1): {"error":"failed to create pod: graphql error: There are no longer any instances available with the requested specifications. Please refresh and try again.","code":"graphql_error"}

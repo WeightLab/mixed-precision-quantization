@@ -1,0 +1,7 @@
+[2026-11-13T15:16:08Z] gpu: NVIDIA A40, 8.6, 595.91.07, 46068 MiB; cpu: 96 x  Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz; mem 503 GiB; disk 160G free
+[2026-11-13T15:16:08Z] repo commit 7723ad2; nvcc release 12.8
+[2026-11-13T15:16:10Z] python: 
+[2026-11-13T15:16:10Z] == downloads and llama.cpp (download in the background)
+[2026-11-13T15:27:13Z] build exit 0, 650 s
+[2026-11-13T15:27:13Z] fetch exit 1 bartowski exit 1 
+[2026-11-13T15:27:15Z] convert: exit 1, 2 s

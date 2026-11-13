@@ -1,0 +1,2 @@
+{'id': '0sctsbdtxlvx9d', 'costPerHr': 0.59, 'machineId': None, 'gpuCount': 1, 'imageName': 'runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404'}
+{'machine': {'dataCenterId': 'CA-MTL-1', 'diskThroughputMBps': 12101, 'gpuId': 'NVIDIA A40', 'location': 'CA', 'maxDownloadSpeedMbps': 34644, 'maxUploadSpeedMbps': 35386, 'reservedCountVersion': 808055, 'secureCloud': True, 'supportPublicIp': True}, 'ports': ['8888/http', '22/tcp'], 'ip': None}

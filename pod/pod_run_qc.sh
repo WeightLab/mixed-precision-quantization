@@ -18,8 +18,11 @@ command -v cmake > /dev/null || { apt-get update -qq; apt-get install -y -qq cma
 COMMIT=$(cat $B/COMMIT); log "repo commit $COMMIT; nvcc $(nvcc --version | grep -o 'release [0-9.]*')"
 tar -C $R -xf $B/mpq_qc.tar
 export AQ_KEY=qwen2.5-coder-14b
+# the 2026-11-13 image (Ubuntu 24.04) refuses system pip installs (PEP 668): the first attempt ran without transformers
+export PIP_BREAK_SYSTEM_PACKAGES=1
 PY=python3; $PY -m pip install -q "transformers==5.17.0" safetensors huggingface_hub tokenizers sentencepiece > $O/pip.log 2>&1
-log "python: $($PY -c 'import torch, transformers; print(torch.__version__, transformers.__version__, torch.cuda.is_available())')"
+v=$($PY -c 'import torch, transformers, huggingface_hub; print(torch.__version__, transformers.__version__, torch.cuda.is_available())') || { log "FATAL: python packages (pip.log)"; exit 1; }
+log "python: $v"
 
 log "== downloads and llama.cpp (download in the background)"
 ( cd $R && $PY scripts/autoquant.py fetch > $W/snapshot.txt 2> $O/fetch.err; echo "fetch exit $?" > $O/fetch.done
