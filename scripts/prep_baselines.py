@@ -44,6 +44,7 @@ KNOWN_REVISIONS = {
     "HuggingFaceTB/SmolLM2-1.7B": "effd688a12921b4cc83e3312b6feb579f70f9c71",  # read 2026-11-10 (session AX)
     "Qwen/Qwen2.5-Coder-0.5B-Instruct": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",  # read 2026-11-13 (session QC)
     "Qwen/Qwen2.5-Coder-14B-Instruct": "aedcc2d42b622764e023cf882b6652e646b95671",  # read 2026-11-13 (session QC)
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct": "2e1fd397ee46e1388853d2af2c993145b0f1098a",  # read 2026-11-13 (session QC)
 }
 LINEAR_SUFFIXES = (
     "q_proj",

@@ -1660,3 +1660,7 @@ check the pipeline on the Qwen2 architecture (biases on q, k, v), which it has n
 - QC6. The tuned file has the untuned file's size in bytes.
 
 Estimate: 2.5-3.5 h of pod, $1.5-2.1 at $0.59/h.
+
+*Note 2026-11-13, during the smoke run:* the 0.5B's tuning stopped at its first tensor (`q_proj: Q5_0, not in
+--tune-types`): its 896-wide rows are not multiples of 256, so llama.cpp's Q4_K_M gives those tensors Q5_0. The 14B's
+rows (5120, 13824) are. The smoke run is repeated with Qwen2.5-Coder-1.5B-Instruct (1536, 8960); QC1 is judged on it.

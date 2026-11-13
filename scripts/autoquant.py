@@ -70,6 +70,15 @@ MODELS |= {
         "n_layer": 24,
         "budgets": (),
     },
+    # the 0.5B's 896-wide rows are not multiples of 256, so its Q4_K_M has Q5_0 tensors the tuner does not take;
+    # the 1.5B (1536, 8960) checks the tuning on Qwen2 instead
+    "qwen2.5-coder-1.5b": {
+        "hf": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "data": "qwen3-0.6b-base",
+        "src": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
+        "n_layer": 28,
+        "budgets": (),
+    },
     "qwen2.5-coder-14b": {
         "hf": "Qwen/Qwen2.5-Coder-14B-Instruct",
         "data": "qwen3-0.6b-base",
