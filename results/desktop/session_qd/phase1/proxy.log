@@ -1,0 +1,7 @@
+0/337 blk.0.attn_k.weight
+50/337 blk.15.attn_output.weight
+100/337 blk.21.attn_q.weight
+150/337 blk.28.attn_v.weight
+200/337 blk.34.ffn_down.weight
+250/337 blk.40.ffn_gate.weight
+300/337 blk.47.ffn_up.weight

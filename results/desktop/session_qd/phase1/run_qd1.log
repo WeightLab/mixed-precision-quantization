@@ -1,0 +1,48 @@
+2026-11-13T15:01:57Z phase 1; repo commit c54e05f; llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94
+C3.txt 1ee5ce4caaa0f7bc
+C1p.txt ec721025fca8c707
+E1.txt aa7fa9823788f8eb
+E3.txt 7986b35306b1b99e
+aq-bf16.gguf c0d86584bb72522a; aq_Q8_0.gguf 0a5baddf997e1469
+2026-11-13T15:25:15Z imatrix_C3: exit 0, 1042 s
+2026-11-13T15:38:23Z quant_Q4_K: exit 0, 788 s
+2026-11-13T15:51:25Z quant_Q5_K: exit 0, 782 s
+2026-11-13T15:58:26Z quant_Q6_K: exit 0, 421 s
+2026-11-13T16:10:20Z quant_Q4_K_M-C3: exit 0, 714 s
+sizes: aq_Q4_K.gguf 8317002048 aq_Q4_K_M-C3.gguf 8988111168 aq_Q5_K.gguf 10163151168 aq_Q6_K.gguf 12124684608 aq_Q8_0.gguf 15701598304 
+2026-11-13T16:24:48Z proxy: exit 1, 868 s
+2026-11-13T16:43:53Z phase 1; repo commit 7f44260; llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94
+C3.txt 1ee5ce4caaa0f7bc
+C1p.txt ec721025fca8c707
+E1.txt aa7fa9823788f8eb
+E3.txt 7986b35306b1b99e
+aq-bf16.gguf c0d86584bb72522a; aq_Q8_0.gguf 0a5baddf997e1469
+sizes: aq_Q4_K.gguf 8317002048 aq_Q4_K_M-C3.gguf 8988111168 aq_Q5_K.gguf 10163151168 aq_Q6_K.gguf 12124684608 aq_Q8_0.gguf 15701598304 
+2026-11-13T17:05:33Z proxy: exit 0, 957 s
+2026-11-13T17:08:43Z base_C1p: exit 0, 190 s
+2026-11-13T17:10:30Z base_E1: exit 0, 107 s
+2026-11-13T17:12:20Z base_E3: exit 0, 110 s
+2026-11-13T17:15:00Z kld_Q4_K_C1p: exit 0, 160 s
+  Mean KLD: 0.019254 ± 0.000469
+2026-11-13T17:26:30Z quant_g0: exit 0, 690 s
+2026-11-13T17:29:16Z kld_g0_C1p: exit 0, 166 s
+  Mean KLD: 0.018158 ± 0.000382
+2026-11-13T17:40:40Z quant_g1: exit 0, 684 s
+2026-11-13T17:43:28Z kld_g1_C1p: exit 0, 168 s
+  Mean KLD: 0.017359 ± 0.000387
+2026-11-13T17:54:44Z quant_g2: exit 0, 676 s
+2026-11-13T17:57:31Z kld_g2_C1p: exit 0, 167 s
+  Mean KLD: 0.015888 ± 0.000383
+2026-11-13T18:09:00Z quant_g3: exit 0, 689 s
+2026-11-13T18:12:53Z kld_g3_C1p: exit 0, 233 s
+  Mean KLD: 0.013737 ± 0.000302
+2026-11-13T18:25:30Z quant_gout: exit 0, 757 s
+2026-11-13T18:28:01Z kld_gout_C1p: exit 0, 151 s
+  Mean KLD: 0.012644 ± 0.000390
+2026-11-13T18:30:48Z kld_Q4_K_M-C3_C1p: exit 0, 167 s
+  Mean KLD: 0.011021 ± 0.000348
+2026-11-13T18:33:45Z kld_Q5_K_C1p: exit 0, 177 s
+  Mean KLD: 0.006423 ± 0.000186
+2026-11-13T18:36:58Z kld_Q6_K_C1p: exit 0, 193 s
+  Mean KLD: 0.001851 ± 0.000049
+QD1_DONE
