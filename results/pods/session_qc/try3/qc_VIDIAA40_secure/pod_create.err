@@ -1,0 +1,3 @@
+waiting for ssh on pod i2szgmf29ik3bh (timeout 15m0s)
+still waiting for ssh on pod i2szgmf29ik3bh (18s elapsed): ssh port not allocated yet
+ssh on pod i2szgmf29ik3bh ready after 34s: ssh reachable at <pod ip>:22116

@@ -1,0 +1,65 @@
+[2026-11-13T17:52:40Z] start qc_VIDIAA40 on NVIDIA A40 (SECURE), max 3 h, balance $1.5684678441
+[2026-11-13T17:53:17Z] pod i2szgmf29ik3bh: {'id': 'i2szgmf29ik3bh', 'costPerHr': 0.59, 'machineId': None, 'gpuCount': 1, 'imageName': 'runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404'}
+Warning: Permanently added '[<pod ip>]:22116' (ED25519) to the list of known hosts.
+COMMIT
+mpq_qc.tar
+pod_run.sh
+Warning: Permanently added '[<pod ip>]:22116' (ED25519) to the list of known hosts.
+started
+[2026-11-13T17:54:26Z] started pod_run.sh
+[2026-11-13T17:54:26Z] watching i2szgmf29ik3bh (<pod ip>:22116), started 17:53:17, max 3 h
+[2026-11-13T17:54:34Z] t=69s size/done/state: 14201 0 up  balance $1.5659440478
+[2026-11-13T17:56:40Z] t=197s size/done/state: 17470 0 up  balance $1.5659440478
+[2026-11-13T17:58:47Z] t=323s size/done/state: 22455 0 up  balance $1.5149253654
+[2026-11-13T18:00:52Z] t=450s size/done/state: 22543 0 up  balance $1.5149253654
+[2026-11-13T18:02:56Z] t=575s size/done/state: 22543 0 up  balance $1.4638275247
+[2026-11-13T18:05:00Z] t=699s size/done/state: 22543 0 up  balance $1.4638275247
+[2026-11-13T18:07:01Z] t=823s size/done/state: 22543 0 up  balance $1.4638275247
+[2026-11-13T18:09:03Z] t=944s size/done/state: 30792 0 up  balance $1.4122055673
+[2026-11-13T18:11:05Z] t=1067s size/done/state: 95662 0 up  balance $1.4122055673
+[2026-11-13T18:13:06Z] t=1188s size/done/state: 107189 0 up  balance $1.3612350682
+[2026-11-13T18:15:08Z] t=1309s size/done/state: 112204 0 up  balance $1.3612350682
+[2026-11-13T18:17:09Z] t=1431s size/done/state: 17336778 0 up  balance $1.3612350682
+[2026-11-13T18:19:11Z] t=1552s size/done/state: 17351854 0 up  balance $1.3100738025
+[2026-11-13T18:21:12Z] t=1674s size/done/state: 17364908 0 up  balance $1.3100738025
+[2026-11-13T18:23:14Z] t=1795s size/done/state: 17377722 0 up  balance $1.2598076979
+[2026-11-13T18:25:15Z] t=1917s size/done/state: 17390498 0 up  balance $1.2598076979
+[2026-11-13T18:27:16Z] t=2038s size/done/state: 17403312 0 up  balance $1.2598076979
+[2026-11-13T18:29:18Z] t=2160s size/done/state: 17418388 0 up  balance $1.2081503405
+[2026-11-13T18:31:19Z] t=2281s size/done/state: 17434412 0 up  balance $1.2081503405
+[2026-11-13T18:33:21Z] t=2402s size/done/state: 17436088 0 up  balance $1.1576777359
+[2026-11-13T18:35:23Z] t=2524s size/done/state: 17436932 0 up  balance $1.1576777359
+[2026-11-13T18:37:24Z] t=2646s size/done/state: 17438574 0 up  balance $1.1576777359
+[2026-11-13T18:39:26Z] t=2767s size/done/state: 17440226 0 up  balance $1.1061096979
+[2026-11-13T18:41:27Z] t=2889s size/done/state: 17441888 0 up  balance $1.1061096979
+[2026-11-13T18:43:29Z] t=3010s size/done/state: 17443544 0 up  balance $1.0551106822
+[2026-11-13T18:45:31Z] t=3132s size/done/state: 17445188 0 up  balance $1.0551106822
+[2026-11-13T18:47:32Z] t=3254s size/done/state: 17446838 0 up  balance $1.0551106822
+[2026-11-13T18:49:33Z] t=3375s size/done/state: 17447660 0 up  balance $1.0045390887
+[2026-11-13T18:51:35Z] t=3496s size/done/state: 17448486 0 up  balance $1.0045390887
+[2026-11-13T18:53:36Z] t=3618s size/done/state: 17450138 0 up  balance $0.953628573
+[2026-11-13T18:55:38Z] t=3739s size/done/state: 17451776 0 up  balance $0.953628573
+[2026-11-13T18:57:39Z] t=3861s size/done/state: 17453420 0 up  balance $0.953628573
+[2026-11-13T18:59:40Z] t=3982s size/done/state: 17455068 0 up  balance $0.90271986
+[2026-11-13T19:01:42Z] t=4103s size/done/state: 17456716 0 up  balance $0.90271986
+[2026-11-13T19:03:43Z] t=4225s size/done/state: 17458356 0 up  balance $0.8516095637
+[2026-11-13T19:05:45Z] t=4346s size/done/state: 17459992 0 up  balance $0.8516095637
+[2026-11-13T19:07:46Z] t=4468s size/done/state: 17460806 0 up  balance $0.8516095637
+[2026-11-13T19:09:48Z] t=4589s size/done/state: 17462434 0 up  balance $0.7998871424
+[2026-11-13T19:11:50Z] t=4711s size/done/state: 17464060 0 up  balance $0.7998871424
+[2026-11-13T19:13:51Z] t=4833s size/done/state: 17465678 0 up  balance $0.7490138294
+[2026-11-13T19:15:52Z] t=4954s size/done/state: 17467298 0 up  balance $0.7490138294
+[2026-11-13T19:17:54Z] t=5075s size/done/state: 17468906 0 up  balance $0.6980883998
+[2026-11-13T19:19:55Z] t=5197s size/done/state: 17470514 0 up  balance $0.6980883998
+[2026-11-13T19:21:56Z] t=5318s size/done/state: 17472118 0 up  balance $0.6980883998
+[2026-11-13T19:23:58Z] t=5439s size/done/state: 17473156 0 up  balance $0.6469964591
+[2026-11-13T19:25:59Z] t=5561s size/done/state: 17486065 0 up  balance $0.6469964591
+[2026-11-13T19:28:01Z] t=5682s size/done/state: 9005713555 1 down  balance $0.5964796045
+[2026-11-13T19:28:01Z] end: done after 94 min
+[2026-11-13T19:37:08Z] fetched
+[2026-11-13T19:37:08Z] deleting i2szgmf29ik3bh
+{
+  "deleted": true,
+  "id": "i2szgmf29ik3bh"
+}
+[2026-11-13T19:37:16Z] deleted

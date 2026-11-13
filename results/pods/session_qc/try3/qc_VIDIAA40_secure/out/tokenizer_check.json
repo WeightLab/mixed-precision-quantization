@@ -1,0 +1,41 @@
+{
+ "source": [
+  "Qwen/Qwen3-0.6B-Base",
+  "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"
+ ],
+ "model": [
+  "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "aedcc2d42b622764e023cf882b6652e646b95671"
+ ],
+ "sets": {
+  "C1": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "C3": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "C1p": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "C2": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "E1": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "E2": {
+   "rows": 128,
+   "rows_differ": 0
+  },
+  "E3": {
+   "rows": 64,
+   "rows_differ": 0
+  }
+ },
+ "all_equal": true
+}

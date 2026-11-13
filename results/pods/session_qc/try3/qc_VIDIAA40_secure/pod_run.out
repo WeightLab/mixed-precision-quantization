@@ -1,0 +1,47 @@
+[2026-11-13T17:53:21Z] gpu: NVIDIA A40, 8.6, 595.91.07, 46068 MiB; cpu: 96 x  Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz; mem 503 GiB; disk 160G free
+[2026-11-13T17:53:21Z] cgroup memory.max: 49999998976
+[2026-11-13T17:53:21Z] repo commit 7f44260 + uncommitted iter_state_dict fix (committed after the suite); nvcc release 12.8
+[2026-11-13T17:53:36Z] python: 2.8.0+cu128 5.17.0 True
+[2026-11-13T17:53:36Z] == downloads and llama.cpp (download in the background)
+[2026-11-13T18:09:46Z] build exit 0, 946 s
+[2026-11-13T18:09:46Z] fetch exit 0 bartowski exit 0 
+[2026-11-13T18:12:18Z] convert: exit 0, 152 s
+[2026-11-13T18:12:49Z] aq-bf16.gguf 29547716704 bytes, sha256 c0d86584bb72522a
+[2026-11-13T18:12:54Z] texts: exit 0, 5 s
+[2026-11-13T18:12:59Z] tokcheck: exit 0, 5 s
+[2026-11-13T18:13:11Z] base_C1p: exit 0, 12 s
+[2026-11-13T18:13:20Z] base_E1: exit 0, 9 s
+[2026-11-13T18:13:30Z] base_E3: exit 0, 10 s
+[2026-11-13T18:16:26Z] imatrix_C3: exit 0, 176 s
+[2026-11-13T18:29:25Z] quant_Q4_K_M-C3: exit 0, 779 s
+[2026-11-13T18:29:34Z] kld_Q4_K_M-C3_C1p: exit 0, 9 s
+[2026-11-13T18:29:34Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.010460 ± 0.000312 Same top p: 94.240 ± 0.365 % 
+[2026-11-13T18:29:40Z] kld_Q4_K_M-C3_E1: exit 0, 6 s
+[2026-11-13T18:29:40Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.010975 ± 0.000366 Same top p: 94.534 ± 0.356 % 
+[2026-11-13T18:29:46Z] kld_Q4_K_M-C3_E3: exit 0, 6 s
+[2026-11-13T18:29:46Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.014289 ± 0.000844 Same top p: 96.985 ± 0.268 % 
+[2026-11-13T19:22:37Z] qat: exit 0, 3171 s
+[2026-11-13T19:22:37Z] qat: 48 blocks
+[2026-11-13T19:25:32Z] qatgguf: exit 0, 175 s
+[2026-11-13T19:25:42Z] tuned file 8988111136 bytes, sha256 0d4432a68f4ef4ee
+[2026-11-13T19:25:49Z] kld_Q4_K_M-C3-tuned_C1p: exit 0, 7 s
+[2026-11-13T19:25:49Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.008878 ± 0.000351 Same top p: 95.000 ± 0.341 % 
+[2026-11-13T19:25:55Z] kld_Q4_K_M-C3-tuned_E1: exit 0, 6 s
+[2026-11-13T19:25:55Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.008552 ± 0.000306 Same top p: 95.539 ± 0.323 % 
+[2026-11-13T19:26:02Z] kld_Q4_K_M-C3-tuned_E3: exit 0, 7 s
+[2026-11-13T19:26:02Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.012512 ± 0.000787 Same top p: 97.157 ± 0.260 % 
+[2026-11-13T19:26:10Z] kld_bartowski_C1p: exit 0, 8 s
+[2026-11-13T19:26:10Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.010470 ± 0.000328 Same top p: 94.265 ± 0.364 % 
+[2026-11-13T19:26:16Z] kld_bartowski_E1: exit 0, 6 s
+[2026-11-13T19:26:16Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.010934 ± 0.000383 Same top p: 94.338 ± 0.362 % 
+[2026-11-13T19:26:23Z] kld_bartowski_E3: exit 0, 7 s
+[2026-11-13T19:26:23Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.016159 ± 0.000999 Same top p: 97.132 ± 0.261 % 
+[2026-11-13T19:26:52Z] quant_Q8_0: exit 0, 29 s
+[2026-11-13T19:27:01Z] kld_Q8_0_C1p: exit 0, 9 s
+[2026-11-13T19:27:01Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.000513 ± 0.000012 Same top p: 98.824 ± 0.169 % 
+[2026-11-13T19:27:08Z] kld_Q8_0_E1: exit 0, 7 s
+[2026-11-13T19:27:08Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.000444 ± 0.000012 Same top p: 98.750 ± 0.174 % 
+[2026-11-13T19:27:15Z] kld_Q8_0_E3: exit 0, 7 s
+[2026-11-13T19:27:15Z]   chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p Mean KLD: 0.000431 ± 0.000026 Same top p: 99.338 ± 0.127 % 
+[2026-11-13T19:27:16Z] sizes: aq_Q4_K_M-C3.gguf 8988111136 aq_bartowski.gguf 49 /workspace/out/aq_Q4_K_M-C3-tuned.gguf 8988111136 Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf 8988111072 
+[2026-11-13T19:27:16Z] ALL_DONE
