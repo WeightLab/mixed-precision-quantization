@@ -45,13 +45,12 @@ step tokcheck bash -c "cd $R && $PY scripts/autoquant.py tokcheck $O/tokenizer_c
 for t in C1p E1 E3; do step base_$t $LC/llama-perplexity -m aq-bf16.gguf -f $t.txt --kl-divergence-base base_$t.kld -ngl 99 -t $T -c 512 -b 512 || exit 1; done
 step imatrix_C3 $LC/llama-imatrix -m aq-bf16.gguf -f C3.txt -o imatrix-C3.gguf -ngl 99 -t $T -c 512 -b 512 || exit 1
 cp imatrix-C3.gguf $O/
-step quant_Q8_0 $LC/llama-quantize aq-bf16.gguf aq_Q8_0.gguf Q8_0 $T
 step quant_Q4_K_M-C3 $LC/llama-quantize --imatrix imatrix-C3.gguf aq-bf16.gguf aq_Q4_K_M-C3.gguf Q4_K_M $T || exit 1
-log "sizes: $(stat -c '%n %s' aq_*.gguf Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf | tr '\n' ' ')"
 ln -sf $W/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf aq_bartowski.gguf
 kld() { for t in C1p E1 E3; do step kld_${1}_$t $LC/llama-perplexity -m aq_$1.gguf -f $t.txt --kl-divergence-base base_$t.kld --kl-divergence -ngl 99 -t $T -c 512 -b 512
   log "  $(grep -E 'Mean +KLD|Same top p' $O/kld_${1}_$t.log | tr -s ' ' | tr '\n' ' ')"; done; }
-kld Q4_K_M-C3; kld bartowski; kld Q8_0; rm -f aq_Q8_0.gguf
+# order changed 2026-11-13 (balance ~$2.4): the tuning and the two files it compares first, bartowski's and Q8_0 last
+kld Q4_K_M-C3
 step qat bash -c "cd $R && $PY scripts/qat_blockwise.py --gguf $W/aq_Q4_K_M-C3.gguf --save-dir $W/qat_t --out $O/qat --blocks 0-47 \
   --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib C3 --model Qwen/Qwen2.5-Coder-14B-Instruct --data-tag qwen3-0.6b-base \
   --tune-types Q4_K Q5_K Q6_K Q8_0" || exit 1
@@ -60,4 +59,7 @@ step qatgguf bash -c "cd $R && $PY scripts/qat_gguf.py --gguf $W/aq_Q4_K_M-C3.gg
 log "tuned file $(stat -c %s aq_Q4_K_M-C3-tuned.gguf) bytes, sha256 $(sha256sum aq_Q4_K_M-C3-tuned.gguf | cut -c1-16)"
 kld Q4_K_M-C3-tuned
 mv aq_Q4_K_M-C3-tuned.gguf $O/
+kld bartowski
+step quant_Q8_0 $LC/llama-quantize aq-bf16.gguf aq_Q8_0.gguf Q8_0 $T && kld Q8_0; rm -f aq_Q8_0.gguf
+log "sizes: $(stat -c '%n %s' aq_*.gguf $O/aq_*.gguf Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf | tr '\n' ' ')"
 log "ALL_DONE"
