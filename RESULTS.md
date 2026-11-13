@@ -2127,3 +2127,61 @@ library, the patched one 32 changed files. Files from session TA's work director
 
 Predictions: SC1 right; SC2 missed on 2 of 16 (0.918, 0.961); SC3 right on 5 of 6 (pa_00 E1 -0.044); SC4 right on 3
 of 4 (Q6_K 1.090, below 1.30); SC5 right on 9 of 12 (the three at -ngl 21-26: 1.103-1.161); SC6 right on 3 of 6.
+
+## Session QC: the AQ pipeline on Qwen2.5-Coder-14B-Instruct (pod, A40, 2026-11-13)
+
+Predictions `PREDICTIONS.md` § Session QC (QC1-QC6, before the run). Script `pod/pod_run_qc.sh`; data
+`results/pods/session_qc/` (`try3/qc_VIDIAA40_secure/out/run.log`, KLD logs, `qat/blocks.jsonl`, `qat/qat_gguf.json`;
+smoke runs in `results/desktop/session_qc/`). Model at aedcc2d4, BF16 GGUF sha256 c0d86584bb72522a (the same file
+on the desktop). KLD against BF16, every layer on the GPU, 16 x 512 tokens. Measured unless labelled.
+
+| Q4_K_M file | bytes | C1p | E1 | E3 (code) |
+|---|---|---|---|---|
+| bartowski's (5b379ec4, own imatrix) | 8,988,111,072 | 0.010470 | 0.010934 | 0.016159 |
+| ours, imatrix C3 | 8,988,111,136 | 0.010460 | 0.010975 | 0.014289 |
+| ours, tuned (48 blocks) | 8,988,111,136 | 0.008878 | 0.008552 | 0.012512 |
+| Q8_0 (reference point) | | 0.000513 | 0.000444 | 0.000431 |
+
+- **Tuned / untuned: 0.849 (C1p), 0.779 (E1), 0.876 (E3).** Tuned / bartowski's: 0.848, 0.782, 0.774. Same size.
+  All 336 linears of the written file equal the tensors the tuning evaluated (`qat_gguf.json`). Tuned file sha256
+  0d4432a68f4ef4ee (not in git; regenerate with the script).
+- Ours untuned against bartowski's: 0.999, 1.004, 0.884. The same untuned KLD on two pods (attempts 2 and 3).
+- Tuning: 3171 s for 48 blocks (66 s per block) on the A40; peak GPU memory of a block 7,978,534,400 bytes (largest of 48).
+- **Three attempts, $2.42 in all** (balance 3.012 to 0.596; $0.59/h): (1) the Ubuntu 24.04 image refused system pip
+  installs (PEP 668), conversion failed at 11 min, and the watcher's `pgrep` matched its own command, so the pod idled
+  47 min more ($0.58); (2) the tuning finished, then writing the file was killed: the check loaded the whole model in
+  fp32 (~59 GB) under the container's 50 GB limit (`/sys/fs/cgroup/memory.max`, not `free`), and the tuned blocks went
+  with the pod ($0.86); (3) after the fixes (pip flag, `pgrep` pattern, `iter_state_dict`), 94 min, $0.97.
+
+Predictions: QC1, QC2 right (smoke); QC3 right (0.884-1.004); QC4 right on C1p and E1, missed on E3 (0.876 > 0.85);
+QC5 right (1.1 min per block); QC6 right. Estimate $1.5-2.1: the successful run cost $0.97, the failures $1.44.
+
+## Session QD: layer types and -ngl chosen together, Qwen2.5-Coder-14B on the GTX 1050 Ti (desktop, 2026-11-13)
+
+Predictions `PREDICTIONS.md` § Session QD (QD1-QD4, commit c54e05f, before the run). Scripts `scripts/qc_desktop.sh`,
+`scripts/placement_qc.py`; data `results/desktop/session_qd/` (`phase1/`: proxies, calibration KLD logs, `plan/`,
+reference timing; `phase2/`: the arms' KLD, `timing/run.log`, `timing/analysis.txt`). KLD against **Q8_0**'s logits
+(BF16 cannot run on the desktop; Q8_0 is 0.0004-0.0005 from BF16, session QC), 16 x 512 tokens. Stock llama.cpp
+8f97d82da. Measured unless labelled.
+
+Calibration (C1p): all-Q4_K 0.019254; one group of 12 layers at Q8_0: g0 0.018158, g1 0.017359, g2 0.015888,
+g3 0.013737; output at Q8_0 0.012644. Scales (KLD per unit of proxy) 1.13e-6 (g3) to 3.70e-6 (g1), ratio 3.28. The
+imatrix has no `output.weight` (llama-imatrix's default), so the output's proxy is unweighted.
+
+| file | -ngl | bytes | C1p | E1 | E3 | speed / ref |
+|---|---|---|---|---|---|---|
+| Q4_K_M-C3 (reference) | 19 | 8,988,111,168 | 0.011021 | 0.011746 | 0.014802 | 1 |
+| eqtime | 17 | 9,019,609,408 | 0.008747 | 0.008448 | 0.012006 | 0.993 |
+| eqkld | 19 | 8,655,352,128 | 0.011465 | 0.012028 | 0.017098 | 1.067 |
+
+- **eqtime: KLD 0.794 / 0.719 / 0.811 of the reference at the same speed** (planned at the reference's time and GPU
+  bytes; predicted KLD 0.725 of it). Layers: 34 Q4_K, 12 Q5_K, 2 Q5_K+, output Q6_K; the higher types in layers 24-47.
+- **eqkld: 1.067x the reference's speed** (per-round 1.072, 1.032, 1.067), but its KLD is 1.040 / 1.024 / 1.155 of the
+  reference's, not equal as planned. 44 Q4_K, 4 Q5_K (layers 36-47), output Q6_K.
+- Speed: llama-bench `-p 0 -n 64 -r 3`, 4 threads, 3 rounds interleaved; ratio of each round's medians, median of 3.
+  Each process had one repetition at 3.69-4.01 t/s against 4.43-4.99 for the others.
+- The proxy predicted the uniform files not used in the fit: Q5_K 0.005453 against 0.006423 (0.849), Q6_K 0.001883
+  against 0.001851 (1.017), Q4_K_M-C3 0.010754 against 0.011021 (0.976).
+
+Predictions: QD1 right (3.28 > 2); QD2 right (-15 %, +2 %); QD3 right (E1 0.719, E3 0.811); QD4 right (6.7 %), with
+the arm 2-16 % above the reference's KLD.

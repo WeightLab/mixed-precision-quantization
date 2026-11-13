@@ -1,0 +1,37 @@
+{
+ "source": "timing/run.log (llama-bench -p 0 -n 64 -r 3, t/s; median per process)",
+ "median_ts": {
+  "Q4_K_M-C3": {
+   "1": 4.61132,
+   "2": 4.521,
+   "3": 4.5271
+  },
+  "eqtime": {
+   "1": 4.56203,
+   "2": 4.68208,
+   "3": 4.49731
+  },
+  "eqkld": {
+   "1": 4.94239,
+   "2": 4.66639,
+   "3": 4.82821
+  }
+ },
+ "eqtime_speed_over_ref_per_round": [
+  0.9893110866302924,
+  1.035629285556293,
+  0.9934196284597203
+ ],
+ "eqtime_speed_over_ref_median": 0.9934196284597203,
+ "eqkld_speed_over_ref_per_round": [
+  1.0717950608502553,
+  1.032158814421588,
+  1.0665127785999868
+ ],
+ "eqkld_speed_over_ref_median": 1.0665127785999868,
+ "best_process_ts": {
+  "Q4_K_M-C3": 4.61132,
+  "eqtime": 4.68208,
+  "eqkld": 4.94239
+ }
+}

@@ -1,0 +1,24 @@
+2026-11-13T18:41:33Z phase 2; repo commit 31e9778; llama.cpp 8f97d82da; NVIDIA GeForce GTX 1050 Ti, 560.94
+2026-11-13T18:54:52Z quant_eqtime: exit 0, 799 s
+  aq_eqtime.gguf 9019609408 bytes
+2026-11-13T19:07:49Z quant_eqkld: exit 0, 777 s
+  aq_eqkld.gguf 8655352128 bytes
+2026-11-13T19:10:40Z kld_Q4_K_M-C3_C1p: exit 0, 171 s
+  Mean KLD: 0.011021 ± 0.000348
+2026-11-13T19:12:19Z kld_Q4_K_M-C3_E1: exit 0, 99 s
+  Mean KLD: 0.011746 ± 0.000459
+2026-11-13T19:13:58Z kld_Q4_K_M-C3_E3: exit 0, 99 s
+  Mean KLD: 0.014802 ± 0.000837
+2026-11-13T19:16:47Z kld_eqtime_C1p: exit 0, 169 s
+  Mean KLD: 0.008747 ± 0.000256
+2026-11-13T19:18:26Z kld_eqtime_E1: exit 0, 99 s
+  Mean KLD: 0.008448 ± 0.000291
+2026-11-13T19:20:02Z kld_eqtime_E3: exit 0, 96 s
+  Mean KLD: 0.012006 ± 0.000818
+2026-11-13T19:23:25Z kld_eqkld_C1p: exit 0, 203 s
+  Mean KLD: 0.011465 ± 0.000374
+2026-11-13T19:25:10Z kld_eqkld_E1: exit 0, 105 s
+  Mean KLD: 0.012028 ± 0.000474
+2026-11-13T19:26:48Z kld_eqkld_E3: exit 0, 98 s
+  Mean KLD: 0.017098 ± 0.001042
+QD2_DONE

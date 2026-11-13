@@ -1670,6 +1670,14 @@ Smoke results (2026-11-13, `results/desktop/session_qc/smoke15/`; the stopped 0.
   file 986,049,024 bytes as the untuned; KLD tuned / untuned 0.685 on C1p, 0.769 on E3).
 - QC2: held (tokcheck exit 0 on both smoke models).
 
+Results (2026-11-13, third pod attempt; RESULTS.md § Session QC, `results/pods/session_qc/try3/`):
+- QC3: held. Ours / bartowski's 0.999 (C1p), 1.004 (E1), 0.884 (E3).
+- QC4: held on C1p (0.849) and E1 (0.779), missed on E3 (0.876, above 0.85).
+- QC5: held, 66 s per block.
+- QC6: held, 8,988,111,136 bytes both.
+- Cost: missed. Three attempts, $2.42; the first two failed (pip refused by the image; the tuned-file check out of
+  memory), $1.44 of it.
+
 ## Session QD: types and -ngl chosen together for Qwen2.5-Coder-14B on the desktop (2026-11-13, before the run)
 
 The author's choice (2026-11-13): while the pod runs session QC, the desktop chooses layer types and `-ngl` together
@@ -1687,3 +1695,11 @@ phase 2 (arms, KLD), then timing and the code tests of the best arm.
 - QD4. The eqkld arm generates at least 5 % faster than the reference at its own `-ngl`, measured.
 
 Estimate: phase 1 3-4 h, phase 2 1-2 h.
+
+Results (2026-11-13; RESULTS.md § Session QD, `results/desktop/session_qd/`):
+- QD1: held, scales 1.13e-6 to 3.70e-6 (3.28x). The smallest is the deepest group, whose KLD drop was the largest:
+  its proxy differences are larger still.
+- QD2: held, Q5_K predicted 0.849 of measured, Q6_K 1.017.
+- QD3: held, eqtime / reference 0.719 (E1), 0.811 (E3); 0.794 on C1p.
+- QD4: held, eqkld 1.067x the reference's speed; its KLD came out 1.024-1.155 of the reference's, not equal.
+- Phase 1 took 3.6 h (15:02-18:37 UTC) with one restart (the proxy's KeyError on output.weight), phase 2 46 min, timing 17 min.
