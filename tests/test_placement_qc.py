@@ -6,6 +6,9 @@ Mutants (each run by hand with PYTHONDONTWRITEBYTECODE=1, each fails a test here
 - M-QC2 solve without the VRAM constraint: test_solve_against_brute_force fails.
 - M-QC3 proxy reading the BF16 weight transposed (reshape to [columns, rows]): test_proxy_on_a_file fails.
 - M-QC4 tensor_types without the '+' pattern: test_tensor_types fails.
+- M-QC5 unit_types matching layers by attn_q's type alone: test_unit_types_and_kld_of fails.
+- M-QC6 unit_types falling back to Q4_K for a layer that fits no type: test_unit_types_and_kld_of fails.
+- M-QC7 proxy weighting a tensor absent from the imatrix by 2 instead of 1: test_proxy_on_a_file fails.
 """
 
 from __future__ import annotations
@@ -87,6 +90,25 @@ def test_proxy_on_a_file(tmp_path):
     got = r["tensors"]["blk.0.attn_q.weight"]
     assert got["n"] == rows * cols
     assert got["err"]["Q8_0"] == pytest.approx(want, rel=1e-4)
+    assert r["unweighted"] == []
+
+    # an imatrix without output.weight (llama-imatrix's default): the output's error unweighted, and recorded
+    im = gguf.GGUFWriter(str(tmp_path / "i2.gguf"), "imatrix")
+    im.add_tensor("blk.0.attn_q.weight.in_sum2", (a * 10).astype(np.float32))
+    im.add_tensor("blk.0.attn_q.weight.counts", np.array([10.0], np.float32))
+    im.write_header_to_file()
+    im.write_kv_data_to_file()
+    im.write_tensors_to_file()
+    im.close()
+    A.imatrix = str(tmp_path / "i2.gguf")
+    r = pq.proxy(A)
+    assert r["unweighted"] == ["output.weight"]
+    assert r["tensors"]["output.weight"]["err"]["Q8_0"] == pytest.approx(
+        float(((wq - wb) ** 2).sum()), rel=1e-4
+    )
+    assert r["tensors"]["blk.0.attn_q.weight"]["err"]["Q8_0"] == pytest.approx(
+        want, rel=1e-4
+    )
 
 
 def toy(n_layer=3):
@@ -163,6 +185,40 @@ def test_scales_and_prediction():
     assert pq.predict_kld(
         {"blk.0": "Q4_K", "blk.1": "Q4_K"}, up, sc, 0.5
     ) == pytest.approx(0.5)
+
+
+def test_unit_types_and_kld_of(tmp_path):
+    import gguf
+
+    T = gguf.GGMLQuantizationType
+
+    def raw(
+        tt,
+    ):  # two rows of 256 weights as zero bytes (gguf-py cannot quantize K types; only the types matter)
+        return np.zeros((2, int(256 * pq.BYTES[tt])), np.uint8)
+
+    g = gguf.GGUFWriter(str(tmp_path / "r.gguf"), "qwen2")
+    layout = {0: "Q4_K+", 1: "Q4_K", 2: "Q6_K"}
+    for i, t in layout.items():
+        for lin, tt in pq.tensor_types(t).items():
+            g.add_tensor(f"blk.{i}.{lin}.weight", raw(tt), raw_dtype=T[tt])
+    g.add_tensor("output.weight", raw("Q6_K"), raw_dtype=T.Q6_K)
+    g.add_tensor("token_embd.weight", raw("Q4_K"), raw_dtype=T.Q4_K)
+    g.write_header_to_file()
+    g.write_kv_data_to_file()
+    g.write_tensors_to_file()
+    g.close()
+    got = pq.unit_types(str(tmp_path / "r.gguf"), 3)
+    assert got == {"blk.0": "Q4_K+", "blk.1": "Q4_K", "blk.2": "Q6_K", "output": "Q6_K"}
+    with pytest.raises(SystemExit):
+        pq.unit_types(
+            str(tmp_path / "r.gguf"), 4
+        )  # blk.3 missing: an error, not a guess
+    log = tmp_path / "k.log"
+    log.write_text(
+        "Mean    PPL(Q): 9.1\nMean    KLD:   0.012345 ±   0.000123\nMaximum KLD: 3.2\n"
+    )
+    assert pq.kld_of(str(log)) == pytest.approx(0.012345)
 
 
 def test_type_lines():

@@ -18,6 +18,7 @@ attn_v and ffn_down at Q6_K); output Q8_0, Q6_K, Q5_K, Q4_K; the token embedding
          eqtime: least predicted KLD with time <= the reference's; eqkld: least time with KLD <= the reference's.
 
     python scripts/placement_qc.py proxy --bf16 B.gguf --imatrix I.gguf --tier Q4_K=f.gguf ... --out proxy.json
+    python scripts/placement_qc.py inputs --logs phase1_out --ref-gguf R.gguf --ngl 19 --ms M --out plan_dir
     python scripts/placement_qc.py plan  --proxy proxy.json --calib calib.json --ref ref.json --out plan_dir
 """
 
@@ -91,12 +92,26 @@ def proxy(a) -> dict:
     for spec in a.tier:
         name, path = spec.split("=", 1)
         tiers[name] = {t.name: t for t in gguf.GGUFReader(path).tensors}
-    out = {"imatrix": Path(a.imatrix).name, "tiers": list(tiers), "tensors": {}}
+    out = {
+        "imatrix": Path(a.imatrix).name,
+        "tiers": list(tiers),
+        "unweighted": [],
+        "tensors": {},
+    }
     names = sorted(n for n in src if LIN.match(n)) + ["output.weight"]
     for i, n in enumerate(names):
         s = src[n]
         w = dequantize(s.data, s.tensor_type).reshape(-1, int(s.shape[0]))
-        av = A[n]
+        # llama-imatrix leaves out output.weight unless --process-output; the tier files then quantized it with no
+        # importance, i.e. minimising the plain squared error, so a_j = 1 is the quantity their quantizer minimised
+        # (2026-11-13: the 14B run stopped here with a KeyError after 868 s).
+        if n in A:
+            av = A[n]
+        elif n == "output.weight":
+            av = np.ones(w.shape[1])
+            out["unweighted"].append(n)
+        else:
+            raise KeyError(f"{n} not in the imatrix")
         if av.shape[0] != w.shape[1]:
             raise ValueError(
                 f"{n}: imatrix has {av.shape[0]} columns, weight {w.shape[1]}"
@@ -330,6 +345,67 @@ def plan(a) -> dict:
     return out
 
 
+KLD_LINE = re.compile(r"Mean +KLD: +(-?[0-9.]+)")
+
+
+def kld_of(log: str) -> float:
+    """Mean KLD of a llama-perplexity --kl-divergence log."""
+    m = KLD_LINE.search(Path(log).read_text(errors="replace"))
+    if not m:
+        raise SystemExit(f"no Mean KLD in {log}")
+    return float(m.group(1))
+
+
+def unit_types(path: str, n_layer: int) -> dict[str, str]:
+    """Unit types (LTYPES / OTYPES) of a GGUF file, read from its tensor types; error if a layer fits none."""
+    from gguf import GGUFReader
+
+    seen: dict[str, dict[str, str]] = {}
+    out = {}
+    for t in GGUFReader(path).tensors:
+        m = LIN.match(t.name)
+        if m:
+            seen.setdefault(f"blk.{m.group(1)}", {})[m.group(2)] = t.tensor_type.name
+        elif t.name == "output.weight":
+            out["output"] = t.tensor_type.name
+    for i in range(n_layer):
+        u = f"blk.{i}"
+        fit = [t for t in LTYPES if tensor_types(t) == seen.get(u)]
+        if not fit:
+            raise SystemExit(f"{u}: {seen.get(u)} fits no layer type")
+        out[u] = fit[0]
+    if out.get("output") not in OTYPES:
+        raise SystemExit(f"output: {out.get('output')} not in {OTYPES}")
+    return out
+
+
+def inputs(a) -> dict:
+    """calib.json and ref.json for plan, from phase 1's KLD logs and the reference file."""
+    k = lambda f: kld_of(str(Path(a.logs) / f"kld_{f}_C1p.log"))
+    units = {
+        f"g{g}": [f"blk.{i}" for i in range(g * 12, g * 12 + 12)]
+        for g in range(a.n_layer // 12)
+    }
+    units["gout"] = ["output"]
+    cal = {
+        "n_layer": a.n_layer,
+        "base": k("Q4_K"),
+        "groups": {g: k(g) for g in units},
+        "units": units,
+    }
+    ref = {
+        "types": unit_types(a.ref_gguf, a.n_layer),
+        "ngl": a.ngl,
+        "measured_ms": a.ms,
+        "kld": k(a.ref_name),
+    }
+    od = Path(a.out)
+    od.mkdir(parents=True, exist_ok=True)
+    (od / "calib.json").write_text(json.dumps(cal, indent=1) + "\n")
+    (od / "ref.json").write_text(json.dumps(ref, indent=1) + "\n")
+    return {"calib": cal, "ref": ref}
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -343,8 +419,23 @@ def main():
     q = sub.add_parser("plan")
     for k in ("--proxy", "--calib", "--ref", "--out"):
         q.add_argument(k, required=True)
+    i = sub.add_parser("inputs")
+    i.add_argument("--logs", required=True, help="phase 1 out dir (kld_<file>_C1p.log)")
+    i.add_argument("--ref-gguf", required=True)
+    i.add_argument("--ref-name", default="Q4_K_M-C3")
+    i.add_argument("--ngl", type=int, required=True)
+    i.add_argument(
+        "--ms",
+        type=float,
+        required=True,
+        help="measured ms per token of the reference at --ngl",
+    )
+    i.add_argument("--n-layer", type=int, default=48)
+    i.add_argument("--out", required=True)
     a = ap.parse_args()
-    r = {"proxy": proxy, "plan": plan}[a.cmd](a)
+    r = {"proxy": proxy, "plan": plan, "inputs": inputs}[a.cmd](a)
+    if a.cmd == "inputs":
+        print(json.dumps(r, indent=1))
     if a.cmd == "plan":
         print(json.dumps({k: v for k, v in r.items() if k != "arms"}, indent=1))
         for k, s in r["arms"].items():
