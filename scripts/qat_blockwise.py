@@ -180,6 +180,14 @@ def block_mse(layer, X, Y, pos, batch, dev) -> float:
     return tot / n
 
 
+def last_epoch_mean(losses: list, n_tr: int, batch: int) -> float | None:
+    """Mean training loss over the last epoch's steps: ceil(n_tr / batch) of them (a partial last batch is a step;
+    until 2026-11-14 n_tr // batch left it out when n_tr was not a multiple of batch)."""
+    if not losses:
+        return None
+    return float(np.mean(losses[-max(1, -(-n_tr // batch)) :]))
+
+
 def run_layer(layer, X, pos, batch, dev) -> torch.Tensor:
     out = torch.empty_like(X)
     with torch.no_grad():
@@ -410,12 +418,13 @@ def main():
             changed += int((e["q"] != init_q[hf]).sum())
             total += e["q"].size
             np.save(save / f"{hf}.kblocks.npy", f.PACK(**e))
-            np.save(
-                save / f"{hf}.npy",
-                lins[hf].hf_weight().detach().cpu().numpy().astype(np.float32),
-            )
+            with torch.no_grad():  # no graph (under --checkpoint it went through checkpoint(); 2026-11-14)
+                w_hf = lins[hf].hf_weight()
+            np.save(save / f"{hf}.npy", w_hf.cpu().numpy().astype(np.float32))
         X_s = run_layer(student, X_s, pos, a.batch, dev)
-        X_t = run_layer(teacher.to(dev), X_t, pos, a.batch, dev)
+        # the teacher's output on X_t is Y, computed above from the same input and weights: the next block's input
+        # (until 2026-11-14 the teacher ran again here; an estimated 8-12 % of a block's time)
+        X_t = Y
         teacher.to(
             "cpu", dtype0
         )  # back to the checkpoint dtype: exact, its values came from it
@@ -432,11 +441,7 @@ def main():
             "val_mse_epochs": val_epochs,
             "kept_epoch": best[2] if a.keep_best else a.epochs,
             "train_loss_first": losses[0] if losses else None,
-            "train_loss_last_epoch_mean": float(
-                np.mean(losses[-max(1, n_tr // a.batch) :])
-            )
-            if losses
-            else None,
+            "train_loss_last_epoch_mean": last_epoch_mean(losses, n_tr, a.batch),
             "codes_changed": changed,
             "codes_total": total,
             "tuned": n_tuned,

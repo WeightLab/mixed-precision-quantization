@@ -238,3 +238,10 @@ def test_checkpoint_saves_memory():
     on = saved_bytes(qb.FakeLinear(kq.Q8_0Fake(w, blocks), checkpoint=True), x)
     off = saved_bytes(qb.FakeLinear(kq.Q8_0Fake(w, blocks), checkpoint=False), x)
     assert on < off / 2, (on, off)
+
+
+def test_last_epoch_mean():
+    """ceil(n_tr / batch) steps per epoch. Mutant (2026-11-14): n_tr // batch (the old window): fails at 5 / 2."""
+    losses = [9.0, 9.0, 9.0, 1.0, 2.0, 3.0]  # two epochs of 3 steps (5 sequences, batch 2)
+    assert qb.last_epoch_mean(losses, 5, 2) == 2.0
+    assert qb.last_epoch_mean(losses[:4], 4, 2) == 5.0 and qb.last_epoch_mean([], 4, 2) is None

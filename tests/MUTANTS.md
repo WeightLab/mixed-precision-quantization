@@ -530,3 +530,14 @@ every -ngl point (a rank-2 design). Runs 1 and 2's printed fits from that versio
 |---|---|---|---|
 | M-QC1 | `scales` without the check for units in no group | test_scales_and_prediction | 1 failed, 7 passed |
 | M-QC2 | `inputs` without the check that `--n-layer` is a multiple of 12 | test_inputs_needs_whole_groups | 1 failed, 7 passed |
+
+## qat_blockwise: teacher run once per block, last-epoch mean (2026-11-14)
+
+The next block's teacher input is the Y already computed (the teacher ran a second time on the same input until
+2026-11-14). Checked: old and new scripts give equal records and 28 equal saved files on the tiny Qwen2 model (2 blocks,
+2 epochs, CPU).
+
+| mutant | change | test | observed failure |
+|---|---|---|---|
+| M-QB1 | `X_t` not advanced to the block's output | test_student_matches_teacher | 2 failed |
+| M-QB2 | `last_epoch_mean` with `n_tr // batch` | test_last_epoch_mean | 1 failed |
