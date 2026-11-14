@@ -9,6 +9,9 @@ Mutants (each run by hand with PYTHONDONTWRITEBYTECODE=1, each fails a test here
 - M-QC5 unit_types matching layers by attn_q's type alone: test_unit_types_and_kld_of fails.
 - M-QC6 unit_types falling back to Q4_K for a layer that fits no type: test_unit_types_and_kld_of fails.
 - M-QC7 proxy weighting a tensor absent from the imatrix by 2 instead of 1: test_proxy_on_a_file fails.
+- M-QC8 solve without the KV term in the VRAM row: test_solve_against_brute_force[120000000.0] fails.
+- M-QC9 kv_layer_bytes counting the query heads, not the KV heads: test_kv_layer_bytes fails.
+- M-QC10 scales returning 0 for a group whose Q8_0 proxy is not below Q4_K's: test_scales_bad_tier fails.
 """
 
 from __future__ import annotations
@@ -143,13 +146,16 @@ def toy(n_layer=3):
     return up, wn, ub, sc, rates
 
 
-def test_solve_against_brute_force():
+@pytest.mark.parametrize("kv_layer", [0.0, 1.2e8])
+def test_solve_against_brute_force(kv_layer):
+    """kv_layer: KV bytes per repeating layer on the GPU, charged against the budget (2026-11-14). Mutant: the KV term
+    left out of the VRAM row: fails at kv_layer 1.2e8."""
     n_layer = 3
     up, wn, ub, sc, rates = toy(n_layer)
     base, budget, max_time = 1.0, 9e8, 75.0
     for n in range(n_layer + 2):
         s = pq.solve(
-            n, n_layer, up, wn, ub, sc, base, rates, 1.0, budget, max_time=max_time
+            n, n_layer, up, wn, ub, sc, base, rates, 1.0, budget, max_time=max_time, kv_layer=kv_layer
         )
         units = [f"blk.{i}" for i in range(n_layer)] + ["output"]
         g = pq.gpu_units(n, n_layer)
@@ -158,7 +164,7 @@ def test_solve_against_brute_force():
             *[pq.OTYPES if u == "output" else pq.LTYPES for u in units]
         ):
             types = dict(zip(units, combo, strict=True))
-            if sum(ub[u][types[u]] for u in g) > budget:
+            if sum(ub[u][types[u]] for u in g) + kv_layer * sum(u != "output" for u in g) > budget:
                 continue
             if pq.time_ms(types, g, wn, rates) > max_time + 1e-9:
                 continue
@@ -168,7 +174,8 @@ def test_solve_against_brute_force():
             assert s is None
         else:
             assert s is not None and s["kld"] == pytest.approx(best, abs=1e-9)
-            assert s["vram"] <= budget + 1e-6 and s["time"] <= max_time + 1e-6
+            assert s["vram"] + kv_layer * sum(u != "output" for u in g) <= budget + 1e-6
+            assert s["time"] <= max_time + 1e-6
 
 
 def test_scales_and_prediction():
@@ -240,3 +247,26 @@ def test_type_lines():
         and "^blk\\.2\\.attn_q\\.weight$=q4_k" in lines
     )
     assert len(lines) == 7
+
+
+def test_kv_layer_bytes(tmp_path):
+    import gguf
+
+    g = gguf.GGUFWriter(str(tmp_path / "h.gguf"), "qwen2")
+    g.add_head_count(40)
+    g.add_head_count_kv(8)
+    g.add_embedding_length(5120)
+    g.add_tensor("x", np.zeros(4, np.float32))
+    g.write_header_to_file()
+    g.write_kv_data_to_file()
+    g.write_tensors_to_file()
+    g.close()
+    # Qwen2.5-14B's shape: 8 KV heads x (128 + 128) x 2 bytes x 4096 tokens = 16 MiB per layer
+    assert pq.kv_layer_bytes(str(tmp_path / "h.gguf"), 4096) == 8 * 256 * 2 * 4096
+    assert pq.kv_layer_bytes(str(tmp_path / "h.gguf"), 0) == 0.0
+
+
+def test_scales_bad_tier():
+    up = {"blk.0": {"Q4_K": 1.0, "Q8_0": 1.0}}
+    with pytest.raises(SystemExit):
+        pq.scales({"base": 0.5, "groups": {"g0": 0.3}}, up, {"g0": ["blk.0"]})

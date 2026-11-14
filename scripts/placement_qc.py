@@ -62,8 +62,10 @@ def tensor_types(t: str) -> dict[str, str]:
 
 def weighted_error(q: np.ndarray, w: np.ndarray, a: np.ndarray) -> float:
     """sum_j a_j sum_i (q - w)_ij^2 for matrices [rows, columns] and column weights a [columns]."""
-    d = q.astype(np.float32) - w.astype(np.float32)
-    return float((d * d).sum(axis=0, dtype=np.float64) @ a.astype(np.float64))
+    d = np.array(q, dtype=np.float32)  # a copy; then in place: one temporary, not two (2026-11-14: ~1.1 GB on the 14B)
+    d -= w
+    d *= d
+    return float(d.sum(axis=0, dtype=np.float64) @ a.astype(np.float64))
 
 
 def column_weights(imatrix: str) -> dict[str, np.ndarray]:
@@ -176,7 +178,9 @@ def scales(calib: dict, up: dict, groups: dict) -> dict:
     s = {}
     for g, units in groups.items():
         dp = sum(up[u]["Q4_K"] - up[u]["Q8_0"] for u in units)
-        k = (calib["base"] - calib["groups"][g]) / dp if dp > 0 else 0.0
+        if dp <= 0:  # Q8_0 no closer to BF16 than Q4_K: a wrong tier file (until 2026-11-14 a silent scale of 0)
+            raise SystemExit(f"group {g}: Q8_0 proxy not below Q4_K's ({dp}); check the tier files")
+        k = (calib["base"] - calib["groups"][g]) / dp
         for u in units:
             s[u] = max(k, 0.0)
     # a unit in no group would get no scale (a KeyError later in plan); inputs makes groups of 12 layers only
@@ -227,8 +231,10 @@ def solve(
     *,
     max_time=None,
     max_kld=None,
+    kv_layer=0.0,
 ):
-    """Least predicted KLD (max_time given) or least time (max_kld given) at -ngl n; None if infeasible."""
+    """Least predicted KLD (max_time given) or least time (max_kld given) at -ngl n; None if infeasible. GPU bytes:
+    the GPU units' weights plus kv_layer bytes of KV cache per repeating layer on the GPU, at most budget."""
     from scipy.optimize import Bounds, LinearConstraint, milp
 
     units = [f"blk.{i}" for i in range(n_layer)] + ["output"]
@@ -246,7 +252,7 @@ def solve(
         hi.append(1)
     A.append(vb)
     lo.append(-np.inf)
-    hi.append(budget)
+    hi.append(budget - kv_layer * sum(u != "output" for u in g))
     if max_time is not None:
         A.append(tm)
         lo.append(-np.inf)
@@ -300,7 +306,10 @@ def plan(a) -> dict:
     ]  # the reference file's unit types (its layout read from the file)
     g_ref = gpu_units(ref["ngl"], n_layer)
     factor = ref["measured_ms"] / time_ms(rtypes, g_ref, wn, rates)
-    budget = sum(ub[u][rtypes[u]] for u in g_ref)
+    # KV cache per repeating layer on the GPU (ref.json's kv_layer_bytes, from inputs --kv-ctx; 0 in plans made before
+    # 2026-11-14): the reference's own KV is in the budget, each arm's is charged at its -ngl
+    kv_layer = float(ref.get("kv_layer_bytes", 0))
+    budget = sum(ub[u][rtypes[u]] for u in g_ref) + kv_layer * sum(u != "output" for u in g_ref)
     r_kld, r_time = (
         predict_kld(rtypes, up, sc, cal["base"]),
         time_ms(rtypes, g_ref, wn, rates, factor),
@@ -320,6 +329,7 @@ def plan(a) -> dict:
                 rates,
                 factor,
                 budget,
+                kv_layer=kv_layer,
                 **({"max_time": r_time} if kind == "eqtime" else {"max_kld": r_kld}),
             )
             if s and (
@@ -334,6 +344,7 @@ def plan(a) -> dict:
         arms[kind] = best
     out = {
         "budget": budget,
+        "kv_layer_bytes": kv_layer,
         "factor": factor,
         "ref": {"ngl": ref["ngl"], "kld": r_kld, "time": r_time},
         "scales": {g: sc[u[0]] for g, u in groups.items()},
@@ -383,6 +394,28 @@ def unit_types(path: str, n_layer: int) -> dict[str, str]:
     return out
 
 
+def kv_layer_bytes(path: str, ctx: int, bytes_per: float = 2.0) -> float:
+    """f16 KV cache bytes of one layer at ctx tokens: kv heads x (key + value length) x 2 bytes (llama-kv-cache.cpp,
+    full attention, no MLA). 0 when ctx is 0."""
+    if not ctx:
+        return 0.0
+    from gguf import GGUFReader
+
+    r = GGUFReader(path)
+
+    def field(k):
+        f = r.fields.get(k)
+        return int(f.parts[f.data[0]][0]) if f else None
+
+    arch = bytes(r.fields["general.architecture"].parts[-1]).decode()
+    heads, kvh, emb = (field(f"{arch}.attention.head_count"), field(f"{arch}.attention.head_count_kv"),
+                       field(f"{arch}.embedding_length"))  # fmt: skip
+    kvh = kvh or heads
+    kl = field(f"{arch}.attention.key_length") or emb // heads
+    vl = field(f"{arch}.attention.value_length") or emb // heads
+    return float(kvh * (kl + vl) * bytes_per * ctx)
+
+
 def inputs(a) -> dict:
     """calib.json and ref.json for plan, from phase 1's KLD logs and the reference file."""
     if a.n_layer % 12:
@@ -406,6 +439,8 @@ def inputs(a) -> dict:
         "ngl": a.ngl,
         "measured_ms": a.ms,
         "kld": k(a.ref_name),
+        "kv_ctx": a.kv_ctx,
+        "kv_layer_bytes": kv_layer_bytes(a.ref_gguf, a.kv_ctx),
     }
     od = Path(a.out)
     od.mkdir(parents=True, exist_ok=True)
@@ -431,6 +466,8 @@ def main():
     i.add_argument("--logs", required=True, help="phase 1 out dir (kld_<file>_C1p.log)")
     i.add_argument("--ref-gguf", required=True)
     i.add_argument("--ref-name", default="Q4_K_M-C3")
+    i.add_argument("--kv-ctx", type=int, default=0,
+                   help="context whose f16 KV cache is charged to the GPU per layer (0: none, as before 2026-11-14)")  # fmt: skip
     i.add_argument("--ngl", type=int, required=True)
     i.add_argument(
         "--ms",
