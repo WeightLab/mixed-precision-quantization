@@ -9,7 +9,7 @@ set -uo pipefail
 W=/workspace; B=$W/bundle; O=$W/out; R=$W/repo; mkdir -p $O $R; LOG=$O/run.log
 log() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
 MAXH=${MAXH:-4}
-[ -n "${RUNPOD_POD_ID:-}" ] && ( sleep $((MAXH * 3600)); echo "self stop after $MAXH h" >> "$LOG"; runpodctl stop pod "$RUNPOD_POD_ID" ) > /dev/null 2>&1 &
+[ -n "${RUNPOD_POD_ID:-}" ] && ( sleep $((MAXH * 3600)); echo "self stop after $MAXH h" >> "$LOG"; { runpodctl remove pod "$RUNPOD_POD_ID" || runpodctl stop pod "$RUNPOD_POD_ID"; } ) > /dev/null 2>&1 &
 log "gpu: $(nvidia-smi --query-gpu=name,compute_cap,driver_version,memory.total --format=csv,noheader); cpu: $(nproc) x $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2); mem $(free -g | awk '/Mem:/{print $2}') GiB; disk $(df -h $W | awk 'NR==2{print $4}') free"
 # the container's own limit (norm 8.1): free shows the host's RAM; the 2026-11-13 A40 pod killed a 59 GB load
 log "cgroup memory.max: $(cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes 2>/dev/null)"
