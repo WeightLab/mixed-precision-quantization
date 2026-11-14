@@ -541,3 +541,7 @@ The next block's teacher input is the Y already computed (the teacher ran a seco
 |---|---|---|---|
 | M-QB1 | `X_t` not advanced to the block's output | test_student_matches_teacher | 2 failed |
 | M-QB2 | `last_epoch_mean` with `n_tr // batch` | test_last_epoch_mean | 1 failed |
+
+*Note 2026-11-14 on M-Q13:* a test that rereads the file from another process would not catch it either: on Linux a
+shared memory map's pages are the file's page cache, which every process reads, flushed or not. The flush matters only
+if the machine stops before the kernel writes the pages back. It stays a surviving mutant, by design of the check.
