@@ -1,0 +1,11 @@
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files: 100%|██████████| 16/16 [00:00<00:00, 1909.81it/s]
+{
+ "source": "q14_eqtime.gguf",
+ "file": "q14_eqtime-tuned.gguf",
+ "bytes": 9019609376,
+ "source_bytes": 9019609376,
+ "tensors_written": 336,
+ "same_layout": true,
+ "linears_equal": 336,
+ "tuned_blocks": 51609600
+}

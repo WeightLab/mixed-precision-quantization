@@ -1,0 +1,11 @@
+{
+ "source": "q14_eqtime.gguf",
+ "file": "q14_eqtime-tuned.gguf",
+ "bytes": 9019609376,
+ "source_bytes": 9019609376,
+ "tensors_written": 336,
+ "same_layout": true,
+ "linears_equal": 336,
+ "differ": [],
+ "tuned_blocks": 51609600
+}

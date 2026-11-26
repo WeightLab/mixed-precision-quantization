@@ -2185,3 +2185,49 @@ imatrix has no `output.weight` (llama-imatrix's default), so the output's proxy 
 
 Predictions: QD1 right (3.28 > 2); QD2 right (-15 %, +2 %); QD3 right (E1 0.719, E3 0.811); QD4 right (6.7 %), with
 the arm 2-16 % above the reference's KLD.
+
+## Session QA: block-wise tuning on an AMD MI300X, Qwen2.5-Coder-14B (uniform and mixed-precision) and 32B (2026-11-26)
+
+Predictions `PREDICTIONS.md` § Session QA (QA1-QA8; QA1-QA6 commit c109aa8, QA7-QA8 6199b06, both before the run). Script
+`pod/droplet_run_qa.sh` (commit 6199b06), on one MI300X VF (DigitalOcean AMD Developer Cloud droplet 623607727, ROCm 10.2
+image, torch 2.16.0.dev20261125+rocm10.2, llama.cpp 8f97d82da built for HIP gfx942), 10:51-12:08 UTC, after idx8-kernels'
+session 4 on the same droplet. Data `results/mi300x/session_qa/` (`run.log`, KLD logs, `q14_qat*/blocks.jsonl`,
+`qat_gguf.json`); the 32B part survives only as transcribed log lines (`TRANSCRIBED_32B_AND_END.md`: the final fetch
+missed that folder, weaker evidence). KLD against BF16 computed on the same GPU, every layer on the GPU, 16 x 512
+tokens; C1p / E1 / E3. Measured unless labelled.
+
+**Qwen2.5-Coder-14B-Instruct** (aedcc2d4; BF16 GGUF sha256 c0d86584bb72522a, the same file as session QC):
+
+| file | bytes | C1p | E1 | E3 |
+|---|---|---|---|---|
+| Q4_K_M-C3 (ours, imatrix C3) | 8,988,111,136 | 0.010645 | 0.011311 | 0.015020 |
+| Q4_K_M-C3 tuned | 8,988,111,136 | 0.009138 | 0.008960 | 0.012514 |
+| bartowski's Q4_K_M (5b379ec4) | 8,988,111,072 | 0.010774 | 0.011333 | 0.016600 |
+| eqtime (session QD's mixed arm: 238 Q4_K, 94 Q5_K, 4 Q6_K, output Q6_K) | 9,019,609,376 | 0.008623 | 0.008124 | 0.011296 |
+| eqtime tuned | 9,019,609,376 | **0.006946** | **0.006722** | **0.009181** |
+| Q8_0 (reference point) | 15,701,598,304 | 0.000731 | 0.000668 | 0.000564 |
+
+- **Same results as on the A40.** Our Q4_K_M has session QC's size in bytes; its KLD is 1.018 / 1.031 / 1.051 of QC's,
+  bartowski's 1.029 / 1.036 / 1.027. Tuned / untuned 0.858 / 0.792 / 0.833 (QC 0.849 / 0.779 / 0.876).
+- **The mixed-precision file, tuned as a whole, has the lowest KLD of the 9.0 GB files**: 0.653 / 0.594 / 0.611 of the
+  untuned Q4_K_M, 0.760 / 0.750 / 0.734 of the tuned Q4_K_M, for 31,498,240 bytes more (0.35 %). Untuned it is already
+  below the tuned Q4_K_M (0.810 / 0.718 / 0.752 of the untuned Q4_K_M; session QD, against Q8_0 on the desktop:
+  0.794 / 0.719 / 0.811). Tuning gives it about what it gives the uniform file (tuned / untuned 0.806 / 0.827 / 0.813).
+  Its size is 32 bytes under session QD's eqtime file (9,019,609,408; not located, metadata is the likely place).
+- Both written files: all 336 linears equal the tensors the tuning evaluated (`qat_gguf.json`, `linears_equal` 336).
+- **Tuning time: 616 s for 48 blocks (median 12.1 s per block), 5.1x faster than the A40's 3171 s**; the mixed file
+  620 s. Peak GPU memory of a block 8,131,971,584 bytes (QC 7,978,534,400).
+- Q8_0's KLD is 1.31-1.50x QC's (0.000731 against 0.000513 on C1p). Hypothesis, not tested: the HIP build's arithmetic
+  adds a floor of a few 10^-4 (gguf-compression section 98 measured BF16 on this GPU against a CPU reference at 0.000564);
+  it matters only for files this close to BF16.
+
+**Qwen2.5-Coder-32B-Instruct** (381fc969; transcribed): Q4_K_M-C3 19,851,336,832 bytes, KLD 0.009854 / 0.009667 / 0.012763
+(0.926 / 0.855 / 0.850 of the 14B's); tuned (same size) 0.008350 / 0.008596 / 0.010886, tuned / untuned 0.847 / 0.889 /
+0.853; Q8_0 (34,820,885,408 bytes) 0.000800 / 0.000721 / 0.000437. Tuning 1,379 s for 64 blocks (21.5 s per block). Lost:
+its BF16 GGUF's sha256, the per-block records and the written file's check. No mixed-precision 32B file (no plan for it).
+
+Cost: droplet 623607727 from 10:08:44 to 12:21:53 UTC (2 h 13 min, about $5.7 at $2.59/h, estimated from the list
+price), shared with idx8-kernels' session 4 (38 min) and gguf-compression's AM8; this session 77 min of it.
+
+Predictions: QA1 right; QA2 right on 5 of 6 (our E3 1.051); QA3 right (largest difference 0.043, E3); QA4 right (12.1 s
+against at most 33); QA5 right; QA6 right; QA7 right; QA8 right.

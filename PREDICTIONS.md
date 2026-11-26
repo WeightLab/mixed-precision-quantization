@@ -1733,3 +1733,8 @@ against BF16 and tunes it as a whole (session TA's method).
 - QA7. Untuned eqtime / untuned Q4_K_M-C3 at most 0.85 on each text, against BF16.
 - QA8. Tuned eqtime / untuned eqtime at most 0.90 on each text, and tuned eqtime below tuned Q4_K_M-C3 on each text
   (session TA: 5 of 6 arms kept their lead over the mix after both were tuned).
+
+Check of QA1-QA8, 2026-11-26 (RESULTS.md § Session QA): QA1 right (8,988,111,136 bytes); QA2 right on 5 of 6, missed on
+our Q4_K_M's E3 (1.051 of QC's); QA3 right (0.858 / 0.792 / 0.833 against 0.849 / 0.779 / 0.876); QA4 right (median
+12.1 s per block); QA5 right (32B 0.847 / 0.889 / 0.853, and below the 14B on C1p and E1; transcribed); QA6 right (about
+$5.7); QA7 right (0.810 / 0.718 / 0.752); QA8 right (0.806 / 0.827 / 0.813, and 0.760 / 0.750 / 0.734 of the tuned Q4_K_M).

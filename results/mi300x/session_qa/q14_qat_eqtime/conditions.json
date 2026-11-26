@@ -1,0 +1,37 @@
+{
+ "date": "2026-11-26T11:14:15+0000",
+ "command": "scripts/qat_blockwise.py --gguf /root/qa/q14_eqtime.gguf --save-dir /root/qa/qat_q14_eqtime --out /root/qa/out/q14_qat_eqtime --blocks 0-47 --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib C3 --model Qwen/Qwen2.5-Coder-14B-Instruct --data-tag qwen3-0.6b-base --tune-types Q4_K Q5_K Q6_K Q8_0",
+ "torch": "2.16.0.dev20261125+rocm10.2",
+ "device": "AMD Instinct MI300X VF",
+ "args": {
+  "gguf": "/root/qa/q14_eqtime.gguf",
+  "save_dir": "/root/qa/qat_q14_eqtime",
+  "out": "/root/qa/out/q14_qat_eqtime",
+  "blocks": "0-47",
+  "epochs": 2,
+  "batch": 2,
+  "train_seqs": 112,
+  "val_seqs": 16,
+  "lr_w": 1e-05,
+  "lr_d_rel": 0.0,
+  "lr_s": 0.0,
+  "grad_clip": 0.0,
+  "keep_best": true,
+  "plan": null,
+  "arm": null,
+  "llama_dir": "work/llamacpp_f",
+  "tune_types": [
+   "Q4_K",
+   "Q5_K",
+   "Q6_K",
+   "Q8_0"
+  ],
+  "student_emb": null,
+  "calib": "C3",
+  "device": "cuda",
+  "checkpoint": "auto",
+  "seed": 0,
+  "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "data_tag": "qwen3-0.6b-base"
+ }
+}
