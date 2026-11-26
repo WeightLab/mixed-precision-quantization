@@ -5,7 +5,7 @@
 # Instruct (BF16 65.5 GB, too large for the A40's BF16 reference), only if enough time is left before STOP_AT (else SKIP,
 # logged). Per model: BF16 GGUF -> imatrix C3 -> Q4_K_M -> block-wise tuning of every linear (QC's settings) -> the
 # tuned file -> KLD against BF16 on C1p, E1, E3 (16 x 512 tokens, every layer on the GPU); Q8_0 as reference point;
-# 14B also bartowski's Q4_K_M (QC's file). Needs: /root/x/venv (torch ROCm, transformers 5.17.0), /root/qa/mpq_qa.tar
+# 14B also bartowski's Q4_K_M (QC's file) and a mixed-precision file (session QD's eqtime arm) tuned the same way. Needs: /root/x/venv (torch ROCm, transformers 5.17.0), /root/qa/types_eqtime.txt, /root/qa/mpq_qa.tar
 # and COMMIT. Run in tmux. Ends with QA_DONE.
 set -uo pipefail
 W=/root/qa; O=$W/out; R=$W/repo; mkdir -p $O $R; LOG=$O/run.log
@@ -63,6 +63,19 @@ run_model() { local key=$1 tag=$2 nb=$3 M=$4
   kld Q4_K_M-C3-tuned
   [ $tag = q14 ] && { ln -sf $W/Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf q14_bartowski.gguf; kld bartowski; }
   step ${tag}_quant_Q8_0 $LC/llama-quantize $tag-bf16.gguf ${tag}_Q8_0.gguf Q8_0 $T && kld Q8_0
+  # 14B only: a mixed-precision file, session QD's eqtime arm (types_eqtime.txt from results/desktop/session_qd/phase1/
+  # plan: 238 Q4_K, 94 Q5_K, 4 Q6_K linears, output Q6_K; made with this run's imatrix), tuned as a whole as in session TA
+  if [ $tag = q14 ]; then
+    step q14_quant_eqtime $LC/llama-quantize --imatrix $tag-imatrix-C3.gguf --pure --output-tensor-type q6_k --tensor-type-file $W/types_eqtime.txt \
+      $tag-bf16.gguf q14_eqtime.gguf Q4_K $T && {
+    kld eqtime
+    step q14_qat_eqtime bash -c "cd $R && $PY scripts/qat_blockwise.py --gguf $W/q14_eqtime.gguf --save-dir $W/qat_q14_eqtime --out $O/q14_qat_eqtime --blocks 0-$((nb - 1)) \
+      --epochs 2 --lr-s 0 --lr-d-rel 0 --keep-best --device cuda --calib C3 --model $M --data-tag qwen3-0.6b-base \
+      --tune-types Q4_K Q5_K Q6_K Q8_0" &&
+    step q14_qatgguf_eqtime bash -c "cd $R && $PY scripts/qat_gguf.py --gguf $W/q14_eqtime.gguf --qat-dir $W/qat_q14_eqtime --file $W/q14_eqtime-tuned.gguf --out $O/q14_qat_eqtime --model $M"
+    [ -s q14_eqtime-tuned.gguf ] && { log "q14 eqtime tuned $(stat -c %s q14_eqtime-tuned.gguf) bytes, sha256 $(sha256sum q14_eqtime-tuned.gguf | cut -c1-16)"; kld eqtime-tuned; }
+    rm -rf $W/qat_q14_eqtime; }
+  fi
   log "$tag sizes: $(stat -c '%n %s' ${tag}_*.gguf | tr '\n' ' ')"
   rm -rf $W/qat_$tag ${tag}_Q8_0.gguf $tag-bf16.gguf ${tag}_base_*.kld $W/hf/hub/models--${M/\//--}; }
 
