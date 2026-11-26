@@ -23,7 +23,6 @@ sets; ratios ours / llama.cpp's file of the same size; details and sources in `R
 - Near 4 bits per weight: a 4.00-bpw file has 0.39-0.49 of the KLD of llama.cpp's Q3_K_S (4.25 bpw); most of the gain
   is the embedding's bits (§ Session N run 2).
 - Targets: T1 met; T2 and T3 not met (`research/TARGETS.md`).
-
 - On one GTX 1050 Ti the CUDA Q4_K/Q5_K kernels' min term adds most of the activation error at those types (§ Act
   floor on GPU).
 

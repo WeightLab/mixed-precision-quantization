@@ -2209,21 +2209,23 @@ tokens; C1p / E1 / E3. Measured unless labelled.
 | eqtime tuned | 9,019,609,376 | **0.006946** | **0.006722** | **0.009181** |
 | Q8_0 (reference point) | 15,701,598,304 | 0.000731 | 0.000668 | 0.000564 |
 
-- **Within about 5 % of the A40's results** (one Q8_0 exception below). Our Q4_K_M has session QC's size in bytes; its KLD is 1.018 / 1.031 / 1.051 of QC's,
+- **Within about 5 % of the A40's results** (one Q8_0 exception below; "Same results as on the A40" before the
+  2026-11-26 review). Our Q4_K_M has session QC's size in bytes; its KLD is 1.018 / 1.031 / 1.051 of QC's,
   bartowski's 1.029 / 1.036 / 1.027. Tuned / untuned 0.858 / 0.792 / 0.833 (QC 0.849 / 0.779 / 0.876); tuned 1.029 / 1.048 / 1.000 of QC's.
 - **The mixed-precision file, tuned as a whole, has the lowest KLD of the five files of about 9.0 GB measured here**: 0.653 / 0.594 / 0.611 of the
   untuned Q4_K_M, 0.760 / 0.750 / 0.734 of the tuned Q4_K_M, for 31,498,240 bytes more (0.35 %). Untuned it is already
   below the tuned Q4_K_M (0.810 / 0.718 / 0.752 of the untuned Q4_K_M; session QD, against Q8_0 on the desktop:
   0.794 / 0.719 / 0.811). Tuning gives it about what it gives the uniform file (tuned / untuned 0.806 / 0.827 / 0.813).
   Its size is 32 bytes under session QD's eqtime file (9,019,609,408); QD's Q4_K_M-C3 is also 32 bytes over ours and QC's (8,988,111,168 against 8,988,111,136,
-  `session_qd/phase1/run_qd1.log`), so the difference is in what QD's files carry besides the tensors (not located further).
+  `session_qd/phase1/run_qd1.log`), while QD's and QA's Q8_0 files have the same size (15,701,598,304), so the 32 bytes
+  are in the imatrix-quantized files only, likely the imatrix metadata (not located further).
 - Both written files: all 336 linears equal the tensors the tuning evaluated (`qat_gguf.json`, `linears_equal` 336).
 - **Tuning time: 616 s for 48 blocks (median 12.1 s per block), 5.1x faster than the A40's 3171 s**; the mixed file
   620 s. The two are not GPUs of one class (`METHODOLOGY.md`, hardware): this compares the cards, not AMD with NVIDIA.
   Per tuning step (not the whole run; QC's whole successful run cost $0.97): about $0.44 here ($2.59/h, list price) against about $0.52 on the A40 ($0.59/h), estimated. Peak GPU memory of a block 8,131,971,584 bytes (QC 7,978,534,400).
 - Q8_0's KLD is 1.31-1.50x QC's (0.000731 against 0.000513 on C1p). Hypothesis, not tested: the HIP build's arithmetic
-  adds a floor of a few 10^-4 (gguf-compression section 98: BF16 on this GPU against a CPU reference, KLD 0.000564, but on Qwen3-0.6B, llama.cpp
-  v1.0.0, 8 chunks, and transcribed, weaker evidence; equal to this table's Q8_0 E3 value by coincidence);
+  adds a floor of a few 10^-4 (gguf-compression section 98: BF16 on this GPU against a CPU reference, KLD 0.000564, `s3/out_am/kld_gpu_vs_cpu.out`,
+  but on Qwen3-0.6B, llama.cpp v1.0.0, 8 chunks; equal to this table's Q8_0 E3 value by coincidence);
   it matters only for files this close to BF16.
 
 **Qwen2.5-Coder-32B-Instruct** (381fc969; transcribed): Q4_K_M-C3 19,851,336,832 bytes, KLD 0.009854 / 0.009667 / 0.012763
@@ -2235,5 +2237,5 @@ its BF16 GGUF's sha256, the per-block records and the written file's check. No m
 Cost: droplet 623607727 from 10:08:44 to 12:21:53 UTC (`droplet_times.txt`; 2 h 13 min, about $5.7 at $2.59/h, estimated
 from the list price), shared with idx8-kernels' third MI300X session and gguf-compression's AM7 and AM8; this session 77 min of it.
 
-Predictions: QA1 right; QA2 missed (5 of 6 held; our E3 1.051); QA3 right (largest difference 0.043, E3); QA4 right (12.1 s
+Predictions: QA1 right; QA2 missed (5 of 6 held; our E3 1.051; "right on 5 of 6" before the 2026-11-26 review); QA3 right (largest difference 0.043, E3); QA4 right (12.1 s
 against at most 33); QA5 right; QA6 right; QA7 right; QA8 right.

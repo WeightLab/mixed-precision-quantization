@@ -1738,3 +1738,6 @@ Check of QA1-QA8, 2026-11-26 (RESULTS.md § Session QA): QA1 right (8,988,111,13
 Q4_K_M's E3 1.051 of QC's); QA3 right (0.858 / 0.792 / 0.833 against 0.849 / 0.779 / 0.876); QA4 right (median
 12.1 s per block); QA5 right (32B 0.847 / 0.889 / 0.853, and below the 14B on C1p and E1; transcribed); QA6 right (about
 $5.7); QA7 right (0.810 / 0.718 / 0.752); QA8 right (0.806 / 0.827 / 0.813, and 0.760 / 0.750 / 0.734 of the tuned Q4_K_M).
+
+*Correction 2026-11-26 (review):* the check above first read "QA2 right on 5 of 6"; QA2 says "on each text", so with
+E3 at 1.051 it missed (5 of 6 held). The line was reworded; this note records the change.
