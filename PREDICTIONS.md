@@ -1724,3 +1724,12 @@ bytes, KLD 0.010460 / 0.010975 / 0.014289 (C1p / E1 / E3); tuned 0.008878 / 0.00
 - QA5. If part 2 runs: 32B tuned / untuned at most 0.90 on each text, and the 32B's untuned Q4_K_M-C3 KLD below the
   14B's on C1p and E1.
 - QA6. The whole droplet (session 4 of idx8-kernels and this) under $15 at $2.59/h (estimate).
+
+Added 2026-11-26, before the run (the user asked for a mixed-precision file to be tuned too): part 1 also builds session
+QD's eqtime arm for the 14B (238 Q4_K, 94 Q5_K, 4 Q6_K linears, output Q6_K; QD measured it against Q8_0 at 0.794 /
+0.719 / 0.811 of the Q4_K_M-C3 reference, `results/desktop/session_qd/`) with this run's imatrix, measures it
+against BF16 and tunes it as a whole (session TA's method).
+
+- QA7. Untuned eqtime / untuned Q4_K_M-C3 at most 0.85 on each text, against BF16.
+- QA8. Tuned eqtime / untuned eqtime at most 0.90 on each text, and tuned eqtime below tuned Q4_K_M-C3 on each text
+  (session TA: 5 of 6 arms kept their lead over the mix after both were tuned).
