@@ -85,6 +85,13 @@ MODELS |= {
         "src": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
         "n_layer": 48,
         "budgets": (),
+    },    # session QA (2026-11-26, MI300X): the 32B of the same family; its BF16 (65.5 GB) needs a GPU larger than the A40
+    "qwen2.5-coder-32b": {
+        "hf": "Qwen/Qwen2.5-Coder-32B-Instruct",
+        "data": "qwen3-0.6b-base",
+        "src": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
+        "n_layer": 64,
+        "budgets": (),
     },
 }
 KEY = os.environ.get("AQ_KEY", "qwen3-1.7b")
