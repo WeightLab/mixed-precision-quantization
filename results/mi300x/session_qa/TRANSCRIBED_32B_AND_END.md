@@ -5,7 +5,11 @@ for the session-4 folders; `/root/ft` was added, `/root/qa/out` was not), and SS
 files written after this folder's copy (about 11:31 UTC) were lost with the droplet: `run.log` after 11:30:23, the 32B KLD logs,
 `q32_qat/blocks.jsonl`, `q32_qat/qat_gguf.json`, `gpu_monitor.txt` after the copy. The lines below are copies of run.log
 lines (and one blocks.jsonl line) that a monitoring loop printed during the run, by SSH `grep` of the droplet's files;
-they are exact copies of those lines, but the files themselves are not kept. Not recovered: the 32B BF16 GGUF size and
+each line is an exact copy of a line of those files, but the loop printed new lines sorted, so the order below is not
+the file's (in run.log each `exit` line comes before its KLD line, and `q32_qat: exit` before `q32 qat: 64 blocks`):
+each KLD line is matched to its file by the shared timestamp. The loop printed only lines matching its filter, so
+these run.log lines are also missing: the 32B texts, tokcheck, base_*, quant_Q4_K_M-C3, quant_Q8_0 and the qatgguf size
+line before 12:06:34. The files themselves are not kept. Not recovered: the 32B BF16 GGUF size and
 sha256, the 32B per-block records (seconds, peak memory, kept epoch) except block 0, and the 32B `qat_gguf.json` check.
 
 ```

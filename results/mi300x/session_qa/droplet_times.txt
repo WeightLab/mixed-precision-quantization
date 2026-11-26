@@ -1,0 +1,14 @@
+# Droplet 623607727: times, copied 2026-11-26 from the local watchdog's log (not in any repo) and the DigitalOcean API
+created_at (API): 2026-11-26T10:08:44Z
+[2026-11-26T10:13:38Z] start: droplet 623607727, deadline 13:13:38
+[2026-11-26T10:13:39Z] watched sessions seen: 2
+[2026-11-26T10:26:03Z] stopped by STOP file, droplet left running
+[2026-11-26T10:26:25Z] start: droplet 623607727, deadline 14:26:25
+[2026-11-26T10:26:27Z] watched sessions seen: 3
+[2026-11-26T10:29:32Z] stopped by STOP file, droplet left running
+[2026-11-26T10:29:55Z] start: droplet 623607727, deadline 15:45:00
+[2026-11-26T10:29:57Z] watched sessions seen: 3
+[2026-11-26T12:21:19Z] reason: all jobs ended (tmux jobs left: 0)
+delete 204
+[2026-11-26T12:21:53Z] droplets left on the account: 0
+price: $2.59/h for gpu-mi300x1-192gb-devcloud, DigitalOcean's GPU droplet pricing page read 2026-10-16 (list price; credits billed, no invoice checked)

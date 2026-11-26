@@ -1,8 +1,9 @@
 # Targets (author, 2026-10-24)
 
-> **Note 2026-11-26**: sessions QC, QD and QA (Qwen2.5-Coder-14B and 32B) measured KLD against BF16 on other models
-> and had no Q6_K or Q8_0-at-target comparison, so they do not move T2 or T3 as defined here (Qwen3-0.6B-Base). They
-> do show the gains carry to a 14B: QD's mixed file tuned has 0.59-0.65 of our Q4_K_M's KLD (`RESULTS.md` § Session QA).
+> **Note 2026-11-26**: sessions QC and QA (Qwen2.5-Coder-14B and 32B; KLD against BF16) and QD (14B; against Q8_0)
+> measured other models and had no Q6_K or Q8_0-at-target comparison, so they do not move T2 or T3 as defined here (Qwen3-0.6B-Base). They
+> show, on one 14B model and one GPU, that the gains carry over: a file with QD's types (rebuilt with QA's imatrix), tuned,
+> has 0.59-0.65 of our untuned Q4_K_M's KLD (`RESULTS.md` § Session QA).
 
 > **Update 2026-11-03**: on the desktop GPU (llama.cpp CUDA, GTX 1050 Ti) T2 is 2.06-2.77 (CPU 3.53-4.47) and T3
 > 2.63-3.44 (CPU 1.69-2.11): the back end moves both, in opposite directions (`RESULTS.md` § Review 2026-10-28
