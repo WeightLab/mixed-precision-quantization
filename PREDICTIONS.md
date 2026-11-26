@@ -1703,3 +1703,24 @@ Results (2026-11-13; RESULTS.md § Session QD, `results/desktop/session_qd/`):
 - QD3: held, eqtime / reference 0.719 (E1), 0.811 (E3); 0.794 on C1p.
 - QD4: held, eqkld 1.067x the reference's speed; its KLD came out 1.024-1.155 of the reference's, not equal.
 - Phase 1 took 3.6 h (15:02-18:37 UTC) with one restart (the proxy's KeyError on output.weight), phase 2 46 min, timing 17 min.
+
+## Session QA: session QC's pipeline on an AMD MI300X, 14B and 32B (written 2026-11-26, before the run)
+
+Script `pod/droplet_run_qa.sh` (one MI300X droplet, ROCm 10.2 image, torch 2.16.0.dev20261125+rocm10.2, llama.cpp
+8f97d82da built for HIP gfx942). Part 1 repeats session QC (A40, CUDA) on Qwen2.5-Coder-14B-Instruct; part 2 runs the
+same pipeline on Qwen2.5-Coder-32B-Instruct (381fc969), whose BF16 reference does not fit the A40, if at least 9000 s
+are left before the droplet's stop time (else logged SKIP). QC's values (measured, § Session QC): Q4_K_M-C3 8,988,111,136
+bytes, KLD 0.010460 / 0.010975 / 0.014289 (C1p / E1 / E3); tuned 0.008878 / 0.008552 / 0.012512 (0.849 / 0.779 /
+0.876 of untuned); bartowski's 0.010470 / 0.010934 / 0.016159; tuning 66 s per block.
+
+- QA1. Our 14B Q4_K_M-C3 has QC's size in bytes (8,988,111,136): the quantizer's output size does not depend on the
+  imatrix values.
+- QA2. The 14B untuned and bartowski KLD on the HIP build are within 5 % of QC's on each text (the imatrix and the
+  BF16 reference are computed on another GPU's arithmetic; section "Stock-build control" saw a build move one KLD by 8 %).
+- QA3. 14B tuned / untuned within 0.05 of QC's ratios on each text (0.849 / 0.779 / 0.876).
+- QA4. Tuning time per block on the MI300X at most 33 s, half of the A40's 66 s (estimate: the tuning runs fp32
+  matrix products, TF32 off; MI300X 163.4 TFLOPS FP32 matrix against the A40's 37.4 FP32, specifications; memory and
+  Python overheads take part of that).
+- QA5. If part 2 runs: 32B tuned / untuned at most 0.90 on each text, and the 32B's untuned Q4_K_M-C3 KLD below the
+  14B's on C1p and E1.
+- QA6. The whole droplet (session 4 of idx8-kernels and this) under $15 at $2.59/h (estimate).
