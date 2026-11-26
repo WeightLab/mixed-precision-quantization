@@ -62,6 +62,11 @@ author's targets are in `research/TARGETS.md`.
   whose Pascal defaults change `mmvq`, `mmq` and the Q4_K min term; GPU times are that build's (`RESULTS.md` §
   Placement step 1, correction of 2026-11-11; control against stock llama.cpp in § Stock-build control).
 - One cloud x86 CPU: the act-floor study (`research/cloud/act_floor/`).
+- RunPod A40 pod: session QC (`results/pods/session_qc/`).
+- One AMD Instinct MI300X VF (AMD Developer Cloud droplet, ROCm 10.2, torch nightly for ROCm, llama.cpp 8f97d82da built
+  with `GGML_HIP`): session QA (`results/mi300x/session_qa/`). The A40 and the MI300X are not GPUs of one class
+  (48 GB GDDR6 and 37.4 TFLOPS FP32 against 192 GB HBM3 and 163.4 TFLOPS FP32 matrix, specifications), so times
+  between them compare the two cards, not the two vendors.
 - Versions per run in `env_info_*.json` and `conditions*.txt` (GPU, driver, CUDA, llama.cpp commit). The repository
   commit is in `conditions*.txt`; `env_info` leaves it empty because runs used code copies (`INVENTORY.md` § 6b).
 

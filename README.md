@@ -10,6 +10,8 @@ decisions; no experiment has run.~~ Superseded 2026-10-24: sessions A-H, K and S
 2026-10-24); session I was planned and not run.
 Status 2026-10-28: sessions L, M and N, QAT (pilot and runs 2-4) and the act-floor studies ran on
 2026-10-24/26; reviewed 2026-10-28 (`research/REVIEW_2026-10-28.md`).
+Status 2026-11-26: placement steps 1-2 and sessions AQ to QD ran 2026-11-09/13 (Qwen3-1.7B, Qwen3-4B, SmolLM2-1.7B,
+Qwen2.5-Coder-14B); session QA (2026-11-26) ran the tuning on an AMD MI300X (§ Session QA).
 
 Headline results (measured; one model, Qwen3-0.6B-Base; llama.cpp b11727 KLD on CPU, positions 256-510, five text
 sets; ratios ours / llama.cpp's file of the same size; details and sources in `RESULTS.md`):
@@ -21,6 +23,9 @@ sets; ratios ours / llama.cpp's file of the same size; details and sources in `R
 - Near 4 bits per weight: a 4.00-bpw file has 0.39-0.49 of the KLD of llama.cpp's Q3_K_S (4.25 bpw); most of the gain
   is the embedding's bits (§ Session N run 2).
 - Targets: T1 met; T2 and T3 not met (`research/TARGETS.md`).
+- Qwen2.5-Coder-14B, KLD against BF16 on an AMD MI300X (§ Session QA): a mixed-precision file (session QD's types),
+  tuned as a whole, has 0.59-0.65 of the KLD of our Q4_K_M with the same imatrix, 0.35% larger; the tuning gives on
+  the MI300X what it gave on an A40 (tuned / untuned within 0.05 per text).
 - On one GTX 1050 Ti the CUDA Q4_K/Q5_K kernels' min term adds most of the activation error at those types (§ Act
   floor on GPU).
 

@@ -2216,7 +2216,8 @@ tokens; C1p / E1 / E3. Measured unless labelled.
   Its size is 32 bytes under session QD's eqtime file (9,019,609,408; not located, metadata is the likely place).
 - Both written files: all 336 linears equal the tensors the tuning evaluated (`qat_gguf.json`, `linears_equal` 336).
 - **Tuning time: 616 s for 48 blocks (median 12.1 s per block), 5.1x faster than the A40's 3171 s**; the mixed file
-  620 s. Peak GPU memory of a block 8,131,971,584 bytes (QC 7,978,534,400).
+  620 s. The two are not GPUs of one class (`METHODOLOGY.md`, hardware): this compares the cards, not AMD with NVIDIA.
+  Per job: about $0.44 here ($2.59/h, list price) against about $0.52 on the A40 ($0.59/h), estimated. Peak GPU memory of a block 8,131,971,584 bytes (QC 7,978,534,400).
 - Q8_0's KLD is 1.31-1.50x QC's (0.000731 against 0.000513 on C1p). Hypothesis, not tested: the HIP build's arithmetic
   adds a floor of a few 10^-4 (gguf-compression section 98 measured BF16 on this GPU against a CPU reference at 0.000564);
   it matters only for files this close to BF16.
