@@ -1829,7 +1829,7 @@ Plan `research/AUTOQUANT_PLAN.md` (with its run log); predictions `PREDICTIONS.m
 `analysis_aq.{json,md}`). Qwen/Qwen3-1.7B at 70d244cc, BF16 GGUF converted by llama.cpp 8f97d82da; GTX 1050 Ti, Ryzen 3
 1300X, WSL2. KLD(BF16 || file) from `llama-perplexity`, every layer on the GPU, base logits from BF16 on the CPU,
 positions 256-510 of the first 16 sequences of C1p, C2, E1, E2, E3. imatrix C3 = English, Catalan and code (session M);
-C1 = English. Tuning: session M's settings on each of llama.cpp's own C3-imatrix files, every linear at its own type.
+C1 = English. Tuning: session M's settings (with Q6_K and Q8_0 tuned too) on each of llama.cpp's own C3-imatrix files, every linear at its own type.
 Measured unless labelled.
 
 **Part A, KLD ratios** (every ratio on all five texts in `analysis_aq.md`):
@@ -2188,7 +2188,7 @@ imatrix has no `output.weight` (llama-imatrix's default), so the output's proxy 
 - The proxy predicted the uniform files not used in the fit: Q5_K 0.005453 against 0.006423 (0.849), Q6_K 0.001883
   against 0.001851 (1.017), Q4_K_M-C3 0.010754 against 0.011021 (0.976).
 
-Predictions: QD1 right (3.28 > 2); QD2 right (-15 %, +2 %); QD3 right (E1 0.719, E3 0.811); QD4 right (6.7 %), with
+Predictions: QD1 right (~~3.28~~ 3.27 > 2, corrected 2026-12-12); QD2 right (-15 %, +2 %); QD3 right (E1 0.719, E3 0.811); QD4 right (6.7 %), with
 the arm 2-16 % above the reference's KLD.
 
 ## Session QA: block-wise tuning on an AMD MI300X, Qwen2.5-Coder-14B (uniform and mixed-precision) and 32B (2026-11-26)

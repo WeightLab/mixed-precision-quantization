@@ -1,7 +1,7 @@
 """QAT plan step 3 (research/QAT_PLAN.md): block-wise tuning of llama.cpp's k-quant tensors (``--tune-types``: Q4_K,
 Q5_K, Q6_K, Q8_0) against the BF16 model, in
 the format (Block-AP style, EfficientQAT Sec. 3.2). For each decoder block in order: the student block (its seven
-linears as Q4KFake, initialised from llama.cpp's Q4_K file and the BF16 weights; norms frozen) takes the outputs of the
+linears as fake-quantizers of their own type (Q4KFake and the others in ``mpq/kquant.py``), initialised from llama.cpp's file and the BF16 weights; norms frozen) takes the outputs of the
 already tuned student blocks; the target is the BF16 block's output on the BF16 model's own input; loss the mean
 squared error of the block output; Adam over the latent weights, and over d/dmin and the 6-bit scales and minimums when
 ``--lr-d-rel`` and ``--lr-s`` are not 0 (every run from session AQ on sets both to 0: codes only).

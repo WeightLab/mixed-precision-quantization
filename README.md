@@ -49,7 +49,7 @@ What did not work, kept with why (`RESULTS.md`, `INVENTORY.md`):
 - The first sessions' gains were mostly an artifact of position 0 (correction at the top of `RESULTS.md`).
 - Choosing types and GPU placement together under a VRAM budget, over tiers without an imatrix (placement step 2),
   lost to llama.cpp's own mixes with one (session AQ). Over the imatrix tiers the same choice gives 0.68-0.93 of the
-  mixes' KLD at the same time (session PT), 0.74-1.07 when both are tuned (session TA).
+  mixes' KLD at 0.95-1.06 of their time (session PT), 0.74-1.07 when both are tuned (session TA).
 - More tuning epochs and tuning the integer scales gave no gain (QAT runs 5, 5b). Low-rank adapters on RTN weights
   help at ranks 8-16 and lose to uniform files of the same size from rank 32, measured at 3.3-5.6 bits per weight
   (adapter study).
@@ -63,7 +63,8 @@ The pipeline from a Hugging Face model to tuned GGUF files is `scripts/autoquant
 `scripts/autoquant.py jobs` (BF16 GGUF, imatrix on mixed calibration text, llama.cpp's mixes, tuning, writing and
 checking, KLD). Mixed-precision plans come from `scripts/placement_tiers.py` (session PT) or `scripts/placement_qc.py`
 (session QD) and are quantized by the job list's `pquant` jobs. The tuning steps on their own, with the settings of
-every reported run:
+every run from session AQ on (the Qwen3-0.6B-Base runs before it tuned Q4_K and Q5_K only, with C1 or C3 calibration
+and an allocation plan; their sections give the command lines):
 
     python scripts/qat_blockwise.py --gguf FILE.gguf --save-dir TUNED/ --out RECORDS/ --model HF_ID --data-tag qwen3-0.6b-base \
         --calib C3 --blocks 0-<layers-1> --epochs 2 --keep-best --lr-s 0 --lr-d-rel 0 --tune-types Q4_K Q5_K Q6_K Q8_0 --device cuda
@@ -91,6 +92,14 @@ result folder. Environment and llama.cpp build: `METHODOLOGY.md` § How to repro
 
 GGUF files, Hessians and logit bases are not in git; `ARCHIVE_INDEX.md` says what was archived.
 
+## History and review
+
+The repository was regenerated on 2026-12-12, before it went public, to keep small private details (a user name, a
+home path, SSH public keys, pod addresses, a machine's host name) out of its history; contents and dates are otherwise
+unchanged. Commit hashes cited before that date are mapped in [REWRITTEN_HASHES.md](REWRITTEN_HASHES.md); the checks
+are in `history/`. The review before publication and what was done with each finding:
+[REVIEW_2026-12-12.md](REVIEW_2026-12-12.md).
+
 ## How this was made
 
 Written with Claude Code (Anthropic), under the author's direction. Claude Code wrote most of the code and
@@ -100,5 +109,7 @@ reporting a problem: [REPORTING.md](REPORTING.md). Outside work used: [ATTRIBUTI
 
 ## Licence
 
-Code and documentation: MIT ([LICENSE](LICENSE)). The token-id sets in `data/` are derived from texts under their own
+Code and documentation: MIT ([LICENSE](LICENSE)). `mpq/ecsq.py`, `llamacpp_idx8/idx8.patch` and
+`results/desktop/act_floor_gpu/sum_test/vecdotq.patch` are derived from llama.cpp (MIT, Copyright (c) 2023-2026 The
+ggml authors, [LICENSE.llama.cpp](LICENSE.llama.cpp)). The token-id sets in `data/` are derived from texts under their own
 licences ([ATTRIBUTION.md](ATTRIBUTION.md)).
