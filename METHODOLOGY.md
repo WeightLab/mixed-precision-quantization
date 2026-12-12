@@ -15,6 +15,8 @@ author's targets are in `research/TARGETS.md`.
 - Model: `Qwen/Qwen3-0.6B-Base`, revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd` (`data/qwen3-0.6b-base/manifest.json`):
   196 linear matrices in 28 decoder blocks and a tied embedding (151,936 × 1,024). Session S used SmolLM2-360M, the
   noise-floor run SmolLM2-135M.
+  From 2026-11-09 on: Qwen3-1.7B (placement, sessions AQ, PT, PB, TA), Qwen3-4B (AQ4), SmolLM2-1.7B (AX),
+  Qwen2.5-Coder-14B-Instruct (QC, QD, QA) and 32B-Instruct (QA); each section names the revision.
 - Token sets, 512-token sequences, built by `scripts/make_data.py` and `scripts/make_data_m.py` (sources, ranges and
   sha256 in `data/<tag>/manifest.json`, `manifest_m.json`; the token ids are tracked):
   - C1: WikiText-2 train tokens 0-65,535 (calibration: imatrix, GPTQ, Hessians, QAT).

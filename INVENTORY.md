@@ -1,4 +1,4 @@
-# Inventory of the mixed-precision work, 2026-10-19 to 2026-10-26
+# Inventory of the mixed-precision work, 2026-10-19 to 2026-11-26
 
 *Updated 2026-10-28 after the review of that day (`research/REVIEW_2026-10-28.md`): rows for 2026-10-24 to 2026-10-26
 added, statuses brought up to date; the rest as written 2026-10-24.*
@@ -72,10 +72,20 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | 2026-11-03 | **review 2026-10-28 cheap checks 1-5**: GPU re-score, QAT seed repeat, C3 costs, C3 references, sha256 | desktop GPU, CPU | ea5ad0e | `results/desktop/review_checks/` | current | T2 GPU 2.06-2.77, T3 GPU 2.63-3.44; tuning deterministic; § Review 2026-10-28 cheap checks 1-5 |
 | 2026-11-03 | **idx8 tensors in a GGUF** decoded at load in llama.cpp | dev box CPU | 0ec8f1f | `results/devbox/idx8_gguf/` | current; CPU only | 197 of 197 lossless, file 0.677 of BF16, load +1.5 s; § idx8 tensors in a GGUF |
 | 2026-11-05 | **idx8 of F16 tensors** (`scripts/idx8_gguf.py`, `scripts/f16_low3.py`) | desktop GTX 1050 Ti | gguf-compression 90cbf3c | gguf-compression `results/generation/round11/` | current | 197 of 197 lossless on two files, 0.677 and 0.863 of F16; gguf-compression `RESULTS.md` section 35 |
+| 2026-11-09 | **placement step 1**: time per byte by type on CPU and GPU, cost of a CPU/GPU split (Qwen3-1.7B) | desktop GTX 1050 Ti, CPU | § Placement step 1 | `results/desktop/placement/` | current; times are the patched build's (correction 2026-11-11, stock control below) | § Placement step 1 |
+| 2026-11-09 | **placement step 2**: layer types and `-ngl` chosen together under a VRAM budget | desktop | § Placement step 2 | `results/desktop/placement/placement2*` | superseded as a comparison by session AQ (beats `--pure` files, not llama.cpp's imatrix mixes) | § Placement step 2 |
+| 2026-11-09/10 | **session AQ**: automatic pipeline (imatrix, llama.cpp's mixes, block-wise tuning, written file) | desktop | 6f93abb | `results/desktop/autoquant/run/` | current | tuned / untuned 0.51-0.77 at the same size; § Session AQ |
+| 2026-11-10 | **session PT**: placement over imatrix and tuned tiers, against llama.cpp's mixes | desktop | 9b31c33 | `results/desktop/placement_tiers/` | current | with the imatrix, layer 2 no longer dominates; § Session PT |
+| 2026-11-10 | **session AX**: the AQ pipeline on SmolLM2-1.7B (Llama architecture) | desktop | 64f38fa | `results/desktop/autoquant_models/ax/` | current | tuning works there, gains less on English than Catalan; § Session AX |
+| 2026-11-10/11 | **session AQ4**: the AQ pipeline on Qwen3-4B, larger than the card | desktop | § Session AQ4 | `results/desktop/autoquant_models/aq4/` | current | tuning fits the 4 GB card with checkpointing; § Session AQ4 |
+| 2026-11-11 | **session PB**: BF16 as a layer and output type in session PT's search | desktop | 54ba3c9 | `results/desktop/placement_tiers/` | current | no arm takes BF16; § Session PB |
+| 2026-11-11 | **session TA**: types and placement first, then the chosen file tuned as a whole | desktop | 641799d | `results/desktop/tune_after/` | current | 5 of 6 tuned arms below the tuned mix; § Session TA |
+| 2026-11-11 | **stock-build control**: the patched desktop build against stock llama.cpp | desktop | § Stock-build control | `results/desktop/stock_control/` | current | same quantized bytes; placement ratios hold on stock; § Stock-build control |
+| 2026-11-13 | **session QC**: the AQ pipeline on Qwen2.5-Coder-14B-Instruct | RunPod A40 | § Session QC | `results/pods/session_qc/` | current; two failed attempts kept | tuned 0.77-0.85 of bartowski's Q4_K_M; § Session QC |
+| 2026-11-13 | **session QD**: layer types and `-ngl` together, Qwen2.5-Coder-14B on the GTX 1050 Ti | desktop | c54e05f | `results/desktop/session_qd/` | current; KLD against Q8_0 | eqtime 0.72-0.81 of Q4_K_M's KLD at the same speed; § Session QD |
 | 2026-11-26 | **session QA**: block-wise tuning on an AMD MI300X; 14B uniform and mixed-precision (QD's eqtime) files, 32B | MI300X (AMD Developer Cloud) | c109aa8, 6199b06 | `results/mi300x/session_qa/` | current; 32B part transcribed (files lost at the fetch) | mixed tuned 0.59-0.65 of untuned Q4_K_M's KLD; tuning 5.1x the A40's speed; § Session QA |
 
-*Gap, noted 2026-11-26:* the sessions of 2026-11-09/13 (placement steps 1-2, AQ, PT, AX, AQ4, PB, TA, stock-build
-control, QC, QD) have no rows here yet; `RESULTS.md` has a section for each.
+*Gap, noted 2026-11-26, closed 2026-12-12:* the rows for the sessions of 2026-11-09/13 were added on 2026-12-12; each points to its `RESULTS.md` section, which holds the numbers.
 
 ## 3. Superseded, wrong or failed: where each is labelled
 
