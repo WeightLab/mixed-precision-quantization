@@ -1,7 +1,8 @@
 # Inventory of the mixed-precision work, 2026-10-19 to 2026-11-26
 
 *Updated 2026-10-28 after the review of that day (`research/REVIEW_2026-10-28.md`): rows for 2026-10-24 to 2026-10-26
-added, statuses brought up to date; the rest as written 2026-10-24.*
+added, statuses brought up to date; the rest as written 2026-10-24. Updated 2026-12-12: rows for 2026-11-09 to 2026-11-26,
+§ 4 and § 6 brought up to date; sections not mentioned are as of 2026-10-28.*
 
 Written 2026-10-24 (to-do 5 of the author's list of that day). Every session, study, plan, result directory and
 conclusion of this repository, in date order, with its status. Dates are commit dates from `git log` (UTC). Numbers are
@@ -16,7 +17,7 @@ them (NORMS 4.3). Nothing was deleted to write this; superseded data stay in pla
 | harness KL, positions 1-510 (`mean_kl_pos1`) | the same without position 0 | step 1 onward (a908db5): steps 2-3, GPU validation, sessions S and K | current primary metric |
 | harness KL, positions 256-510 | second half of each sequence | position split of session H; recorded by the harness since step 1 | used to match llama.cpp's measure |
 | position-0 KL | the logits after one token | position-0 sensitivity, step 0 | diagnostic |
-| `llama-perplexity --kl-divergence` mean KLD | positions 256-510 of each chunk, llama.cpp's own forward pass | sessions H, K (GGUF files) | current for files run in llama.cpp |
+| `llama-perplexity --kl-divergence` mean KLD | positions 256-510 of each chunk, llama.cpp's own forward pass | sessions H, K, L onward (GGUF files) | current for files run in llama.cpp |
 | activation-weighted error tr(D H Dᵀ), MSE | per matrix, no model run | track B (ECSQ), proxies, `kquant_errors.json` | proxy only; session G showed it does not predict KL across tier types |
 
 Sessions A and B (2-6 bits) and the adapter study were not re-measured over positions 1-510.
@@ -48,7 +49,7 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | 2026-10-23 | step 1: harness records positions 0, 1-510, 256-510 | — | — | `results/desktop/step1/suite.txt` | code change (a908db5) | — |
 | 2026-10-23 | step 2: costs corrected to positions 1-510 | desktop CPU | 41c9ed8 (not predictions-only, noted) | `results/desktop/step2/` | current | correction exact to 0.12%; § Step 2 |
 | 2026-10-23 | step 3: allocation for positions 1-510 with estimated k-quant costs | desktop CPU | 9fd5e99 | `results/desktop/step3/` | Q6_K/Q5_K_M arms **superseded** by session K (estimated costs 9.4× off on one matrix); Q8_0 rows stand | § Step 3 |
-| 2026-10-23 | GPU validation: GTX 1050 Ti against the CPU | desktop GPU | 56b0bb2 | `results/desktop/gpu_check/` | current; all later runs on the GPU | 5.3e-5 relative; § GPU validation |
+| 2026-10-23 | GPU validation: GTX 1050 Ti against the CPU | desktop GPU | 56b0bb2 | `results/desktop/gpu_check/` | current; later harness runs on the GPU (llama.cpp KLDs stayed on the CPU until 2026-11-03) | 5.3e-5 relative; § GPU validation |
 | 2026-10-23 | **session S**: SmolLM2-360M, positions 1-510 | desktop GPU | 22f1ac0, 6bca96d | `results/desktop/session_s/` | current; against uniform RTN only | 0.53-0.85 of uniform RTN; § Session S |
 | 2026-10-24 | **session K** phases 1-2: measured k-quant costs, allocations at Q8_0/Q6_K/Q5_K_M sizes | desktop GPU | 24e8146, 03d402e | `results/desktop/session_k/` | current | 0.725-0.878 of llama.cpp-imatrix on the probe sets; § Session K |
 | 2026-10-24 | session K held-out sets and GGUF files | desktop GPU, CPU | b4f990d | `session_k/`, `session_k_gguf/` | current | held-out 0.71-0.96; llama.cpp KLD 0.67-0.98; § Session K held-out |
@@ -69,7 +70,7 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | 2026-10-25 | **session N run 1**: IQ4_XS and Q3_K tiers, plan near 4 bpw | desktop GPU | b32b405 | `results/desktop/session_n/` | current | § Session N run 1 |
 | 2026-10-25/26 | **session N run 2**: files near 4 bpw in the harness and llama.cpp | desktop GPU, CPU | 7f1a191 | `session_n/run2/` | current; calibration asymmetry stated (2026-10-28) | 4.00-bpw file 0.39-0.49 of Q3_K_S's KLD; § Session N run 2 |
 | 2026-10-26 | **act floor on GPU** and min-term test | desktop GTX 1050 Ti, CPU | 822464c, c7f1088 | `results/desktop/act_floor_gpu/` | current; one GPU | Q6_K floor 0.0012; CUDA DP4A min term causes the Q4_K/Q5_K gap; § Act floor on GPU |
-| 2026-11-03 | **review 2026-10-28 cheap checks 1-5**: GPU re-score, QAT seed repeat, C3 costs, C3 references, sha256 | desktop GPU, CPU | ea5ad0e | `results/desktop/review_checks/` | current | T2 GPU 2.06-2.77, T3 GPU 2.63-3.44; tuning deterministic; § Review 2026-10-28 cheap checks 1-5 |
+| 2026-11-03 | **review 2026-10-28 cheap checks 1-5**: GPU re-score, QAT seed repeat, C3 costs, C3 references, sha256 | desktop GPU, CPU | ed1973b, e11b19b (code ea5ad0e) | `results/desktop/review_checks/` | current | T2 GPU 2.06-2.77, T3 GPU 2.63-3.44; tuning deterministic; § Review 2026-10-28 cheap checks 1-5 |
 | 2026-11-03 | **idx8 tensors in a GGUF** decoded at load in llama.cpp | dev box CPU | 0ec8f1f | `results/devbox/idx8_gguf/` | current; CPU only | 197 of 197 lossless, file 0.677 of BF16, load +1.5 s; § idx8 tensors in a GGUF |
 | 2026-11-05 | **idx8 of F16 tensors** (`scripts/idx8_gguf.py`, `scripts/f16_low3.py`) | desktop GTX 1050 Ti | gguf-compression 90cbf3c | gguf-compression `results/generation/round11/` | current | 197 of 197 lossless on two files, 0.677 and 0.863 of F16; gguf-compression `RESULTS.md` section 35 |
 | 2026-11-09 | **placement step 1**: time per byte by type on CPU and GPU, cost of a CPU/GPU split (Qwen3-1.7B) | desktop GTX 1050 Ti, CPU | § Placement step 1 | `results/desktop/placement/` | current; times are the patched build's (correction 2026-11-11, stock control below) | § Placement step 1 |
@@ -112,20 +113,20 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 | ECSQ / entropy-coded tiers (track B) | 0.28 bpw below Q4_K at equal weighted error, storage only | never measured in KL or in an allocation; forgotten after round 1 (no decision recorded) |
 | entropy coding of the k-quant codes | RTN 8 codes have 7.63 bits of entropy; `gguf-compression` (sibling repo) estimated an idx8-style coded Q8_0 file at 94.90% of its size | not combined with the allocation; no runtime |
 | ~~QAT / tuning the k-quant tensors~~ | ~~plan written~~ | *run 2026-10-24/25 (pilot, runs 2-4); see § 2* |
-| idx8 and Q7 in llama.cpp | design written | the author's go-ahead; Q7 gated by a Python measurement |
+| idx8 and Q7 in llama.cpp | idx8 done 2026-11-03 (§ idx8 tensors in a GGUF); Q7 not built | Q7 gated by a Python measurement |
 | session I | plan only | superseded (metric) |
 | GPTQ inside the 5-7 bpw allocations | session B only, at 3-4 bits | not run in sessions C-K (no decision recorded) |
 | downstream task evaluation | none | not planned; KL only |
-| speed of any mixed file | llama-bench SD up to 25% on WSL | a quiet machine |
-| H200 rental, laptop Fisher run | on hold (`compression/TODO.md`) | funds |
+| speed of any mixed file | measured with interleaved rounds from 2026-11-09 (placement steps, PT, QD) | done for those sessions |
+| H200 rental, laptop Fisher run | on hold (the author's to-do list) | funds |
 | MoE models (round-1 scope) | not started | after the dense model |
-| second model against llama.cpp | SmolLM2-360M only against uniform RTN | not run |
+| second model against llama.cpp | done from 2026-11-09: sessions AQ, AX, AQ4, QC, QA | - |
 
 ## 5. Documents
 
 | file | written | status |
 |---|---|---|
-| `README.md` | 2026-10-19 | status line was stale (round 1, "no experiment has run"); updated 2026-10-24 to point here |
+| `README.md` | 2026-10-19 | status line was stale (round 1, "no experiment has run"); updated 2026-10-24 to point here; rewritten for publication 2026-12-12 |
 | `RESULTS.md` | 2026-10-19 onward | current; correction at the top (2026-10-23) |
 | `PREDICTIONS.md` | 2026-10-19 onward | current; predictions unchanged, dated checks below each |
 | `research/ANALYSIS.md`, `PLAN_ROUND1.md`, `literature_*.md`, `methodology_review.md`, `review_2026-10-19/` | 2026-10-19 | round 1, historical |
@@ -148,14 +149,14 @@ Sessions A and B (2-6 bits) and the adapter study were not re-measured over posi
 
 ## 6. Code and tests
 
-46 scripts in `scripts/` (one driver and one analysis script per session, plus tools), the `mpq/` package, 17 files in
-`tests/`; the last full suite on file: 284 passed, 2 skipped with reasons (`results/desktop/session_n/run2/suite_code.txt`,
+~~46 scripts~~ 73 Python scripts in `scripts/` on 2026-12-12 (one driver and one analysis script per session, plus tools), the `mpq/` package, ~~17~~ 38 files in
+`tests/`; the last full suite on file: 286 passed, 5 skipped (`results/desktop/review_checks/suite_code.txt`, 2026-11-03); before it 284 passed, 2 skipped with reasons (`results/desktop/session_n/run2/suite_code.txt`,
 2026-10-25); commit b6dabab's message says 288 passed, 2 skipped, with no suite file (weaker evidence). Mutants are listed with their tests in `tests/MUTANTS.md`.
 
 ## 6b. Known gaps in the run records (review 2026-10-28)
 
 - `git_commit` and `git_dirty` are empty in every `env_info_*.json` of sessions H to N and the act floor: the runs used
-  code copies (`~/compression/runs/*_code/`). The commit is in each run's `conditions*.txt`, except `qat/run1` (pilot),
+  code copies on the desktop. The commit is in each run's `conditions*.txt`, except `qat/run1` (pilot),
   `session_l_gguf/` and `act_floor_gpu/`, which record llama.cpp's commit only. Not recoverable after the fact.
 - `act_floor_gpu/logs/kld_*_gpu.txt` show no device lines; GPU use rests on `-ngl 99` and on values that differ from
   the CPU's.

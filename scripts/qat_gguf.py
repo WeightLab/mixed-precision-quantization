@@ -1,6 +1,6 @@
 """QAT plan step 2 (research/QAT_PLAN.md): the tuned tensors as a GGUF file llama.cpp runs. Copies a llama.cpp file
 (``--gguf``: llama.cpp's Q4_K file, or session L's GGUF of an allocated arm), overwrites in place the blocks of every
-tuned linear (``<qat-dir>/<name>.kblocks.npy``, Q4_K or Q5_K, or the older ``<name>.q4k.npy``, packed by
+tuned linear (``<qat-dir>/<name>.kblocks.npy``, Q4_K, Q5_K, Q6_K or Q8_0, or the older ``<name>.q4k.npy``, packed by
 scripts/qat_blockwise.py), then checks the result: same size and tensor layout as the source, and every linear
 dequantized by gguf-py equal bit for bit to the tensor the harness evaluated (``<qat-dir>/<name>.npy``, tuned or frozen).
 Writes ``<out>/qat_gguf.json`` and a session_h plan (``qat_gguf_plan.json``) to score the file with

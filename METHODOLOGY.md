@@ -56,7 +56,8 @@ author's targets are in `research/TARGETS.md`.
 
 ## Hardware and software
 
-- Dev box (Intel i3, 3.6 GB RAM, no GPU): tests, analysis, round-1 CPU runs.
+- Dev box, no GPU: an Intel Core i3-2365M with 3.6 GB RAM until October 2026 (tests, analysis, round-1 CPU runs), an
+  Intel Core i5-3470T from 2026-11-03 (§ idx8 tensors in a GGUF); each `env_info` names its CPU.
 - RTX 3090 pod: sessions A and B (`results/rtx3090/`).
 - Desktop (Ryzen 3 1300X, 32 GB, GTX 1050 Ti 4 GB, WSL2 Ubuntu 24.04): sessions C onward (`results/desktop/`);
   harness on the GPU from 2026-10-23 after the GPU-CPU check (`RESULTS.md` § GPU validation).
@@ -75,21 +76,27 @@ author's targets are in `research/TARGETS.md`.
 ## Correctness
 
 - Unit tests in `tests/` against independent ground truth (gguf-py and ggml's own dequantization, explicit equations);
-  each new module's mutants and whether they were caught: `tests/MUTANTS.md`. The full suite and ruff run before
-  each session (`suite_*.txt` in the result directories).
+  each new module's mutants and whether they were caught: `tests/MUTANTS.md`. The full suite and ruff ran before
+  each session from session C to the review checks of 2026-11-03 (`suite_*.txt` in the result directories); no suite
+  file was kept for the sessions of 2026-11-09 on (noted 2026-12-12).
 - Bit-for-bit checks of every GGUF tensor against the harness tensor (step 4 above).
 - Predictions for every session are committed before its run (`PREDICTIONS.md`), checked one by one after, misses kept.
 
 ## Threats to validity
 
-- One model (Qwen3-0.6B-Base); session S's second model was compared with uniform RTN only.
+- ~~One model (Qwen3-0.6B-Base); session S's second model was compared with uniform RTN only.~~ (2026-12-12) Targets and the
+  allocation studies on one model, Qwen3-0.6B-Base; the tuning pipeline on five more (Qwen3-1.7B and 4B, SmolLM2-1.7B,
+  Qwen2.5-Coder-14B and 32B), one run each.
 - Probe sets drawn from few documents; costs chosen on one domain lose 2-13% on another (review 2026-10-24).
 - Calibration asymmetry: llama.cpp's references mostly use the English C1 imatrix, our costs saw English and
   Catalan (session M bounds the imatrix's effect; stated per section).
 - The harness and llama.cpp differ by up to 0.15 in ratio on the same sequences.
 - Context: 512 tokens, plus 2,048 in session M only.
-- One tuning seed per QAT arm, not repeated; GPU determinism not checked.
-- The CPU back-end for every target figure; the GPU only in the act-floor study, on one card.
+- One tuning seed per QAT arm, not repeated. GPU determinism checked once: session M's Q4_K tuning, rerun with seed 0
+  on 2026-11-03, gave the same 196 files byte for byte (GTX 1050 Ti, `review_checks/a2/codes_compare.json`).
+- ~~The CPU back-end for every target figure; the GPU only in the act-floor study, on one card.~~ (2026-12-12) Target figures
+  on the CPU, and on one GTX 1050 Ti from 2026-11-03; sessions AQ-QA on a GTX 1050 Ti, an A40 or an MI300X, one card
+  each (back end named per section).
 
 ## How to reproduce
 

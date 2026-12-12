@@ -631,9 +631,9 @@ propagated standard error of two independent means (an upper bound for these pai
   2. llama.cpp's quantized activations (ruled out): with every file requantized to F32 weights
      (`--allow-requantize`; for Q5_K_M-imat the F32 tensors equal the dequantized source, `f32_check/`) and an F32
      base, the ratios of our files to llama.cpp's move little, while the absolute KLD falls 1.4-2.7 times (default
-     Q8_0 0.002500 / 0.002626; corrected 2026-10-24, review: the first version said the KLD moved little) (Q8_0 0.000917 / 0.000973 on C1p / C2; Q6_K size, k-only 0.004195 / 0.005325
+     Q8_0 0.002500 / 0.002626 against the F32 base's Q8_0 0.000917 / 0.000973 on C1p / C2; Q6_K size, k-only 0.004195 / 0.005325
      against Q6_K-imat's 0.005558 / 0.006931; Q5_K_M size, k-exact 0.013555 / 0.017519 against Q5_K_M-imat's
-     0.013273 / 0.017274; all lines in `f32_check/run.log`).
+     0.013273 / 0.017274; all lines in `f32_check/run.log`). (Corrected 2026-10-24, review: the first version said the KLD moved little.)
   3. Positions scored (accounts for it): the harness of sessions A-G averages the KL over all 511 logit positions of
      each sequence; llama.cpp averages 256-510. `scripts/position_split.py` reruns arms in the harness and splits the
      KL by position (`position_split.json` for llama.cpp's three reference files and the three k-exact arms;
@@ -1194,7 +1194,7 @@ K. Measured. The first launch failed (the work directory did not exist, `failed1
 Predictions `PREDICTIONS.md` § Session L run 2 (SL2-1 to SL2-8); plan `results/desktop/session_l/l_plan.json`;
 harness data `results/desktop/session_l/` (`evals.jsonl`, `prep_stock.json`, `run_eval.log`,
 `analysis_phase2.{json,md}`), llama.cpp data `results/desktop/session_l_gguf/` (session_h: `h0_files.json`,
-`h1_ground_truth.json`, `h2_kld.json`, `kld_logs/`; `analysis_phase3.{json,md}`). Measured. Every allocated arm is a
+`h1_ground_truth.json`, `h2_kld.json`, `kld_logs/`; `analysis_phase3.{json,md}` is in `session_l/`). Measured. Every allocated arm is a
 MILP over the 196 linears and the embedding (`scripts/session_l.py` plan), at the total size of a llama.cpp file
 (linear bits + its embedding). "-defemb" files are llama.cpp's own Q6_K and Q4_K_M with the imatrix and llama.cpp's
 default type for this model's tied embedding (Q6_K), both 37,680,064 bytes smaller than session F's
@@ -1698,7 +1698,7 @@ As R5-S (6 epochs, keep-best, d/dmin frozen, C3) with `--lr-s 3e-3` (S3) and `1e
 
 The author's idea (2026-11-09): when a model does not fit the GPU, choose each tensor's type and where it runs together. Step 1 measures
 what such an allocator needs. Predictions PL1-PL6 (PREDICTIONS.md, committed before each run). Desktop: Ryzen 3 1300X (4 cores), GTX 1050 Ti
-4 GB, WSL2; llama.cpp 8f97d82da (the gguf-compression CUDA build; its patch does not touch these paths). Qwen3-1.7B BF16 quantized with
+4 GB, WSL2; llama.cpp 8f97d82da (the gguf-compression CUDA build; ~~its patch does not touch these paths~~: wrong, see the correction of 2026-11-11 above). Qwen3-1.7B BF16 quantized with
 `llama-quantize --pure` to eight types, no imatrix. `llama-bench -p 0 -n 64 -t 4`. Bytes read per token: the 28 layers and the output
 matrix (the embedding is only looked up), from llama-bench's `model_size`. Scripts `scripts/placement_step1{,b,c}.sh`, analysis
 `scripts/analyze_placement_step1.py` (tests and mutants M-PL1..M-PL5). Data `results/desktop/placement/placement1{,_r2,b,c}/`.
@@ -1724,12 +1724,15 @@ fits of runs 1 and 2 from that version are void.
 | Q2_K | 0.3281 | 14.39 | 0.996 | 32.48 | 22.8 | 10.1 |
 
 **Split sweep, run 1c** (-ngl 0, 7, 14, 21, 28, 99; with -ngl n llama.cpp puts the output and the last n - 1 layers on the GPU). Time per
-token against the sum of the two rates above taken separately (CPU bytes / CPU rate + GPU bytes / GPU rate, no fitted term): within
--6.0% to +2.7% at every point for Q8_0, Q4_K and Q4_0. Fit t = a + b x CPU bytes: largest error 4.5% (Q8_0), 6.0% (Q4_K), 4.9% (Q4_0).
+token against the sum of the two rates above taken separately (CPU bytes / CPU rate + GPU bytes / GPU rate, no fitted term): ~~within
+-6.0% to +2.7% at every point for Q8_0, Q4_K and Q4_0~~ additive / measured - 1 within -8.7% to +5.8% for Q8_0, Q4_K and Q4_0,
+the largest misses at -ngl 7 (Q4_K -8.7%, Q4_0 -6.9%), where the split ran slower than the sum of its parts *(Corrected 2026-12-12, review before publication: -6.0% and +2.7% were
+values of the fit column, not of the additive model; `placement1c/analysis.txt`.)* Fit t = a + b x CPU bytes: largest error 4.5% (Q8_0), 6.0% (Q4_K), 4.9% (Q4_0).
 `-ngl 0` with the GPU visible matches CPU-only `--repack 0` within 0.8% (Q8_0, Q4_K, Q4_0).
 
 Findings (measured on one desktop, one model, one token at a time):
-- A split costs no measurable time of its own at one token: the time is the CPU part at the CPU rate plus the GPU part at the GPU rate.
+- ~~A split costs no measurable time of its own at one token~~ A split costs little time of its own at one token: the sum of the CPU part at
+  the CPU rate and the GPU part at the GPU rate is within 9% of the measured time (within 6% except at -ngl 7) (corrected 2026-12-12, see above).
   An allocator can price each tensor by its type and side from the table.
 - The rate per byte depends on the type, more than 2x on each side. Per weight, below about 4.5 bits time stops falling: on the CPU Q4_K
   (22.1 ms per 1e9 weights) is as cheap as Q2_K (22.8) and cheaper than Q3_K (28.2); on the GPU IQ4_XS (7.5) and Q4_K (8.5) are the
@@ -1802,7 +1805,7 @@ Findings (measured, one desktop, one model, one token at a time, these budgets):
   `-ngl`) gets 0.67 (Q5_K) and 0.93 (Q6_K) of the baseline's KLD; eqtime gets lower, but its files are 3.4-6.4% larger than the
   baseline's (bytes spent on the CPU side, where memory is not the limit), so its gain over the control is not placement alone. The eqkld
   files are 4.2-5.3% smaller than the baseline's for Q5_K, 1.4-2.6% larger for Q6_K.
-- Planned time from the step-1 rates is within -4.5% to +3.2% of run 2c's medians for the 12 timed arms.
+- Planned time from the step-1 rates: measured / planned - 1 within -4.5% to +3.2% over run 2c's medians for the 12 timed arms.
 - Placing by tensor with `-ot` while the layers stay offloaded costs far more than it saves on this machine; an allocator should keep
   llama.cpp's contiguous split.
 - The baselines are weak: uniform `--pure` files without imatrix (Q4_K: KLD 0.356). Not compared: llama.cpp's own mixes (Q5_K_M, Q4_K_M)
@@ -1946,8 +1949,8 @@ Findings (one model, one desktop, one token at a time, budgets 0.5 and 1.0 GB):
 Predictions: PT1 right (152 of 152 equal). PT2 right at the edge (0.848 against 0.45-0.85). PT3 missed (layer 2 3.8%,
 not the largest). PT4 half (plain mixes -2.8% to -10.5%, in range; tuned +15.5% to +75.1%, out). PT5 half (10 of 12
 eqtime arms below 1, as predicted; E-means 0.68-0.93 plain, 2 of 6 below the 0.70-0.95 range; tuned 0.83-1.43, 2 of 6
-above 0.75-1.00). PT6 half (eqtime time 0.954-1.056, 9 of 12 within 0.96-1.04; eqkld time 0.887-0.979 in range, KLD in
-0.90-1.15 for the 6 plain arms and 1 of 6 tuned). PT7 right (8 of 12 with layer 2 at more bits, though layer 2 is no
+above 0.75-1.00). PT6 half (eqtime time 0.954-1.056, ~~9~~ 10 of 12 within 0.96-1.04; eqkld time 0.887-0.979 in range, KLD in
+0.90-1.15 for the 6 plain arms and ~~1~~ 2 of 6 tuned; counts corrected 2026-12-12 from `analysis_pt.json`). PT7 right (8 of 12 with layer 2 at more bits, though layer 2 is no
 longer what the gain comes from). PT8 right (phase 1 4 h 54 min, phase 2 1 h 47 min). The wrong assumptions: that the
 imatrix would leave one layer dominant, and that single-layer tuned costs add up to a tuned file's.
 
@@ -1991,7 +1994,7 @@ Q4_K_M (0.455-0.562, below 0.55-0.90 on 4 of 5), right for Q5_K_M and Q6_K. AX4 
 Plan `research/AUTOQUANT_MODELS_PLAN.md` (run log); predictions `PREDICTIONS.md` § Sessions AX and AQ4 (commit
 64f38fa, and the dated checkpointing note, before the run). Data `results/desktop/autoquant_models/aq4/`
 (`run.log`, every log, `qat_*/`, `ngl.json`, `bench_*`, `analysis_aq.{json,md}`). Qwen/Qwen3-4B at 1cfa9a72 (36
-layers, tied embedding: the GGUF has no output.weight). BF16 8.05 GB, Q8_0 4.28 GB: neither fits the 4 GB card.
+layers, tied embedding: the GGUF has no output.weight). BF16 8.05 GB, Q8_0 4.28 GB (3.99 GiB): with the CUDA context, KV cache and buffers neither fits the 4 GiB card (units corrected 2026-12-12).
 Token sets `data/qwen3-0.6b-base` (`tokenizer_check.json`: all rows equal). KLD at `-ngl 21` for every file (20 of
 36 layers and the output on the GPU), 16 x 512 tokens per text. Measured unless labelled.
 
@@ -2130,7 +2133,8 @@ of 4 (Q6_K 1.090, below 1.30); SC5 right on 9 of 12 (the three at -ngl 21-26: 1.
 
 ## Session QC: the AQ pipeline on Qwen2.5-Coder-14B-Instruct (pod, A40, 2026-11-13)
 
-Predictions `PREDICTIONS.md` § Session QC (QC1-QC6, before the run). Script `pod/pod_run_qc.sh`; data
+Pods created, watched and deleted by gguf-compression's `results/pods/pod_session.sh` (the version of 2026-11-13 in that
+repository's history). Predictions `PREDICTIONS.md` § Session QC (QC1-QC6, commit 768fd19, 2026-11-13 12:55 UTC, before the pod start at 14:55). Script `pod/pod_run_qc.sh`; data
 `results/pods/session_qc/` (`try3/qc_VIDIAA40_secure/out/run.log`, KLD logs, `qat/blocks.jsonl`, `qat/qat_gguf.json`;
 smoke runs in `results/desktop/session_qc/`). Model at aedcc2d4, BF16 GGUF sha256 c0d86584bb72522a (the same file
 on the desktop). KLD against BF16, every layer on the GPU, 16 x 512 tokens. Measured unless labelled.
@@ -2154,7 +2158,7 @@ on the desktop). KLD against BF16, every layer on the GPU, 16 x 512 tokens. Meas
   with the pod ($0.86); (3) after the fixes (pip flag, `pgrep` pattern, `iter_state_dict`), 94 min, $0.97.
 
 Predictions: QC1, QC2 right (smoke); QC3 right (0.884-1.004); QC4 right on C1p and E1, missed on E3 (0.876 > 0.85);
-QC5 right (1.1 min per block); QC6 right. Estimate $1.5-2.1: the successful run cost $0.97, the failures $1.44.
+QC5 right (1.1 min per block); QC6 right. Cost estimate $1.5-2.1 missed: the successful run cost $0.97, the failures $1.44.
 
 ## Session QD: layer types and -ngl chosen together, Qwen2.5-Coder-14B on the GTX 1050 Ti (desktop, 2026-11-13)
 
@@ -2162,10 +2166,11 @@ Predictions `PREDICTIONS.md` § Session QD (QD1-QD4, commit c54e05f, before the 
 `scripts/placement_qc.py`; data `results/desktop/session_qd/` (`phase1/`: proxies, calibration KLD logs, `plan/`,
 reference timing; `phase2/`: the arms' KLD, `timing/run.log`, `timing/analysis.txt`). KLD against **Q8_0**'s logits
 (BF16 cannot run on the desktop; Q8_0 is 0.0004-0.0005 from BF16, session QC), 16 x 512 tokens. Stock llama.cpp
-8f97d82da. Measured unless labelled.
+8f97d82da (the logs record the commit only; that it was the stock tree of § Stock-build control is stated by
+`phase2/time_qd.sh`'s comment, not logged; noted 2026-12-12). Measured unless labelled.
 
 Calibration (C1p): all-Q4_K 0.019254; one group of 12 layers at Q8_0: g0 0.018158, g1 0.017359, g2 0.015888,
-g3 0.013737; output at Q8_0 0.012644. Scales (KLD per unit of proxy) 1.13e-6 (g3) to 3.70e-6 (g1), ratio 3.28. The
+g3 0.013737; output at Q8_0 0.012644. Scales (KLD per unit of proxy) 1.13e-6 (g3) to 3.70e-6 (g1), ratio 3.27 (3.28 before 2026-12-12: 3.7047e-6 / 1.1314e-6 in `plan/plan.json`). The
 imatrix has no `output.weight` (llama-imatrix's default), so the output's proxy is unweighted.
 
 | file | -ngl | bytes | C1p | E1 | E3 | speed / ref |
@@ -2175,11 +2180,11 @@ imatrix has no `output.weight` (llama-imatrix's default), so the output's proxy 
 | eqkld | 19 | 8,655,352,128 | 0.011465 | 0.012028 | 0.017098 | 1.067 |
 
 - **eqtime: KLD 0.794 / 0.719 / 0.811 of the reference at the same speed** (planned at the reference's time and GPU
-  bytes; predicted KLD 0.725 of it). Layers: 34 Q4_K, 12 Q5_K, 2 Q5_K+, output Q6_K; the higher types in layers 24-47.
+  bytes; predicted KLD 0.725 of it). Layers: 34 Q4_K, 12 Q5_K, 2 Q5_K+, output Q6_K; the higher types in layers ~~24-47~~ 32-47, with 36 and 37 at Q4_K (corrected 2026-12-12 from `plan/types_eqtime.txt`).
 - **eqkld: 1.067x the reference's speed** (per-round 1.072, 1.032, 1.067), but its KLD is 1.040 / 1.024 / 1.155 of the
-  reference's, not equal as planned. 44 Q4_K, 4 Q5_K (layers 36-47), output Q6_K.
+  reference's, not equal as planned. 44 Q4_K, 4 Q5_K (layers ~~36-47~~ 44-47, corrected 2026-12-12), output Q6_K.
 - Speed: llama-bench `-p 0 -n 64 -r 3`, 4 threads, 3 rounds interleaved; ratio of each round's medians, median of 3.
-  Each process had one repetition at 3.69-4.01 t/s against 4.43-4.99 for the others.
+  Each process had one repetition at 3.69-4.01 t/s against ~~4.43~~ 4.50-4.99 for the others (corrected 2026-12-12, `phase2/timing/run.log`).
 - The proxy predicted the uniform files not used in the fit: Q5_K 0.005453 against 0.006423 (0.849), Q6_K 0.001883
   against 0.001851 (1.017), Q4_K_M-C3 0.010754 against 0.011021 (0.976).
 

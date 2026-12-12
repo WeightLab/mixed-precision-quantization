@@ -96,4 +96,5 @@ Q8_0's whole KLD (0.0022), so on that back-end T2 is not bounded by the engine.
   - GPTQ in the 5-7 bpw region (not run).
   - The embedding (26% of the weights, ~~fixed at Q8_0~~ *allocated since session L, 2026-10-24/25*): demoting it at the Q4_K_M size frees about 9% of the file
     for the linears (review estimate); its own cost is 18.8% of Q8_0's harness KL.
-  These are listed, not ranked; none has been measured against T2 or T3.
+  These are listed, not ranked; ~~none has been measured against T2 or T3~~ (2026-12-12: QAT and the embedding were measured
+  against both, see the status note at the top).

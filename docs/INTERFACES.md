@@ -1,5 +1,8 @@
 # Interfaces between the round-1 tools (2026-10-19)
 
+*Historical (noted 2026-12-12): the round-1 contract as written; later changes (7-bit tiers, k-quant types) are in the
+code, not here.*
+
 The tools of `research/PLAN_ROUND1.md` track A/B are written in parallel by several agents. This file fixes what they share
 so the parts fit. Change it only together with every user of the changed part.
 

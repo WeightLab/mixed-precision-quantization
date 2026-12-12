@@ -1,7 +1,9 @@
 #!/bin/bash
 # Session AQ runner (research/AUTOQUANT_PLAN.md, PREDICTIONS AQ1-AQ9): part A (jobs_a.txt from scripts/autoquant.py jobs),
 # then part B (jobs_b.txt, written here from part A's ngl.json). One job per line:
-#   fetch                      the pinned Hugging Face snapshot of Qwen3-1.7B; its path in $O/snapshot.txt
+#   fetch                      the pinned Hugging Face snapshot of the model (AQ_KEY of scripts/autoquant.py, default
+#                              qwen3-1.7b); its path in $O/snapshot.txt. AQ_MODEL, AQ_DATA and AQ_BLOCKS below must name the
+#                              same model as AQ_KEY: the queue scripts set all four (scripts/queue_*.sh)
 #   convert                    convert_hf_to_gguf.py --outtype bf16 -> aq-bf16.gguf
 #   texts | tokcheck           scripts/autoquant.py texts / tokcheck
 #   base <text>                BF16 logits on the CPU (CUDA_VISIBLE_DEVICES=), base_<text>.kld

@@ -24,9 +24,9 @@ set only, not over real-valued rates.
 Controls at the same size as a reference allocation (``|size - reference size| <= tol_bits``; for ±0.01 bpw use
 ``tol_bits = 0.01 * n_weights``, ``bpw_tolerance``):
 
-* ``random_alloc(ref, C, seed)``: the reference's tiers by weight count (the same number of weights at each width),
+* ``random_alloc(ref, C, n_weights, seed, tol_bits, S=None)``: the reference's tiers by weight count (the same number of weights at each width),
   placed on a random permutation of the units;
-* ``inverted_alloc(ref, S, C)``: the same tiers placed in reverse order of sensitivity per bit (the least sensitive
+* ``inverted_alloc(ref, S, C, n_weights, tol_bits)``: the same tiers placed in reverse order of sensitivity per bit (the least sensitive
   units get the widest tiers);
 * ``within_matrix_shuffle(ref, C, groups, seed)``: the reference's bits permuted among the units of each group (e.g.
   the rows of one matrix): the per-matrix bit budget is kept, the ranking inside the matrix is destroyed.

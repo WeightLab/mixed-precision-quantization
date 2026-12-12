@@ -1366,7 +1366,7 @@ judged, by medians: CPU-only with `--repack 0` and `1` for all types, all layers
 | PL2 | GPU ratio at most 1.5 | 2.84 | miss |
 | PL3 | t = a + b x CPU bytes within 5% | Q8_0 4.5%, Q4_0 4.9%, Q4_K 6.0% | 2 of 3 |
 | PL4 | CPU half in Q4_0 cuts at least 30% | 11% (estimate from the rates) | miss |
-| PL5 | CPU-only repack 0 = -ngl 0 with GPU within 5% | 0.2-0.8% (three types) | right |
+| PL5 | CPU-only repack 0 = -ngl 0 with GPU within 5% | ~~0.2-0.8%~~ 0.6-0.8% (three types; corrected 2026-12-12) | right |
 | PL6 | repack +10% Q4_0 and Q8_0, slower Q4_K | +14.3%, -0.9%, x0.661 | half |
 
 ## Placement step 2: type and side chosen together under a VRAM budget, against -ngl (written 2026-11-09 before any run; committed on their own)
@@ -1521,7 +1521,7 @@ the mixes (plain and tuned) and step 2's costs without an imatrix (layer 2 60% o
 | PT3 | layer 2 largest at Q4_K, 25-55% of the sum | layer 0 largest; layer 2 3.8%; output 18.8% | miss |
 | PT4 | refs predicted within -15% to +5% | plain -2.8%, -10.5%, -3.4%; tuned +21.8%, +15.5%, +75.1% | half |
 | PT5 | eqtime E-mean: plain 0.70-0.95, tuned 0.75-1.00; at least 10 of 12 below 1 | plain 0.681-0.930; tuned 0.834-1.427; 10 of 12 below 1 | half |
-| PT6 | eqtime time 0.96-1.04 (12 of 12); eqkld time 0.85-1.00, KLD 0.90-1.15 | 0.954-1.056 (9 of 12); 0.887-0.979; KLD plain 0.963-1.134, tuned 1.094-1.976 | half |
+| PT6 | eqtime time 0.96-1.04 (12 of 12); eqkld time 0.85-1.00, KLD 0.90-1.15 | 0.954-1.056 (~~9~~ 10 of 12, corrected 2026-12-12); 0.887-0.979; KLD plain 0.963-1.134, tuned 1.094-1.976 | half |
 | PT7 | layer 2 at more bits in at least 8 of 12 eqtime arms | 8 of 12 | right |
 | PT8 | phase 1 4.5-7 h, phase 2 1-2.5 h | 4 h 54 min, 1 h 47 min | right |
 
@@ -1697,7 +1697,7 @@ phase 2 (arms, KLD), then timing and the code tests of the best arm.
 Estimate: phase 1 3-4 h, phase 2 1-2 h.
 
 Results (2026-11-13; RESULTS.md § Session QD, `results/desktop/session_qd/`):
-- QD1: held, scales 1.13e-6 to 3.70e-6 (3.28x). The smallest is the deepest group, whose KLD drop was the largest:
+- QD1: held, scales 1.13e-6 to 3.70e-6 (~~3.28x~~ 3.27x, corrected 2026-12-12). The smallest is the deepest group, whose KLD drop was the largest:
   its proxy differences are larger still.
 - QD2: held, Q5_K predicted 0.849 of measured, Q6_K 1.017.
 - QD3: held, eqtime / reference 0.719 (E1), 0.811 (E3); 0.794 on C1p.

@@ -60,7 +60,7 @@ sessions M and N and QAT runs 2-4; the tuned tensors (`work/qat/...`); the C3 ti
 long-context logit bases. Their sizes and bit-exactness checks are recorded (`h0_files.json`, `qat_gguf.json`); only
 the act-floor GGUFs have sha256 (`research/cloud/act_floor/gguf_sha256.txt`). To do: write the sha256 of the kept files
 into each result directory and add them to an archive. The tuned tensors are not shown to be regenerable bit for bit
-(seeded; GPU determinism not checked). 2026-10-28: not done, the desktop's SSH host key no longer matched the recorded
+(seeded; GPU determinism ~~not checked~~ checked once on 2026-11-03, see the last paragraph). 2026-10-28: not done, the desktop's SSH host key no longer matched the recorded
 one, so the session stopped before connecting.
 
 *Update 2026-11-03 (review 2026-10-28 cheap check 5):* the sha256 are now recorded, the files are still not in
@@ -74,3 +74,8 @@ imatrix, its GGUFs and tier files); `long_ctx` 9, 29.801 GB; `m_gguf` 22, 22.364
 `session_l_gguf` 30, 15.042 GB. Determinism of the tuned tensors: session M's pure Q4_K tuning, run again with
 seed 0 on 2026-11-03, gave the same 196 files byte for byte (`review_checks/a2/codes_compare.json`), so that run is
 regenerable on this GPU and software; the others were not repeated.
+
+*2026-12-12:* nothing from 2026-11-09 on is archived. The desktop keeps the GGUFs and tuned tensors of sessions AQ, PT, AX,
+AQ4, PB, TA and the stock control in its work folder (about 30 GB, `research/AUTOQUANT_PLAN.md`). Session QC's and
+QA's files went with the pod and the droplet: only the logs, the per-block records and the checks in `results/` remain
+(QC's tuned file sha256 is in `RESULTS.md` § Session QC).
